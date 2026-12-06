@@ -147,15 +147,43 @@ Available options are:
     ```
       (where 12.34.56.78 is your server IP address)
 
-To generate a client this way, run the following from the repository root, substituting the language:
+To generate a client this way, run the following from the repository root, filling in the row for the language you want:
 
 ```script
 docker run --rm -v "$PWD:/local" openapitools/openapi-generator-cli:v7.27.0 \
   generate -i /local/docs/eMASSRestOpenApi.yaml \
-           -g [language] \
-           -c /local/src/openapi/templates/[language]/[language]-generator-config.json \
-           -o /local/[language]-client
+           -g <generator> \
+           -c /local/<config> \
+           -t /local/<templates> \
+           -o /local/<output>
 ```
+
+| Language | `<generator>` | `<config>` | `<templates>` | `<output>` |
+|---|---|---|---|---|
+| Ruby | `ruby` | `src/openapi/templates/ruby/ruby-generator-config.json` | `src/openapi/templates/ruby` | `ruby-client` |
+| TypeScript | `typescript-axios` | `src/openapi/templates/typescript/typescript-generator-config.json` | `src/openapi/templates/typescript` | `typescript-axios-client` |
+| Python | `python` | `src/openapi/templates/python/python-generator-config.json` | `src/openapi/templates/python/mustache` | `python-client` |
+| Go | `go` | `src/openapi/templates/go/go-generator-config.json` | `src/openapi/templates/go` | `go-client` |
+
+Two things the table exists to prevent. The generator name is not always the directory name: TypeScript generates with `typescript-axios` but keeps its config and templates under `typescript`. And `-t` is never optional — leaving it out silently drops this repository's template overrides.
+
+Go has three, each carrying a comment at the top of the file stating what it changes and why:
+
+| Template | What it changes |
+|---|---|
+| `api.mustache` | An optional query parameter the caller did not set is not sent; a failed read of a file being uploaded is returned instead of discarded. |
+| `configuration.mustache` | The default HTTP client refuses a redirect to another host, rather than carrying `api-key` and `user-uid` there. |
+| `README.mustache` | One authorization example carrying both required headers, in place of the stock one-per-scheme examples; plus instance, client-certificate and behaviour notes. |
+
+An override is a maintenance commitment: when the pinned generator version moves, re-extract the stock template with `openapi-generator author template -g go` and reapply each change, then check the diff against stock is still only what the header describes.
+
+Go takes one extra argument, matching `generate-clients.yml`:
+
+```script
+           --global-property apiTests=false
+```
+
+Without it the generator writes 104 test stubs that only call `t.Skip`, and a `testify` dependency used by nothing else; with it the published module needs no dependencies at all.
 
 Then move the result into place as `generate-clients.yml` does, for example for Go:
 
@@ -163,7 +191,14 @@ Then move the result into place as `generate-clients.yml` does, for example for 
 rm -R src/go_client && mv go-client src/go_client
 ```
 
-Pin the image tag so a local run is reproducible. Note that the GitHub action used by `generate-clients.yml` does not pin a generator version, so a client regenerated in CI may differ from one generated locally against a pinned tag.
+For Go, finish as CI does — the generator emits unformatted code, and writes require blocks the client does not use:
+
+```script
+cd src/go_client && gofmt -w . && go mod tidy && go build ./... && go vet ./...
+cd ../../test/go_consumer && go test ./... -count=1
+```
+
+Pin the image tag so a local run is reproducible. `generate-clients.yml` pins the same tag on every generator step, so a client regenerated in CI matches one generated locally against that tag; if you change the tag here, change it there too.
 
 
 ---
