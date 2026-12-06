@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## AddPoamBySystemId
 
-> PoamResponsePostPutDelete AddPoamBySystemId(ctx, systemId).PoamRequiredFields(poamRequiredFields).Execute()
+> PoamResponsePostPutDelete AddPoamBySystemId(ctx, systemId).PoamRequestPostBodyItem(poamRequestPostBodyItem).Execute()
 
 Add one or many POA&M items in a system
 
@@ -33,12 +33,12 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	poamRequiredFields := []openapiclient.PoamRequiredFields{*openapiclient.NewPoamRequiredFields()} // []PoamRequiredFields | Example request body to add POA&M(s) to a system (systemId)
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	poamRequestPostBodyItem := []openapiclient.PoamRequestPostBodyItem{*openapiclient.NewPoamRequestPostBodyItem()} // []PoamRequestPostBodyItem | Example request body to add POA&M(s) to a system (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.POAMAPI.AddPoamBySystemId(context.Background(), systemId).PoamRequiredFields(poamRequiredFields).Execute()
+	resp, r, err := apiClient.POAMAPI.AddPoamBySystemId(context.Background(), systemId).PoamRequestPostBodyItem(poamRequestPostBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `POAMAPI.AddPoamBySystemId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -54,7 +54,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -64,7 +64,7 @@ Other parameters are passed through a pointer to a apiAddPoamBySystemIdRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **poamRequiredFields** | [**[]PoamRequiredFields**](PoamRequiredFields.md) | Example request body to add POA&amp;M(s) to a system (systemId) | 
+ **poamRequestPostBodyItem** | [**[]PoamRequestPostBodyItem**](PoamRequestPostBodyItem.md) | Example request body to add POA&amp;M(s) to a system (systemId) | 
 
 ### Return type
 
@@ -105,7 +105,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	poamRequestDeleteBodyInner := []openapiclient.PoamRequestDeleteBodyInner{*openapiclient.NewPoamRequestDeleteBodyInner()} // []PoamRequestDeleteBodyInner | Delete the given POA&M Id
 
 	configuration := openapiclient.NewConfiguration()
@@ -126,7 +126,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -177,7 +177,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	scheduledCompletionDateStart := "scheduledCompletionDateStart_example" // string | **Date Started**: Filter query by the scheduled completion start date (Unix date format). (optional)
 	scheduledCompletionDateEnd := "scheduledCompletionDateEnd_example" // string | **Date Ended**: Filter query by the scheduled completion start date (Unix date format). (optional)
 	controlAcronyms := "controlAcronyms_example" // string | **Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional)
@@ -203,7 +203,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -259,8 +259,8 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	poamId := int32(45) // int32 | **POA&M Id**: The unique POA&M record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	poamId := int64(45) // int64 | **POA&M Id**: The unique POA&M record identifier.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -280,8 +280,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
-**poamId** | **int32** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
+**poamId** | **int64** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
 
 ### Other Parameters
 
@@ -313,7 +313,7 @@ Name | Type | Description  | Notes
 
 ## UpdatePoamBySystemId
 
-> PoamResponsePostPutDelete UpdatePoamBySystemId(ctx, systemId).PoamIds(poamIds).Execute()
+> PoamResponsePostPutDelete UpdatePoamBySystemId(ctx, systemId).PoamRequestPutBodyItem(poamRequestPutBodyItem).Execute()
 
 Update one or many POA&M items in a system
 
@@ -332,12 +332,12 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	poamIds := []openapiclient.PoamIds{*openapiclient.NewPoamIds()} // []PoamIds | Example request body for updating a POA&M for a system (systemId)
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	poamRequestPutBodyItem := []openapiclient.PoamRequestPutBodyItem{*openapiclient.NewPoamRequestPutBodyItem()} // []PoamRequestPutBodyItem | Example request body for updating a POA&M for a system (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.POAMAPI.UpdatePoamBySystemId(context.Background(), systemId).PoamIds(poamIds).Execute()
+	resp, r, err := apiClient.POAMAPI.UpdatePoamBySystemId(context.Background(), systemId).PoamRequestPutBodyItem(poamRequestPutBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `POAMAPI.UpdatePoamBySystemId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -353,7 +353,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -363,7 +363,7 @@ Other parameters are passed through a pointer to a apiUpdatePoamBySystemIdReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **poamIds** | [**[]PoamIds**](PoamIds.md) | Example request body for updating a POA&amp;M for a system (systemId) | 
+ **poamRequestPutBodyItem** | [**[]PoamRequestPutBodyItem**](PoamRequestPutBodyItem.md) | Example request body for updating a POA&amp;M for a system (systemId) | 
 
 ### Return type
 

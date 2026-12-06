@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -103,6 +103,7 @@ func (o *CmmcGet) HasOperation() bool {
 func (o *CmmcGet) SetOperation(v string) {
 	o.Operation.Set(&v)
 }
+
 // SetOperationNil sets the value for Operation to be an explicit nil
 func (o *CmmcGet) SetOperationNil() {
 	o.Operation.Set(nil)
@@ -145,6 +146,7 @@ func (o *CmmcGet) HasHqOrganizationName() bool {
 func (o *CmmcGet) SetHqOrganizationName(v string) {
 	o.HqOrganizationName.Set(&v)
 }
+
 // SetHqOrganizationNameNil sets the value for HqOrganizationName to be an explicit nil
 func (o *CmmcGet) SetHqOrganizationNameNil() {
 	o.HqOrganizationName.Set(nil)
@@ -187,6 +189,7 @@ func (o *CmmcGet) HasUei() bool {
 func (o *CmmcGet) SetUei(v string) {
 	o.Uei.Set(&v)
 }
+
 // SetUeiNil sets the value for Uei to be an explicit nil
 func (o *CmmcGet) SetUeiNil() {
 	o.Uei.Set(nil)
@@ -229,6 +232,7 @@ func (o *CmmcGet) HasOscName() bool {
 func (o *CmmcGet) SetOscName(v string) {
 	o.OscName.Set(&v)
 }
+
 // SetOscNameNil sets the value for OscName to be an explicit nil
 func (o *CmmcGet) SetOscNameNil() {
 	o.OscName.Set(nil)
@@ -271,6 +275,7 @@ func (o *CmmcGet) HasHighestLevelOwnerCageCode() bool {
 func (o *CmmcGet) SetHighestLevelOwnerCageCode(v string) {
 	o.HighestLevelOwnerCageCode.Set(&v)
 }
+
 // SetHighestLevelOwnerCageCodeNil sets the value for HighestLevelOwnerCageCode to be an explicit nil
 func (o *CmmcGet) SetHighestLevelOwnerCageCodeNil() {
 	o.HighestLevelOwnerCageCode.Set(nil)
@@ -313,6 +318,7 @@ func (o *CmmcGet) HasCageCodesInScope() bool {
 func (o *CmmcGet) SetCageCodesInScope(v string) {
 	o.CageCodesInScope.Set(&v)
 }
+
 // SetCageCodesInScopeNil sets the value for CageCodesInScope to be an explicit nil
 func (o *CmmcGet) SetCageCodesInScopeNil() {
 	o.CageCodesInScope.Set(nil)
@@ -355,6 +361,7 @@ func (o *CmmcGet) HasNumberOfEmployees() bool {
 func (o *CmmcGet) SetNumberOfEmployees(v int64) {
 	o.NumberOfEmployees.Set(&v)
 }
+
 // SetNumberOfEmployeesNil sets the value for NumberOfEmployees to be an explicit nil
 func (o *CmmcGet) SetNumberOfEmployeesNil() {
 	o.NumberOfEmployees.Set(nil)
@@ -397,6 +404,7 @@ func (o *CmmcGet) HasScope() bool {
 func (o *CmmcGet) SetScope(v string) {
 	o.Scope.Set(&v)
 }
+
 // SetScopeNil sets the value for Scope to be an explicit nil
 func (o *CmmcGet) SetScopeNil() {
 	o.Scope.Set(nil)
@@ -439,6 +447,7 @@ func (o *CmmcGet) HasScopeDescription() bool {
 func (o *CmmcGet) SetScopeDescription(v string) {
 	o.ScopeDescription.Set(&v)
 }
+
 // SetScopeDescriptionNil sets the value for ScopeDescription to be an explicit nil
 func (o *CmmcGet) SetScopeDescriptionNil() {
 	o.ScopeDescription.Set(nil)
@@ -481,6 +490,7 @@ func (o *CmmcGet) HasAssessmentStandard() bool {
 func (o *CmmcGet) SetAssessmentStandard(v string) {
 	o.AssessmentStandard.Set(&v)
 }
+
 // SetAssessmentStandardNil sets the value for AssessmentStandard to be an explicit nil
 func (o *CmmcGet) SetAssessmentStandardNil() {
 	o.AssessmentStandard.Set(nil)
@@ -523,6 +533,7 @@ func (o *CmmcGet) HasAssessmentId() bool {
 func (o *CmmcGet) SetAssessmentId(v string) {
 	o.AssessmentId.Set(&v)
 }
+
 // SetAssessmentIdNil sets the value for AssessmentId to be an explicit nil
 func (o *CmmcGet) SetAssessmentIdNil() {
 	o.AssessmentId.Set(nil)
@@ -565,6 +576,7 @@ func (o *CmmcGet) HasCmmcUid() bool {
 func (o *CmmcGet) SetCmmcUid(v string) {
 	o.CmmcUid.Set(&v)
 }
+
 // SetCmmcUidNil sets the value for CmmcUid to be an explicit nil
 func (o *CmmcGet) SetCmmcUidNil() {
 	o.CmmcUid.Set(nil)
@@ -639,6 +651,7 @@ func (o *CmmcGet) HasCmmcStatus() bool {
 func (o *CmmcGet) SetCmmcStatus(v string) {
 	o.CmmcStatus.Set(&v)
 }
+
 // SetCmmcStatusNil sets the value for CmmcStatus to be an explicit nil
 func (o *CmmcGet) SetCmmcStatusNil() {
 	o.CmmcStatus.Set(nil)
@@ -681,6 +694,7 @@ func (o *CmmcGet) HasCmmcStatusDate() bool {
 func (o *CmmcGet) SetCmmcStatusDate(v int64) {
 	o.CmmcStatusDate.Set(&v)
 }
+
 // SetCmmcStatusDateNil sets the value for CmmcStatusDate to be an explicit nil
 func (o *CmmcGet) SetCmmcStatusDateNil() {
 	o.CmmcStatusDate.Set(nil)
@@ -723,6 +737,7 @@ func (o *CmmcGet) HasCmmcStatusExpirationDate() bool {
 func (o *CmmcGet) SetCmmcStatusExpirationDate(v int64) {
 	o.CmmcStatusExpirationDate.Set(&v)
 }
+
 // SetCmmcStatusExpirationDateNil sets the value for CmmcStatusExpirationDate to be an explicit nil
 func (o *CmmcGet) SetCmmcStatusExpirationDateNil() {
 	o.CmmcStatusExpirationDate.Set(nil)
@@ -734,7 +749,7 @@ func (o *CmmcGet) UnsetCmmcStatusExpirationDate() {
 }
 
 func (o CmmcGet) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -829,5 +844,3 @@ func (v *NullableCmmcGet) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

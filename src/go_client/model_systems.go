@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -21,7 +21,7 @@ var _ MappedNullable = &Systems{}
 // Systems struct for Systems
 type Systems struct {
 	// [Read-Only] Date the system was registered into eMASS.
-	RegistrationCompletionDate NullableInt32 `json:"registrationCompletionDate,omitempty"`
+	RegistrationCompletionDate NullableInt64 `json:"registrationCompletionDate,omitempty"`
 	// [Read-Only] Identifies the current System Acquisition Phase for programs of record.
 	SystemLifeCycleAcquisitionPhase NullableString `json:"systemLifeCycleAcquisitionPhase,omitempty"`
 	// [Read-Only] Lists applicable tracking indicator(s).
@@ -79,9 +79,9 @@ type Systems struct {
 	// [Read-only] Authorization Status of the system record.
 	AuthorizationStatus NullableString `json:"authorizationStatus,omitempty"`
 	// [Read-only] Authorization Date of the system record.
-	AuthorizationDate NullableInt32 `json:"authorizationDate,omitempty"`
+	AuthorizationDate NullableInt64 `json:"authorizationDate,omitempty"`
 	// [Read-only] Authorization Termination Date of the system record.
-	AuthorizationTerminationDate NullableInt32 `json:"authorizationTerminationDate,omitempty"`
+	AuthorizationTerminationDate NullableInt64 `json:"authorizationTerminationDate,omitempty"`
 	// [Read-only] Length of system's Authorization. Calculated based off of Authorization Date & Authorization Termination Date.
 	AuthorizationLength NullableInt32 `json:"authorizationLength,omitempty"`
 	// [Read-Only] Document an assessment of overall cybersecurity risk (Very Low, Low, Moderate, High, Very High) and identify the key drivers for assessment.
@@ -93,7 +93,7 @@ type Systems struct {
 	// [Read-only] Status of the approval of the system's RMF Security Plan. Values include the following options (Approved, Denied, Not Yet Approved).
 	SecurityPlanApprovalStatus NullableString `json:"securityPlanApprovalStatus,omitempty"`
 	// [Read-only] Approval date of the system's RMF Security Plan.
-	SecurityPlanApprovalDate NullableInt32 `json:"securityPlanApprovalDate,omitempty"`
+	SecurityPlanApprovalDate NullableInt64 `json:"securityPlanApprovalDate,omitempty"`
 	// [Read-only] Mission Criticality of the system record.
 	MissionCriticality NullableString `json:"missionCriticality,omitempty"`
 	// [Read-only] Geographical Association of the system record.
@@ -135,15 +135,15 @@ type Systems struct {
 	// [Read-only] Has the system record's Contingency Plan been tested?
 	ContingencyPlanTested NullableBool `json:"contingencyPlanTested,omitempty"`
 	// [Read-only] Date the system record's Contingency Plan was tested.
-	ContingencyPlanTestDate NullableInt32 `json:"contingencyPlanTestDate,omitempty"`
+	ContingencyPlanTestDate NullableInt64 `json:"contingencyPlanTestDate,omitempty"`
 	// [Read-Only] Is the system required to complete a Security Review?
 	SecurityReviewRequired NullableBool `json:"securityReviewRequired,omitempty"`
 	// [Read-Only] Has a Security Review been completed for this system?
 	SecurityReviewCompleted NullableBool `json:"securityReviewCompleted,omitempty"`
 	// [Read-Only] Date of the system's latest security review or annual assessment.
-	SecurityReviewCompletionDate NullableInt32 `json:"securityReviewCompletionDate,omitempty"`
+	SecurityReviewCompletionDate NullableInt64 `json:"securityReviewCompletionDate,omitempty"`
 	// [Read-Only] Date when the system's next security review or annual assessment is due by.
-	NextSecurityReviewDueDate NullableInt32 `json:"nextSecurityReviewDueDate,omitempty"`
+	NextSecurityReviewDueDate NullableInt64 `json:"nextSecurityReviewDueDate,omitempty"`
 	// [Read-Only] Does the system record have an Ongoing or Risk Accepted POA&M Item?
 	HasOpenPoamItem NullableBool `json:"hasOpenPoamItem,omitempty"`
 	// [Read-Only] Does the system record have an Ongoing or Risk Accepted POA&M Item 90 to 120 days past its Scheduled Completion Date?
@@ -171,7 +171,7 @@ type Systems struct {
 	// [Read-only] Status of the PIA, availability values include the following options (Not Started, In Progress, Completed)
 	PrivacyImpactAssessmentStatus NullableString `json:"privacyImpactAssessmentStatus,omitempty"`
 	// [Read-only] Date in which the system's PIA took place.
-	PrivacyImpactAssessmentDate NullableInt32 `json:"privacyImpactAssessmentDate,omitempty"`
+	PrivacyImpactAssessmentDate NullableInt64 `json:"privacyImpactAssessmentDate,omitempty"`
 	// [Read-Only] Filename of the system's PIA artifact.
 	PrivacyImpactAssessmentArtifact NullableString `json:"privacyImpactAssessmentArtifact,omitempty"`
 	// [Read-only] User-defined field to augment Ad Hoc Reporting.
@@ -196,17 +196,17 @@ type Systems struct {
 	OverallClassification NullableString `json:"overallClassification,omitempty"`
 	// [Read-Only] Indicates if the system contains High Value Assets. Does not display if value is null
 	IsHVA NullableBool `json:"isHVA,omitempty"`
-	// [Read-Only] Per OMB Circular A-127, a financial management system includes the core financial systems and the financial portions of mixed systems necessary to support financial management, including automated and manual processes, procedures, and controls, data, hardware, software, and support personnel dedicated to the operation and maintenance of system functions. The following are examples of financial management systems: core financial systems, procurement systems, loan systems, grants systems, payroll systems, budget formulation systems, billing systems, and travel systems. 
+	// [Read-Only] Per OMB Circular A-127, a financial management system includes the core financial systems and the financial portions of mixed systems necessary to support financial management, including automated and manual processes, procedures, and controls, data, hardware, software, and support personnel dedicated to the operation and maintenance of system functions. The following are examples of financial management systems: core financial systems, procurement systems, loan systems, grants systems, payroll systems, budget formulation systems, billing systems, and travel systems.
 	IsFinancialManagement NullableBool `json:"isFinancialManagement,omitempty"`
-	// [Read-Only] A reciprocity system is any information system that is part of a mutual agreement among participating organizations to accept each other's security assessments in order to reuse information system resources and/or to accept each other's assessed security posture in order to share information. 
+	// [Read-Only] A reciprocity system is any information system that is part of a mutual agreement among participating organizations to accept each other's security assessments in order to reuse information system resources and/or to accept each other's assessed security posture in order to share information.
 	IsReciprocity NullableBool `json:"isReciprocity,omitempty"`
-	// [Read-Only] The following justifications are acceptable for exemption from reciprocity: (a) the existence of the system is classified (not the data, but the existence of the system) or (b) the system's authorization to operate is in the process of being pulled (e.g. DATO, Decommission). 
+	// [Read-Only] The following justifications are acceptable for exemption from reciprocity: (a) the existence of the system is classified (not the data, but the existence of the system) or (b) the system's authorization to operate is in the process of being pulled (e.g. DATO, Decommission).
 	ReciprocityExemption NullableString `json:"reciprocityExemption,omitempty"`
 	// [Read-Only] Is this a cloud-based IS?
 	CloudComputing NullableBool `json:"cloudComputing,omitempty"`
 	// [Read-Only] Values include the following: (Hybrid, Private, Public)
 	CloudType NullableString `json:"cloudType,omitempty"`
-	// [Read-Only] The Authority to Connect decision. Values include the following: (Authority to Connect (ATC), Denial of Authority to Connect (DATC), Not Yet Connected, Decommissioned) 
+	// [Read-Only] The Authority to Connect decision. Values include the following: (Authority to Connect (ATC), Denial of Authority to Connect (DATC), Not Yet Connected, Decommissioned)
 	AuthorizationToConnectStatus NullableString `json:"authorizationToConnectStatus,omitempty"`
 	// [Read-Only] Software as a Service (SaaS) cloud service model.
 	IsSaaS NullableBool `json:"isSaaS,omitempty"`
@@ -217,15 +217,15 @@ type Systems struct {
 	// [Read-Only] Free text field to include other cloud service models.
 	OtherServiceModels NullableString `json:"otherServiceModels,omitempty"`
 	// [Read-Only] Indicates the date by which the System needs to be deployed to a production environment.
-	NeedDate NullableInt32 `json:"needDate,omitempty"`
+	NeedDate NullableInt64 `json:"needDate,omitempty"`
 	// [Read-Only] The overall risk score of the system
 	OverallRiskScore NullableString `json:"overallRiskScore,omitempty"`
 	// [Read-Only] Identifies whether a System has been designated as High Risk Review. USCG and Navy only.
 	IsHRR NullableBool `json:"isHRR,omitempty"`
 	// [Read-Only] The Connectivity Authorization Date.
-	ConnectivityAuthorizationDate NullableInt32 `json:"connectivityAuthorizationDate,omitempty"`
+	ConnectivityAuthorizationDate NullableInt64 `json:"connectivityAuthorizationDate,omitempty"`
 	// [Read-Only] The Connectivity Authorization Termination Date.
-	ConnectivityAuthorizationTerminationDate NullableInt32 `json:"connectivityAuthorizationTerminationDate,omitempty"`
+	ConnectivityAuthorizationTerminationDate NullableInt64 `json:"connectivityAuthorizationTerminationDate,omitempty"`
 	// [Read-Only] Indicate the date by which the System needs to be deployed to a production environment. VA only.
 	SystemDevelopmentLifeCycle NullableString `json:"systemDevelopmentLifeCycle,omitempty"`
 	// [Read-Only] Is this IS reportable per Federal Information Security Management Act (FISMA) established requirements? VA only
@@ -237,7 +237,7 @@ type Systems struct {
 	// [Read-Only] The system's DADMS ID. USMC only.
 	DadmsId NullableString `json:"dadmsId,omitempty"`
 	// [Read-Only] Date the system expires in DADMS. USMC only.
-	DadmsExpirationDate NullableInt32 `json:"dadmsExpirationDate,omitempty"`
+	DadmsExpirationDate NullableInt64 `json:"dadmsExpirationDate,omitempty"`
 	// [Read-Only] Identify the type of connectivity for the network/enclave, e.g., DISA circuit (NIPR, SIPR) or HPCMP circuit (DREN, SDREN, Outreach). Navy only.
 	EnclaveConnectivity NullableString `json:"enclaveConnectivity,omitempty"`
 	// [Read-Only] Identify the primary computing environment for where the information system is deployed. Navy only.
@@ -249,7 +249,7 @@ type Systems struct {
 	// [Read-Only] The eMASS ID of the identified cloud broker. Navy only.
 	CloudBrokerEmassId NullableInt32 `json:"cloudBrokerEmassId,omitempty"`
 	// [Read-Only] The provisional authorization termination date of the identified cloud broker. Navy only
-	CloudBrokerProvisionalAuthorizationAtd NullableInt32 `json:"cloudBrokerProvisionalAuthorizationAtd,omitempty"`
+	CloudBrokerProvisionalAuthorizationAtd NullableInt64 `json:"cloudBrokerProvisionalAuthorizationAtd,omitempty"`
 	// [Read-Only] Indicate whether this is a joint authorization being issued by two or more Authorizing Officials. Navy only
 	NavyJointAuthorization NullableBool `json:"navyJointAuthorization,omitempty"`
 	// [Read-Only] Provide all NMCI CLINs associated to the system/services within the authorization boundary. Navy only
@@ -289,7 +289,7 @@ type Systems struct {
 	// [Read-Only] Indicate whether a Privacy Threshold Analysis (PTA) has been performed for this IS.
 	PrivacyThresholdAnalysisCompleted NullableBool `json:"privacyThresholdAnalysisCompleted,omitempty"`
 	// [Read-Only] Date in which this sytem's Privacy Threshold Analysis took place.
-	PrivacyThresholdAnalysisDate NullableInt32 `json:"privacyThresholdAnalysisDate,omitempty"`
+	PrivacyThresholdAnalysisDate NullableInt64 `json:"privacyThresholdAnalysisDate,omitempty"`
 	// [Read-Only] Filename of the system's Privacy Threshold Analysis artifact.
 	PrivacyThresholdAnalysisArtifact NullableString `json:"privacyThresholdAnalysisArtifact,omitempty"`
 	// [Read-Only] Does this system require a Privacy Act System of Record Notice per DoD 5400.11-R?
@@ -297,7 +297,7 @@ type Systems struct {
 	// [Read-Only] Indicate whether an E-Authentication Risk Assessment has been performed for the system in accordance with OMB M-04-04.
 	EAuthenticationRiskAssessmentRequired NullableBool `json:"eAuthenticationRiskAssessmentRequired,omitempty"`
 	// [Read-Only] Date this system's EAuthentication Risk Assessment took place.
-	EAuthenticationRiskAssessmentDate NullableInt32 `json:"eAuthenticationRiskAssessmentDate,omitempty"`
+	EAuthenticationRiskAssessmentDate NullableInt64 `json:"eAuthenticationRiskAssessmentDate,omitempty"`
 	// [Read-Only] Filename of the system's Privacy Threshold Analysis artifact.
 	EAuthenticationRiskAssessmentArtifact NullableString `json:"eAuthenticationRiskAssessmentArtifact,omitempty"`
 	// [Read-Only] Identify the total number of assets associated with this boundary that are only on IPv4.
@@ -319,13 +319,13 @@ type Systems struct {
 	// [Read-Only] The system's Reciprocity Acceptance Status. Army IC only.
 	ReciprocityAcceptanceStatus NullableString `json:"reciprocityAcceptanceStatus,omitempty"`
 	// [Read-Only] The system's Use Authorization Date.
-	UseAuthorizationDate NullableInt32 `json:"useAuthorizationDate,omitempty"`
+	UseAuthorizationDate NullableInt64 `json:"useAuthorizationDate,omitempty"`
 	// [Read-Only] The system's Reciprocity Acceptance Date. Army IC only.
-	ReciprocityAcceptanceDate NullableInt32 `json:"reciprocityAcceptanceDate,omitempty"`
+	ReciprocityAcceptanceDate NullableInt64 `json:"reciprocityAcceptanceDate,omitempty"`
 	// [Read-Only] The system's Use Authorization Termination Date.
-	UseAuthorizationTerminationDate NullableInt32 `json:"useAuthorizationTerminationDate,omitempty"`
+	UseAuthorizationTerminationDate NullableInt64 `json:"useAuthorizationTerminationDate,omitempty"`
 	// [Read-Only] The system's Reciprocity Acceptance Termination Date. Army IC only.
-	ReciprocityAcceptanceTerminationDate NullableInt32 `json:"reciprocityAcceptanceTerminationDate,omitempty"`
+	ReciprocityAcceptanceTerminationDate NullableInt64 `json:"reciprocityAcceptanceTerminationDate,omitempty"`
 	// [Read-Only] The system's Terms / Conditions for Use Summary.
 	TermsConditionsForUseSummary NullableString `json:"termsConditionsForUseSummary,omitempty"`
 	// [Read-Only] The system's Terms / Conditions for Reciprocity Summary. Army IC only.
@@ -343,27 +343,27 @@ type Systems struct {
 	// [Read-Only] If the Administration field is set to \"Other\", this free-text field becomes required. VA only.
 	AdministrationOtherJustification NullableString `json:"administrationOtherJustification,omitempty"`
 	// [Read-Only] The date the Authority to Connect (ATC) or Interim Authority to Connect (IATC) was granted.
-	AtcIatcGrantedDate NullableInt32 `json:"atcIatcGrantedDate,omitempty"`
+	AtcIatcGrantedDate NullableInt64 `json:"atcIatcGrantedDate,omitempty"`
 	// [Read-Only] The date the Authority to Connect (ATC) or Interim Authority to Connect (IATC) expires.
-	AtcIatcExpirationDate NullableInt32 `json:"atcIatcExpirationDate,omitempty"`
+	AtcIatcExpirationDate NullableInt64 `json:"atcIatcExpirationDate,omitempty"`
 	// [Read-Only] List of pending items required for the Authority to Connect (ATC) or Interim Authority to Connect (IATC).
 	AtcIatcPendingItems NullableString `json:"atcIatcPendingItems,omitempty"`
 	// [Read-Only] The date the pending items are due.
-	PendingItemsDueDate NullableInt32 `json:"pendingItemsDueDate,omitempty"`
+	PendingItemsDueDate NullableInt64 `json:"pendingItemsDueDate,omitempty"`
 	// [Read-Only] A DoDIN-N system is all encompassing for the following: Navy networks, systems, sites, corporate assets, centrally managed programs, programs of record, standalone, excepted, enterprise, non-enterprise, cloud, NIPRNET, SIPRNET, GENSER Classified, Defense Research Engineering Network (DREN), Secret DREN (SDREN), connected to the DoDIN or through commercial lines that are owned, operated, leased, contracted, maintained, managed, administered, house Navy data, house Navy personally identifiable information, house Navy protected health information, or controlled unclassified information. The DoDIN-N also includes commercial information technology, weapons systems/program manager/program of record/platform information technology, and operational technology. Navy only.
 	DodinnSystemId NullableBool `json:"dodinnSystemId,omitempty"`
 	// [Read-Only] FCC CRMA/NAO approval for DoDIN-N operations. Navy only.
 	AuthorizationToUseConnectStatus NullableString `json:"authorizationToUseConnectStatus,omitempty"`
 	// [Read-Only] The Use/Connect Authorization Date. Navy only.
-	UseConnectAuthorizationDate NullableInt32 `json:"useConnectAuthorizationDate,omitempty"`
+	UseConnectAuthorizationDate NullableInt64 `json:"useConnectAuthorizationDate,omitempty"`
 	// [Read-Only] The Use/Connect Authorization Termination Date Navy only.
-	UseConnectAuthorizationTerminationDate NullableInt32 `json:"useConnectAuthorizationTerminationDate,omitempty"`
+	UseConnectAuthorizationTerminationDate NullableInt64 `json:"useConnectAuthorizationTerminationDate,omitempty"`
 	// [Read-Only] Provide a description (if applicable) of any specific limitations or restrictions placed on the operation of the information system as part of the authorization to use/connect decision. Navy only.
 	TermsConditionsForUseConnectSummary NullableString `json:"termsConditionsForUseConnectSummary,omitempty"`
 	// [Read-Only] Identify the number of System Workstations. This data will be used for the National Industrial Security System (NISS) facility categorization. If field is not applicable enter \"0\". NISP only.
 	Workstations NullableInt32 `json:"workstations,omitempty"`
 	// [Read-Only] Identify the number of System Servers. This data will be used for the National Industrial Security System (NISS) facility categorization. If field is not applicable enter \"0\". NISP only.
-	Servers NullableInt32 `json:"servers,omitempty"`
+	Servers          NullableInt32      `json:"servers,omitempty"`
 	ConnectivityCcsd []ConnectivityCcsd `json:"connectivityCcsd,omitempty"`
 }
 
@@ -385,9 +385,9 @@ func NewSystemsWithDefaults() *Systems {
 }
 
 // GetRegistrationCompletionDate returns the RegistrationCompletionDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetRegistrationCompletionDate() int32 {
+func (o *Systems) GetRegistrationCompletionDate() int64 {
 	if o == nil || IsNil(o.RegistrationCompletionDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.RegistrationCompletionDate.Get()
@@ -396,7 +396,7 @@ func (o *Systems) GetRegistrationCompletionDate() int32 {
 // GetRegistrationCompletionDateOk returns a tuple with the RegistrationCompletionDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetRegistrationCompletionDateOk() (*int32, bool) {
+func (o *Systems) GetRegistrationCompletionDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -412,10 +412,11 @@ func (o *Systems) HasRegistrationCompletionDate() bool {
 	return false
 }
 
-// SetRegistrationCompletionDate gets a reference to the given NullableInt32 and assigns it to the RegistrationCompletionDate field.
-func (o *Systems) SetRegistrationCompletionDate(v int32) {
+// SetRegistrationCompletionDate gets a reference to the given NullableInt64 and assigns it to the RegistrationCompletionDate field.
+func (o *Systems) SetRegistrationCompletionDate(v int64) {
 	o.RegistrationCompletionDate.Set(&v)
 }
+
 // SetRegistrationCompletionDateNil sets the value for RegistrationCompletionDate to be an explicit nil
 func (o *Systems) SetRegistrationCompletionDateNil() {
 	o.RegistrationCompletionDate.Set(nil)
@@ -458,6 +459,7 @@ func (o *Systems) HasSystemLifeCycleAcquisitionPhase() bool {
 func (o *Systems) SetSystemLifeCycleAcquisitionPhase(v string) {
 	o.SystemLifeCycleAcquisitionPhase.Set(&v)
 }
+
 // SetSystemLifeCycleAcquisitionPhaseNil sets the value for SystemLifeCycleAcquisitionPhase to be an explicit nil
 func (o *Systems) SetSystemLifeCycleAcquisitionPhaseNil() {
 	o.SystemLifeCycleAcquisitionPhase.Set(nil)
@@ -500,6 +502,7 @@ func (o *Systems) HasSpecialType() bool {
 func (o *Systems) SetSpecialType(v string) {
 	o.SpecialType.Set(&v)
 }
+
 // SetSpecialTypeNil sets the value for SpecialType to be an explicit nil
 func (o *Systems) SetSpecialTypeNil() {
 	o.SpecialType.Set(nil)
@@ -542,6 +545,7 @@ func (o *Systems) HasSpecialTypeDescription() bool {
 func (o *Systems) SetSpecialTypeDescription(v string) {
 	o.SpecialTypeDescription.Set(&v)
 }
+
 // SetSpecialTypeDescriptionNil sets the value for SpecialTypeDescription to be an explicit nil
 func (o *Systems) SetSpecialTypeDescriptionNil() {
 	o.SpecialTypeDescription.Set(nil)
@@ -584,6 +588,7 @@ func (o *Systems) HasMissionPortfolio() bool {
 func (o *Systems) SetMissionPortfolio(v string) {
 	o.MissionPortfolio.Set(&v)
 }
+
 // SetMissionPortfolioNil sets the value for MissionPortfolio to be an explicit nil
 func (o *Systems) SetMissionPortfolioNil() {
 	o.MissionPortfolio.Set(nil)
@@ -626,6 +631,7 @@ func (o *Systems) HasIsNNPI() bool {
 func (o *Systems) SetIsNNPI(v bool) {
 	o.IsNNPI.Set(&v)
 }
+
 // SetIsNNPINil sets the value for IsNNPI to be an explicit nil
 func (o *Systems) SetIsNNPINil() {
 	o.IsNNPI.Set(nil)
@@ -668,6 +674,7 @@ func (o *Systems) HasIsRBC() bool {
 func (o *Systems) SetIsRBC(v bool) {
 	o.IsRBC.Set(&v)
 }
+
 // SetIsRBCNil sets the value for IsRBC to be an explicit nil
 func (o *Systems) SetIsRBCNil() {
 	o.IsRBC.Set(nil)
@@ -710,6 +717,7 @@ func (o *Systems) HasIsWaiver() bool {
 func (o *Systems) SetIsWaiver(v bool) {
 	o.IsWaiver.Set(&v)
 }
+
 // SetIsWaiverNil sets the value for IsWaiver to be an explicit nil
 func (o *Systems) SetIsWaiverNil() {
 	o.IsWaiver.Set(nil)
@@ -752,6 +760,7 @@ func (o *Systems) HasProgramOffice() bool {
 func (o *Systems) SetProgramOffice(v string) {
 	o.ProgramOffice.Set(&v)
 }
+
 // SetProgramOfficeNil sets the value for ProgramOffice to be an explicit nil
 func (o *Systems) SetProgramOfficeNil() {
 	o.ProgramOffice.Set(nil)
@@ -794,6 +803,7 @@ func (o *Systems) HasVramId() bool {
 func (o *Systems) SetVramId(v string) {
 	o.VramId.Set(&v)
 }
+
 // SetVramIdNil sets the value for VramId to be an explicit nil
 func (o *Systems) SetVramIdNil() {
 	o.VramId.Set(nil)
@@ -868,6 +878,7 @@ func (o *Systems) HasPolicy() bool {
 func (o *Systems) SetPolicy(v string) {
 	o.Policy.Set(&v)
 }
+
 // SetPolicyNil sets the value for Policy to be an explicit nil
 func (o *Systems) SetPolicyNil() {
 	o.Policy.Set(nil)
@@ -910,6 +921,7 @@ func (o *Systems) HasRegistrationType() bool {
 func (o *Systems) SetRegistrationType(v string) {
 	o.RegistrationType.Set(&v)
 }
+
 // SetRegistrationTypeNil sets the value for RegistrationType to be an explicit nil
 func (o *Systems) SetRegistrationTypeNil() {
 	o.RegistrationType.Set(nil)
@@ -952,6 +964,7 @@ func (o *Systems) HasName() bool {
 func (o *Systems) SetName(v string) {
 	o.Name.Set(&v)
 }
+
 // SetNameNil sets the value for Name to be an explicit nil
 func (o *Systems) SetNameNil() {
 	o.Name.Set(nil)
@@ -994,6 +1007,7 @@ func (o *Systems) HasAcronym() bool {
 func (o *Systems) SetAcronym(v string) {
 	o.Acronym.Set(&v)
 }
+
 // SetAcronymNil sets the value for Acronym to be an explicit nil
 func (o *Systems) SetAcronymNil() {
 	o.Acronym.Set(nil)
@@ -1036,6 +1050,7 @@ func (o *Systems) HasDescription() bool {
 func (o *Systems) SetDescription(v string) {
 	o.Description.Set(&v)
 }
+
 // SetDescriptionNil sets the value for Description to be an explicit nil
 func (o *Systems) SetDescriptionNil() {
 	o.Description.Set(nil)
@@ -1078,6 +1093,7 @@ func (o *Systems) HasInstance() bool {
 func (o *Systems) SetInstance(v string) {
 	o.Instance.Set(&v)
 }
+
 // SetInstanceNil sets the value for Instance to be an explicit nil
 func (o *Systems) SetInstanceNil() {
 	o.Instance.Set(nil)
@@ -1120,6 +1136,7 @@ func (o *Systems) HasOwningOrganization() bool {
 func (o *Systems) SetOwningOrganization(v string) {
 	o.OwningOrganization.Set(&v)
 }
+
 // SetOwningOrganizationNil sets the value for OwningOrganization to be an explicit nil
 func (o *Systems) SetOwningOrganizationNil() {
 	o.OwningOrganization.Set(nil)
@@ -1162,6 +1179,7 @@ func (o *Systems) HasSecondaryOrganization() bool {
 func (o *Systems) SetSecondaryOrganization(v string) {
 	o.SecondaryOrganization.Set(&v)
 }
+
 // SetSecondaryOrganizationNil sets the value for SecondaryOrganization to be an explicit nil
 func (o *Systems) SetSecondaryOrganizationNil() {
 	o.SecondaryOrganization.Set(nil)
@@ -1204,6 +1222,7 @@ func (o *Systems) HasVersionReleaseNo() bool {
 func (o *Systems) SetVersionReleaseNo(v string) {
 	o.VersionReleaseNo.Set(&v)
 }
+
 // SetVersionReleaseNoNil sets the value for VersionReleaseNo to be an explicit nil
 func (o *Systems) SetVersionReleaseNoNil() {
 	o.VersionReleaseNo.Set(nil)
@@ -1246,6 +1265,7 @@ func (o *Systems) HasSystemType() bool {
 func (o *Systems) SetSystemType(v string) {
 	o.SystemType.Set(&v)
 }
+
 // SetSystemTypeNil sets the value for SystemType to be an explicit nil
 func (o *Systems) SetSystemTypeNil() {
 	o.SystemType.Set(nil)
@@ -1288,6 +1308,7 @@ func (o *Systems) HasIsNSS() bool {
 func (o *Systems) SetIsNSS(v bool) {
 	o.IsNSS.Set(&v)
 }
+
 // SetIsNSSNil sets the value for IsNSS to be an explicit nil
 func (o *Systems) SetIsNSSNil() {
 	o.IsNSS.Set(nil)
@@ -1330,6 +1351,7 @@ func (o *Systems) HasIsPublicFacing() bool {
 func (o *Systems) SetIsPublicFacing(v bool) {
 	o.IsPublicFacing.Set(&v)
 }
+
 // SetIsPublicFacingNil sets the value for IsPublicFacing to be an explicit nil
 func (o *Systems) SetIsPublicFacingNil() {
 	o.IsPublicFacing.Set(nil)
@@ -1372,6 +1394,7 @@ func (o *Systems) HasCoamsId() bool {
 func (o *Systems) SetCoamsId(v int64) {
 	o.CoamsId.Set(&v)
 }
+
 // SetCoamsIdNil sets the value for CoamsId to be an explicit nil
 func (o *Systems) SetCoamsIdNil() {
 	o.CoamsId.Set(nil)
@@ -1414,6 +1437,7 @@ func (o *Systems) HasIsTypeAuthorization() bool {
 func (o *Systems) SetIsTypeAuthorization(v bool) {
 	o.IsTypeAuthorization.Set(&v)
 }
+
 // SetIsTypeAuthorizationNil sets the value for IsTypeAuthorization to be an explicit nil
 func (o *Systems) SetIsTypeAuthorizationNil() {
 	o.IsTypeAuthorization.Set(nil)
@@ -1488,6 +1512,7 @@ func (o *Systems) HasApmsId() bool {
 func (o *Systems) SetApmsId(v string) {
 	o.ApmsId.Set(&v)
 }
+
 // SetApmsIdNil sets the value for ApmsId to be an explicit nil
 func (o *Systems) SetApmsIdNil() {
 	o.ApmsId.Set(nil)
@@ -1530,6 +1555,7 @@ func (o *Systems) HasVasiId() bool {
 func (o *Systems) SetVasiId(v string) {
 	o.VasiId.Set(&v)
 }
+
 // SetVasiIdNil sets the value for VasiId to be an explicit nil
 func (o *Systems) SetVasiIdNil() {
 	o.VasiId.Set(nil)
@@ -1572,6 +1598,7 @@ func (o *Systems) HasAuthorizationStatus() bool {
 func (o *Systems) SetAuthorizationStatus(v string) {
 	o.AuthorizationStatus.Set(&v)
 }
+
 // SetAuthorizationStatusNil sets the value for AuthorizationStatus to be an explicit nil
 func (o *Systems) SetAuthorizationStatusNil() {
 	o.AuthorizationStatus.Set(nil)
@@ -1583,9 +1610,9 @@ func (o *Systems) UnsetAuthorizationStatus() {
 }
 
 // GetAuthorizationDate returns the AuthorizationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetAuthorizationDate() int32 {
+func (o *Systems) GetAuthorizationDate() int64 {
 	if o == nil || IsNil(o.AuthorizationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.AuthorizationDate.Get()
@@ -1594,7 +1621,7 @@ func (o *Systems) GetAuthorizationDate() int32 {
 // GetAuthorizationDateOk returns a tuple with the AuthorizationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetAuthorizationDateOk() (*int32, bool) {
+func (o *Systems) GetAuthorizationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1610,10 +1637,11 @@ func (o *Systems) HasAuthorizationDate() bool {
 	return false
 }
 
-// SetAuthorizationDate gets a reference to the given NullableInt32 and assigns it to the AuthorizationDate field.
-func (o *Systems) SetAuthorizationDate(v int32) {
+// SetAuthorizationDate gets a reference to the given NullableInt64 and assigns it to the AuthorizationDate field.
+func (o *Systems) SetAuthorizationDate(v int64) {
 	o.AuthorizationDate.Set(&v)
 }
+
 // SetAuthorizationDateNil sets the value for AuthorizationDate to be an explicit nil
 func (o *Systems) SetAuthorizationDateNil() {
 	o.AuthorizationDate.Set(nil)
@@ -1625,9 +1653,9 @@ func (o *Systems) UnsetAuthorizationDate() {
 }
 
 // GetAuthorizationTerminationDate returns the AuthorizationTerminationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetAuthorizationTerminationDate() int32 {
+func (o *Systems) GetAuthorizationTerminationDate() int64 {
 	if o == nil || IsNil(o.AuthorizationTerminationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.AuthorizationTerminationDate.Get()
@@ -1636,7 +1664,7 @@ func (o *Systems) GetAuthorizationTerminationDate() int32 {
 // GetAuthorizationTerminationDateOk returns a tuple with the AuthorizationTerminationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetAuthorizationTerminationDateOk() (*int32, bool) {
+func (o *Systems) GetAuthorizationTerminationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1652,10 +1680,11 @@ func (o *Systems) HasAuthorizationTerminationDate() bool {
 	return false
 }
 
-// SetAuthorizationTerminationDate gets a reference to the given NullableInt32 and assigns it to the AuthorizationTerminationDate field.
-func (o *Systems) SetAuthorizationTerminationDate(v int32) {
+// SetAuthorizationTerminationDate gets a reference to the given NullableInt64 and assigns it to the AuthorizationTerminationDate field.
+func (o *Systems) SetAuthorizationTerminationDate(v int64) {
 	o.AuthorizationTerminationDate.Set(&v)
 }
+
 // SetAuthorizationTerminationDateNil sets the value for AuthorizationTerminationDate to be an explicit nil
 func (o *Systems) SetAuthorizationTerminationDateNil() {
 	o.AuthorizationTerminationDate.Set(nil)
@@ -1698,6 +1727,7 @@ func (o *Systems) HasAuthorizationLength() bool {
 func (o *Systems) SetAuthorizationLength(v int32) {
 	o.AuthorizationLength.Set(&v)
 }
+
 // SetAuthorizationLengthNil sets the value for AuthorizationLength to be an explicit nil
 func (o *Systems) SetAuthorizationLengthNil() {
 	o.AuthorizationLength.Set(nil)
@@ -1740,6 +1770,7 @@ func (o *Systems) HasSecurityControlsAssessorExecutiveSummary() bool {
 func (o *Systems) SetSecurityControlsAssessorExecutiveSummary(v string) {
 	o.SecurityControlsAssessorExecutiveSummary.Set(&v)
 }
+
 // SetSecurityControlsAssessorExecutiveSummaryNil sets the value for SecurityControlsAssessorExecutiveSummary to be an explicit nil
 func (o *Systems) SetSecurityControlsAssessorExecutiveSummaryNil() {
 	o.SecurityControlsAssessorExecutiveSummary.Set(nil)
@@ -1782,6 +1813,7 @@ func (o *Systems) HasRiskReviewExecutiveSummary() bool {
 func (o *Systems) SetRiskReviewExecutiveSummary(v string) {
 	o.RiskReviewExecutiveSummary.Set(&v)
 }
+
 // SetRiskReviewExecutiveSummaryNil sets the value for RiskReviewExecutiveSummary to be an explicit nil
 func (o *Systems) SetRiskReviewExecutiveSummaryNil() {
 	o.RiskReviewExecutiveSummary.Set(nil)
@@ -1824,6 +1856,7 @@ func (o *Systems) HasTermsForAuth() bool {
 func (o *Systems) SetTermsForAuth(v string) {
 	o.TermsForAuth.Set(&v)
 }
+
 // SetTermsForAuthNil sets the value for TermsForAuth to be an explicit nil
 func (o *Systems) SetTermsForAuthNil() {
 	o.TermsForAuth.Set(nil)
@@ -1866,6 +1899,7 @@ func (o *Systems) HasSecurityPlanApprovalStatus() bool {
 func (o *Systems) SetSecurityPlanApprovalStatus(v string) {
 	o.SecurityPlanApprovalStatus.Set(&v)
 }
+
 // SetSecurityPlanApprovalStatusNil sets the value for SecurityPlanApprovalStatus to be an explicit nil
 func (o *Systems) SetSecurityPlanApprovalStatusNil() {
 	o.SecurityPlanApprovalStatus.Set(nil)
@@ -1877,9 +1911,9 @@ func (o *Systems) UnsetSecurityPlanApprovalStatus() {
 }
 
 // GetSecurityPlanApprovalDate returns the SecurityPlanApprovalDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetSecurityPlanApprovalDate() int32 {
+func (o *Systems) GetSecurityPlanApprovalDate() int64 {
 	if o == nil || IsNil(o.SecurityPlanApprovalDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SecurityPlanApprovalDate.Get()
@@ -1888,7 +1922,7 @@ func (o *Systems) GetSecurityPlanApprovalDate() int32 {
 // GetSecurityPlanApprovalDateOk returns a tuple with the SecurityPlanApprovalDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetSecurityPlanApprovalDateOk() (*int32, bool) {
+func (o *Systems) GetSecurityPlanApprovalDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1904,10 +1938,11 @@ func (o *Systems) HasSecurityPlanApprovalDate() bool {
 	return false
 }
 
-// SetSecurityPlanApprovalDate gets a reference to the given NullableInt32 and assigns it to the SecurityPlanApprovalDate field.
-func (o *Systems) SetSecurityPlanApprovalDate(v int32) {
+// SetSecurityPlanApprovalDate gets a reference to the given NullableInt64 and assigns it to the SecurityPlanApprovalDate field.
+func (o *Systems) SetSecurityPlanApprovalDate(v int64) {
 	o.SecurityPlanApprovalDate.Set(&v)
 }
+
 // SetSecurityPlanApprovalDateNil sets the value for SecurityPlanApprovalDate to be an explicit nil
 func (o *Systems) SetSecurityPlanApprovalDateNil() {
 	o.SecurityPlanApprovalDate.Set(nil)
@@ -1950,6 +1985,7 @@ func (o *Systems) HasMissionCriticality() bool {
 func (o *Systems) SetMissionCriticality(v string) {
 	o.MissionCriticality.Set(&v)
 }
+
 // SetMissionCriticalityNil sets the value for MissionCriticality to be an explicit nil
 func (o *Systems) SetMissionCriticalityNil() {
 	o.MissionCriticality.Set(nil)
@@ -1992,6 +2028,7 @@ func (o *Systems) HasGeographicalAssociation() bool {
 func (o *Systems) SetGeographicalAssociation(v string) {
 	o.GeographicalAssociation.Set(&v)
 }
+
 // SetGeographicalAssociationNil sets the value for GeographicalAssociation to be an explicit nil
 func (o *Systems) SetGeographicalAssociationNil() {
 	o.GeographicalAssociation.Set(nil)
@@ -2034,6 +2071,7 @@ func (o *Systems) HasSystemOwnershipControlled() bool {
 func (o *Systems) SetSystemOwnershipControlled(v string) {
 	o.SystemOwnershipControlled.Set(&v)
 }
+
 // SetSystemOwnershipControlledNil sets the value for SystemOwnershipControlled to be an explicit nil
 func (o *Systems) SetSystemOwnershipControlledNil() {
 	o.SystemOwnershipControlled.Set(nil)
@@ -2076,6 +2114,7 @@ func (o *Systems) HasGoverningMissionArea() bool {
 func (o *Systems) SetGoverningMissionArea(v string) {
 	o.GoverningMissionArea.Set(&v)
 }
+
 // SetGoverningMissionAreaNil sets the value for GoverningMissionArea to be an explicit nil
 func (o *Systems) SetGoverningMissionAreaNil() {
 	o.GoverningMissionArea.Set(nil)
@@ -2118,6 +2157,7 @@ func (o *Systems) HasPrimaryFunctionalArea() bool {
 func (o *Systems) SetPrimaryFunctionalArea(v string) {
 	o.PrimaryFunctionalArea.Set(&v)
 }
+
 // SetPrimaryFunctionalAreaNil sets the value for PrimaryFunctionalArea to be an explicit nil
 func (o *Systems) SetPrimaryFunctionalAreaNil() {
 	o.PrimaryFunctionalArea.Set(nil)
@@ -2160,6 +2200,7 @@ func (o *Systems) HasSecondaryFunctionalArea() bool {
 func (o *Systems) SetSecondaryFunctionalArea(v string) {
 	o.SecondaryFunctionalArea.Set(&v)
 }
+
 // SetSecondaryFunctionalAreaNil sets the value for SecondaryFunctionalArea to be an explicit nil
 func (o *Systems) SetSecondaryFunctionalAreaNil() {
 	o.SecondaryFunctionalArea.Set(nil)
@@ -2202,6 +2243,7 @@ func (o *Systems) HasPrimaryControlSet() bool {
 func (o *Systems) SetPrimaryControlSet(v string) {
 	o.PrimaryControlSet.Set(&v)
 }
+
 // SetPrimaryControlSetNil sets the value for PrimaryControlSet to be an explicit nil
 func (o *Systems) SetPrimaryControlSetNil() {
 	o.PrimaryControlSet.Set(nil)
@@ -2244,6 +2286,7 @@ func (o *Systems) HasConfidentiality() bool {
 func (o *Systems) SetConfidentiality(v string) {
 	o.Confidentiality.Set(&v)
 }
+
 // SetConfidentialityNil sets the value for Confidentiality to be an explicit nil
 func (o *Systems) SetConfidentialityNil() {
 	o.Confidentiality.Set(nil)
@@ -2286,6 +2329,7 @@ func (o *Systems) HasIntegrity() bool {
 func (o *Systems) SetIntegrity(v string) {
 	o.Integrity.Set(&v)
 }
+
 // SetIntegrityNil sets the value for Integrity to be an explicit nil
 func (o *Systems) SetIntegrityNil() {
 	o.Integrity.Set(nil)
@@ -2328,6 +2372,7 @@ func (o *Systems) HasAvailability() bool {
 func (o *Systems) SetAvailability(v string) {
 	o.Availability.Set(&v)
 }
+
 // SetAvailabilityNil sets the value for Availability to be an explicit nil
 func (o *Systems) SetAvailabilityNil() {
 	o.Availability.Set(nil)
@@ -2370,6 +2415,7 @@ func (o *Systems) HasAppliedOverlays() bool {
 func (o *Systems) SetAppliedOverlays(v string) {
 	o.AppliedOverlays.Set(&v)
 }
+
 // SetAppliedOverlaysNil sets the value for AppliedOverlays to be an explicit nil
 func (o *Systems) SetAppliedOverlaysNil() {
 	o.AppliedOverlays.Set(nil)
@@ -2412,6 +2458,7 @@ func (o *Systems) HasAppliedStigs() bool {
 func (o *Systems) SetAppliedStigs(v string) {
 	o.AppliedStigs.Set(&v)
 }
+
 // SetAppliedStigsNil sets the value for AppliedStigs to be an explicit nil
 func (o *Systems) SetAppliedStigsNil() {
 	o.AppliedStigs.Set(nil)
@@ -2454,6 +2501,7 @@ func (o *Systems) HasRmfActivity() bool {
 func (o *Systems) SetRmfActivity(v string) {
 	o.RmfActivity.Set(&v)
 }
+
 // SetRmfActivityNil sets the value for RmfActivity to be an explicit nil
 func (o *Systems) SetRmfActivityNil() {
 	o.RmfActivity.Set(nil)
@@ -2496,6 +2544,7 @@ func (o *Systems) HasCrossDomainTicket() bool {
 func (o *Systems) SetCrossDomainTicket(v string) {
 	o.CrossDomainTicket.Set(&v)
 }
+
 // SetCrossDomainTicketNil sets the value for CrossDomainTicket to be an explicit nil
 func (o *Systems) SetCrossDomainTicketNil() {
 	o.CrossDomainTicket.Set(nil)
@@ -2538,6 +2587,7 @@ func (o *Systems) HasDitprDonId() bool {
 func (o *Systems) SetDitprDonId(v string) {
 	o.DitprDonId.Set(&v)
 }
+
 // SetDitprDonIdNil sets the value for DitprDonId to be an explicit nil
 func (o *Systems) SetDitprDonIdNil() {
 	o.DitprDonId.Set(nil)
@@ -2580,6 +2630,7 @@ func (o *Systems) HasMac() bool {
 func (o *Systems) SetMac(v string) {
 	o.Mac.Set(&v)
 }
+
 // SetMacNil sets the value for Mac to be an explicit nil
 func (o *Systems) SetMacNil() {
 	o.Mac.Set(nil)
@@ -2622,6 +2673,7 @@ func (o *Systems) HasDodConfidentiality() bool {
 func (o *Systems) SetDodConfidentiality(v string) {
 	o.DodConfidentiality.Set(&v)
 }
+
 // SetDodConfidentialityNil sets the value for DodConfidentiality to be an explicit nil
 func (o *Systems) SetDodConfidentialityNil() {
 	o.DodConfidentiality.Set(nil)
@@ -2664,6 +2716,7 @@ func (o *Systems) HasContingencyPlanRequired() bool {
 func (o *Systems) SetContingencyPlanRequired(v bool) {
 	o.ContingencyPlanRequired.Set(&v)
 }
+
 // SetContingencyPlanRequiredNil sets the value for ContingencyPlanRequired to be an explicit nil
 func (o *Systems) SetContingencyPlanRequiredNil() {
 	o.ContingencyPlanRequired.Set(nil)
@@ -2706,6 +2759,7 @@ func (o *Systems) HasContingencyPlanArtifact() bool {
 func (o *Systems) SetContingencyPlanArtifact(v string) {
 	o.ContingencyPlanArtifact.Set(&v)
 }
+
 // SetContingencyPlanArtifactNil sets the value for ContingencyPlanArtifact to be an explicit nil
 func (o *Systems) SetContingencyPlanArtifactNil() {
 	o.ContingencyPlanArtifact.Set(nil)
@@ -2748,6 +2802,7 @@ func (o *Systems) HasContingencyPlanTested() bool {
 func (o *Systems) SetContingencyPlanTested(v bool) {
 	o.ContingencyPlanTested.Set(&v)
 }
+
 // SetContingencyPlanTestedNil sets the value for ContingencyPlanTested to be an explicit nil
 func (o *Systems) SetContingencyPlanTestedNil() {
 	o.ContingencyPlanTested.Set(nil)
@@ -2759,9 +2814,9 @@ func (o *Systems) UnsetContingencyPlanTested() {
 }
 
 // GetContingencyPlanTestDate returns the ContingencyPlanTestDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetContingencyPlanTestDate() int32 {
+func (o *Systems) GetContingencyPlanTestDate() int64 {
 	if o == nil || IsNil(o.ContingencyPlanTestDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ContingencyPlanTestDate.Get()
@@ -2770,7 +2825,7 @@ func (o *Systems) GetContingencyPlanTestDate() int32 {
 // GetContingencyPlanTestDateOk returns a tuple with the ContingencyPlanTestDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetContingencyPlanTestDateOk() (*int32, bool) {
+func (o *Systems) GetContingencyPlanTestDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2786,10 +2841,11 @@ func (o *Systems) HasContingencyPlanTestDate() bool {
 	return false
 }
 
-// SetContingencyPlanTestDate gets a reference to the given NullableInt32 and assigns it to the ContingencyPlanTestDate field.
-func (o *Systems) SetContingencyPlanTestDate(v int32) {
+// SetContingencyPlanTestDate gets a reference to the given NullableInt64 and assigns it to the ContingencyPlanTestDate field.
+func (o *Systems) SetContingencyPlanTestDate(v int64) {
 	o.ContingencyPlanTestDate.Set(&v)
 }
+
 // SetContingencyPlanTestDateNil sets the value for ContingencyPlanTestDate to be an explicit nil
 func (o *Systems) SetContingencyPlanTestDateNil() {
 	o.ContingencyPlanTestDate.Set(nil)
@@ -2832,6 +2888,7 @@ func (o *Systems) HasSecurityReviewRequired() bool {
 func (o *Systems) SetSecurityReviewRequired(v bool) {
 	o.SecurityReviewRequired.Set(&v)
 }
+
 // SetSecurityReviewRequiredNil sets the value for SecurityReviewRequired to be an explicit nil
 func (o *Systems) SetSecurityReviewRequiredNil() {
 	o.SecurityReviewRequired.Set(nil)
@@ -2874,6 +2931,7 @@ func (o *Systems) HasSecurityReviewCompleted() bool {
 func (o *Systems) SetSecurityReviewCompleted(v bool) {
 	o.SecurityReviewCompleted.Set(&v)
 }
+
 // SetSecurityReviewCompletedNil sets the value for SecurityReviewCompleted to be an explicit nil
 func (o *Systems) SetSecurityReviewCompletedNil() {
 	o.SecurityReviewCompleted.Set(nil)
@@ -2885,9 +2943,9 @@ func (o *Systems) UnsetSecurityReviewCompleted() {
 }
 
 // GetSecurityReviewCompletionDate returns the SecurityReviewCompletionDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetSecurityReviewCompletionDate() int32 {
+func (o *Systems) GetSecurityReviewCompletionDate() int64 {
 	if o == nil || IsNil(o.SecurityReviewCompletionDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SecurityReviewCompletionDate.Get()
@@ -2896,7 +2954,7 @@ func (o *Systems) GetSecurityReviewCompletionDate() int32 {
 // GetSecurityReviewCompletionDateOk returns a tuple with the SecurityReviewCompletionDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetSecurityReviewCompletionDateOk() (*int32, bool) {
+func (o *Systems) GetSecurityReviewCompletionDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2912,10 +2970,11 @@ func (o *Systems) HasSecurityReviewCompletionDate() bool {
 	return false
 }
 
-// SetSecurityReviewCompletionDate gets a reference to the given NullableInt32 and assigns it to the SecurityReviewCompletionDate field.
-func (o *Systems) SetSecurityReviewCompletionDate(v int32) {
+// SetSecurityReviewCompletionDate gets a reference to the given NullableInt64 and assigns it to the SecurityReviewCompletionDate field.
+func (o *Systems) SetSecurityReviewCompletionDate(v int64) {
 	o.SecurityReviewCompletionDate.Set(&v)
 }
+
 // SetSecurityReviewCompletionDateNil sets the value for SecurityReviewCompletionDate to be an explicit nil
 func (o *Systems) SetSecurityReviewCompletionDateNil() {
 	o.SecurityReviewCompletionDate.Set(nil)
@@ -2927,9 +2986,9 @@ func (o *Systems) UnsetSecurityReviewCompletionDate() {
 }
 
 // GetNextSecurityReviewDueDate returns the NextSecurityReviewDueDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetNextSecurityReviewDueDate() int32 {
+func (o *Systems) GetNextSecurityReviewDueDate() int64 {
 	if o == nil || IsNil(o.NextSecurityReviewDueDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.NextSecurityReviewDueDate.Get()
@@ -2938,7 +2997,7 @@ func (o *Systems) GetNextSecurityReviewDueDate() int32 {
 // GetNextSecurityReviewDueDateOk returns a tuple with the NextSecurityReviewDueDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetNextSecurityReviewDueDateOk() (*int32, bool) {
+func (o *Systems) GetNextSecurityReviewDueDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2954,10 +3013,11 @@ func (o *Systems) HasNextSecurityReviewDueDate() bool {
 	return false
 }
 
-// SetNextSecurityReviewDueDate gets a reference to the given NullableInt32 and assigns it to the NextSecurityReviewDueDate field.
-func (o *Systems) SetNextSecurityReviewDueDate(v int32) {
+// SetNextSecurityReviewDueDate gets a reference to the given NullableInt64 and assigns it to the NextSecurityReviewDueDate field.
+func (o *Systems) SetNextSecurityReviewDueDate(v int64) {
 	o.NextSecurityReviewDueDate.Set(&v)
 }
+
 // SetNextSecurityReviewDueDateNil sets the value for NextSecurityReviewDueDate to be an explicit nil
 func (o *Systems) SetNextSecurityReviewDueDateNil() {
 	o.NextSecurityReviewDueDate.Set(nil)
@@ -3000,6 +3060,7 @@ func (o *Systems) HasHasOpenPoamItem() bool {
 func (o *Systems) SetHasOpenPoamItem(v bool) {
 	o.HasOpenPoamItem.Set(&v)
 }
+
 // SetHasOpenPoamItemNil sets the value for HasOpenPoamItem to be an explicit nil
 func (o *Systems) SetHasOpenPoamItemNil() {
 	o.HasOpenPoamItem.Set(nil)
@@ -3042,6 +3103,7 @@ func (o *Systems) HasHasOpenPoamItem90to120PastScheduledCompletionDate() bool {
 func (o *Systems) SetHasOpenPoamItem90to120PastScheduledCompletionDate(v bool) {
 	o.HasOpenPoamItem90to120PastScheduledCompletionDate.Set(&v)
 }
+
 // SetHasOpenPoamItem90to120PastScheduledCompletionDateNil sets the value for HasOpenPoamItem90to120PastScheduledCompletionDate to be an explicit nil
 func (o *Systems) SetHasOpenPoamItem90to120PastScheduledCompletionDateNil() {
 	o.HasOpenPoamItem90to120PastScheduledCompletionDate.Set(nil)
@@ -3084,6 +3146,7 @@ func (o *Systems) HasHasOpenPoamItem120PlusPastScheudledCompletionDate() bool {
 func (o *Systems) SetHasOpenPoamItem120PlusPastScheudledCompletionDate(v bool) {
 	o.HasOpenPoamItem120PlusPastScheudledCompletionDate.Set(&v)
 }
+
 // SetHasOpenPoamItem120PlusPastScheudledCompletionDateNil sets the value for HasOpenPoamItem120PlusPastScheudledCompletionDate to be an explicit nil
 func (o *Systems) SetHasOpenPoamItem120PlusPastScheudledCompletionDateNil() {
 	o.HasOpenPoamItem120PlusPastScheudledCompletionDate.Set(nil)
@@ -3126,6 +3189,7 @@ func (o *Systems) HasImpact() bool {
 func (o *Systems) SetImpact(v string) {
 	o.Impact.Set(&v)
 }
+
 // SetImpactNil sets the value for Impact to be an explicit nil
 func (o *Systems) SetImpactNil() {
 	o.Impact.Set(nil)
@@ -3168,6 +3232,7 @@ func (o *Systems) HasHasCUI() bool {
 func (o *Systems) SetHasCUI(v bool) {
 	o.HasCUI.Set(&v)
 }
+
 // SetHasCUINil sets the value for HasCUI to be an explicit nil
 func (o *Systems) SetHasCUINil() {
 	o.HasCUI.Set(nil)
@@ -3210,6 +3275,7 @@ func (o *Systems) HasHasPII() bool {
 func (o *Systems) SetHasPII(v bool) {
 	o.HasPII.Set(&v)
 }
+
 // SetHasPIINil sets the value for HasPII to be an explicit nil
 func (o *Systems) SetHasPIINil() {
 	o.HasPII.Set(nil)
@@ -3252,6 +3318,7 @@ func (o *Systems) HasHasPHI() bool {
 func (o *Systems) SetHasPHI(v bool) {
 	o.HasPHI.Set(&v)
 }
+
 // SetHasPHINil sets the value for HasPHI to be an explicit nil
 func (o *Systems) SetHasPHINil() {
 	o.HasPHI.Set(nil)
@@ -3294,6 +3361,7 @@ func (o *Systems) HasPpsmRegistrationRequired() bool {
 func (o *Systems) SetPpsmRegistrationRequired(v string) {
 	o.PpsmRegistrationRequired.Set(&v)
 }
+
 // SetPpsmRegistrationRequiredNil sets the value for PpsmRegistrationRequired to be an explicit nil
 func (o *Systems) SetPpsmRegistrationRequiredNil() {
 	o.PpsmRegistrationRequired.Set(nil)
@@ -3336,6 +3404,7 @@ func (o *Systems) HasPpsmRegistryNumber() bool {
 func (o *Systems) SetPpsmRegistryNumber(v string) {
 	o.PpsmRegistryNumber.Set(&v)
 }
+
 // SetPpsmRegistryNumberNil sets the value for PpsmRegistryNumber to be an explicit nil
 func (o *Systems) SetPpsmRegistryNumberNil() {
 	o.PpsmRegistryNumber.Set(nil)
@@ -3378,6 +3447,7 @@ func (o *Systems) HasPpsmRegistrationExemptionJustification() bool {
 func (o *Systems) SetPpsmRegistrationExemptionJustification(v string) {
 	o.PpsmRegistrationExemptionJustification.Set(&v)
 }
+
 // SetPpsmRegistrationExemptionJustificationNil sets the value for PpsmRegistrationExemptionJustification to be an explicit nil
 func (o *Systems) SetPpsmRegistrationExemptionJustificationNil() {
 	o.PpsmRegistrationExemptionJustification.Set(nil)
@@ -3420,6 +3490,7 @@ func (o *Systems) HasInterconnectedInformationSystemAndIdentifiers() bool {
 func (o *Systems) SetInterconnectedInformationSystemAndIdentifiers(v string) {
 	o.InterconnectedInformationSystemAndIdentifiers.Set(&v)
 }
+
 // SetInterconnectedInformationSystemAndIdentifiersNil sets the value for InterconnectedInformationSystemAndIdentifiers to be an explicit nil
 func (o *Systems) SetInterconnectedInformationSystemAndIdentifiersNil() {
 	o.InterconnectedInformationSystemAndIdentifiers.Set(nil)
@@ -3462,6 +3533,7 @@ func (o *Systems) HasPrivacyImpactAssessmentRequired() bool {
 func (o *Systems) SetPrivacyImpactAssessmentRequired(v bool) {
 	o.PrivacyImpactAssessmentRequired.Set(&v)
 }
+
 // SetPrivacyImpactAssessmentRequiredNil sets the value for PrivacyImpactAssessmentRequired to be an explicit nil
 func (o *Systems) SetPrivacyImpactAssessmentRequiredNil() {
 	o.PrivacyImpactAssessmentRequired.Set(nil)
@@ -3504,6 +3576,7 @@ func (o *Systems) HasPrivacyImpactAssessmentStatus() bool {
 func (o *Systems) SetPrivacyImpactAssessmentStatus(v string) {
 	o.PrivacyImpactAssessmentStatus.Set(&v)
 }
+
 // SetPrivacyImpactAssessmentStatusNil sets the value for PrivacyImpactAssessmentStatus to be an explicit nil
 func (o *Systems) SetPrivacyImpactAssessmentStatusNil() {
 	o.PrivacyImpactAssessmentStatus.Set(nil)
@@ -3515,9 +3588,9 @@ func (o *Systems) UnsetPrivacyImpactAssessmentStatus() {
 }
 
 // GetPrivacyImpactAssessmentDate returns the PrivacyImpactAssessmentDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetPrivacyImpactAssessmentDate() int32 {
+func (o *Systems) GetPrivacyImpactAssessmentDate() int64 {
 	if o == nil || IsNil(o.PrivacyImpactAssessmentDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PrivacyImpactAssessmentDate.Get()
@@ -3526,7 +3599,7 @@ func (o *Systems) GetPrivacyImpactAssessmentDate() int32 {
 // GetPrivacyImpactAssessmentDateOk returns a tuple with the PrivacyImpactAssessmentDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetPrivacyImpactAssessmentDateOk() (*int32, bool) {
+func (o *Systems) GetPrivacyImpactAssessmentDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -3542,10 +3615,11 @@ func (o *Systems) HasPrivacyImpactAssessmentDate() bool {
 	return false
 }
 
-// SetPrivacyImpactAssessmentDate gets a reference to the given NullableInt32 and assigns it to the PrivacyImpactAssessmentDate field.
-func (o *Systems) SetPrivacyImpactAssessmentDate(v int32) {
+// SetPrivacyImpactAssessmentDate gets a reference to the given NullableInt64 and assigns it to the PrivacyImpactAssessmentDate field.
+func (o *Systems) SetPrivacyImpactAssessmentDate(v int64) {
 	o.PrivacyImpactAssessmentDate.Set(&v)
 }
+
 // SetPrivacyImpactAssessmentDateNil sets the value for PrivacyImpactAssessmentDate to be an explicit nil
 func (o *Systems) SetPrivacyImpactAssessmentDateNil() {
 	o.PrivacyImpactAssessmentDate.Set(nil)
@@ -3588,6 +3662,7 @@ func (o *Systems) HasPrivacyImpactAssessmentArtifact() bool {
 func (o *Systems) SetPrivacyImpactAssessmentArtifact(v string) {
 	o.PrivacyImpactAssessmentArtifact.Set(&v)
 }
+
 // SetPrivacyImpactAssessmentArtifactNil sets the value for PrivacyImpactAssessmentArtifact to be an explicit nil
 func (o *Systems) SetPrivacyImpactAssessmentArtifactNil() {
 	o.PrivacyImpactAssessmentArtifact.Set(nil)
@@ -3630,6 +3705,7 @@ func (o *Systems) HasUserDefinedField1() bool {
 func (o *Systems) SetUserDefinedField1(v string) {
 	o.UserDefinedField1.Set(&v)
 }
+
 // SetUserDefinedField1Nil sets the value for UserDefinedField1 to be an explicit nil
 func (o *Systems) SetUserDefinedField1Nil() {
 	o.UserDefinedField1.Set(nil)
@@ -3672,6 +3748,7 @@ func (o *Systems) HasUserDefinedField2() bool {
 func (o *Systems) SetUserDefinedField2(v string) {
 	o.UserDefinedField2.Set(&v)
 }
+
 // SetUserDefinedField2Nil sets the value for UserDefinedField2 to be an explicit nil
 func (o *Systems) SetUserDefinedField2Nil() {
 	o.UserDefinedField2.Set(nil)
@@ -3714,6 +3791,7 @@ func (o *Systems) HasUserDefinedField3() bool {
 func (o *Systems) SetUserDefinedField3(v string) {
 	o.UserDefinedField3.Set(&v)
 }
+
 // SetUserDefinedField3Nil sets the value for UserDefinedField3 to be an explicit nil
 func (o *Systems) SetUserDefinedField3Nil() {
 	o.UserDefinedField3.Set(nil)
@@ -3756,6 +3834,7 @@ func (o *Systems) HasUserDefinedField4() bool {
 func (o *Systems) SetUserDefinedField4(v string) {
 	o.UserDefinedField4.Set(&v)
 }
+
 // SetUserDefinedField4Nil sets the value for UserDefinedField4 to be an explicit nil
 func (o *Systems) SetUserDefinedField4Nil() {
 	o.UserDefinedField4.Set(nil)
@@ -3798,6 +3877,7 @@ func (o *Systems) HasUserDefinedField5() bool {
 func (o *Systems) SetUserDefinedField5(v string) {
 	o.UserDefinedField5.Set(&v)
 }
+
 // SetUserDefinedField5Nil sets the value for UserDefinedField5 to be an explicit nil
 func (o *Systems) SetUserDefinedField5Nil() {
 	o.UserDefinedField5.Set(nil)
@@ -3840,6 +3920,7 @@ func (o *Systems) HasCurrentRmfLifecycleStep() bool {
 func (o *Systems) SetCurrentRmfLifecycleStep(v string) {
 	o.CurrentRmfLifecycleStep.Set(&v)
 }
+
 // SetCurrentRmfLifecycleStepNil sets the value for CurrentRmfLifecycleStep to be an explicit nil
 func (o *Systems) SetCurrentRmfLifecycleStepNil() {
 	o.CurrentRmfLifecycleStep.Set(nil)
@@ -3882,6 +3963,7 @@ func (o *Systems) HasOtherInformation() bool {
 func (o *Systems) SetOtherInformation(v string) {
 	o.OtherInformation.Set(&v)
 }
+
 // SetOtherInformationNil sets the value for OtherInformation to be an explicit nil
 func (o *Systems) SetOtherInformationNil() {
 	o.OtherInformation.Set(nil)
@@ -3924,6 +4006,7 @@ func (o *Systems) HasReportsForScorecard() bool {
 func (o *Systems) SetReportsForScorecard(v bool) {
 	o.ReportsForScorecard.Set(&v)
 }
+
 // SetReportsForScorecardNil sets the value for ReportsForScorecard to be an explicit nil
 func (o *Systems) SetReportsForScorecardNil() {
 	o.ReportsForScorecard.Set(nil)
@@ -3966,6 +4049,7 @@ func (o *Systems) HasHighestSystemDataClassification() bool {
 func (o *Systems) SetHighestSystemDataClassification(v string) {
 	o.HighestSystemDataClassification.Set(&v)
 }
+
 // SetHighestSystemDataClassificationNil sets the value for HighestSystemDataClassification to be an explicit nil
 func (o *Systems) SetHighestSystemDataClassificationNil() {
 	o.HighestSystemDataClassification.Set(nil)
@@ -4008,6 +4092,7 @@ func (o *Systems) HasOverallClassification() bool {
 func (o *Systems) SetOverallClassification(v string) {
 	o.OverallClassification.Set(&v)
 }
+
 // SetOverallClassificationNil sets the value for OverallClassification to be an explicit nil
 func (o *Systems) SetOverallClassificationNil() {
 	o.OverallClassification.Set(nil)
@@ -4050,6 +4135,7 @@ func (o *Systems) HasIsHVA() bool {
 func (o *Systems) SetIsHVA(v bool) {
 	o.IsHVA.Set(&v)
 }
+
 // SetIsHVANil sets the value for IsHVA to be an explicit nil
 func (o *Systems) SetIsHVANil() {
 	o.IsHVA.Set(nil)
@@ -4092,6 +4178,7 @@ func (o *Systems) HasIsFinancialManagement() bool {
 func (o *Systems) SetIsFinancialManagement(v bool) {
 	o.IsFinancialManagement.Set(&v)
 }
+
 // SetIsFinancialManagementNil sets the value for IsFinancialManagement to be an explicit nil
 func (o *Systems) SetIsFinancialManagementNil() {
 	o.IsFinancialManagement.Set(nil)
@@ -4134,6 +4221,7 @@ func (o *Systems) HasIsReciprocity() bool {
 func (o *Systems) SetIsReciprocity(v bool) {
 	o.IsReciprocity.Set(&v)
 }
+
 // SetIsReciprocityNil sets the value for IsReciprocity to be an explicit nil
 func (o *Systems) SetIsReciprocityNil() {
 	o.IsReciprocity.Set(nil)
@@ -4176,6 +4264,7 @@ func (o *Systems) HasReciprocityExemption() bool {
 func (o *Systems) SetReciprocityExemption(v string) {
 	o.ReciprocityExemption.Set(&v)
 }
+
 // SetReciprocityExemptionNil sets the value for ReciprocityExemption to be an explicit nil
 func (o *Systems) SetReciprocityExemptionNil() {
 	o.ReciprocityExemption.Set(nil)
@@ -4218,6 +4307,7 @@ func (o *Systems) HasCloudComputing() bool {
 func (o *Systems) SetCloudComputing(v bool) {
 	o.CloudComputing.Set(&v)
 }
+
 // SetCloudComputingNil sets the value for CloudComputing to be an explicit nil
 func (o *Systems) SetCloudComputingNil() {
 	o.CloudComputing.Set(nil)
@@ -4260,6 +4350,7 @@ func (o *Systems) HasCloudType() bool {
 func (o *Systems) SetCloudType(v string) {
 	o.CloudType.Set(&v)
 }
+
 // SetCloudTypeNil sets the value for CloudType to be an explicit nil
 func (o *Systems) SetCloudTypeNil() {
 	o.CloudType.Set(nil)
@@ -4302,6 +4393,7 @@ func (o *Systems) HasAuthorizationToConnectStatus() bool {
 func (o *Systems) SetAuthorizationToConnectStatus(v string) {
 	o.AuthorizationToConnectStatus.Set(&v)
 }
+
 // SetAuthorizationToConnectStatusNil sets the value for AuthorizationToConnectStatus to be an explicit nil
 func (o *Systems) SetAuthorizationToConnectStatusNil() {
 	o.AuthorizationToConnectStatus.Set(nil)
@@ -4344,6 +4436,7 @@ func (o *Systems) HasIsSaaS() bool {
 func (o *Systems) SetIsSaaS(v bool) {
 	o.IsSaaS.Set(&v)
 }
+
 // SetIsSaaSNil sets the value for IsSaaS to be an explicit nil
 func (o *Systems) SetIsSaaSNil() {
 	o.IsSaaS.Set(nil)
@@ -4386,6 +4479,7 @@ func (o *Systems) HasIsPaaS() bool {
 func (o *Systems) SetIsPaaS(v bool) {
 	o.IsPaaS.Set(&v)
 }
+
 // SetIsPaaSNil sets the value for IsPaaS to be an explicit nil
 func (o *Systems) SetIsPaaSNil() {
 	o.IsPaaS.Set(nil)
@@ -4428,6 +4522,7 @@ func (o *Systems) HasIsIaaS() bool {
 func (o *Systems) SetIsIaaS(v bool) {
 	o.IsIaaS.Set(&v)
 }
+
 // SetIsIaaSNil sets the value for IsIaaS to be an explicit nil
 func (o *Systems) SetIsIaaSNil() {
 	o.IsIaaS.Set(nil)
@@ -4470,6 +4565,7 @@ func (o *Systems) HasOtherServiceModels() bool {
 func (o *Systems) SetOtherServiceModels(v string) {
 	o.OtherServiceModels.Set(&v)
 }
+
 // SetOtherServiceModelsNil sets the value for OtherServiceModels to be an explicit nil
 func (o *Systems) SetOtherServiceModelsNil() {
 	o.OtherServiceModels.Set(nil)
@@ -4481,9 +4577,9 @@ func (o *Systems) UnsetOtherServiceModels() {
 }
 
 // GetNeedDate returns the NeedDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetNeedDate() int32 {
+func (o *Systems) GetNeedDate() int64 {
 	if o == nil || IsNil(o.NeedDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.NeedDate.Get()
@@ -4492,7 +4588,7 @@ func (o *Systems) GetNeedDate() int32 {
 // GetNeedDateOk returns a tuple with the NeedDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetNeedDateOk() (*int32, bool) {
+func (o *Systems) GetNeedDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -4508,10 +4604,11 @@ func (o *Systems) HasNeedDate() bool {
 	return false
 }
 
-// SetNeedDate gets a reference to the given NullableInt32 and assigns it to the NeedDate field.
-func (o *Systems) SetNeedDate(v int32) {
+// SetNeedDate gets a reference to the given NullableInt64 and assigns it to the NeedDate field.
+func (o *Systems) SetNeedDate(v int64) {
 	o.NeedDate.Set(&v)
 }
+
 // SetNeedDateNil sets the value for NeedDate to be an explicit nil
 func (o *Systems) SetNeedDateNil() {
 	o.NeedDate.Set(nil)
@@ -4554,6 +4651,7 @@ func (o *Systems) HasOverallRiskScore() bool {
 func (o *Systems) SetOverallRiskScore(v string) {
 	o.OverallRiskScore.Set(&v)
 }
+
 // SetOverallRiskScoreNil sets the value for OverallRiskScore to be an explicit nil
 func (o *Systems) SetOverallRiskScoreNil() {
 	o.OverallRiskScore.Set(nil)
@@ -4596,6 +4694,7 @@ func (o *Systems) HasIsHRR() bool {
 func (o *Systems) SetIsHRR(v bool) {
 	o.IsHRR.Set(&v)
 }
+
 // SetIsHRRNil sets the value for IsHRR to be an explicit nil
 func (o *Systems) SetIsHRRNil() {
 	o.IsHRR.Set(nil)
@@ -4607,9 +4706,9 @@ func (o *Systems) UnsetIsHRR() {
 }
 
 // GetConnectivityAuthorizationDate returns the ConnectivityAuthorizationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetConnectivityAuthorizationDate() int32 {
+func (o *Systems) GetConnectivityAuthorizationDate() int64 {
 	if o == nil || IsNil(o.ConnectivityAuthorizationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ConnectivityAuthorizationDate.Get()
@@ -4618,7 +4717,7 @@ func (o *Systems) GetConnectivityAuthorizationDate() int32 {
 // GetConnectivityAuthorizationDateOk returns a tuple with the ConnectivityAuthorizationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetConnectivityAuthorizationDateOk() (*int32, bool) {
+func (o *Systems) GetConnectivityAuthorizationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -4634,10 +4733,11 @@ func (o *Systems) HasConnectivityAuthorizationDate() bool {
 	return false
 }
 
-// SetConnectivityAuthorizationDate gets a reference to the given NullableInt32 and assigns it to the ConnectivityAuthorizationDate field.
-func (o *Systems) SetConnectivityAuthorizationDate(v int32) {
+// SetConnectivityAuthorizationDate gets a reference to the given NullableInt64 and assigns it to the ConnectivityAuthorizationDate field.
+func (o *Systems) SetConnectivityAuthorizationDate(v int64) {
 	o.ConnectivityAuthorizationDate.Set(&v)
 }
+
 // SetConnectivityAuthorizationDateNil sets the value for ConnectivityAuthorizationDate to be an explicit nil
 func (o *Systems) SetConnectivityAuthorizationDateNil() {
 	o.ConnectivityAuthorizationDate.Set(nil)
@@ -4649,9 +4749,9 @@ func (o *Systems) UnsetConnectivityAuthorizationDate() {
 }
 
 // GetConnectivityAuthorizationTerminationDate returns the ConnectivityAuthorizationTerminationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetConnectivityAuthorizationTerminationDate() int32 {
+func (o *Systems) GetConnectivityAuthorizationTerminationDate() int64 {
 	if o == nil || IsNil(o.ConnectivityAuthorizationTerminationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ConnectivityAuthorizationTerminationDate.Get()
@@ -4660,7 +4760,7 @@ func (o *Systems) GetConnectivityAuthorizationTerminationDate() int32 {
 // GetConnectivityAuthorizationTerminationDateOk returns a tuple with the ConnectivityAuthorizationTerminationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetConnectivityAuthorizationTerminationDateOk() (*int32, bool) {
+func (o *Systems) GetConnectivityAuthorizationTerminationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -4676,10 +4776,11 @@ func (o *Systems) HasConnectivityAuthorizationTerminationDate() bool {
 	return false
 }
 
-// SetConnectivityAuthorizationTerminationDate gets a reference to the given NullableInt32 and assigns it to the ConnectivityAuthorizationTerminationDate field.
-func (o *Systems) SetConnectivityAuthorizationTerminationDate(v int32) {
+// SetConnectivityAuthorizationTerminationDate gets a reference to the given NullableInt64 and assigns it to the ConnectivityAuthorizationTerminationDate field.
+func (o *Systems) SetConnectivityAuthorizationTerminationDate(v int64) {
 	o.ConnectivityAuthorizationTerminationDate.Set(&v)
 }
+
 // SetConnectivityAuthorizationTerminationDateNil sets the value for ConnectivityAuthorizationTerminationDate to be an explicit nil
 func (o *Systems) SetConnectivityAuthorizationTerminationDateNil() {
 	o.ConnectivityAuthorizationTerminationDate.Set(nil)
@@ -4722,6 +4823,7 @@ func (o *Systems) HasSystemDevelopmentLifeCycle() bool {
 func (o *Systems) SetSystemDevelopmentLifeCycle(v string) {
 	o.SystemDevelopmentLifeCycle.Set(&v)
 }
+
 // SetSystemDevelopmentLifeCycleNil sets the value for SystemDevelopmentLifeCycle to be an explicit nil
 func (o *Systems) SetSystemDevelopmentLifeCycleNil() {
 	o.SystemDevelopmentLifeCycle.Set(nil)
@@ -4764,6 +4866,7 @@ func (o *Systems) HasIsFISMAReportable() bool {
 func (o *Systems) SetIsFISMAReportable(v bool) {
 	o.IsFISMAReportable.Set(&v)
 }
+
 // SetIsFISMAReportableNil sets the value for IsFISMAReportable to be an explicit nil
 func (o *Systems) SetIsFISMAReportableNil() {
 	o.IsFISMAReportable.Set(nil)
@@ -4806,6 +4909,7 @@ func (o *Systems) HasGroupTagging() bool {
 func (o *Systems) SetGroupTagging(v string) {
 	o.GroupTagging.Set(&v)
 }
+
 // SetGroupTaggingNil sets the value for GroupTagging to be an explicit nil
 func (o *Systems) SetGroupTaggingNil() {
 	o.GroupTagging.Set(nil)
@@ -4848,6 +4952,7 @@ func (o *Systems) HasGroupTagDescriptions() bool {
 func (o *Systems) SetGroupTagDescriptions(v string) {
 	o.GroupTagDescriptions.Set(&v)
 }
+
 // SetGroupTagDescriptionsNil sets the value for GroupTagDescriptions to be an explicit nil
 func (o *Systems) SetGroupTagDescriptionsNil() {
 	o.GroupTagDescriptions.Set(nil)
@@ -4890,6 +4995,7 @@ func (o *Systems) HasDadmsId() bool {
 func (o *Systems) SetDadmsId(v string) {
 	o.DadmsId.Set(&v)
 }
+
 // SetDadmsIdNil sets the value for DadmsId to be an explicit nil
 func (o *Systems) SetDadmsIdNil() {
 	o.DadmsId.Set(nil)
@@ -4901,9 +5007,9 @@ func (o *Systems) UnsetDadmsId() {
 }
 
 // GetDadmsExpirationDate returns the DadmsExpirationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetDadmsExpirationDate() int32 {
+func (o *Systems) GetDadmsExpirationDate() int64 {
 	if o == nil || IsNil(o.DadmsExpirationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.DadmsExpirationDate.Get()
@@ -4912,7 +5018,7 @@ func (o *Systems) GetDadmsExpirationDate() int32 {
 // GetDadmsExpirationDateOk returns a tuple with the DadmsExpirationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetDadmsExpirationDateOk() (*int32, bool) {
+func (o *Systems) GetDadmsExpirationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -4928,10 +5034,11 @@ func (o *Systems) HasDadmsExpirationDate() bool {
 	return false
 }
 
-// SetDadmsExpirationDate gets a reference to the given NullableInt32 and assigns it to the DadmsExpirationDate field.
-func (o *Systems) SetDadmsExpirationDate(v int32) {
+// SetDadmsExpirationDate gets a reference to the given NullableInt64 and assigns it to the DadmsExpirationDate field.
+func (o *Systems) SetDadmsExpirationDate(v int64) {
 	o.DadmsExpirationDate.Set(&v)
 }
+
 // SetDadmsExpirationDateNil sets the value for DadmsExpirationDate to be an explicit nil
 func (o *Systems) SetDadmsExpirationDateNil() {
 	o.DadmsExpirationDate.Set(nil)
@@ -4974,6 +5081,7 @@ func (o *Systems) HasEnclaveConnectivity() bool {
 func (o *Systems) SetEnclaveConnectivity(v string) {
 	o.EnclaveConnectivity.Set(&v)
 }
+
 // SetEnclaveConnectivityNil sets the value for EnclaveConnectivity to be an explicit nil
 func (o *Systems) SetEnclaveConnectivityNil() {
 	o.EnclaveConnectivity.Set(nil)
@@ -5016,6 +5124,7 @@ func (o *Systems) HasEnvironmentType() bool {
 func (o *Systems) SetEnvironmentType(v string) {
 	o.EnvironmentType.Set(&v)
 }
+
 // SetEnvironmentTypeNil sets the value for EnvironmentType to be an explicit nil
 func (o *Systems) SetEnvironmentTypeNil() {
 	o.EnvironmentType.Set(nil)
@@ -5058,6 +5167,7 @@ func (o *Systems) HasNavyCommonControlProvider() bool {
 func (o *Systems) SetNavyCommonControlProvider(v bool) {
 	o.NavyCommonControlProvider.Set(&v)
 }
+
 // SetNavyCommonControlProviderNil sets the value for NavyCommonControlProvider to be an explicit nil
 func (o *Systems) SetNavyCommonControlProviderNil() {
 	o.NavyCommonControlProvider.Set(nil)
@@ -5100,6 +5210,7 @@ func (o *Systems) HasNavyCloudBroker() bool {
 func (o *Systems) SetNavyCloudBroker(v string) {
 	o.NavyCloudBroker.Set(&v)
 }
+
 // SetNavyCloudBrokerNil sets the value for NavyCloudBroker to be an explicit nil
 func (o *Systems) SetNavyCloudBrokerNil() {
 	o.NavyCloudBroker.Set(nil)
@@ -5142,6 +5253,7 @@ func (o *Systems) HasCloudBrokerEmassId() bool {
 func (o *Systems) SetCloudBrokerEmassId(v int32) {
 	o.CloudBrokerEmassId.Set(&v)
 }
+
 // SetCloudBrokerEmassIdNil sets the value for CloudBrokerEmassId to be an explicit nil
 func (o *Systems) SetCloudBrokerEmassIdNil() {
 	o.CloudBrokerEmassId.Set(nil)
@@ -5153,9 +5265,9 @@ func (o *Systems) UnsetCloudBrokerEmassId() {
 }
 
 // GetCloudBrokerProvisionalAuthorizationAtd returns the CloudBrokerProvisionalAuthorizationAtd field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetCloudBrokerProvisionalAuthorizationAtd() int32 {
+func (o *Systems) GetCloudBrokerProvisionalAuthorizationAtd() int64 {
 	if o == nil || IsNil(o.CloudBrokerProvisionalAuthorizationAtd.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.CloudBrokerProvisionalAuthorizationAtd.Get()
@@ -5164,7 +5276,7 @@ func (o *Systems) GetCloudBrokerProvisionalAuthorizationAtd() int32 {
 // GetCloudBrokerProvisionalAuthorizationAtdOk returns a tuple with the CloudBrokerProvisionalAuthorizationAtd field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetCloudBrokerProvisionalAuthorizationAtdOk() (*int32, bool) {
+func (o *Systems) GetCloudBrokerProvisionalAuthorizationAtdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -5180,10 +5292,11 @@ func (o *Systems) HasCloudBrokerProvisionalAuthorizationAtd() bool {
 	return false
 }
 
-// SetCloudBrokerProvisionalAuthorizationAtd gets a reference to the given NullableInt32 and assigns it to the CloudBrokerProvisionalAuthorizationAtd field.
-func (o *Systems) SetCloudBrokerProvisionalAuthorizationAtd(v int32) {
+// SetCloudBrokerProvisionalAuthorizationAtd gets a reference to the given NullableInt64 and assigns it to the CloudBrokerProvisionalAuthorizationAtd field.
+func (o *Systems) SetCloudBrokerProvisionalAuthorizationAtd(v int64) {
 	o.CloudBrokerProvisionalAuthorizationAtd.Set(&v)
 }
+
 // SetCloudBrokerProvisionalAuthorizationAtdNil sets the value for CloudBrokerProvisionalAuthorizationAtd to be an explicit nil
 func (o *Systems) SetCloudBrokerProvisionalAuthorizationAtdNil() {
 	o.CloudBrokerProvisionalAuthorizationAtd.Set(nil)
@@ -5226,6 +5339,7 @@ func (o *Systems) HasNavyJointAuthorization() bool {
 func (o *Systems) SetNavyJointAuthorization(v bool) {
 	o.NavyJointAuthorization.Set(&v)
 }
+
 // SetNavyJointAuthorizationNil sets the value for NavyJointAuthorization to be an explicit nil
 func (o *Systems) SetNavyJointAuthorizationNil() {
 	o.NavyJointAuthorization.Set(nil)
@@ -5268,6 +5382,7 @@ func (o *Systems) HasNmciNgenClins() bool {
 func (o *Systems) SetNmciNgenClins(v string) {
 	o.NmciNgenClins.Set(&v)
 }
+
 // SetNmciNgenClinsNil sets the value for NmciNgenClins to be an explicit nil
 func (o *Systems) SetNmciNgenClinsNil() {
 	o.NmciNgenClins.Set(nil)
@@ -5310,6 +5425,7 @@ func (o *Systems) HasEnterpriseLocations() bool {
 func (o *Systems) SetEnterpriseLocations(v string) {
 	o.EnterpriseLocations.Set(&v)
 }
+
 // SetEnterpriseLocationsNil sets the value for EnterpriseLocations to be an explicit nil
 func (o *Systems) SetEnterpriseLocationsNil() {
 	o.EnterpriseLocations.Set(nil)
@@ -5352,6 +5468,7 @@ func (o *Systems) HasWhitelistId() bool {
 func (o *Systems) SetWhitelistId(v string) {
 	o.WhitelistId.Set(&v)
 }
+
 // SetWhitelistIdNil sets the value for WhitelistId to be an explicit nil
 func (o *Systems) SetWhitelistIdNil() {
 	o.WhitelistId.Set(nil)
@@ -5394,6 +5511,7 @@ func (o *Systems) HasWhitelistInventory() bool {
 func (o *Systems) SetWhitelistInventory(v string) {
 	o.WhitelistInventory.Set(&v)
 }
+
 // SetWhitelistInventoryNil sets the value for WhitelistInventory to be an explicit nil
 func (o *Systems) SetWhitelistInventoryNil() {
 	o.WhitelistInventory.Set(nil)
@@ -5436,6 +5554,7 @@ func (o *Systems) HasAcquisitionCategory() bool {
 func (o *Systems) SetAcquisitionCategory(v string) {
 	o.AcquisitionCategory.Set(&v)
 }
+
 // SetAcquisitionCategoryNil sets the value for AcquisitionCategory to be an explicit nil
 func (o *Systems) SetAcquisitionCategoryNil() {
 	o.AcquisitionCategory.Set(nil)
@@ -5478,6 +5597,7 @@ func (o *Systems) HasSoftwareCategory() bool {
 func (o *Systems) SetSoftwareCategory(v string) {
 	o.SoftwareCategory.Set(&v)
 }
+
 // SetSoftwareCategoryNil sets the value for SoftwareCategory to be an explicit nil
 func (o *Systems) SetSoftwareCategoryNil() {
 	o.SoftwareCategory.Set(nil)
@@ -5520,6 +5640,7 @@ func (o *Systems) HasCybersecurityServiceProvider() bool {
 func (o *Systems) SetCybersecurityServiceProvider(v string) {
 	o.CybersecurityServiceProvider.Set(&v)
 }
+
 // SetCybersecurityServiceProviderNil sets the value for CybersecurityServiceProvider to be an explicit nil
 func (o *Systems) SetCybersecurityServiceProviderNil() {
 	o.CybersecurityServiceProvider.Set(nil)
@@ -5562,6 +5683,7 @@ func (o *Systems) HasCybersecurityServiceProviderExceptionJustification() bool {
 func (o *Systems) SetCybersecurityServiceProviderExceptionJustification(v string) {
 	o.CybersecurityServiceProviderExceptionJustification.Set(&v)
 }
+
 // SetCybersecurityServiceProviderExceptionJustificationNil sets the value for CybersecurityServiceProviderExceptionJustification to be an explicit nil
 func (o *Systems) SetCybersecurityServiceProviderExceptionJustificationNil() {
 	o.CybersecurityServiceProviderExceptionJustification.Set(nil)
@@ -5604,6 +5726,7 @@ func (o *Systems) HasMaximumTolerableDowntime() bool {
 func (o *Systems) SetMaximumTolerableDowntime(v string) {
 	o.MaximumTolerableDowntime.Set(&v)
 }
+
 // SetMaximumTolerableDowntimeNil sets the value for MaximumTolerableDowntime to be an explicit nil
 func (o *Systems) SetMaximumTolerableDowntimeNil() {
 	o.MaximumTolerableDowntime.Set(nil)
@@ -5646,6 +5769,7 @@ func (o *Systems) HasRecoveryTimeObjective() bool {
 func (o *Systems) SetRecoveryTimeObjective(v string) {
 	o.RecoveryTimeObjective.Set(&v)
 }
+
 // SetRecoveryTimeObjectiveNil sets the value for RecoveryTimeObjective to be an explicit nil
 func (o *Systems) SetRecoveryTimeObjectiveNil() {
 	o.RecoveryTimeObjective.Set(nil)
@@ -5688,6 +5812,7 @@ func (o *Systems) HasRecoveryPointObjective() bool {
 func (o *Systems) SetRecoveryPointObjective(v string) {
 	o.RecoveryPointObjective.Set(&v)
 }
+
 // SetRecoveryPointObjectiveNil sets the value for RecoveryPointObjective to be an explicit nil
 func (o *Systems) SetRecoveryPointObjectiveNil() {
 	o.RecoveryPointObjective.Set(nil)
@@ -5730,6 +5855,7 @@ func (o *Systems) HasBusinessImpactAnalysisRequired() bool {
 func (o *Systems) SetBusinessImpactAnalysisRequired(v bool) {
 	o.BusinessImpactAnalysisRequired.Set(&v)
 }
+
 // SetBusinessImpactAnalysisRequiredNil sets the value for BusinessImpactAnalysisRequired to be an explicit nil
 func (o *Systems) SetBusinessImpactAnalysisRequiredNil() {
 	o.BusinessImpactAnalysisRequired.Set(nil)
@@ -5772,6 +5898,7 @@ func (o *Systems) HasBusinessImpactAnalysisArtifact() bool {
 func (o *Systems) SetBusinessImpactAnalysisArtifact(v string) {
 	o.BusinessImpactAnalysisArtifact.Set(&v)
 }
+
 // SetBusinessImpactAnalysisArtifactNil sets the value for BusinessImpactAnalysisArtifact to be an explicit nil
 func (o *Systems) SetBusinessImpactAnalysisArtifactNil() {
 	o.BusinessImpactAnalysisArtifact.Set(nil)
@@ -5814,6 +5941,7 @@ func (o *Systems) HasIncidentResponsePlanRequired() bool {
 func (o *Systems) SetIncidentResponsePlanRequired(v bool) {
 	o.IncidentResponsePlanRequired.Set(&v)
 }
+
 // SetIncidentResponsePlanRequiredNil sets the value for IncidentResponsePlanRequired to be an explicit nil
 func (o *Systems) SetIncidentResponsePlanRequiredNil() {
 	o.IncidentResponsePlanRequired.Set(nil)
@@ -5856,6 +5984,7 @@ func (o *Systems) HasIncidentResponsePlanArtifact() bool {
 func (o *Systems) SetIncidentResponsePlanArtifact(v string) {
 	o.IncidentResponsePlanArtifact.Set(&v)
 }
+
 // SetIncidentResponsePlanArtifactNil sets the value for IncidentResponsePlanArtifact to be an explicit nil
 func (o *Systems) SetIncidentResponsePlanArtifactNil() {
 	o.IncidentResponsePlanArtifact.Set(nil)
@@ -5898,6 +6027,7 @@ func (o *Systems) HasDisasterRecoveryPlanRequired() bool {
 func (o *Systems) SetDisasterRecoveryPlanRequired(v bool) {
 	o.DisasterRecoveryPlanRequired.Set(&v)
 }
+
 // SetDisasterRecoveryPlanRequiredNil sets the value for DisasterRecoveryPlanRequired to be an explicit nil
 func (o *Systems) SetDisasterRecoveryPlanRequiredNil() {
 	o.DisasterRecoveryPlanRequired.Set(nil)
@@ -5940,6 +6070,7 @@ func (o *Systems) HasDisasterRecoveryPlanArtifact() bool {
 func (o *Systems) SetDisasterRecoveryPlanArtifact(v string) {
 	o.DisasterRecoveryPlanArtifact.Set(&v)
 }
+
 // SetDisasterRecoveryPlanArtifactNil sets the value for DisasterRecoveryPlanArtifact to be an explicit nil
 func (o *Systems) SetDisasterRecoveryPlanArtifactNil() {
 	o.DisasterRecoveryPlanArtifact.Set(nil)
@@ -5982,6 +6113,7 @@ func (o *Systems) HasPrivacyThresholdAnalysisCompleted() bool {
 func (o *Systems) SetPrivacyThresholdAnalysisCompleted(v bool) {
 	o.PrivacyThresholdAnalysisCompleted.Set(&v)
 }
+
 // SetPrivacyThresholdAnalysisCompletedNil sets the value for PrivacyThresholdAnalysisCompleted to be an explicit nil
 func (o *Systems) SetPrivacyThresholdAnalysisCompletedNil() {
 	o.PrivacyThresholdAnalysisCompleted.Set(nil)
@@ -5993,9 +6125,9 @@ func (o *Systems) UnsetPrivacyThresholdAnalysisCompleted() {
 }
 
 // GetPrivacyThresholdAnalysisDate returns the PrivacyThresholdAnalysisDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetPrivacyThresholdAnalysisDate() int32 {
+func (o *Systems) GetPrivacyThresholdAnalysisDate() int64 {
 	if o == nil || IsNil(o.PrivacyThresholdAnalysisDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PrivacyThresholdAnalysisDate.Get()
@@ -6004,7 +6136,7 @@ func (o *Systems) GetPrivacyThresholdAnalysisDate() int32 {
 // GetPrivacyThresholdAnalysisDateOk returns a tuple with the PrivacyThresholdAnalysisDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetPrivacyThresholdAnalysisDateOk() (*int32, bool) {
+func (o *Systems) GetPrivacyThresholdAnalysisDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -6020,10 +6152,11 @@ func (o *Systems) HasPrivacyThresholdAnalysisDate() bool {
 	return false
 }
 
-// SetPrivacyThresholdAnalysisDate gets a reference to the given NullableInt32 and assigns it to the PrivacyThresholdAnalysisDate field.
-func (o *Systems) SetPrivacyThresholdAnalysisDate(v int32) {
+// SetPrivacyThresholdAnalysisDate gets a reference to the given NullableInt64 and assigns it to the PrivacyThresholdAnalysisDate field.
+func (o *Systems) SetPrivacyThresholdAnalysisDate(v int64) {
 	o.PrivacyThresholdAnalysisDate.Set(&v)
 }
+
 // SetPrivacyThresholdAnalysisDateNil sets the value for PrivacyThresholdAnalysisDate to be an explicit nil
 func (o *Systems) SetPrivacyThresholdAnalysisDateNil() {
 	o.PrivacyThresholdAnalysisDate.Set(nil)
@@ -6066,6 +6199,7 @@ func (o *Systems) HasPrivacyThresholdAnalysisArtifact() bool {
 func (o *Systems) SetPrivacyThresholdAnalysisArtifact(v string) {
 	o.PrivacyThresholdAnalysisArtifact.Set(&v)
 }
+
 // SetPrivacyThresholdAnalysisArtifactNil sets the value for PrivacyThresholdAnalysisArtifact to be an explicit nil
 func (o *Systems) SetPrivacyThresholdAnalysisArtifactNil() {
 	o.PrivacyThresholdAnalysisArtifact.Set(nil)
@@ -6108,6 +6242,7 @@ func (o *Systems) HasPrivacyActSystemOfRecordsNoticeRequired() bool {
 func (o *Systems) SetPrivacyActSystemOfRecordsNoticeRequired(v bool) {
 	o.PrivacyActSystemOfRecordsNoticeRequired.Set(&v)
 }
+
 // SetPrivacyActSystemOfRecordsNoticeRequiredNil sets the value for PrivacyActSystemOfRecordsNoticeRequired to be an explicit nil
 func (o *Systems) SetPrivacyActSystemOfRecordsNoticeRequiredNil() {
 	o.PrivacyActSystemOfRecordsNoticeRequired.Set(nil)
@@ -6150,6 +6285,7 @@ func (o *Systems) HasEAuthenticationRiskAssessmentRequired() bool {
 func (o *Systems) SetEAuthenticationRiskAssessmentRequired(v bool) {
 	o.EAuthenticationRiskAssessmentRequired.Set(&v)
 }
+
 // SetEAuthenticationRiskAssessmentRequiredNil sets the value for EAuthenticationRiskAssessmentRequired to be an explicit nil
 func (o *Systems) SetEAuthenticationRiskAssessmentRequiredNil() {
 	o.EAuthenticationRiskAssessmentRequired.Set(nil)
@@ -6161,9 +6297,9 @@ func (o *Systems) UnsetEAuthenticationRiskAssessmentRequired() {
 }
 
 // GetEAuthenticationRiskAssessmentDate returns the EAuthenticationRiskAssessmentDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetEAuthenticationRiskAssessmentDate() int32 {
+func (o *Systems) GetEAuthenticationRiskAssessmentDate() int64 {
 	if o == nil || IsNil(o.EAuthenticationRiskAssessmentDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.EAuthenticationRiskAssessmentDate.Get()
@@ -6172,7 +6308,7 @@ func (o *Systems) GetEAuthenticationRiskAssessmentDate() int32 {
 // GetEAuthenticationRiskAssessmentDateOk returns a tuple with the EAuthenticationRiskAssessmentDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetEAuthenticationRiskAssessmentDateOk() (*int32, bool) {
+func (o *Systems) GetEAuthenticationRiskAssessmentDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -6188,10 +6324,11 @@ func (o *Systems) HasEAuthenticationRiskAssessmentDate() bool {
 	return false
 }
 
-// SetEAuthenticationRiskAssessmentDate gets a reference to the given NullableInt32 and assigns it to the EAuthenticationRiskAssessmentDate field.
-func (o *Systems) SetEAuthenticationRiskAssessmentDate(v int32) {
+// SetEAuthenticationRiskAssessmentDate gets a reference to the given NullableInt64 and assigns it to the EAuthenticationRiskAssessmentDate field.
+func (o *Systems) SetEAuthenticationRiskAssessmentDate(v int64) {
 	o.EAuthenticationRiskAssessmentDate.Set(&v)
 }
+
 // SetEAuthenticationRiskAssessmentDateNil sets the value for EAuthenticationRiskAssessmentDate to be an explicit nil
 func (o *Systems) SetEAuthenticationRiskAssessmentDateNil() {
 	o.EAuthenticationRiskAssessmentDate.Set(nil)
@@ -6234,6 +6371,7 @@ func (o *Systems) HasEAuthenticationRiskAssessmentArtifact() bool {
 func (o *Systems) SetEAuthenticationRiskAssessmentArtifact(v string) {
 	o.EAuthenticationRiskAssessmentArtifact.Set(&v)
 }
+
 // SetEAuthenticationRiskAssessmentArtifactNil sets the value for EAuthenticationRiskAssessmentArtifact to be an explicit nil
 func (o *Systems) SetEAuthenticationRiskAssessmentArtifactNil() {
 	o.EAuthenticationRiskAssessmentArtifact.Set(nil)
@@ -6276,6 +6414,7 @@ func (o *Systems) HasIpv4OnlyAssets() bool {
 func (o *Systems) SetIpv4OnlyAssets(v int32) {
 	o.Ipv4OnlyAssets.Set(&v)
 }
+
 // SetIpv4OnlyAssetsNil sets the value for Ipv4OnlyAssets to be an explicit nil
 func (o *Systems) SetIpv4OnlyAssetsNil() {
 	o.Ipv4OnlyAssets.Set(nil)
@@ -6318,6 +6457,7 @@ func (o *Systems) HasIpv6OnlyAssets() bool {
 func (o *Systems) SetIpv6OnlyAssets(v int32) {
 	o.Ipv6OnlyAssets.Set(&v)
 }
+
 // SetIpv6OnlyAssetsNil sets the value for Ipv6OnlyAssets to be an explicit nil
 func (o *Systems) SetIpv6OnlyAssetsNil() {
 	o.Ipv6OnlyAssets.Set(nil)
@@ -6360,6 +6500,7 @@ func (o *Systems) HasIpv4Ipv6DualStackAssets() bool {
 func (o *Systems) SetIpv4Ipv6DualStackAssets(v int32) {
 	o.Ipv4Ipv6DualStackAssets.Set(&v)
 }
+
 // SetIpv4Ipv6DualStackAssetsNil sets the value for Ipv4Ipv6DualStackAssets to be an explicit nil
 func (o *Systems) SetIpv4Ipv6DualStackAssetsNil() {
 	o.Ipv4Ipv6DualStackAssets.Set(nil)
@@ -6402,6 +6543,7 @@ func (o *Systems) HasTotalIpAssets() bool {
 func (o *Systems) SetTotalIpAssets(v int32) {
 	o.TotalIpAssets.Set(&v)
 }
+
 // SetTotalIpAssetsNil sets the value for TotalIpAssets to be an explicit nil
 func (o *Systems) SetTotalIpAssetsNil() {
 	o.TotalIpAssets.Set(nil)
@@ -6444,6 +6586,7 @@ func (o *Systems) HasOriginatingOrganization() bool {
 func (o *Systems) SetOriginatingOrganization(v string) {
 	o.OriginatingOrganization.Set(&v)
 }
+
 // SetOriginatingOrganizationNil sets the value for OriginatingOrganization to be an explicit nil
 func (o *Systems) SetOriginatingOrganizationNil() {
 	o.OriginatingOrganization.Set(nil)
@@ -6486,6 +6629,7 @@ func (o *Systems) HasSystemUseJustification() bool {
 func (o *Systems) SetSystemUseJustification(v string) {
 	o.SystemUseJustification.Set(&v)
 }
+
 // SetSystemUseJustificationNil sets the value for SystemUseJustification to be an explicit nil
 func (o *Systems) SetSystemUseJustificationNil() {
 	o.SystemUseJustification.Set(nil)
@@ -6528,6 +6672,7 @@ func (o *Systems) HasSystemUseJustificationArtifact() bool {
 func (o *Systems) SetSystemUseJustificationArtifact(v string) {
 	o.SystemUseJustificationArtifact.Set(&v)
 }
+
 // SetSystemUseJustificationArtifactNil sets the value for SystemUseJustificationArtifact to be an explicit nil
 func (o *Systems) SetSystemUseJustificationArtifactNil() {
 	o.SystemUseJustificationArtifact.Set(nil)
@@ -6570,6 +6715,7 @@ func (o *Systems) HasAuthorizationToUseStatus() bool {
 func (o *Systems) SetAuthorizationToUseStatus(v string) {
 	o.AuthorizationToUseStatus.Set(&v)
 }
+
 // SetAuthorizationToUseStatusNil sets the value for AuthorizationToUseStatus to be an explicit nil
 func (o *Systems) SetAuthorizationToUseStatusNil() {
 	o.AuthorizationToUseStatus.Set(nil)
@@ -6612,6 +6758,7 @@ func (o *Systems) HasReciprocityAcceptanceStatus() bool {
 func (o *Systems) SetReciprocityAcceptanceStatus(v string) {
 	o.ReciprocityAcceptanceStatus.Set(&v)
 }
+
 // SetReciprocityAcceptanceStatusNil sets the value for ReciprocityAcceptanceStatus to be an explicit nil
 func (o *Systems) SetReciprocityAcceptanceStatusNil() {
 	o.ReciprocityAcceptanceStatus.Set(nil)
@@ -6623,9 +6770,9 @@ func (o *Systems) UnsetReciprocityAcceptanceStatus() {
 }
 
 // GetUseAuthorizationDate returns the UseAuthorizationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetUseAuthorizationDate() int32 {
+func (o *Systems) GetUseAuthorizationDate() int64 {
 	if o == nil || IsNil(o.UseAuthorizationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.UseAuthorizationDate.Get()
@@ -6634,7 +6781,7 @@ func (o *Systems) GetUseAuthorizationDate() int32 {
 // GetUseAuthorizationDateOk returns a tuple with the UseAuthorizationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetUseAuthorizationDateOk() (*int32, bool) {
+func (o *Systems) GetUseAuthorizationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -6650,10 +6797,11 @@ func (o *Systems) HasUseAuthorizationDate() bool {
 	return false
 }
 
-// SetUseAuthorizationDate gets a reference to the given NullableInt32 and assigns it to the UseAuthorizationDate field.
-func (o *Systems) SetUseAuthorizationDate(v int32) {
+// SetUseAuthorizationDate gets a reference to the given NullableInt64 and assigns it to the UseAuthorizationDate field.
+func (o *Systems) SetUseAuthorizationDate(v int64) {
 	o.UseAuthorizationDate.Set(&v)
 }
+
 // SetUseAuthorizationDateNil sets the value for UseAuthorizationDate to be an explicit nil
 func (o *Systems) SetUseAuthorizationDateNil() {
 	o.UseAuthorizationDate.Set(nil)
@@ -6665,9 +6813,9 @@ func (o *Systems) UnsetUseAuthorizationDate() {
 }
 
 // GetReciprocityAcceptanceDate returns the ReciprocityAcceptanceDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetReciprocityAcceptanceDate() int32 {
+func (o *Systems) GetReciprocityAcceptanceDate() int64 {
 	if o == nil || IsNil(o.ReciprocityAcceptanceDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ReciprocityAcceptanceDate.Get()
@@ -6676,7 +6824,7 @@ func (o *Systems) GetReciprocityAcceptanceDate() int32 {
 // GetReciprocityAcceptanceDateOk returns a tuple with the ReciprocityAcceptanceDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetReciprocityAcceptanceDateOk() (*int32, bool) {
+func (o *Systems) GetReciprocityAcceptanceDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -6692,10 +6840,11 @@ func (o *Systems) HasReciprocityAcceptanceDate() bool {
 	return false
 }
 
-// SetReciprocityAcceptanceDate gets a reference to the given NullableInt32 and assigns it to the ReciprocityAcceptanceDate field.
-func (o *Systems) SetReciprocityAcceptanceDate(v int32) {
+// SetReciprocityAcceptanceDate gets a reference to the given NullableInt64 and assigns it to the ReciprocityAcceptanceDate field.
+func (o *Systems) SetReciprocityAcceptanceDate(v int64) {
 	o.ReciprocityAcceptanceDate.Set(&v)
 }
+
 // SetReciprocityAcceptanceDateNil sets the value for ReciprocityAcceptanceDate to be an explicit nil
 func (o *Systems) SetReciprocityAcceptanceDateNil() {
 	o.ReciprocityAcceptanceDate.Set(nil)
@@ -6707,9 +6856,9 @@ func (o *Systems) UnsetReciprocityAcceptanceDate() {
 }
 
 // GetUseAuthorizationTerminationDate returns the UseAuthorizationTerminationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetUseAuthorizationTerminationDate() int32 {
+func (o *Systems) GetUseAuthorizationTerminationDate() int64 {
 	if o == nil || IsNil(o.UseAuthorizationTerminationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.UseAuthorizationTerminationDate.Get()
@@ -6718,7 +6867,7 @@ func (o *Systems) GetUseAuthorizationTerminationDate() int32 {
 // GetUseAuthorizationTerminationDateOk returns a tuple with the UseAuthorizationTerminationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetUseAuthorizationTerminationDateOk() (*int32, bool) {
+func (o *Systems) GetUseAuthorizationTerminationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -6734,10 +6883,11 @@ func (o *Systems) HasUseAuthorizationTerminationDate() bool {
 	return false
 }
 
-// SetUseAuthorizationTerminationDate gets a reference to the given NullableInt32 and assigns it to the UseAuthorizationTerminationDate field.
-func (o *Systems) SetUseAuthorizationTerminationDate(v int32) {
+// SetUseAuthorizationTerminationDate gets a reference to the given NullableInt64 and assigns it to the UseAuthorizationTerminationDate field.
+func (o *Systems) SetUseAuthorizationTerminationDate(v int64) {
 	o.UseAuthorizationTerminationDate.Set(&v)
 }
+
 // SetUseAuthorizationTerminationDateNil sets the value for UseAuthorizationTerminationDate to be an explicit nil
 func (o *Systems) SetUseAuthorizationTerminationDateNil() {
 	o.UseAuthorizationTerminationDate.Set(nil)
@@ -6749,9 +6899,9 @@ func (o *Systems) UnsetUseAuthorizationTerminationDate() {
 }
 
 // GetReciprocityAcceptanceTerminationDate returns the ReciprocityAcceptanceTerminationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetReciprocityAcceptanceTerminationDate() int32 {
+func (o *Systems) GetReciprocityAcceptanceTerminationDate() int64 {
 	if o == nil || IsNil(o.ReciprocityAcceptanceTerminationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ReciprocityAcceptanceTerminationDate.Get()
@@ -6760,7 +6910,7 @@ func (o *Systems) GetReciprocityAcceptanceTerminationDate() int32 {
 // GetReciprocityAcceptanceTerminationDateOk returns a tuple with the ReciprocityAcceptanceTerminationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetReciprocityAcceptanceTerminationDateOk() (*int32, bool) {
+func (o *Systems) GetReciprocityAcceptanceTerminationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -6776,10 +6926,11 @@ func (o *Systems) HasReciprocityAcceptanceTerminationDate() bool {
 	return false
 }
 
-// SetReciprocityAcceptanceTerminationDate gets a reference to the given NullableInt32 and assigns it to the ReciprocityAcceptanceTerminationDate field.
-func (o *Systems) SetReciprocityAcceptanceTerminationDate(v int32) {
+// SetReciprocityAcceptanceTerminationDate gets a reference to the given NullableInt64 and assigns it to the ReciprocityAcceptanceTerminationDate field.
+func (o *Systems) SetReciprocityAcceptanceTerminationDate(v int64) {
 	o.ReciprocityAcceptanceTerminationDate.Set(&v)
 }
+
 // SetReciprocityAcceptanceTerminationDateNil sets the value for ReciprocityAcceptanceTerminationDate to be an explicit nil
 func (o *Systems) SetReciprocityAcceptanceTerminationDateNil() {
 	o.ReciprocityAcceptanceTerminationDate.Set(nil)
@@ -6822,6 +6973,7 @@ func (o *Systems) HasTermsConditionsForUseSummary() bool {
 func (o *Systems) SetTermsConditionsForUseSummary(v string) {
 	o.TermsConditionsForUseSummary.Set(&v)
 }
+
 // SetTermsConditionsForUseSummaryNil sets the value for TermsConditionsForUseSummary to be an explicit nil
 func (o *Systems) SetTermsConditionsForUseSummaryNil() {
 	o.TermsConditionsForUseSummary.Set(nil)
@@ -6864,6 +7016,7 @@ func (o *Systems) HasTermsConditionsForReciprocitySummary() bool {
 func (o *Systems) SetTermsConditionsForReciprocitySummary(v string) {
 	o.TermsConditionsForReciprocitySummary.Set(&v)
 }
+
 // SetTermsConditionsForReciprocitySummaryNil sets the value for TermsConditionsForReciprocitySummary to be an explicit nil
 func (o *Systems) SetTermsConditionsForReciprocitySummaryNil() {
 	o.TermsConditionsForReciprocitySummary.Set(nil)
@@ -6906,6 +7059,7 @@ func (o *Systems) HasPrimaryMissionEssentialFunction() bool {
 func (o *Systems) SetPrimaryMissionEssentialFunction(v bool) {
 	o.PrimaryMissionEssentialFunction.Set(&v)
 }
+
 // SetPrimaryMissionEssentialFunctionNil sets the value for PrimaryMissionEssentialFunction to be an explicit nil
 func (o *Systems) SetPrimaryMissionEssentialFunctionNil() {
 	o.PrimaryMissionEssentialFunction.Set(nil)
@@ -6948,6 +7102,7 @@ func (o *Systems) HasPmefDescription() bool {
 func (o *Systems) SetPmefDescription(v string) {
 	o.PmefDescription.Set(&v)
 }
+
 // SetPmefDescriptionNil sets the value for PmefDescription to be an explicit nil
 func (o *Systems) SetPmefDescriptionNil() {
 	o.PmefDescription.Set(nil)
@@ -6990,6 +7145,7 @@ func (o *Systems) HasMissionEssentialFunction() bool {
 func (o *Systems) SetMissionEssentialFunction(v bool) {
 	o.MissionEssentialFunction.Set(&v)
 }
+
 // SetMissionEssentialFunctionNil sets the value for MissionEssentialFunction to be an explicit nil
 func (o *Systems) SetMissionEssentialFunctionNil() {
 	o.MissionEssentialFunction.Set(nil)
@@ -7032,6 +7188,7 @@ func (o *Systems) HasMefDescription() bool {
 func (o *Systems) SetMefDescription(v string) {
 	o.MefDescription.Set(&v)
 }
+
 // SetMefDescriptionNil sets the value for MefDescription to be an explicit nil
 func (o *Systems) SetMefDescriptionNil() {
 	o.MefDescription.Set(nil)
@@ -7074,6 +7231,7 @@ func (o *Systems) HasAdministration() bool {
 func (o *Systems) SetAdministration(v string) {
 	o.Administration.Set(&v)
 }
+
 // SetAdministrationNil sets the value for Administration to be an explicit nil
 func (o *Systems) SetAdministrationNil() {
 	o.Administration.Set(nil)
@@ -7116,6 +7274,7 @@ func (o *Systems) HasAdministrationOtherJustification() bool {
 func (o *Systems) SetAdministrationOtherJustification(v string) {
 	o.AdministrationOtherJustification.Set(&v)
 }
+
 // SetAdministrationOtherJustificationNil sets the value for AdministrationOtherJustification to be an explicit nil
 func (o *Systems) SetAdministrationOtherJustificationNil() {
 	o.AdministrationOtherJustification.Set(nil)
@@ -7127,9 +7286,9 @@ func (o *Systems) UnsetAdministrationOtherJustification() {
 }
 
 // GetAtcIatcGrantedDate returns the AtcIatcGrantedDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetAtcIatcGrantedDate() int32 {
+func (o *Systems) GetAtcIatcGrantedDate() int64 {
 	if o == nil || IsNil(o.AtcIatcGrantedDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.AtcIatcGrantedDate.Get()
@@ -7138,7 +7297,7 @@ func (o *Systems) GetAtcIatcGrantedDate() int32 {
 // GetAtcIatcGrantedDateOk returns a tuple with the AtcIatcGrantedDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetAtcIatcGrantedDateOk() (*int32, bool) {
+func (o *Systems) GetAtcIatcGrantedDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -7154,10 +7313,11 @@ func (o *Systems) HasAtcIatcGrantedDate() bool {
 	return false
 }
 
-// SetAtcIatcGrantedDate gets a reference to the given NullableInt32 and assigns it to the AtcIatcGrantedDate field.
-func (o *Systems) SetAtcIatcGrantedDate(v int32) {
+// SetAtcIatcGrantedDate gets a reference to the given NullableInt64 and assigns it to the AtcIatcGrantedDate field.
+func (o *Systems) SetAtcIatcGrantedDate(v int64) {
 	o.AtcIatcGrantedDate.Set(&v)
 }
+
 // SetAtcIatcGrantedDateNil sets the value for AtcIatcGrantedDate to be an explicit nil
 func (o *Systems) SetAtcIatcGrantedDateNil() {
 	o.AtcIatcGrantedDate.Set(nil)
@@ -7169,9 +7329,9 @@ func (o *Systems) UnsetAtcIatcGrantedDate() {
 }
 
 // GetAtcIatcExpirationDate returns the AtcIatcExpirationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetAtcIatcExpirationDate() int32 {
+func (o *Systems) GetAtcIatcExpirationDate() int64 {
 	if o == nil || IsNil(o.AtcIatcExpirationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.AtcIatcExpirationDate.Get()
@@ -7180,7 +7340,7 @@ func (o *Systems) GetAtcIatcExpirationDate() int32 {
 // GetAtcIatcExpirationDateOk returns a tuple with the AtcIatcExpirationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetAtcIatcExpirationDateOk() (*int32, bool) {
+func (o *Systems) GetAtcIatcExpirationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -7196,10 +7356,11 @@ func (o *Systems) HasAtcIatcExpirationDate() bool {
 	return false
 }
 
-// SetAtcIatcExpirationDate gets a reference to the given NullableInt32 and assigns it to the AtcIatcExpirationDate field.
-func (o *Systems) SetAtcIatcExpirationDate(v int32) {
+// SetAtcIatcExpirationDate gets a reference to the given NullableInt64 and assigns it to the AtcIatcExpirationDate field.
+func (o *Systems) SetAtcIatcExpirationDate(v int64) {
 	o.AtcIatcExpirationDate.Set(&v)
 }
+
 // SetAtcIatcExpirationDateNil sets the value for AtcIatcExpirationDate to be an explicit nil
 func (o *Systems) SetAtcIatcExpirationDateNil() {
 	o.AtcIatcExpirationDate.Set(nil)
@@ -7242,6 +7403,7 @@ func (o *Systems) HasAtcIatcPendingItems() bool {
 func (o *Systems) SetAtcIatcPendingItems(v string) {
 	o.AtcIatcPendingItems.Set(&v)
 }
+
 // SetAtcIatcPendingItemsNil sets the value for AtcIatcPendingItems to be an explicit nil
 func (o *Systems) SetAtcIatcPendingItemsNil() {
 	o.AtcIatcPendingItems.Set(nil)
@@ -7253,9 +7415,9 @@ func (o *Systems) UnsetAtcIatcPendingItems() {
 }
 
 // GetPendingItemsDueDate returns the PendingItemsDueDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetPendingItemsDueDate() int32 {
+func (o *Systems) GetPendingItemsDueDate() int64 {
 	if o == nil || IsNil(o.PendingItemsDueDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PendingItemsDueDate.Get()
@@ -7264,7 +7426,7 @@ func (o *Systems) GetPendingItemsDueDate() int32 {
 // GetPendingItemsDueDateOk returns a tuple with the PendingItemsDueDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetPendingItemsDueDateOk() (*int32, bool) {
+func (o *Systems) GetPendingItemsDueDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -7280,10 +7442,11 @@ func (o *Systems) HasPendingItemsDueDate() bool {
 	return false
 }
 
-// SetPendingItemsDueDate gets a reference to the given NullableInt32 and assigns it to the PendingItemsDueDate field.
-func (o *Systems) SetPendingItemsDueDate(v int32) {
+// SetPendingItemsDueDate gets a reference to the given NullableInt64 and assigns it to the PendingItemsDueDate field.
+func (o *Systems) SetPendingItemsDueDate(v int64) {
 	o.PendingItemsDueDate.Set(&v)
 }
+
 // SetPendingItemsDueDateNil sets the value for PendingItemsDueDate to be an explicit nil
 func (o *Systems) SetPendingItemsDueDateNil() {
 	o.PendingItemsDueDate.Set(nil)
@@ -7326,6 +7489,7 @@ func (o *Systems) HasDodinnSystemId() bool {
 func (o *Systems) SetDodinnSystemId(v bool) {
 	o.DodinnSystemId.Set(&v)
 }
+
 // SetDodinnSystemIdNil sets the value for DodinnSystemId to be an explicit nil
 func (o *Systems) SetDodinnSystemIdNil() {
 	o.DodinnSystemId.Set(nil)
@@ -7368,6 +7532,7 @@ func (o *Systems) HasAuthorizationToUseConnectStatus() bool {
 func (o *Systems) SetAuthorizationToUseConnectStatus(v string) {
 	o.AuthorizationToUseConnectStatus.Set(&v)
 }
+
 // SetAuthorizationToUseConnectStatusNil sets the value for AuthorizationToUseConnectStatus to be an explicit nil
 func (o *Systems) SetAuthorizationToUseConnectStatusNil() {
 	o.AuthorizationToUseConnectStatus.Set(nil)
@@ -7379,9 +7544,9 @@ func (o *Systems) UnsetAuthorizationToUseConnectStatus() {
 }
 
 // GetUseConnectAuthorizationDate returns the UseConnectAuthorizationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetUseConnectAuthorizationDate() int32 {
+func (o *Systems) GetUseConnectAuthorizationDate() int64 {
 	if o == nil || IsNil(o.UseConnectAuthorizationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.UseConnectAuthorizationDate.Get()
@@ -7390,7 +7555,7 @@ func (o *Systems) GetUseConnectAuthorizationDate() int32 {
 // GetUseConnectAuthorizationDateOk returns a tuple with the UseConnectAuthorizationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetUseConnectAuthorizationDateOk() (*int32, bool) {
+func (o *Systems) GetUseConnectAuthorizationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -7406,10 +7571,11 @@ func (o *Systems) HasUseConnectAuthorizationDate() bool {
 	return false
 }
 
-// SetUseConnectAuthorizationDate gets a reference to the given NullableInt32 and assigns it to the UseConnectAuthorizationDate field.
-func (o *Systems) SetUseConnectAuthorizationDate(v int32) {
+// SetUseConnectAuthorizationDate gets a reference to the given NullableInt64 and assigns it to the UseConnectAuthorizationDate field.
+func (o *Systems) SetUseConnectAuthorizationDate(v int64) {
 	o.UseConnectAuthorizationDate.Set(&v)
 }
+
 // SetUseConnectAuthorizationDateNil sets the value for UseConnectAuthorizationDate to be an explicit nil
 func (o *Systems) SetUseConnectAuthorizationDateNil() {
 	o.UseConnectAuthorizationDate.Set(nil)
@@ -7421,9 +7587,9 @@ func (o *Systems) UnsetUseConnectAuthorizationDate() {
 }
 
 // GetUseConnectAuthorizationTerminationDate returns the UseConnectAuthorizationTerminationDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Systems) GetUseConnectAuthorizationTerminationDate() int32 {
+func (o *Systems) GetUseConnectAuthorizationTerminationDate() int64 {
 	if o == nil || IsNil(o.UseConnectAuthorizationTerminationDate.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.UseConnectAuthorizationTerminationDate.Get()
@@ -7432,7 +7598,7 @@ func (o *Systems) GetUseConnectAuthorizationTerminationDate() int32 {
 // GetUseConnectAuthorizationTerminationDateOk returns a tuple with the UseConnectAuthorizationTerminationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Systems) GetUseConnectAuthorizationTerminationDateOk() (*int32, bool) {
+func (o *Systems) GetUseConnectAuthorizationTerminationDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -7448,10 +7614,11 @@ func (o *Systems) HasUseConnectAuthorizationTerminationDate() bool {
 	return false
 }
 
-// SetUseConnectAuthorizationTerminationDate gets a reference to the given NullableInt32 and assigns it to the UseConnectAuthorizationTerminationDate field.
-func (o *Systems) SetUseConnectAuthorizationTerminationDate(v int32) {
+// SetUseConnectAuthorizationTerminationDate gets a reference to the given NullableInt64 and assigns it to the UseConnectAuthorizationTerminationDate field.
+func (o *Systems) SetUseConnectAuthorizationTerminationDate(v int64) {
 	o.UseConnectAuthorizationTerminationDate.Set(&v)
 }
+
 // SetUseConnectAuthorizationTerminationDateNil sets the value for UseConnectAuthorizationTerminationDate to be an explicit nil
 func (o *Systems) SetUseConnectAuthorizationTerminationDateNil() {
 	o.UseConnectAuthorizationTerminationDate.Set(nil)
@@ -7494,6 +7661,7 @@ func (o *Systems) HasTermsConditionsForUseConnectSummary() bool {
 func (o *Systems) SetTermsConditionsForUseConnectSummary(v string) {
 	o.TermsConditionsForUseConnectSummary.Set(&v)
 }
+
 // SetTermsConditionsForUseConnectSummaryNil sets the value for TermsConditionsForUseConnectSummary to be an explicit nil
 func (o *Systems) SetTermsConditionsForUseConnectSummaryNil() {
 	o.TermsConditionsForUseConnectSummary.Set(nil)
@@ -7536,6 +7704,7 @@ func (o *Systems) HasWorkstations() bool {
 func (o *Systems) SetWorkstations(v int32) {
 	o.Workstations.Set(&v)
 }
+
 // SetWorkstationsNil sets the value for Workstations to be an explicit nil
 func (o *Systems) SetWorkstationsNil() {
 	o.Workstations.Set(nil)
@@ -7578,6 +7747,7 @@ func (o *Systems) HasServers() bool {
 func (o *Systems) SetServers(v int32) {
 	o.Servers.Set(&v)
 }
+
 // SetServersNil sets the value for Servers to be an explicit nil
 func (o *Systems) SetServersNil() {
 	o.Servers.Set(nil)
@@ -7622,7 +7792,7 @@ func (o *Systems) SetConnectivityCcsd(v []ConnectivityCcsd) {
 }
 
 func (o Systems) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -8188,5 +8358,3 @@ func (v *NullableSystems) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

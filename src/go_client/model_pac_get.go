@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -149,6 +149,7 @@ func (o *PacGet) HasCurrentStageName() bool {
 func (o *PacGet) SetCurrentStageName(v string) {
 	o.CurrentStageName.Set(&v)
 }
+
 // SetCurrentStageNameNil sets the value for CurrentStageName to be an explicit nil
 func (o *PacGet) SetCurrentStageNameNil() {
 	o.CurrentStageName.Set(nil)
@@ -191,6 +192,7 @@ func (o *PacGet) HasCurrentStage() bool {
 func (o *PacGet) SetCurrentStage(v int32) {
 	o.CurrentStage.Set(&v)
 }
+
 // SetCurrentStageNil sets the value for CurrentStage to be an explicit nil
 func (o *PacGet) SetCurrentStageNil() {
 	o.CurrentStage.Set(nil)
@@ -233,6 +235,7 @@ func (o *PacGet) HasTotalStages() bool {
 func (o *PacGet) SetTotalStages(v int32) {
 	o.TotalStages.Set(&v)
 }
+
 // SetTotalStagesNil sets the value for TotalStages to be an explicit nil
 func (o *PacGet) SetTotalStagesNil() {
 	o.TotalStages.Set(nil)
@@ -275,6 +278,7 @@ func (o *PacGet) HasDaysAtCurrentStage() bool {
 func (o *PacGet) SetDaysAtCurrentStage(v int32) {
 	o.DaysAtCurrentStage.Set(&v)
 }
+
 // SetDaysAtCurrentStageNil sets the value for DaysAtCurrentStage to be an explicit nil
 func (o *PacGet) SetDaysAtCurrentStageNil() {
 	o.DaysAtCurrentStage.Set(nil)
@@ -317,6 +321,7 @@ func (o *PacGet) HasComments() bool {
 func (o *PacGet) SetComments(v string) {
 	o.Comments.Set(&v)
 }
+
 // SetCommentsNil sets the value for Comments to be an explicit nil
 func (o *PacGet) SetCommentsNil() {
 	o.Comments.Set(nil)
@@ -328,7 +333,7 @@ func (o *PacGet) UnsetComments() {
 }
 
 func (o PacGet) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -396,5 +401,3 @@ func (v *NullablePacGet) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

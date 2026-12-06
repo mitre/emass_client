@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -77,6 +77,7 @@ func (o *HwBaselineConditionalFields) HasPublicFacingFqdn() bool {
 func (o *HwBaselineConditionalFields) SetPublicFacingFqdn(v string) {
 	o.PublicFacingFqdn.Set(&v)
 }
+
 // SetPublicFacingFqdnNil sets the value for PublicFacingFqdn to be an explicit nil
 func (o *HwBaselineConditionalFields) SetPublicFacingFqdnNil() {
 	o.PublicFacingFqdn.Set(nil)
@@ -119,6 +120,7 @@ func (o *HwBaselineConditionalFields) HasPublicFacingIpAddress() bool {
 func (o *HwBaselineConditionalFields) SetPublicFacingIpAddress(v string) {
 	o.PublicFacingIpAddress.Set(&v)
 }
+
 // SetPublicFacingIpAddressNil sets the value for PublicFacingIpAddress to be an explicit nil
 func (o *HwBaselineConditionalFields) SetPublicFacingIpAddressNil() {
 	o.PublicFacingIpAddress.Set(nil)
@@ -161,6 +163,7 @@ func (o *HwBaselineConditionalFields) HasPublicFacingUrls() bool {
 func (o *HwBaselineConditionalFields) SetPublicFacingUrls(v string) {
 	o.PublicFacingUrls.Set(&v)
 }
+
 // SetPublicFacingUrlsNil sets the value for PublicFacingUrls to be an explicit nil
 func (o *HwBaselineConditionalFields) SetPublicFacingUrlsNil() {
 	o.PublicFacingUrls.Set(nil)
@@ -172,7 +175,7 @@ func (o *HwBaselineConditionalFields) UnsetPublicFacingUrls() {
 }
 
 func (o HwBaselineConditionalFields) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -228,5 +231,3 @@ func (v *NullableHwBaselineConditionalFields) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

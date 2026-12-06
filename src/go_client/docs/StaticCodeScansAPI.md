@@ -29,7 +29,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	staticCodeRequestPostBody := *openapiclient.NewStaticCodeRequestPostBody() // StaticCodeRequestPostBody | Example request body for adding static code scans or Clear static code scans
 
 	configuration := openapiclient.NewConfiguration()
@@ -50,7 +50,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 

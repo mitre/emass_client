@@ -196,6 +196,7 @@ Class | Method | HTTP request | Description
  - [ArtifactsOptionalFields](docs/ArtifactsOptionalFields.md)
  - [ArtifactsReadOnlyFields](docs/ArtifactsReadOnlyFields.md)
  - [ArtifactsRequestDeleteBodyInner](docs/ArtifactsRequestDeleteBodyInner.md)
+ - [ArtifactsRequestPutBodyItem](docs/ArtifactsRequestPutBodyItem.md)
  - [ArtifactsRequiredFields](docs/ArtifactsRequiredFields.md)
  - [ArtifactsResponseDel](docs/ArtifactsResponseDel.md)
  - [ArtifactsResponseDelDataInner](docs/ArtifactsResponseDelDataInner.md)
@@ -225,6 +226,7 @@ Class | Method | HTTP request | Description
  - [ControlsOptionalFields](docs/ControlsOptionalFields.md)
  - [ControlsPut](docs/ControlsPut.md)
  - [ControlsReadOnlyFields](docs/ControlsReadOnlyFields.md)
+ - [ControlsRequestPutBodyItem](docs/ControlsRequestPutBodyItem.md)
  - [ControlsRequiredFields](docs/ControlsRequiredFields.md)
  - [ControlsResponseGet](docs/ControlsResponseGet.md)
  - [ControlsResponseGetDataInner](docs/ControlsResponseGetDataInner.md)
@@ -242,6 +244,8 @@ Class | Method | HTTP request | Description
  - [HwBaselineOptionalFields](docs/HwBaselineOptionalFields.md)
  - [HwBaselineReadOnlyFields](docs/HwBaselineReadOnlyFields.md)
  - [HwBaselineRequestDeleteBodyInner](docs/HwBaselineRequestDeleteBodyInner.md)
+ - [HwBaselineRequestPostBodyItem](docs/HwBaselineRequestPostBodyItem.md)
+ - [HwBaselineRequestPutBodyItem](docs/HwBaselineRequestPutBodyItem.md)
  - [HwBaselineRequiredFields](docs/HwBaselineRequiredFields.md)
  - [HwBaselineResponseDelete](docs/HwBaselineResponseDelete.md)
  - [HwBaselineResponseDeleteDataInner](docs/HwBaselineResponseDeleteDataInner.md)
@@ -281,6 +285,8 @@ Class | Method | HTTP request | Description
  - [PoamPostPutDel](docs/PoamPostPutDel.md)
  - [PoamReadOnlyFields](docs/PoamReadOnlyFields.md)
  - [PoamRequestDeleteBodyInner](docs/PoamRequestDeleteBodyInner.md)
+ - [PoamRequestPostBodyItem](docs/PoamRequestPostBodyItem.md)
+ - [PoamRequestPutBodyItem](docs/PoamRequestPutBodyItem.md)
  - [PoamRequiredFields](docs/PoamRequiredFields.md)
  - [PoamResponseGetPoams](docs/PoamResponseGetPoams.md)
  - [PoamResponseGetPoamsData](docs/PoamResponseGetPoamsData.md)
@@ -304,6 +310,8 @@ Class | Method | HTTP request | Description
  - [SwBaselineOptionalFields](docs/SwBaselineOptionalFields.md)
  - [SwBaselineReadOnlyFields](docs/SwBaselineReadOnlyFields.md)
  - [SwBaselineRequestDeleteBodyInner](docs/SwBaselineRequestDeleteBodyInner.md)
+ - [SwBaselineRequestPostBodyItem](docs/SwBaselineRequestPostBodyItem.md)
+ - [SwBaselineRequestPutBodyItem](docs/SwBaselineRequestPutBodyItem.md)
  - [SwBaselineRequiredFields](docs/SwBaselineRequiredFields.md)
  - [SwBaselineResponseDelete](docs/SwBaselineResponseDelete.md)
  - [SwBaselineResponseDeleteDataInner](docs/SwBaselineResponseDeleteDataInner.md)
@@ -344,20 +352,7 @@ Authentication schemes defined for the API:
 - **API key parameter name**: api-key
 - **Location**: HTTP header
 
-Note, each API key must be added to a map of `map[string]APIKey` where the key is: apiKey and passed in as the auth context for each request.
-
-Example
-
-```go
-auth := context.WithValue(
-		context.Background(),
-		emass_client.ContextAPIKeys,
-		map[string]emass_client.APIKey{
-			"apiKey": {Key: "API_KEY_STRING"},
-		},
-	)
-r, err := client.Service.Operation(auth, args)
-```
+Supplied under the map key `apiKey`. See [Supplying the credentials](#supplying-the-credentials) for an example carrying every scheme at once.
 
 ### userId
 
@@ -365,20 +360,7 @@ r, err := client.Service.Operation(auth, args)
 - **API key parameter name**: user-uid
 - **Location**: HTTP header
 
-Note, each API key must be added to a map of `map[string]APIKey` where the key is: userId and passed in as the auth context for each request.
-
-Example
-
-```go
-auth := context.WithValue(
-		context.Background(),
-		emass_client.ContextAPIKeys,
-		map[string]emass_client.APIKey{
-			"userId": {Key: "API_KEY_STRING"},
-		},
-	)
-r, err := client.Service.Operation(auth, args)
-```
+Supplied under the map key `userId`. See [Supplying the credentials](#supplying-the-credentials) for an example carrying every scheme at once.
 
 ### mockType
 
@@ -386,21 +368,80 @@ r, err := client.Service.Operation(auth, args)
 - **API key parameter name**: Prefer
 - **Location**: HTTP header
 
-Note, each API key must be added to a map of `map[string]APIKey` where the key is: mockType and passed in as the auth context for each request.
+Supplied under the map key `mockType`. See [Supplying the credentials](#supplying-the-credentials) for an example carrying every scheme at once.
 
-Example
+
+## Supplying the credentials
+
+Every scheme above goes into one `map[string]APIKey` in a single context value. A
+map holding one key sends one header, which is why the schemes are not shown with
+an example each: eMASS requires `api-key` on every call and `user-uid` on every
+POST, PUT and DELETE, so a map with only `apiKey` in it fails every write.
 
 ```go
 auth := context.WithValue(
-		context.Background(),
-		emass_client.ContextAPIKeys,
-		map[string]emass_client.APIKey{
-			"mockType": {Key: "API_KEY_STRING"},
-		},
-	)
-r, err := client.Service.Operation(auth, args)
+	context.Background(),
+	emass_client.ContextAPIKeys,
+	map[string]emass_client.APIKey{
+		"apiKey": {Key: os.Getenv("EMASSER_API_KEY")},  // sent as api-key
+		"userId": {Key: os.Getenv("EMASSER_USER_UID")}, // sent as user-uid
+	},
+)
+r, httpRes, err := client.SystemsAPI.GetSystems(auth).Execute()
 ```
 
+Read the values from the environment rather than hard-coding them or taking them
+from a command-line flag, where they reach the process table and the shell
+history.
+
+## Choosing the instance
+
+`NewConfiguration` defaults to `http://localhost:4010`, a local mock server
+(Prism CLI), **not** to any eMASS instance. Point it at a real one explicitly:
+
+```go
+cfg := emass_client.NewConfiguration()
+cfg.Servers = emass_client.ServerConfigurations{
+	{URL: os.Getenv("EMASSER_HOST_URL")},
+}
+client := emass_client.NewAPIClient(cfg)
+```
+
+## Client certificates
+
+eMASS instances generally require mutual TLS. There is no configuration field for
+it; supply your own HTTP client, which replaces this client's default:
+
+```go
+cert, err := tls.LoadX509KeyPair(certPath, keyPath)
+if err != nil {
+	return err
+}
+cfg.HTTPClient = &http.Client{
+	Transport: &http.Transport{
+		TLSClientConfig: &tls.Config{
+			Certificates: []tls.Certificate{cert},
+			MinVersion:   tls.VersionTLS12,
+		},
+	},
+}
+```
+
+## Behaviour worth knowing
+
+- **Redirects do not leave the host.** Go copies headers the caller set onto a
+  redirected request, so following a redirect to another host would hand it
+  `api-key` and `user-uid`. The default client refuses that and returns an error
+  wrapping `ErrCrossHostRedirect`; same-host redirects are followed. Setting
+  `cfg.HTTPClient` replaces this default, so a caller that wants the stock
+  behaviour can have it.
+- **`cfg.Debug = true` logs the credentials.** It dumps whole requests and
+  responses through the standard logger, both keys included. Do not leave it on
+  where the log is kept.
+- **The artifacts export sends `Accept: application/json`** even though it returns
+  `application/octet-stream`. The header is built from every response the
+  specification declares for the operation, and its error responses are JSON;
+  eMASS ignores it and returns the bytes.
 
 ## Documentation for Utility Methods
 

@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -177,6 +177,7 @@ func (o *SwBaselineResponseGetDataInner) HasSoftwareId() bool {
 func (o *SwBaselineResponseGetDataInner) SetSoftwareId(v string) {
 	o.SoftwareId.Set(&v)
 }
+
 // SetSoftwareIdNil sets the value for SoftwareId to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetSoftwareIdNil() {
 	o.SoftwareId.Set(nil)
@@ -315,6 +316,7 @@ func (o *SwBaselineResponseGetDataInner) HasSoftwareType() bool {
 func (o *SwBaselineResponseGetDataInner) SetSoftwareType(v string) {
 	o.SoftwareType.Set(&v)
 }
+
 // SetSoftwareTypeNil sets the value for SoftwareType to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetSoftwareTypeNil() {
 	o.SoftwareType.Set(nil)
@@ -357,6 +359,7 @@ func (o *SwBaselineResponseGetDataInner) HasParentSystem() bool {
 func (o *SwBaselineResponseGetDataInner) SetParentSystem(v string) {
 	o.ParentSystem.Set(&v)
 }
+
 // SetParentSystemNil sets the value for ParentSystem to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetParentSystemNil() {
 	o.ParentSystem.Set(nil)
@@ -399,6 +402,7 @@ func (o *SwBaselineResponseGetDataInner) HasSubsystem() bool {
 func (o *SwBaselineResponseGetDataInner) SetSubsystem(v string) {
 	o.Subsystem.Set(&v)
 }
+
 // SetSubsystemNil sets the value for Subsystem to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetSubsystemNil() {
 	o.Subsystem.Set(nil)
@@ -441,6 +445,7 @@ func (o *SwBaselineResponseGetDataInner) HasNetwork() bool {
 func (o *SwBaselineResponseGetDataInner) SetNetwork(v string) {
 	o.Network.Set(&v)
 }
+
 // SetNetworkNil sets the value for Network to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetNetworkNil() {
 	o.Network.Set(nil)
@@ -483,6 +488,7 @@ func (o *SwBaselineResponseGetDataInner) HasHostingEnvironment() bool {
 func (o *SwBaselineResponseGetDataInner) SetHostingEnvironment(v string) {
 	o.HostingEnvironment.Set(&v)
 }
+
 // SetHostingEnvironmentNil sets the value for HostingEnvironment to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetHostingEnvironmentNil() {
 	o.HostingEnvironment.Set(nil)
@@ -525,6 +531,7 @@ func (o *SwBaselineResponseGetDataInner) HasSoftwareDependencies() bool {
 func (o *SwBaselineResponseGetDataInner) SetSoftwareDependencies(v string) {
 	o.SoftwareDependencies.Set(&v)
 }
+
 // SetSoftwareDependenciesNil sets the value for SoftwareDependencies to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetSoftwareDependenciesNil() {
 	o.SoftwareDependencies.Set(nil)
@@ -567,6 +574,7 @@ func (o *SwBaselineResponseGetDataInner) HasCryptographicHash() bool {
 func (o *SwBaselineResponseGetDataInner) SetCryptographicHash(v string) {
 	o.CryptographicHash.Set(&v)
 }
+
 // SetCryptographicHashNil sets the value for CryptographicHash to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetCryptographicHashNil() {
 	o.CryptographicHash.Set(nil)
@@ -609,6 +617,7 @@ func (o *SwBaselineResponseGetDataInner) HasInServiceData() bool {
 func (o *SwBaselineResponseGetDataInner) SetInServiceData(v string) {
 	o.InServiceData.Set(&v)
 }
+
 // SetInServiceDataNil sets the value for InServiceData to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetInServiceDataNil() {
 	o.InServiceData.Set(nil)
@@ -651,6 +660,7 @@ func (o *SwBaselineResponseGetDataInner) HasItBudgetUii() bool {
 func (o *SwBaselineResponseGetDataInner) SetItBudgetUii(v string) {
 	o.ItBudgetUii.Set(&v)
 }
+
 // SetItBudgetUiiNil sets the value for ItBudgetUii to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetItBudgetUiiNil() {
 	o.ItBudgetUii.Set(nil)
@@ -693,6 +703,7 @@ func (o *SwBaselineResponseGetDataInner) HasFiscalYear() bool {
 func (o *SwBaselineResponseGetDataInner) SetFiscalYear(v string) {
 	o.FiscalYear.Set(&v)
 }
+
 // SetFiscalYearNil sets the value for FiscalYear to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetFiscalYearNil() {
 	o.FiscalYear.Set(nil)
@@ -735,6 +746,7 @@ func (o *SwBaselineResponseGetDataInner) HasPopEndDate() bool {
 func (o *SwBaselineResponseGetDataInner) SetPopEndDate(v int64) {
 	o.PopEndDate.Set(&v)
 }
+
 // SetPopEndDateNil sets the value for PopEndDate to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetPopEndDateNil() {
 	o.PopEndDate.Set(nil)
@@ -777,6 +789,7 @@ func (o *SwBaselineResponseGetDataInner) HasLicenseOrContract() bool {
 func (o *SwBaselineResponseGetDataInner) SetLicenseOrContract(v string) {
 	o.LicenseOrContract.Set(&v)
 }
+
 // SetLicenseOrContractNil sets the value for LicenseOrContract to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetLicenseOrContractNil() {
 	o.LicenseOrContract.Set(nil)
@@ -819,6 +832,7 @@ func (o *SwBaselineResponseGetDataInner) HasLicenseTerm() bool {
 func (o *SwBaselineResponseGetDataInner) SetLicenseTerm(v string) {
 	o.LicenseTerm.Set(&v)
 }
+
 // SetLicenseTermNil sets the value for LicenseTerm to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetLicenseTermNil() {
 	o.LicenseTerm.Set(nil)
@@ -861,6 +875,7 @@ func (o *SwBaselineResponseGetDataInner) HasCostPerLicense() bool {
 func (o *SwBaselineResponseGetDataInner) SetCostPerLicense(v float64) {
 	o.CostPerLicense.Set(&v)
 }
+
 // SetCostPerLicenseNil sets the value for CostPerLicense to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetCostPerLicenseNil() {
 	o.CostPerLicense.Set(nil)
@@ -903,6 +918,7 @@ func (o *SwBaselineResponseGetDataInner) HasTotalLicenses() bool {
 func (o *SwBaselineResponseGetDataInner) SetTotalLicenses(v int64) {
 	o.TotalLicenses.Set(&v)
 }
+
 // SetTotalLicensesNil sets the value for TotalLicenses to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetTotalLicensesNil() {
 	o.TotalLicenses.Set(nil)
@@ -945,6 +961,7 @@ func (o *SwBaselineResponseGetDataInner) HasTotalLicenseCost() bool {
 func (o *SwBaselineResponseGetDataInner) SetTotalLicenseCost(v float64) {
 	o.TotalLicenseCost.Set(&v)
 }
+
 // SetTotalLicenseCostNil sets the value for TotalLicenseCost to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetTotalLicenseCostNil() {
 	o.TotalLicenseCost.Set(nil)
@@ -987,6 +1004,7 @@ func (o *SwBaselineResponseGetDataInner) HasLicensesUsed() bool {
 func (o *SwBaselineResponseGetDataInner) SetLicensesUsed(v int64) {
 	o.LicensesUsed.Set(&v)
 }
+
 // SetLicensesUsedNil sets the value for LicensesUsed to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetLicensesUsedNil() {
 	o.LicensesUsed.Set(nil)
@@ -1029,6 +1047,7 @@ func (o *SwBaselineResponseGetDataInner) HasLicensePoc() bool {
 func (o *SwBaselineResponseGetDataInner) SetLicensePoc(v string) {
 	o.LicensePoc.Set(&v)
 }
+
 // SetLicensePocNil sets the value for LicensePoc to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetLicensePocNil() {
 	o.LicensePoc.Set(nil)
@@ -1071,6 +1090,7 @@ func (o *SwBaselineResponseGetDataInner) HasLicenseRenewalDate() bool {
 func (o *SwBaselineResponseGetDataInner) SetLicenseRenewalDate(v int64) {
 	o.LicenseRenewalDate.Set(&v)
 }
+
 // SetLicenseRenewalDateNil sets the value for LicenseRenewalDate to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetLicenseRenewalDateNil() {
 	o.LicenseRenewalDate.Set(nil)
@@ -1113,6 +1133,7 @@ func (o *SwBaselineResponseGetDataInner) HasLicenseExpirationDate() bool {
 func (o *SwBaselineResponseGetDataInner) SetLicenseExpirationDate(v int64) {
 	o.LicenseExpirationDate.Set(&v)
 }
+
 // SetLicenseExpirationDateNil sets the value for LicenseExpirationDate to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetLicenseExpirationDateNil() {
 	o.LicenseExpirationDate.Set(nil)
@@ -1155,6 +1176,7 @@ func (o *SwBaselineResponseGetDataInner) HasApprovalStatus() bool {
 func (o *SwBaselineResponseGetDataInner) SetApprovalStatus(v string) {
 	o.ApprovalStatus.Set(&v)
 }
+
 // SetApprovalStatusNil sets the value for ApprovalStatus to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetApprovalStatusNil() {
 	o.ApprovalStatus.Set(nil)
@@ -1197,6 +1219,7 @@ func (o *SwBaselineResponseGetDataInner) HasReleaseDate() bool {
 func (o *SwBaselineResponseGetDataInner) SetReleaseDate(v int64) {
 	o.ReleaseDate.Set(&v)
 }
+
 // SetReleaseDateNil sets the value for ReleaseDate to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetReleaseDateNil() {
 	o.ReleaseDate.Set(nil)
@@ -1239,6 +1262,7 @@ func (o *SwBaselineResponseGetDataInner) HasMaintenanceDate() bool {
 func (o *SwBaselineResponseGetDataInner) SetMaintenanceDate(v int64) {
 	o.MaintenanceDate.Set(&v)
 }
+
 // SetMaintenanceDateNil sets the value for MaintenanceDate to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetMaintenanceDateNil() {
 	o.MaintenanceDate.Set(nil)
@@ -1281,6 +1305,7 @@ func (o *SwBaselineResponseGetDataInner) HasRetirementDate() bool {
 func (o *SwBaselineResponseGetDataInner) SetRetirementDate(v int64) {
 	o.RetirementDate.Set(&v)
 }
+
 // SetRetirementDateNil sets the value for RetirementDate to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetRetirementDateNil() {
 	o.RetirementDate.Set(nil)
@@ -1323,6 +1348,7 @@ func (o *SwBaselineResponseGetDataInner) HasEndOfLifeSupportDate() bool {
 func (o *SwBaselineResponseGetDataInner) SetEndOfLifeSupportDate(v int64) {
 	o.EndOfLifeSupportDate.Set(&v)
 }
+
 // SetEndOfLifeSupportDateNil sets the value for EndOfLifeSupportDate to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetEndOfLifeSupportDateNil() {
 	o.EndOfLifeSupportDate.Set(nil)
@@ -1365,6 +1391,7 @@ func (o *SwBaselineResponseGetDataInner) HasExtendedEndOfLifeSupportDate() bool 
 func (o *SwBaselineResponseGetDataInner) SetExtendedEndOfLifeSupportDate(v int64) {
 	o.ExtendedEndOfLifeSupportDate.Set(&v)
 }
+
 // SetExtendedEndOfLifeSupportDateNil sets the value for ExtendedEndOfLifeSupportDate to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetExtendedEndOfLifeSupportDateNil() {
 	o.ExtendedEndOfLifeSupportDate.Set(nil)
@@ -1407,6 +1434,7 @@ func (o *SwBaselineResponseGetDataInner) HasCriticalAsset() bool {
 func (o *SwBaselineResponseGetDataInner) SetCriticalAsset(v bool) {
 	o.CriticalAsset.Set(&v)
 }
+
 // SetCriticalAssetNil sets the value for CriticalAsset to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetCriticalAssetNil() {
 	o.CriticalAsset.Set(nil)
@@ -1449,6 +1477,7 @@ func (o *SwBaselineResponseGetDataInner) HasLocation() bool {
 func (o *SwBaselineResponseGetDataInner) SetLocation(v string) {
 	o.Location.Set(&v)
 }
+
 // SetLocationNil sets the value for Location to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetLocationNil() {
 	o.Location.Set(nil)
@@ -1491,6 +1520,7 @@ func (o *SwBaselineResponseGetDataInner) HasPurpose() bool {
 func (o *SwBaselineResponseGetDataInner) SetPurpose(v string) {
 	o.Purpose.Set(&v)
 }
+
 // SetPurposeNil sets the value for Purpose to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetPurposeNil() {
 	o.Purpose.Set(nil)
@@ -1533,6 +1563,7 @@ func (o *SwBaselineResponseGetDataInner) HasUnsupportedOperatingSystem() bool {
 func (o *SwBaselineResponseGetDataInner) SetUnsupportedOperatingSystem(v bool) {
 	o.UnsupportedOperatingSystem.Set(&v)
 }
+
 // SetUnsupportedOperatingSystemNil sets the value for UnsupportedOperatingSystem to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetUnsupportedOperatingSystemNil() {
 	o.UnsupportedOperatingSystem.Set(nil)
@@ -1575,6 +1606,7 @@ func (o *SwBaselineResponseGetDataInner) HasUnapprovedSoftwareFromTrm() bool {
 func (o *SwBaselineResponseGetDataInner) SetUnapprovedSoftwareFromTrm(v bool) {
 	o.UnapprovedSoftwareFromTrm.Set(&v)
 }
+
 // SetUnapprovedSoftwareFromTrmNil sets the value for UnapprovedSoftwareFromTrm to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetUnapprovedSoftwareFromTrmNil() {
 	o.UnapprovedSoftwareFromTrm.Set(nil)
@@ -1617,6 +1649,7 @@ func (o *SwBaselineResponseGetDataInner) HasApprovedWaiver() bool {
 func (o *SwBaselineResponseGetDataInner) SetApprovedWaiver(v bool) {
 	o.ApprovedWaiver.Set(&v)
 }
+
 // SetApprovedWaiverNil sets the value for ApprovedWaiver to be an explicit nil
 func (o *SwBaselineResponseGetDataInner) SetApprovedWaiverNil() {
 	o.ApprovedWaiver.Set(nil)
@@ -1628,7 +1661,7 @@ func (o *SwBaselineResponseGetDataInner) UnsetApprovedWaiver() {
 }
 
 func (o SwBaselineResponseGetDataInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1786,5 +1819,3 @@ func (v *NullableSwBaselineResponseGetDataInner) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

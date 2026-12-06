@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RegistrationCompletionDate** | Pointer to **NullableInt32** | [Read-Only] Date the system was registered into eMASS. | [optional] 
+**RegistrationCompletionDate** | Pointer to **NullableInt64** | [Read-Only] Date the system was registered into eMASS. | [optional] 
 **SystemLifeCycleAcquisitionPhase** | Pointer to **NullableString** | [Read-Only] Identifies the current System Acquisition Phase for programs of record. | [optional] 
 **SpecialType** | Pointer to **NullableString** | [Read-Only] Lists applicable tracking indicator(s). | [optional] 
 **SpecialTypeDescription** | Pointer to **NullableString** | [Read-Only] Provides a brief reason for any tracking indicator(s) selected. | [optional] 
@@ -33,14 +33,14 @@ Name | Type | Description | Notes
 **ApmsId** | Pointer to **NullableString** | [Read-Only] Same field as ditprId but displays as apmsId for Army only. | [optional] 
 **VasiId** | Pointer to **NullableString** | [Read-Only] Same field as ditprId but displays as vasiId for VA only. | [optional] 
 **AuthorizationStatus** | Pointer to **NullableString** | [Read-only] Authorization Status of the system record. | [optional] 
-**AuthorizationDate** | Pointer to **NullableInt32** | [Read-only] Authorization Date of the system record. | [optional] 
-**AuthorizationTerminationDate** | Pointer to **NullableInt32** | [Read-only] Authorization Termination Date of the system record. | [optional] 
+**AuthorizationDate** | Pointer to **NullableInt64** | [Read-only] Authorization Date of the system record. | [optional] 
+**AuthorizationTerminationDate** | Pointer to **NullableInt64** | [Read-only] Authorization Termination Date of the system record. | [optional] 
 **AuthorizationLength** | Pointer to **NullableInt32** | [Read-only] Length of system&#39;s Authorization. Calculated based off of Authorization Date &amp; Authorization Termination Date. | [optional] 
 **SecurityControlsAssessorExecutiveSummary** | Pointer to **NullableString** | [Read-Only] Document an assessment of overall cybersecurity risk (Very Low, Low, Moderate, High, Very High) and identify the key drivers for assessment. | [optional] 
 **RiskReviewExecutiveSummary** | Pointer to **NullableString** | [Read-Only] Document an assessment of overall cybersecurity risk (Very Low, Low, Moderate, High, Very High) and identify the key drivers for assessment. VA only | [optional] 
 **TermsForAuth** | Pointer to **NullableString** | [Read-only] Terms/Conditions for receiving and maintaining the system&#39;s Authorization. Assigned by the Authorizing Official. | [optional] 
 **SecurityPlanApprovalStatus** | Pointer to **NullableString** | [Read-only] Status of the approval of the system&#39;s RMF Security Plan. Values include the following options (Approved, Denied, Not Yet Approved). | [optional] 
-**SecurityPlanApprovalDate** | Pointer to **NullableInt32** | [Read-only] Approval date of the system&#39;s RMF Security Plan. | [optional] 
+**SecurityPlanApprovalDate** | Pointer to **NullableInt64** | [Read-only] Approval date of the system&#39;s RMF Security Plan. | [optional] 
 **MissionCriticality** | Pointer to **NullableString** | [Read-only] Mission Criticality of the system record. | [optional] 
 **GeographicalAssociation** | Pointer to **NullableString** | [Read-only] Geographical Association of the system record. | [optional] 
 **SystemOwnershipControlled** | Pointer to **NullableString** | [Read-only] Ownership of the system record. | [optional] 
@@ -61,11 +61,11 @@ Name | Type | Description | Notes
 **ContingencyPlanRequired** | Pointer to **NullableBool** | [Read-Only] Is there a Contingency Plan in place for this system that addresses disruptions in operations? | [optional] 
 **ContingencyPlanArtifact** | Pointer to **NullableString** | [Read-Only] Filename of the system&#39;s Contingency Plan artifact. | [optional] 
 **ContingencyPlanTested** | Pointer to **NullableBool** | [Read-only] Has the system record&#39;s Contingency Plan been tested? | [optional] 
-**ContingencyPlanTestDate** | Pointer to **NullableInt32** | [Read-only] Date the system record&#39;s Contingency Plan was tested. | [optional] 
+**ContingencyPlanTestDate** | Pointer to **NullableInt64** | [Read-only] Date the system record&#39;s Contingency Plan was tested. | [optional] 
 **SecurityReviewRequired** | Pointer to **NullableBool** | [Read-Only] Is the system required to complete a Security Review? | [optional] 
 **SecurityReviewCompleted** | Pointer to **NullableBool** | [Read-Only] Has a Security Review been completed for this system? | [optional] 
-**SecurityReviewCompletionDate** | Pointer to **NullableInt32** | [Read-Only] Date of the system&#39;s latest security review or annual assessment. | [optional] 
-**NextSecurityReviewDueDate** | Pointer to **NullableInt32** | [Read-Only] Date when the system&#39;s next security review or annual assessment is due by. | [optional] 
+**SecurityReviewCompletionDate** | Pointer to **NullableInt64** | [Read-Only] Date of the system&#39;s latest security review or annual assessment. | [optional] 
+**NextSecurityReviewDueDate** | Pointer to **NullableInt64** | [Read-Only] Date when the system&#39;s next security review or annual assessment is due by. | [optional] 
 **HasOpenPoamItem** | Pointer to **NullableBool** | [Read-Only] Does the system record have an Ongoing or Risk Accepted POA&amp;M Item? | [optional] 
 **HasOpenPoamItem90to120PastScheduledCompletionDate** | Pointer to **NullableBool** | [Read-Only] Does the system record have an Ongoing or Risk Accepted POA&amp;M Item 90 to 120 days past its Scheduled Completion Date? | [optional] 
 **HasOpenPoamItem120PlusPastScheudledCompletionDate** | Pointer to **NullableBool** | [Read-Only] Does the system record have an Ongoing or Risk Accepted POA&amp;M Item 120 days past its Scheduled Completion Date? | [optional] 
@@ -79,7 +79,7 @@ Name | Type | Description | Notes
 **InterconnectedInformationSystemAndIdentifiers** | Pointer to **NullableString** | [Read-only] Identify the interconnected information systems and corresponding identifiers within control CA-3. | [optional] 
 **PrivacyImpactAssessmentRequired** | Pointer to **NullableBool** | [Read-only] Does the system require a Privacy Impact Assessment? | [optional] 
 **PrivacyImpactAssessmentStatus** | Pointer to **NullableString** | [Read-only] Status of the PIA, availability values include the following options (Not Started, In Progress, Completed) | [optional] 
-**PrivacyImpactAssessmentDate** | Pointer to **NullableInt32** | [Read-only] Date in which the system&#39;s PIA took place. | [optional] 
+**PrivacyImpactAssessmentDate** | Pointer to **NullableInt64** | [Read-only] Date in which the system&#39;s PIA took place. | [optional] 
 **PrivacyImpactAssessmentArtifact** | Pointer to **NullableString** | [Read-Only] Filename of the system&#39;s PIA artifact. | [optional] 
 **UserDefinedField1** | Pointer to **NullableString** | [Read-only] User-defined field to augment Ad Hoc Reporting. | [optional] 
 **UserDefinedField2** | Pointer to **NullableString** | [Read-only] User-defined field to augment Ad Hoc Reporting. | [optional] 
@@ -102,23 +102,23 @@ Name | Type | Description | Notes
 **IsPaaS** | Pointer to **NullableBool** | [Read-Only] Platform as a Service (PaaS) cloud service model. | [optional] 
 **IsIaaS** | Pointer to **NullableBool** | [Read-Only] Infrastructure as a Service (IaaS) cloud service model. | [optional] 
 **OtherServiceModels** | Pointer to **NullableString** | [Read-Only] Free text field to include other cloud service models. | [optional] 
-**NeedDate** | Pointer to **NullableInt32** | [Read-Only] Indicates the date by which the System needs to be deployed to a production environment. | [optional] 
+**NeedDate** | Pointer to **NullableInt64** | [Read-Only] Indicates the date by which the System needs to be deployed to a production environment. | [optional] 
 **OverallRiskScore** | Pointer to **NullableString** | [Read-Only] The overall risk score of the system | [optional] 
 **IsHRR** | Pointer to **NullableBool** | [Read-Only] Identifies whether a System has been designated as High Risk Review. USCG and Navy only. | [optional] 
-**ConnectivityAuthorizationDate** | Pointer to **NullableInt32** | [Read-Only] The Connectivity Authorization Date. | [optional] 
-**ConnectivityAuthorizationTerminationDate** | Pointer to **NullableInt32** | [Read-Only] The Connectivity Authorization Termination Date. | [optional] 
+**ConnectivityAuthorizationDate** | Pointer to **NullableInt64** | [Read-Only] The Connectivity Authorization Date. | [optional] 
+**ConnectivityAuthorizationTerminationDate** | Pointer to **NullableInt64** | [Read-Only] The Connectivity Authorization Termination Date. | [optional] 
 **SystemDevelopmentLifeCycle** | Pointer to **NullableString** | [Read-Only] Indicate the date by which the System needs to be deployed to a production environment. VA only. | [optional] 
 **IsFISMAReportable** | Pointer to **NullableBool** | [Read-Only] Is this IS reportable per Federal Information Security Management Act (FISMA) established requirements? VA only | [optional] 
 **GroupTagging** | Pointer to **NullableString** | [Read-Only] System Tags for enterprise level, to include CIO and CISO, tracking efforts. VA only. | [optional] 
 **GroupTagDescriptions** | Pointer to **NullableString** | [Read-Only] System Tag explanation(s) for enterprise level, to include CIO and CISO, tracking efforts. VA only. | [optional] 
 **DadmsId** | Pointer to **NullableString** | [Read-Only] The system&#39;s DADMS ID. USMC only. | [optional] 
-**DadmsExpirationDate** | Pointer to **NullableInt32** | [Read-Only] Date the system expires in DADMS. USMC only. | [optional] 
+**DadmsExpirationDate** | Pointer to **NullableInt64** | [Read-Only] Date the system expires in DADMS. USMC only. | [optional] 
 **EnclaveConnectivity** | Pointer to **NullableString** | [Read-Only] Identify the type of connectivity for the network/enclave, e.g., DISA circuit (NIPR, SIPR) or HPCMP circuit (DREN, SDREN, Outreach). Navy only. | [optional] 
 **EnvironmentType** | Pointer to **NullableString** | [Read-Only] Identify the primary computing environment for where the information system is deployed. Navy only. | [optional] 
 **NavyCommonControlProvider** | Pointer to **NullableBool** | [Read-Only] Indicate whether the information system provides inheritable controls. Navy only | [optional] 
 **NavyCloudBroker** | Pointer to **NullableString** | [Read-Only] Identify the broker responsible for the delivery of commercial cloud services and capabilities. Refer to Navy Commercial Cloud Brokerage Policy. Navy Only | [optional] 
 **CloudBrokerEmassId** | Pointer to **NullableInt32** | [Read-Only] The eMASS ID of the identified cloud broker. Navy only. | [optional] 
-**CloudBrokerProvisionalAuthorizationAtd** | Pointer to **NullableInt32** | [Read-Only] The provisional authorization termination date of the identified cloud broker. Navy only | [optional] 
+**CloudBrokerProvisionalAuthorizationAtd** | Pointer to **NullableInt64** | [Read-Only] The provisional authorization termination date of the identified cloud broker. Navy only | [optional] 
 **NavyJointAuthorization** | Pointer to **NullableBool** | [Read-Only] Indicate whether this is a joint authorization being issued by two or more Authorizing Officials. Navy only | [optional] 
 **NmciNgenClins** | Pointer to **NullableString** | [Read-Only] Provide all NMCI CLINs associated to the system/services within the authorization boundary. Navy only | [optional] 
 **EnterpriseLocations** | Pointer to **NullableString** | [Read-Only] Identify the Navy enterprise network where the information system is deployed. Navy only | [optional] 
@@ -138,11 +138,11 @@ Name | Type | Description | Notes
 **DisasterRecoveryPlanRequired** | Pointer to **NullableBool** | [Read-Only] Is there a Disaster Recovery Plan in place for this system that addresses information system disruptions that require relocation? | [optional] 
 **DisasterRecoveryPlanArtifact** | Pointer to **NullableString** | [Read-Only] Filename of the system&#39;s Disaster Recovery Plan artifact. | [optional] 
 **PrivacyThresholdAnalysisCompleted** | Pointer to **NullableBool** | [Read-Only] Indicate whether a Privacy Threshold Analysis (PTA) has been performed for this IS. | [optional] 
-**PrivacyThresholdAnalysisDate** | Pointer to **NullableInt32** | [Read-Only] Date in which this sytem&#39;s Privacy Threshold Analysis took place. | [optional] 
+**PrivacyThresholdAnalysisDate** | Pointer to **NullableInt64** | [Read-Only] Date in which this sytem&#39;s Privacy Threshold Analysis took place. | [optional] 
 **PrivacyThresholdAnalysisArtifact** | Pointer to **NullableString** | [Read-Only] Filename of the system&#39;s Privacy Threshold Analysis artifact. | [optional] 
 **PrivacyActSystemOfRecordsNoticeRequired** | Pointer to **NullableBool** | [Read-Only] Does this system require a Privacy Act System of Record Notice per DoD 5400.11-R? | [optional] 
 **EAuthenticationRiskAssessmentRequired** | Pointer to **NullableBool** | [Read-Only] Indicate whether an E-Authentication Risk Assessment has been performed for the system in accordance with OMB M-04-04. | [optional] 
-**EAuthenticationRiskAssessmentDate** | Pointer to **NullableInt32** | [Read-Only] Date this system&#39;s EAuthentication Risk Assessment took place. | [optional] 
+**EAuthenticationRiskAssessmentDate** | Pointer to **NullableInt64** | [Read-Only] Date this system&#39;s EAuthentication Risk Assessment took place. | [optional] 
 **EAuthenticationRiskAssessmentArtifact** | Pointer to **NullableString** | [Read-Only] Filename of the system&#39;s Privacy Threshold Analysis artifact. | [optional] 
 **Ipv4OnlyAssets** | Pointer to **NullableInt32** | [Read-Only] Identify the total number of assets associated with this boundary that are only on IPv4. | [optional] 
 **Ipv6OnlyAssets** | Pointer to **NullableInt32** | [Read-Only] Identify the total number of assets associated with this boundary that are only on IPv6. | [optional] 
@@ -153,10 +153,10 @@ Name | Type | Description | Notes
 **SystemUseJustificationArtifact** | Pointer to **NullableString** | [Read-Only] Filename of the System Use Justification Artifact, including the file extension. | [optional] 
 **AuthorizationToUseStatus** | Pointer to **NullableString** | [Read-Only] The system&#39;s Authority to Use Status. | [optional] 
 **ReciprocityAcceptanceStatus** | Pointer to **NullableString** | [Read-Only] The system&#39;s Reciprocity Acceptance Status. Army IC only. | [optional] 
-**UseAuthorizationDate** | Pointer to **NullableInt32** | [Read-Only] The system&#39;s Use Authorization Date. | [optional] 
-**ReciprocityAcceptanceDate** | Pointer to **NullableInt32** | [Read-Only] The system&#39;s Reciprocity Acceptance Date. Army IC only. | [optional] 
-**UseAuthorizationTerminationDate** | Pointer to **NullableInt32** | [Read-Only] The system&#39;s Use Authorization Termination Date. | [optional] 
-**ReciprocityAcceptanceTerminationDate** | Pointer to **NullableInt32** | [Read-Only] The system&#39;s Reciprocity Acceptance Termination Date. Army IC only. | [optional] 
+**UseAuthorizationDate** | Pointer to **NullableInt64** | [Read-Only] The system&#39;s Use Authorization Date. | [optional] 
+**ReciprocityAcceptanceDate** | Pointer to **NullableInt64** | [Read-Only] The system&#39;s Reciprocity Acceptance Date. Army IC only. | [optional] 
+**UseAuthorizationTerminationDate** | Pointer to **NullableInt64** | [Read-Only] The system&#39;s Use Authorization Termination Date. | [optional] 
+**ReciprocityAcceptanceTerminationDate** | Pointer to **NullableInt64** | [Read-Only] The system&#39;s Reciprocity Acceptance Termination Date. Army IC only. | [optional] 
 **TermsConditionsForUseSummary** | Pointer to **NullableString** | [Read-Only] The system&#39;s Terms / Conditions for Use Summary. | [optional] 
 **TermsConditionsForReciprocitySummary** | Pointer to **NullableString** | [Read-Only] The system&#39;s Terms / Conditions for Reciprocity Summary. Army IC only. | [optional] 
 **PrimaryMissionEssentialFunction** | Pointer to **NullableBool** | [Read-Only] Annotate &#39;Yes&#39; if your system performs a Primary Mission Essential Function. VA only | [optional] 
@@ -165,14 +165,14 @@ Name | Type | Description | Notes
 **MefDescription** | Pointer to **NullableString** | [Read-Only] MEFs are listed in the OIT Continuity Plan. VA Handbook 0322 will be updated with these MEFs. VA only. | [optional] 
 **Administration** | Pointer to **NullableString** | [Read-Only] Identify the administration that this information system supports. VA only. | [optional] 
 **AdministrationOtherJustification** | Pointer to **NullableString** | [Read-Only] If the Administration field is set to \&quot;Other\&quot;, this free-text field becomes required. VA only. | [optional] 
-**AtcIatcGrantedDate** | Pointer to **NullableInt32** | [Read-Only] The date the Authority to Connect (ATC) or Interim Authority to Connect (IATC) was granted. | [optional] 
-**AtcIatcExpirationDate** | Pointer to **NullableInt32** | [Read-Only] The date the Authority to Connect (ATC) or Interim Authority to Connect (IATC) expires. | [optional] 
+**AtcIatcGrantedDate** | Pointer to **NullableInt64** | [Read-Only] The date the Authority to Connect (ATC) or Interim Authority to Connect (IATC) was granted. | [optional] 
+**AtcIatcExpirationDate** | Pointer to **NullableInt64** | [Read-Only] The date the Authority to Connect (ATC) or Interim Authority to Connect (IATC) expires. | [optional] 
 **AtcIatcPendingItems** | Pointer to **NullableString** | [Read-Only] List of pending items required for the Authority to Connect (ATC) or Interim Authority to Connect (IATC). | [optional] 
-**PendingItemsDueDate** | Pointer to **NullableInt32** | [Read-Only] The date the pending items are due. | [optional] 
+**PendingItemsDueDate** | Pointer to **NullableInt64** | [Read-Only] The date the pending items are due. | [optional] 
 **DodinnSystemId** | Pointer to **NullableBool** | [Read-Only] A DoDIN-N system is all encompassing for the following: Navy networks, systems, sites, corporate assets, centrally managed programs, programs of record, standalone, excepted, enterprise, non-enterprise, cloud, NIPRNET, SIPRNET, GENSER Classified, Defense Research Engineering Network (DREN), Secret DREN (SDREN), connected to the DoDIN or through commercial lines that are owned, operated, leased, contracted, maintained, managed, administered, house Navy data, house Navy personally identifiable information, house Navy protected health information, or controlled unclassified information. The DoDIN-N also includes commercial information technology, weapons systems/program manager/program of record/platform information technology, and operational technology. Navy only. | [optional] 
 **AuthorizationToUseConnectStatus** | Pointer to **NullableString** | [Read-Only] FCC CRMA/NAO approval for DoDIN-N operations. Navy only. | [optional] 
-**UseConnectAuthorizationDate** | Pointer to **NullableInt32** | [Read-Only] The Use/Connect Authorization Date. Navy only. | [optional] 
-**UseConnectAuthorizationTerminationDate** | Pointer to **NullableInt32** | [Read-Only] The Use/Connect Authorization Termination Date Navy only. | [optional] 
+**UseConnectAuthorizationDate** | Pointer to **NullableInt64** | [Read-Only] The Use/Connect Authorization Date. Navy only. | [optional] 
+**UseConnectAuthorizationTerminationDate** | Pointer to **NullableInt64** | [Read-Only] The Use/Connect Authorization Termination Date Navy only. | [optional] 
 **TermsConditionsForUseConnectSummary** | Pointer to **NullableString** | [Read-Only] Provide a description (if applicable) of any specific limitations or restrictions placed on the operation of the information system as part of the authorization to use/connect decision. Navy only. | [optional] 
 **Workstations** | Pointer to **NullableInt32** | [Read-Only] Identify the number of System Workstations. This data will be used for the National Industrial Security System (NISS) facility categorization. If field is not applicable enter \&quot;0\&quot;. NISP only. | [optional] 
 **Servers** | Pointer to **NullableInt32** | [Read-Only] Identify the number of System Servers. This data will be used for the National Industrial Security System (NISS) facility categorization. If field is not applicable enter \&quot;0\&quot;. NISP only. | [optional] 
@@ -199,20 +199,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetRegistrationCompletionDate
 
-`func (o *Systems) GetRegistrationCompletionDate() int32`
+`func (o *Systems) GetRegistrationCompletionDate() int64`
 
 GetRegistrationCompletionDate returns the RegistrationCompletionDate field if non-nil, zero value otherwise.
 
 ### GetRegistrationCompletionDateOk
 
-`func (o *Systems) GetRegistrationCompletionDateOk() (*int32, bool)`
+`func (o *Systems) GetRegistrationCompletionDateOk() (*int64, bool)`
 
 GetRegistrationCompletionDateOk returns a tuple with the RegistrationCompletionDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRegistrationCompletionDate
 
-`func (o *Systems) SetRegistrationCompletionDate(v int32)`
+`func (o *Systems) SetRegistrationCompletionDate(v int64)`
 
 SetRegistrationCompletionDate sets RegistrationCompletionDate field to given value.
 
@@ -1194,20 +1194,20 @@ HasAuthorizationStatus returns a boolean if a field has been set.
 UnsetAuthorizationStatus ensures that no value is present for AuthorizationStatus, not even an explicit nil
 ### GetAuthorizationDate
 
-`func (o *Systems) GetAuthorizationDate() int32`
+`func (o *Systems) GetAuthorizationDate() int64`
 
 GetAuthorizationDate returns the AuthorizationDate field if non-nil, zero value otherwise.
 
 ### GetAuthorizationDateOk
 
-`func (o *Systems) GetAuthorizationDateOk() (*int32, bool)`
+`func (o *Systems) GetAuthorizationDateOk() (*int64, bool)`
 
 GetAuthorizationDateOk returns a tuple with the AuthorizationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthorizationDate
 
-`func (o *Systems) SetAuthorizationDate(v int32)`
+`func (o *Systems) SetAuthorizationDate(v int64)`
 
 SetAuthorizationDate sets AuthorizationDate field to given value.
 
@@ -1229,20 +1229,20 @@ HasAuthorizationDate returns a boolean if a field has been set.
 UnsetAuthorizationDate ensures that no value is present for AuthorizationDate, not even an explicit nil
 ### GetAuthorizationTerminationDate
 
-`func (o *Systems) GetAuthorizationTerminationDate() int32`
+`func (o *Systems) GetAuthorizationTerminationDate() int64`
 
 GetAuthorizationTerminationDate returns the AuthorizationTerminationDate field if non-nil, zero value otherwise.
 
 ### GetAuthorizationTerminationDateOk
 
-`func (o *Systems) GetAuthorizationTerminationDateOk() (*int32, bool)`
+`func (o *Systems) GetAuthorizationTerminationDateOk() (*int64, bool)`
 
 GetAuthorizationTerminationDateOk returns a tuple with the AuthorizationTerminationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthorizationTerminationDate
 
-`func (o *Systems) SetAuthorizationTerminationDate(v int32)`
+`func (o *Systems) SetAuthorizationTerminationDate(v int64)`
 
 SetAuthorizationTerminationDate sets AuthorizationTerminationDate field to given value.
 
@@ -1439,20 +1439,20 @@ HasSecurityPlanApprovalStatus returns a boolean if a field has been set.
 UnsetSecurityPlanApprovalStatus ensures that no value is present for SecurityPlanApprovalStatus, not even an explicit nil
 ### GetSecurityPlanApprovalDate
 
-`func (o *Systems) GetSecurityPlanApprovalDate() int32`
+`func (o *Systems) GetSecurityPlanApprovalDate() int64`
 
 GetSecurityPlanApprovalDate returns the SecurityPlanApprovalDate field if non-nil, zero value otherwise.
 
 ### GetSecurityPlanApprovalDateOk
 
-`func (o *Systems) GetSecurityPlanApprovalDateOk() (*int32, bool)`
+`func (o *Systems) GetSecurityPlanApprovalDateOk() (*int64, bool)`
 
 GetSecurityPlanApprovalDateOk returns a tuple with the SecurityPlanApprovalDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSecurityPlanApprovalDate
 
-`func (o *Systems) SetSecurityPlanApprovalDate(v int32)`
+`func (o *Systems) SetSecurityPlanApprovalDate(v int64)`
 
 SetSecurityPlanApprovalDate sets SecurityPlanApprovalDate field to given value.
 
@@ -2174,20 +2174,20 @@ HasContingencyPlanTested returns a boolean if a field has been set.
 UnsetContingencyPlanTested ensures that no value is present for ContingencyPlanTested, not even an explicit nil
 ### GetContingencyPlanTestDate
 
-`func (o *Systems) GetContingencyPlanTestDate() int32`
+`func (o *Systems) GetContingencyPlanTestDate() int64`
 
 GetContingencyPlanTestDate returns the ContingencyPlanTestDate field if non-nil, zero value otherwise.
 
 ### GetContingencyPlanTestDateOk
 
-`func (o *Systems) GetContingencyPlanTestDateOk() (*int32, bool)`
+`func (o *Systems) GetContingencyPlanTestDateOk() (*int64, bool)`
 
 GetContingencyPlanTestDateOk returns a tuple with the ContingencyPlanTestDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetContingencyPlanTestDate
 
-`func (o *Systems) SetContingencyPlanTestDate(v int32)`
+`func (o *Systems) SetContingencyPlanTestDate(v int64)`
 
 SetContingencyPlanTestDate sets ContingencyPlanTestDate field to given value.
 
@@ -2279,20 +2279,20 @@ HasSecurityReviewCompleted returns a boolean if a field has been set.
 UnsetSecurityReviewCompleted ensures that no value is present for SecurityReviewCompleted, not even an explicit nil
 ### GetSecurityReviewCompletionDate
 
-`func (o *Systems) GetSecurityReviewCompletionDate() int32`
+`func (o *Systems) GetSecurityReviewCompletionDate() int64`
 
 GetSecurityReviewCompletionDate returns the SecurityReviewCompletionDate field if non-nil, zero value otherwise.
 
 ### GetSecurityReviewCompletionDateOk
 
-`func (o *Systems) GetSecurityReviewCompletionDateOk() (*int32, bool)`
+`func (o *Systems) GetSecurityReviewCompletionDateOk() (*int64, bool)`
 
 GetSecurityReviewCompletionDateOk returns a tuple with the SecurityReviewCompletionDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSecurityReviewCompletionDate
 
-`func (o *Systems) SetSecurityReviewCompletionDate(v int32)`
+`func (o *Systems) SetSecurityReviewCompletionDate(v int64)`
 
 SetSecurityReviewCompletionDate sets SecurityReviewCompletionDate field to given value.
 
@@ -2314,20 +2314,20 @@ HasSecurityReviewCompletionDate returns a boolean if a field has been set.
 UnsetSecurityReviewCompletionDate ensures that no value is present for SecurityReviewCompletionDate, not even an explicit nil
 ### GetNextSecurityReviewDueDate
 
-`func (o *Systems) GetNextSecurityReviewDueDate() int32`
+`func (o *Systems) GetNextSecurityReviewDueDate() int64`
 
 GetNextSecurityReviewDueDate returns the NextSecurityReviewDueDate field if non-nil, zero value otherwise.
 
 ### GetNextSecurityReviewDueDateOk
 
-`func (o *Systems) GetNextSecurityReviewDueDateOk() (*int32, bool)`
+`func (o *Systems) GetNextSecurityReviewDueDateOk() (*int64, bool)`
 
 GetNextSecurityReviewDueDateOk returns a tuple with the NextSecurityReviewDueDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNextSecurityReviewDueDate
 
-`func (o *Systems) SetNextSecurityReviewDueDate(v int32)`
+`func (o *Systems) SetNextSecurityReviewDueDate(v int64)`
 
 SetNextSecurityReviewDueDate sets NextSecurityReviewDueDate field to given value.
 
@@ -2804,20 +2804,20 @@ HasPrivacyImpactAssessmentStatus returns a boolean if a field has been set.
 UnsetPrivacyImpactAssessmentStatus ensures that no value is present for PrivacyImpactAssessmentStatus, not even an explicit nil
 ### GetPrivacyImpactAssessmentDate
 
-`func (o *Systems) GetPrivacyImpactAssessmentDate() int32`
+`func (o *Systems) GetPrivacyImpactAssessmentDate() int64`
 
 GetPrivacyImpactAssessmentDate returns the PrivacyImpactAssessmentDate field if non-nil, zero value otherwise.
 
 ### GetPrivacyImpactAssessmentDateOk
 
-`func (o *Systems) GetPrivacyImpactAssessmentDateOk() (*int32, bool)`
+`func (o *Systems) GetPrivacyImpactAssessmentDateOk() (*int64, bool)`
 
 GetPrivacyImpactAssessmentDateOk returns a tuple with the PrivacyImpactAssessmentDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrivacyImpactAssessmentDate
 
-`func (o *Systems) SetPrivacyImpactAssessmentDate(v int32)`
+`func (o *Systems) SetPrivacyImpactAssessmentDate(v int64)`
 
 SetPrivacyImpactAssessmentDate sets PrivacyImpactAssessmentDate field to given value.
 
@@ -3609,20 +3609,20 @@ HasOtherServiceModels returns a boolean if a field has been set.
 UnsetOtherServiceModels ensures that no value is present for OtherServiceModels, not even an explicit nil
 ### GetNeedDate
 
-`func (o *Systems) GetNeedDate() int32`
+`func (o *Systems) GetNeedDate() int64`
 
 GetNeedDate returns the NeedDate field if non-nil, zero value otherwise.
 
 ### GetNeedDateOk
 
-`func (o *Systems) GetNeedDateOk() (*int32, bool)`
+`func (o *Systems) GetNeedDateOk() (*int64, bool)`
 
 GetNeedDateOk returns a tuple with the NeedDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNeedDate
 
-`func (o *Systems) SetNeedDate(v int32)`
+`func (o *Systems) SetNeedDate(v int64)`
 
 SetNeedDate sets NeedDate field to given value.
 
@@ -3714,20 +3714,20 @@ HasIsHRR returns a boolean if a field has been set.
 UnsetIsHRR ensures that no value is present for IsHRR, not even an explicit nil
 ### GetConnectivityAuthorizationDate
 
-`func (o *Systems) GetConnectivityAuthorizationDate() int32`
+`func (o *Systems) GetConnectivityAuthorizationDate() int64`
 
 GetConnectivityAuthorizationDate returns the ConnectivityAuthorizationDate field if non-nil, zero value otherwise.
 
 ### GetConnectivityAuthorizationDateOk
 
-`func (o *Systems) GetConnectivityAuthorizationDateOk() (*int32, bool)`
+`func (o *Systems) GetConnectivityAuthorizationDateOk() (*int64, bool)`
 
 GetConnectivityAuthorizationDateOk returns a tuple with the ConnectivityAuthorizationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConnectivityAuthorizationDate
 
-`func (o *Systems) SetConnectivityAuthorizationDate(v int32)`
+`func (o *Systems) SetConnectivityAuthorizationDate(v int64)`
 
 SetConnectivityAuthorizationDate sets ConnectivityAuthorizationDate field to given value.
 
@@ -3749,20 +3749,20 @@ HasConnectivityAuthorizationDate returns a boolean if a field has been set.
 UnsetConnectivityAuthorizationDate ensures that no value is present for ConnectivityAuthorizationDate, not even an explicit nil
 ### GetConnectivityAuthorizationTerminationDate
 
-`func (o *Systems) GetConnectivityAuthorizationTerminationDate() int32`
+`func (o *Systems) GetConnectivityAuthorizationTerminationDate() int64`
 
 GetConnectivityAuthorizationTerminationDate returns the ConnectivityAuthorizationTerminationDate field if non-nil, zero value otherwise.
 
 ### GetConnectivityAuthorizationTerminationDateOk
 
-`func (o *Systems) GetConnectivityAuthorizationTerminationDateOk() (*int32, bool)`
+`func (o *Systems) GetConnectivityAuthorizationTerminationDateOk() (*int64, bool)`
 
 GetConnectivityAuthorizationTerminationDateOk returns a tuple with the ConnectivityAuthorizationTerminationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConnectivityAuthorizationTerminationDate
 
-`func (o *Systems) SetConnectivityAuthorizationTerminationDate(v int32)`
+`func (o *Systems) SetConnectivityAuthorizationTerminationDate(v int64)`
 
 SetConnectivityAuthorizationTerminationDate sets ConnectivityAuthorizationTerminationDate field to given value.
 
@@ -3959,20 +3959,20 @@ HasDadmsId returns a boolean if a field has been set.
 UnsetDadmsId ensures that no value is present for DadmsId, not even an explicit nil
 ### GetDadmsExpirationDate
 
-`func (o *Systems) GetDadmsExpirationDate() int32`
+`func (o *Systems) GetDadmsExpirationDate() int64`
 
 GetDadmsExpirationDate returns the DadmsExpirationDate field if non-nil, zero value otherwise.
 
 ### GetDadmsExpirationDateOk
 
-`func (o *Systems) GetDadmsExpirationDateOk() (*int32, bool)`
+`func (o *Systems) GetDadmsExpirationDateOk() (*int64, bool)`
 
 GetDadmsExpirationDateOk returns a tuple with the DadmsExpirationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDadmsExpirationDate
 
-`func (o *Systems) SetDadmsExpirationDate(v int32)`
+`func (o *Systems) SetDadmsExpirationDate(v int64)`
 
 SetDadmsExpirationDate sets DadmsExpirationDate field to given value.
 
@@ -4169,20 +4169,20 @@ HasCloudBrokerEmassId returns a boolean if a field has been set.
 UnsetCloudBrokerEmassId ensures that no value is present for CloudBrokerEmassId, not even an explicit nil
 ### GetCloudBrokerProvisionalAuthorizationAtd
 
-`func (o *Systems) GetCloudBrokerProvisionalAuthorizationAtd() int32`
+`func (o *Systems) GetCloudBrokerProvisionalAuthorizationAtd() int64`
 
 GetCloudBrokerProvisionalAuthorizationAtd returns the CloudBrokerProvisionalAuthorizationAtd field if non-nil, zero value otherwise.
 
 ### GetCloudBrokerProvisionalAuthorizationAtdOk
 
-`func (o *Systems) GetCloudBrokerProvisionalAuthorizationAtdOk() (*int32, bool)`
+`func (o *Systems) GetCloudBrokerProvisionalAuthorizationAtdOk() (*int64, bool)`
 
 GetCloudBrokerProvisionalAuthorizationAtdOk returns a tuple with the CloudBrokerProvisionalAuthorizationAtd field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCloudBrokerProvisionalAuthorizationAtd
 
-`func (o *Systems) SetCloudBrokerProvisionalAuthorizationAtd(v int32)`
+`func (o *Systems) SetCloudBrokerProvisionalAuthorizationAtd(v int64)`
 
 SetCloudBrokerProvisionalAuthorizationAtd sets CloudBrokerProvisionalAuthorizationAtd field to given value.
 
@@ -4869,20 +4869,20 @@ HasPrivacyThresholdAnalysisCompleted returns a boolean if a field has been set.
 UnsetPrivacyThresholdAnalysisCompleted ensures that no value is present for PrivacyThresholdAnalysisCompleted, not even an explicit nil
 ### GetPrivacyThresholdAnalysisDate
 
-`func (o *Systems) GetPrivacyThresholdAnalysisDate() int32`
+`func (o *Systems) GetPrivacyThresholdAnalysisDate() int64`
 
 GetPrivacyThresholdAnalysisDate returns the PrivacyThresholdAnalysisDate field if non-nil, zero value otherwise.
 
 ### GetPrivacyThresholdAnalysisDateOk
 
-`func (o *Systems) GetPrivacyThresholdAnalysisDateOk() (*int32, bool)`
+`func (o *Systems) GetPrivacyThresholdAnalysisDateOk() (*int64, bool)`
 
 GetPrivacyThresholdAnalysisDateOk returns a tuple with the PrivacyThresholdAnalysisDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrivacyThresholdAnalysisDate
 
-`func (o *Systems) SetPrivacyThresholdAnalysisDate(v int32)`
+`func (o *Systems) SetPrivacyThresholdAnalysisDate(v int64)`
 
 SetPrivacyThresholdAnalysisDate sets PrivacyThresholdAnalysisDate field to given value.
 
@@ -5009,20 +5009,20 @@ HasEAuthenticationRiskAssessmentRequired returns a boolean if a field has been s
 UnsetEAuthenticationRiskAssessmentRequired ensures that no value is present for EAuthenticationRiskAssessmentRequired, not even an explicit nil
 ### GetEAuthenticationRiskAssessmentDate
 
-`func (o *Systems) GetEAuthenticationRiskAssessmentDate() int32`
+`func (o *Systems) GetEAuthenticationRiskAssessmentDate() int64`
 
 GetEAuthenticationRiskAssessmentDate returns the EAuthenticationRiskAssessmentDate field if non-nil, zero value otherwise.
 
 ### GetEAuthenticationRiskAssessmentDateOk
 
-`func (o *Systems) GetEAuthenticationRiskAssessmentDateOk() (*int32, bool)`
+`func (o *Systems) GetEAuthenticationRiskAssessmentDateOk() (*int64, bool)`
 
 GetEAuthenticationRiskAssessmentDateOk returns a tuple with the EAuthenticationRiskAssessmentDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEAuthenticationRiskAssessmentDate
 
-`func (o *Systems) SetEAuthenticationRiskAssessmentDate(v int32)`
+`func (o *Systems) SetEAuthenticationRiskAssessmentDate(v int64)`
 
 SetEAuthenticationRiskAssessmentDate sets EAuthenticationRiskAssessmentDate field to given value.
 
@@ -5394,20 +5394,20 @@ HasReciprocityAcceptanceStatus returns a boolean if a field has been set.
 UnsetReciprocityAcceptanceStatus ensures that no value is present for ReciprocityAcceptanceStatus, not even an explicit nil
 ### GetUseAuthorizationDate
 
-`func (o *Systems) GetUseAuthorizationDate() int32`
+`func (o *Systems) GetUseAuthorizationDate() int64`
 
 GetUseAuthorizationDate returns the UseAuthorizationDate field if non-nil, zero value otherwise.
 
 ### GetUseAuthorizationDateOk
 
-`func (o *Systems) GetUseAuthorizationDateOk() (*int32, bool)`
+`func (o *Systems) GetUseAuthorizationDateOk() (*int64, bool)`
 
 GetUseAuthorizationDateOk returns a tuple with the UseAuthorizationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUseAuthorizationDate
 
-`func (o *Systems) SetUseAuthorizationDate(v int32)`
+`func (o *Systems) SetUseAuthorizationDate(v int64)`
 
 SetUseAuthorizationDate sets UseAuthorizationDate field to given value.
 
@@ -5429,20 +5429,20 @@ HasUseAuthorizationDate returns a boolean if a field has been set.
 UnsetUseAuthorizationDate ensures that no value is present for UseAuthorizationDate, not even an explicit nil
 ### GetReciprocityAcceptanceDate
 
-`func (o *Systems) GetReciprocityAcceptanceDate() int32`
+`func (o *Systems) GetReciprocityAcceptanceDate() int64`
 
 GetReciprocityAcceptanceDate returns the ReciprocityAcceptanceDate field if non-nil, zero value otherwise.
 
 ### GetReciprocityAcceptanceDateOk
 
-`func (o *Systems) GetReciprocityAcceptanceDateOk() (*int32, bool)`
+`func (o *Systems) GetReciprocityAcceptanceDateOk() (*int64, bool)`
 
 GetReciprocityAcceptanceDateOk returns a tuple with the ReciprocityAcceptanceDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReciprocityAcceptanceDate
 
-`func (o *Systems) SetReciprocityAcceptanceDate(v int32)`
+`func (o *Systems) SetReciprocityAcceptanceDate(v int64)`
 
 SetReciprocityAcceptanceDate sets ReciprocityAcceptanceDate field to given value.
 
@@ -5464,20 +5464,20 @@ HasReciprocityAcceptanceDate returns a boolean if a field has been set.
 UnsetReciprocityAcceptanceDate ensures that no value is present for ReciprocityAcceptanceDate, not even an explicit nil
 ### GetUseAuthorizationTerminationDate
 
-`func (o *Systems) GetUseAuthorizationTerminationDate() int32`
+`func (o *Systems) GetUseAuthorizationTerminationDate() int64`
 
 GetUseAuthorizationTerminationDate returns the UseAuthorizationTerminationDate field if non-nil, zero value otherwise.
 
 ### GetUseAuthorizationTerminationDateOk
 
-`func (o *Systems) GetUseAuthorizationTerminationDateOk() (*int32, bool)`
+`func (o *Systems) GetUseAuthorizationTerminationDateOk() (*int64, bool)`
 
 GetUseAuthorizationTerminationDateOk returns a tuple with the UseAuthorizationTerminationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUseAuthorizationTerminationDate
 
-`func (o *Systems) SetUseAuthorizationTerminationDate(v int32)`
+`func (o *Systems) SetUseAuthorizationTerminationDate(v int64)`
 
 SetUseAuthorizationTerminationDate sets UseAuthorizationTerminationDate field to given value.
 
@@ -5499,20 +5499,20 @@ HasUseAuthorizationTerminationDate returns a boolean if a field has been set.
 UnsetUseAuthorizationTerminationDate ensures that no value is present for UseAuthorizationTerminationDate, not even an explicit nil
 ### GetReciprocityAcceptanceTerminationDate
 
-`func (o *Systems) GetReciprocityAcceptanceTerminationDate() int32`
+`func (o *Systems) GetReciprocityAcceptanceTerminationDate() int64`
 
 GetReciprocityAcceptanceTerminationDate returns the ReciprocityAcceptanceTerminationDate field if non-nil, zero value otherwise.
 
 ### GetReciprocityAcceptanceTerminationDateOk
 
-`func (o *Systems) GetReciprocityAcceptanceTerminationDateOk() (*int32, bool)`
+`func (o *Systems) GetReciprocityAcceptanceTerminationDateOk() (*int64, bool)`
 
 GetReciprocityAcceptanceTerminationDateOk returns a tuple with the ReciprocityAcceptanceTerminationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReciprocityAcceptanceTerminationDate
 
-`func (o *Systems) SetReciprocityAcceptanceTerminationDate(v int32)`
+`func (o *Systems) SetReciprocityAcceptanceTerminationDate(v int64)`
 
 SetReciprocityAcceptanceTerminationDate sets ReciprocityAcceptanceTerminationDate field to given value.
 
@@ -5814,20 +5814,20 @@ HasAdministrationOtherJustification returns a boolean if a field has been set.
 UnsetAdministrationOtherJustification ensures that no value is present for AdministrationOtherJustification, not even an explicit nil
 ### GetAtcIatcGrantedDate
 
-`func (o *Systems) GetAtcIatcGrantedDate() int32`
+`func (o *Systems) GetAtcIatcGrantedDate() int64`
 
 GetAtcIatcGrantedDate returns the AtcIatcGrantedDate field if non-nil, zero value otherwise.
 
 ### GetAtcIatcGrantedDateOk
 
-`func (o *Systems) GetAtcIatcGrantedDateOk() (*int32, bool)`
+`func (o *Systems) GetAtcIatcGrantedDateOk() (*int64, bool)`
 
 GetAtcIatcGrantedDateOk returns a tuple with the AtcIatcGrantedDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAtcIatcGrantedDate
 
-`func (o *Systems) SetAtcIatcGrantedDate(v int32)`
+`func (o *Systems) SetAtcIatcGrantedDate(v int64)`
 
 SetAtcIatcGrantedDate sets AtcIatcGrantedDate field to given value.
 
@@ -5849,20 +5849,20 @@ HasAtcIatcGrantedDate returns a boolean if a field has been set.
 UnsetAtcIatcGrantedDate ensures that no value is present for AtcIatcGrantedDate, not even an explicit nil
 ### GetAtcIatcExpirationDate
 
-`func (o *Systems) GetAtcIatcExpirationDate() int32`
+`func (o *Systems) GetAtcIatcExpirationDate() int64`
 
 GetAtcIatcExpirationDate returns the AtcIatcExpirationDate field if non-nil, zero value otherwise.
 
 ### GetAtcIatcExpirationDateOk
 
-`func (o *Systems) GetAtcIatcExpirationDateOk() (*int32, bool)`
+`func (o *Systems) GetAtcIatcExpirationDateOk() (*int64, bool)`
 
 GetAtcIatcExpirationDateOk returns a tuple with the AtcIatcExpirationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAtcIatcExpirationDate
 
-`func (o *Systems) SetAtcIatcExpirationDate(v int32)`
+`func (o *Systems) SetAtcIatcExpirationDate(v int64)`
 
 SetAtcIatcExpirationDate sets AtcIatcExpirationDate field to given value.
 
@@ -5919,20 +5919,20 @@ HasAtcIatcPendingItems returns a boolean if a field has been set.
 UnsetAtcIatcPendingItems ensures that no value is present for AtcIatcPendingItems, not even an explicit nil
 ### GetPendingItemsDueDate
 
-`func (o *Systems) GetPendingItemsDueDate() int32`
+`func (o *Systems) GetPendingItemsDueDate() int64`
 
 GetPendingItemsDueDate returns the PendingItemsDueDate field if non-nil, zero value otherwise.
 
 ### GetPendingItemsDueDateOk
 
-`func (o *Systems) GetPendingItemsDueDateOk() (*int32, bool)`
+`func (o *Systems) GetPendingItemsDueDateOk() (*int64, bool)`
 
 GetPendingItemsDueDateOk returns a tuple with the PendingItemsDueDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPendingItemsDueDate
 
-`func (o *Systems) SetPendingItemsDueDate(v int32)`
+`func (o *Systems) SetPendingItemsDueDate(v int64)`
 
 SetPendingItemsDueDate sets PendingItemsDueDate field to given value.
 
@@ -6024,20 +6024,20 @@ HasAuthorizationToUseConnectStatus returns a boolean if a field has been set.
 UnsetAuthorizationToUseConnectStatus ensures that no value is present for AuthorizationToUseConnectStatus, not even an explicit nil
 ### GetUseConnectAuthorizationDate
 
-`func (o *Systems) GetUseConnectAuthorizationDate() int32`
+`func (o *Systems) GetUseConnectAuthorizationDate() int64`
 
 GetUseConnectAuthorizationDate returns the UseConnectAuthorizationDate field if non-nil, zero value otherwise.
 
 ### GetUseConnectAuthorizationDateOk
 
-`func (o *Systems) GetUseConnectAuthorizationDateOk() (*int32, bool)`
+`func (o *Systems) GetUseConnectAuthorizationDateOk() (*int64, bool)`
 
 GetUseConnectAuthorizationDateOk returns a tuple with the UseConnectAuthorizationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUseConnectAuthorizationDate
 
-`func (o *Systems) SetUseConnectAuthorizationDate(v int32)`
+`func (o *Systems) SetUseConnectAuthorizationDate(v int64)`
 
 SetUseConnectAuthorizationDate sets UseConnectAuthorizationDate field to given value.
 
@@ -6059,20 +6059,20 @@ HasUseConnectAuthorizationDate returns a boolean if a field has been set.
 UnsetUseConnectAuthorizationDate ensures that no value is present for UseConnectAuthorizationDate, not even an explicit nil
 ### GetUseConnectAuthorizationTerminationDate
 
-`func (o *Systems) GetUseConnectAuthorizationTerminationDate() int32`
+`func (o *Systems) GetUseConnectAuthorizationTerminationDate() int64`
 
 GetUseConnectAuthorizationTerminationDate returns the UseConnectAuthorizationTerminationDate field if non-nil, zero value otherwise.
 
 ### GetUseConnectAuthorizationTerminationDateOk
 
-`func (o *Systems) GetUseConnectAuthorizationTerminationDateOk() (*int32, bool)`
+`func (o *Systems) GetUseConnectAuthorizationTerminationDateOk() (*int64, bool)`
 
 GetUseConnectAuthorizationTerminationDateOk returns a tuple with the UseConnectAuthorizationTerminationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUseConnectAuthorizationTerminationDate
 
-`func (o *Systems) SetUseConnectAuthorizationTerminationDate(v int32)`
+`func (o *Systems) SetUseConnectAuthorizationTerminationDate(v int64)`
 
 SetUseConnectAuthorizationTerminationDate sets UseConnectAuthorizationTerminationDate field to given value.
 

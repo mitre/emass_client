@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -36,23 +36,23 @@ type PoamConditionalFields struct {
 	CompletionDate *int64 `json:"completionDate,omitempty"`
 	// [Conditional] Field is required for completed and risk accepted POA&M items. 2000 Characters
 	Comments *string `json:"comments,omitempty"`
-	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only.
 	PersonnelResourcesFundedBaseHours NullableFloat32 `json:"personnelResourcesFundedBaseHours,omitempty"`
-	// [Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. 
+	// [Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only.
 	PersonnelResourcesCostCode NullableString `json:"personnelResourcesCostCode,omitempty"`
-	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only.
 	PersonnelResourcesUnfundedBaseHours NullableFloat32 `json:"personnelResourcesUnfundedBaseHours,omitempty"`
-	// [Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. 
+	// [Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only.
 	PersonnelResourcesNonfundingObstacle NullableString `json:"personnelResourcesNonfundingObstacle,omitempty"`
 	// [Conditional] Required if the value \"Other\" is populated for the field Personnel Resources: Non-Funding Obstacle. VA only.
 	PersonnelResourcesNonfundingObstacleOtherReason NullableString `json:"personnelResourcesNonfundingObstacleOtherReason,omitempty"`
-	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only.
 	NonPersonnelResourcesFundedAmount NullableFloat32 `json:"nonPersonnelResourcesFundedAmount,omitempty"`
-	// [Conditional] Required if Non-Personnel Resources: Funded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. 
+	// [Conditional] Required if Non-Personnel Resources: Funded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only.
 	NonPersonnelResourcesCostCode NullableString `json:"nonPersonnelResourcesCostCode,omitempty"`
-	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only.
 	NonPersonnelResourcesUnfundedAmount NullableFloat32 `json:"nonPersonnelResourcesUnfundedAmount,omitempty"`
-	// [Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. 
+	// [Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only.
 	NonPersonnelResourcesNonfundingObstacle NullableString `json:"nonPersonnelResourcesNonfundingObstacle,omitempty"`
 	// [Conditional] Required if the value \"Other\" is populated for the field Non-Personnel Resources: Non-Funding Obstacle. VA only.
 	NonPersonnelResourcesNonfundingObstacleOtherReason NullableString `json:"nonPersonnelResourcesNonfundingObstacleOtherReason,omitempty"`
@@ -267,6 +267,7 @@ func (o *PoamConditionalFields) HasScheduledCompletionDate() bool {
 func (o *PoamConditionalFields) SetScheduledCompletionDate(v int64) {
 	o.ScheduledCompletionDate.Set(&v)
 }
+
 // SetScheduledCompletionDateNil sets the value for ScheduledCompletionDate to be an explicit nil
 func (o *PoamConditionalFields) SetScheduledCompletionDateNil() {
 	o.ScheduledCompletionDate.Set(nil)
@@ -373,6 +374,7 @@ func (o *PoamConditionalFields) HasPersonnelResourcesFundedBaseHours() bool {
 func (o *PoamConditionalFields) SetPersonnelResourcesFundedBaseHours(v float32) {
 	o.PersonnelResourcesFundedBaseHours.Set(&v)
 }
+
 // SetPersonnelResourcesFundedBaseHoursNil sets the value for PersonnelResourcesFundedBaseHours to be an explicit nil
 func (o *PoamConditionalFields) SetPersonnelResourcesFundedBaseHoursNil() {
 	o.PersonnelResourcesFundedBaseHours.Set(nil)
@@ -415,6 +417,7 @@ func (o *PoamConditionalFields) HasPersonnelResourcesCostCode() bool {
 func (o *PoamConditionalFields) SetPersonnelResourcesCostCode(v string) {
 	o.PersonnelResourcesCostCode.Set(&v)
 }
+
 // SetPersonnelResourcesCostCodeNil sets the value for PersonnelResourcesCostCode to be an explicit nil
 func (o *PoamConditionalFields) SetPersonnelResourcesCostCodeNil() {
 	o.PersonnelResourcesCostCode.Set(nil)
@@ -457,6 +460,7 @@ func (o *PoamConditionalFields) HasPersonnelResourcesUnfundedBaseHours() bool {
 func (o *PoamConditionalFields) SetPersonnelResourcesUnfundedBaseHours(v float32) {
 	o.PersonnelResourcesUnfundedBaseHours.Set(&v)
 }
+
 // SetPersonnelResourcesUnfundedBaseHoursNil sets the value for PersonnelResourcesUnfundedBaseHours to be an explicit nil
 func (o *PoamConditionalFields) SetPersonnelResourcesUnfundedBaseHoursNil() {
 	o.PersonnelResourcesUnfundedBaseHours.Set(nil)
@@ -499,6 +503,7 @@ func (o *PoamConditionalFields) HasPersonnelResourcesNonfundingObstacle() bool {
 func (o *PoamConditionalFields) SetPersonnelResourcesNonfundingObstacle(v string) {
 	o.PersonnelResourcesNonfundingObstacle.Set(&v)
 }
+
 // SetPersonnelResourcesNonfundingObstacleNil sets the value for PersonnelResourcesNonfundingObstacle to be an explicit nil
 func (o *PoamConditionalFields) SetPersonnelResourcesNonfundingObstacleNil() {
 	o.PersonnelResourcesNonfundingObstacle.Set(nil)
@@ -541,6 +546,7 @@ func (o *PoamConditionalFields) HasPersonnelResourcesNonfundingObstacleOtherReas
 func (o *PoamConditionalFields) SetPersonnelResourcesNonfundingObstacleOtherReason(v string) {
 	o.PersonnelResourcesNonfundingObstacleOtherReason.Set(&v)
 }
+
 // SetPersonnelResourcesNonfundingObstacleOtherReasonNil sets the value for PersonnelResourcesNonfundingObstacleOtherReason to be an explicit nil
 func (o *PoamConditionalFields) SetPersonnelResourcesNonfundingObstacleOtherReasonNil() {
 	o.PersonnelResourcesNonfundingObstacleOtherReason.Set(nil)
@@ -583,6 +589,7 @@ func (o *PoamConditionalFields) HasNonPersonnelResourcesFundedAmount() bool {
 func (o *PoamConditionalFields) SetNonPersonnelResourcesFundedAmount(v float32) {
 	o.NonPersonnelResourcesFundedAmount.Set(&v)
 }
+
 // SetNonPersonnelResourcesFundedAmountNil sets the value for NonPersonnelResourcesFundedAmount to be an explicit nil
 func (o *PoamConditionalFields) SetNonPersonnelResourcesFundedAmountNil() {
 	o.NonPersonnelResourcesFundedAmount.Set(nil)
@@ -625,6 +632,7 @@ func (o *PoamConditionalFields) HasNonPersonnelResourcesCostCode() bool {
 func (o *PoamConditionalFields) SetNonPersonnelResourcesCostCode(v string) {
 	o.NonPersonnelResourcesCostCode.Set(&v)
 }
+
 // SetNonPersonnelResourcesCostCodeNil sets the value for NonPersonnelResourcesCostCode to be an explicit nil
 func (o *PoamConditionalFields) SetNonPersonnelResourcesCostCodeNil() {
 	o.NonPersonnelResourcesCostCode.Set(nil)
@@ -667,6 +675,7 @@ func (o *PoamConditionalFields) HasNonPersonnelResourcesUnfundedAmount() bool {
 func (o *PoamConditionalFields) SetNonPersonnelResourcesUnfundedAmount(v float32) {
 	o.NonPersonnelResourcesUnfundedAmount.Set(&v)
 }
+
 // SetNonPersonnelResourcesUnfundedAmountNil sets the value for NonPersonnelResourcesUnfundedAmount to be an explicit nil
 func (o *PoamConditionalFields) SetNonPersonnelResourcesUnfundedAmountNil() {
 	o.NonPersonnelResourcesUnfundedAmount.Set(nil)
@@ -709,6 +718,7 @@ func (o *PoamConditionalFields) HasNonPersonnelResourcesNonfundingObstacle() boo
 func (o *PoamConditionalFields) SetNonPersonnelResourcesNonfundingObstacle(v string) {
 	o.NonPersonnelResourcesNonfundingObstacle.Set(&v)
 }
+
 // SetNonPersonnelResourcesNonfundingObstacleNil sets the value for NonPersonnelResourcesNonfundingObstacle to be an explicit nil
 func (o *PoamConditionalFields) SetNonPersonnelResourcesNonfundingObstacleNil() {
 	o.NonPersonnelResourcesNonfundingObstacle.Set(nil)
@@ -751,6 +761,7 @@ func (o *PoamConditionalFields) HasNonPersonnelResourcesNonfundingObstacleOtherR
 func (o *PoamConditionalFields) SetNonPersonnelResourcesNonfundingObstacleOtherReason(v string) {
 	o.NonPersonnelResourcesNonfundingObstacleOtherReason.Set(&v)
 }
+
 // SetNonPersonnelResourcesNonfundingObstacleOtherReasonNil sets the value for NonPersonnelResourcesNonfundingObstacleOtherReason to be an explicit nil
 func (o *PoamConditionalFields) SetNonPersonnelResourcesNonfundingObstacleOtherReasonNil() {
 	o.NonPersonnelResourcesNonfundingObstacleOtherReason.Set(nil)
@@ -762,7 +773,7 @@ func (o *PoamConditionalFields) UnsetNonPersonnelResourcesNonfundingObstacleOthe
 }
 
 func (o PoamConditionalFields) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -863,5 +874,3 @@ func (v *NullablePoamConditionalFields) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

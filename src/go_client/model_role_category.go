@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -26,7 +26,7 @@ type RoleCategory struct {
 	SystemName NullableString `json:"systemName,omitempty"`
 	// [Read-only] Acronym of the system record.
 	SystemAcronym NullableString `json:"systemAcronym,omitempty"`
-	Roles []Roles `json:"roles,omitempty"`
+	Roles         []Roles        `json:"roles,omitempty"`
 }
 
 // NewRoleCategory instantiates a new RoleCategory object
@@ -110,6 +110,7 @@ func (o *RoleCategory) HasSystemName() bool {
 func (o *RoleCategory) SetSystemName(v string) {
 	o.SystemName.Set(&v)
 }
+
 // SetSystemNameNil sets the value for SystemName to be an explicit nil
 func (o *RoleCategory) SetSystemNameNil() {
 	o.SystemName.Set(nil)
@@ -152,6 +153,7 @@ func (o *RoleCategory) HasSystemAcronym() bool {
 func (o *RoleCategory) SetSystemAcronym(v string) {
 	o.SystemAcronym.Set(&v)
 }
+
 // SetSystemAcronymNil sets the value for SystemAcronym to be an explicit nil
 func (o *RoleCategory) SetSystemAcronymNil() {
 	o.SystemAcronym.Set(nil)
@@ -196,7 +198,7 @@ func (o *RoleCategory) SetRoles(v []Roles) {
 }
 
 func (o RoleCategory) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -255,5 +257,3 @@ func (v *NullableRoleCategory) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

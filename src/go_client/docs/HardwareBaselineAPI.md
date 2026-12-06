@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## AddHwBaselineAssets
 
-> HwBaselineResponsePostPut AddHwBaselineAssets(ctx, systemId).HwBaselineRequiredFields(hwBaselineRequiredFields).Execute()
+> HwBaselineResponsePostPut AddHwBaselineAssets(ctx, systemId).HwBaselineRequestPostBodyItem(hwBaselineRequestPostBodyItem).Execute()
 
 Add one or many hardware assets in a system
 
@@ -32,12 +32,12 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	hwBaselineRequiredFields := []openapiclient.HwBaselineRequiredFields{*openapiclient.NewHwBaselineRequiredFields()} // []HwBaselineRequiredFields | Example request body for adding hardware baseline assets to an existing System (systemId)
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	hwBaselineRequestPostBodyItem := []openapiclient.HwBaselineRequestPostBodyItem{*openapiclient.NewHwBaselineRequestPostBodyItem()} // []HwBaselineRequestPostBodyItem | Example request body for adding hardware baseline assets to an existing System (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HardwareBaselineAPI.AddHwBaselineAssets(context.Background(), systemId).HwBaselineRequiredFields(hwBaselineRequiredFields).Execute()
+	resp, r, err := apiClient.HardwareBaselineAPI.AddHwBaselineAssets(context.Background(), systemId).HwBaselineRequestPostBodyItem(hwBaselineRequestPostBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `HardwareBaselineAPI.AddHwBaselineAssets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -53,7 +53,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -63,7 +63,7 @@ Other parameters are passed through a pointer to a apiAddHwBaselineAssetsRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **hwBaselineRequiredFields** | [**[]HwBaselineRequiredFields**](HwBaselineRequiredFields.md) | Example request body for adding hardware baseline assets to an existing System (systemId) | 
+ **hwBaselineRequestPostBodyItem** | [**[]HwBaselineRequestPostBodyItem**](HwBaselineRequestPostBodyItem.md) | Example request body for adding hardware baseline assets to an existing System (systemId) | 
 
 ### Return type
 
@@ -104,7 +104,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	hwBaselineRequestDeleteBodyInner := []openapiclient.HwBaselineRequestDeleteBodyInner{*openapiclient.NewHwBaselineRequestDeleteBodyInner()} // []HwBaselineRequestDeleteBodyInner | Example request body for deleting one or many Hardware Baseline assets
 
 	configuration := openapiclient.NewConfiguration()
@@ -125,7 +125,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -176,7 +176,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	pageIndex := int32(56) // int32 | **Page Index**: If no value is specified, the default returns results from the first page with an index of 0.  (optional) (default to 0)
 	pageSize := int32(56) // int32 | **Page Size**: If no value is specified, the default returns 20000 per page.  (optional) (default to 20000)
 
@@ -198,7 +198,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -231,7 +231,7 @@ Name | Type | Description  | Notes
 
 ## UpdateHwBaselineAssets
 
-> HwBaselineResponsePostPut UpdateHwBaselineAssets(ctx, systemId).HwBaselineReadOnlyFields(hwBaselineReadOnlyFields).Execute()
+> HwBaselineResponsePostPut UpdateHwBaselineAssets(ctx, systemId).HwBaselineRequestPutBodyItem(hwBaselineRequestPutBodyItem).Execute()
 
 Update one or many hardware assets in a system
 
@@ -250,12 +250,12 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	hwBaselineReadOnlyFields := []openapiclient.HwBaselineReadOnlyFields{*openapiclient.NewHwBaselineReadOnlyFields()} // []HwBaselineReadOnlyFields | Example request body for updating hardware baseline assets to an existing System (systemId)
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	hwBaselineRequestPutBodyItem := []openapiclient.HwBaselineRequestPutBodyItem{*openapiclient.NewHwBaselineRequestPutBodyItem()} // []HwBaselineRequestPutBodyItem | Example request body for updating hardware baseline assets to an existing System (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HardwareBaselineAPI.UpdateHwBaselineAssets(context.Background(), systemId).HwBaselineReadOnlyFields(hwBaselineReadOnlyFields).Execute()
+	resp, r, err := apiClient.HardwareBaselineAPI.UpdateHwBaselineAssets(context.Background(), systemId).HwBaselineRequestPutBodyItem(hwBaselineRequestPutBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `HardwareBaselineAPI.UpdateHwBaselineAssets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -271,7 +271,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -281,7 +281,7 @@ Other parameters are passed through a pointer to a apiUpdateHwBaselineAssetsRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **hwBaselineReadOnlyFields** | [**[]HwBaselineReadOnlyFields**](HwBaselineReadOnlyFields.md) | Example request body for updating hardware baseline assets to an existing System (systemId) | 
+ **hwBaselineRequestPutBodyItem** | [**[]HwBaselineRequestPutBodyItem**](HwBaselineRequestPutBodyItem.md) | Example request body for updating hardware baseline assets to an existing System (systemId) | 
 
 ### Return type
 

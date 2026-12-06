@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -487,6 +487,7 @@ func (o *PoamOptionalFields) HasResultingResidualRiskLevelAfterProposedMitigatio
 func (o *PoamOptionalFields) SetResultingResidualRiskLevelAfterProposedMitigations(v string) {
 	o.ResultingResidualRiskLevelAfterProposedMitigations.Set(&v)
 }
+
 // SetResultingResidualRiskLevelAfterProposedMitigationsNil sets the value for ResultingResidualRiskLevelAfterProposedMitigations to be an explicit nil
 func (o *PoamOptionalFields) SetResultingResidualRiskLevelAfterProposedMitigationsNil() {
 	o.ResultingResidualRiskLevelAfterProposedMitigations.Set(nil)
@@ -529,6 +530,7 @@ func (o *PoamOptionalFields) HasPredisposingConditions() bool {
 func (o *PoamOptionalFields) SetPredisposingConditions(v string) {
 	o.PredisposingConditions.Set(&v)
 }
+
 // SetPredisposingConditionsNil sets the value for PredisposingConditions to be an explicit nil
 func (o *PoamOptionalFields) SetPredisposingConditionsNil() {
 	o.PredisposingConditions.Set(nil)
@@ -571,6 +573,7 @@ func (o *PoamOptionalFields) HasThreatDescription() bool {
 func (o *PoamOptionalFields) SetThreatDescription(v string) {
 	o.ThreatDescription.Set(&v)
 }
+
 // SetThreatDescriptionNil sets the value for ThreatDescription to be an explicit nil
 func (o *PoamOptionalFields) SetThreatDescriptionNil() {
 	o.ThreatDescription.Set(nil)
@@ -613,6 +616,7 @@ func (o *PoamOptionalFields) HasDevicesAffected() bool {
 func (o *PoamOptionalFields) SetDevicesAffected(v string) {
 	o.DevicesAffected.Set(&v)
 }
+
 // SetDevicesAffectedNil sets the value for DevicesAffected to be an explicit nil
 func (o *PoamOptionalFields) SetDevicesAffectedNil() {
 	o.DevicesAffected.Set(nil)
@@ -624,7 +628,7 @@ func (o *PoamOptionalFields) UnsetDevicesAffected() {
 }
 
 func (o PoamOptionalFields) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -719,5 +723,3 @@ func (v *NullablePoamOptionalFields) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

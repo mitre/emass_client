@@ -29,7 +29,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	scanType := "scanType_example" // string | **Scan Type**: The file scan type to upload (default to "disaStigViewerCklCklb")
 	filename := os.NewFile(1234, "some_file") // *os.File | The file to upload. Can be a single file or a .zip file.
 	isBaseline := true // bool | **Is Baseline**: Indicates that the imported file represents a baseline scan that includes all findings and results. Importing as a baseline scan, which assumes a common set of scan policies are used when conducting a scan, will replace a device's findings for a specific Benchmark. Applicable to ASR/ARF scans only.  (optional) (default to false)
@@ -52,7 +52,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 

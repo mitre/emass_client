@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -141,6 +141,7 @@ func (o *HwBaselineResponseGetDataInner) HasHardwareId() bool {
 func (o *HwBaselineResponseGetDataInner) SetHardwareId(v string) {
 	o.HardwareId.Set(&v)
 }
+
 // SetHardwareIdNil sets the value for HardwareId to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetHardwareIdNil() {
 	o.HardwareId.Set(nil)
@@ -215,6 +216,7 @@ func (o *HwBaselineResponseGetDataInner) HasComponentType() bool {
 func (o *HwBaselineResponseGetDataInner) SetComponentType(v string) {
 	o.ComponentType.Set(&v)
 }
+
 // SetComponentTypeNil sets the value for ComponentType to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetComponentTypeNil() {
 	o.ComponentType.Set(nil)
@@ -257,6 +259,7 @@ func (o *HwBaselineResponseGetDataInner) HasNickname() bool {
 func (o *HwBaselineResponseGetDataInner) SetNickname(v string) {
 	o.Nickname.Set(&v)
 }
+
 // SetNicknameNil sets the value for Nickname to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetNicknameNil() {
 	o.Nickname.Set(nil)
@@ -299,6 +302,7 @@ func (o *HwBaselineResponseGetDataInner) HasAssetIpAddress() bool {
 func (o *HwBaselineResponseGetDataInner) SetAssetIpAddress(v string) {
 	o.AssetIpAddress.Set(&v)
 }
+
 // SetAssetIpAddressNil sets the value for AssetIpAddress to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetAssetIpAddressNil() {
 	o.AssetIpAddress.Set(nil)
@@ -341,6 +345,7 @@ func (o *HwBaselineResponseGetDataInner) HasPublicFacing() bool {
 func (o *HwBaselineResponseGetDataInner) SetPublicFacing(v bool) {
 	o.PublicFacing.Set(&v)
 }
+
 // SetPublicFacingNil sets the value for PublicFacing to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetPublicFacingNil() {
 	o.PublicFacing.Set(nil)
@@ -383,6 +388,7 @@ func (o *HwBaselineResponseGetDataInner) HasVirtualAsset() bool {
 func (o *HwBaselineResponseGetDataInner) SetVirtualAsset(v bool) {
 	o.VirtualAsset.Set(&v)
 }
+
 // SetVirtualAssetNil sets the value for VirtualAsset to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetVirtualAssetNil() {
 	o.VirtualAsset.Set(nil)
@@ -425,6 +431,7 @@ func (o *HwBaselineResponseGetDataInner) HasManufacturer() bool {
 func (o *HwBaselineResponseGetDataInner) SetManufacturer(v string) {
 	o.Manufacturer.Set(&v)
 }
+
 // SetManufacturerNil sets the value for Manufacturer to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetManufacturerNil() {
 	o.Manufacturer.Set(nil)
@@ -467,6 +474,7 @@ func (o *HwBaselineResponseGetDataInner) HasModelNumber() bool {
 func (o *HwBaselineResponseGetDataInner) SetModelNumber(v string) {
 	o.ModelNumber.Set(&v)
 }
+
 // SetModelNumberNil sets the value for ModelNumber to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetModelNumberNil() {
 	o.ModelNumber.Set(nil)
@@ -509,6 +517,7 @@ func (o *HwBaselineResponseGetDataInner) HasSerialNumber() bool {
 func (o *HwBaselineResponseGetDataInner) SetSerialNumber(v string) {
 	o.SerialNumber.Set(&v)
 }
+
 // SetSerialNumberNil sets the value for SerialNumber to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetSerialNumberNil() {
 	o.SerialNumber.Set(nil)
@@ -551,6 +560,7 @@ func (o *HwBaselineResponseGetDataInner) HasOsIosFwVersion() bool {
 func (o *HwBaselineResponseGetDataInner) SetOsIosFwVersion(v string) {
 	o.OsIosFwVersion.Set(&v)
 }
+
 // SetOsIosFwVersionNil sets the value for OsIosFwVersion to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetOsIosFwVersionNil() {
 	o.OsIosFwVersion.Set(nil)
@@ -593,6 +603,7 @@ func (o *HwBaselineResponseGetDataInner) HasMemorySizeType() bool {
 func (o *HwBaselineResponseGetDataInner) SetMemorySizeType(v string) {
 	o.MemorySizeType.Set(&v)
 }
+
 // SetMemorySizeTypeNil sets the value for MemorySizeType to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetMemorySizeTypeNil() {
 	o.MemorySizeType.Set(nil)
@@ -635,6 +646,7 @@ func (o *HwBaselineResponseGetDataInner) HasLocation() bool {
 func (o *HwBaselineResponseGetDataInner) SetLocation(v string) {
 	o.Location.Set(&v)
 }
+
 // SetLocationNil sets the value for Location to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetLocationNil() {
 	o.Location.Set(nil)
@@ -677,6 +689,7 @@ func (o *HwBaselineResponseGetDataInner) HasApprovalStatus() bool {
 func (o *HwBaselineResponseGetDataInner) SetApprovalStatus(v string) {
 	o.ApprovalStatus.Set(&v)
 }
+
 // SetApprovalStatusNil sets the value for ApprovalStatus to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetApprovalStatusNil() {
 	o.ApprovalStatus.Set(nil)
@@ -719,6 +732,7 @@ func (o *HwBaselineResponseGetDataInner) HasCriticalAsset() bool {
 func (o *HwBaselineResponseGetDataInner) SetCriticalAsset(v bool) {
 	o.CriticalAsset.Set(&v)
 }
+
 // SetCriticalAssetNil sets the value for CriticalAsset to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetCriticalAssetNil() {
 	o.CriticalAsset.Set(nil)
@@ -761,6 +775,7 @@ func (o *HwBaselineResponseGetDataInner) HasPublicFacingFqdn() bool {
 func (o *HwBaselineResponseGetDataInner) SetPublicFacingFqdn(v string) {
 	o.PublicFacingFqdn.Set(&v)
 }
+
 // SetPublicFacingFqdnNil sets the value for PublicFacingFqdn to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetPublicFacingFqdnNil() {
 	o.PublicFacingFqdn.Set(nil)
@@ -803,6 +818,7 @@ func (o *HwBaselineResponseGetDataInner) HasPublicFacingIpAddress() bool {
 func (o *HwBaselineResponseGetDataInner) SetPublicFacingIpAddress(v string) {
 	o.PublicFacingIpAddress.Set(&v)
 }
+
 // SetPublicFacingIpAddressNil sets the value for PublicFacingIpAddress to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetPublicFacingIpAddressNil() {
 	o.PublicFacingIpAddress.Set(nil)
@@ -845,6 +861,7 @@ func (o *HwBaselineResponseGetDataInner) HasPublicFacingUrls() bool {
 func (o *HwBaselineResponseGetDataInner) SetPublicFacingUrls(v string) {
 	o.PublicFacingUrls.Set(&v)
 }
+
 // SetPublicFacingUrlsNil sets the value for PublicFacingUrls to be an explicit nil
 func (o *HwBaselineResponseGetDataInner) SetPublicFacingUrlsNil() {
 	o.PublicFacingUrls.Set(nil)
@@ -856,7 +873,7 @@ func (o *HwBaselineResponseGetDataInner) UnsetPublicFacingUrls() {
 }
 
 func (o HwBaselineResponseGetDataInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -960,5 +977,3 @@ func (v *NullableHwBaselineResponseGetDataInner) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

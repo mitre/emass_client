@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -87,6 +87,7 @@ func (o *ArtifactsOptionalFields) HasName() bool {
 func (o *ArtifactsOptionalFields) SetName(v string) {
 	o.Name.Set(&v)
 }
+
 // SetNameNil sets the value for Name to be an explicit nil
 func (o *ArtifactsOptionalFields) SetNameNil() {
 	o.Name.Set(nil)
@@ -129,6 +130,7 @@ func (o *ArtifactsOptionalFields) HasDescription() bool {
 func (o *ArtifactsOptionalFields) SetDescription(v string) {
 	o.Description.Set(&v)
 }
+
 // SetDescriptionNil sets the value for Description to be an explicit nil
 func (o *ArtifactsOptionalFields) SetDescriptionNil() {
 	o.Description.Set(nil)
@@ -171,6 +173,7 @@ func (o *ArtifactsOptionalFields) HasReferencePageNumber() bool {
 func (o *ArtifactsOptionalFields) SetReferencePageNumber(v string) {
 	o.ReferencePageNumber.Set(&v)
 }
+
 // SetReferencePageNumberNil sets the value for ReferencePageNumber to be an explicit nil
 func (o *ArtifactsOptionalFields) SetReferencePageNumberNil() {
 	o.ReferencePageNumber.Set(nil)
@@ -245,6 +248,7 @@ func (o *ArtifactsOptionalFields) HasControls() bool {
 func (o *ArtifactsOptionalFields) SetControls(v string) {
 	o.Controls.Set(&v)
 }
+
 // SetControlsNil sets the value for Controls to be an explicit nil
 func (o *ArtifactsOptionalFields) SetControlsNil() {
 	o.Controls.Set(nil)
@@ -287,6 +291,7 @@ func (o *ArtifactsOptionalFields) HasExpirationDate() bool {
 func (o *ArtifactsOptionalFields) SetExpirationDate(v int64) {
 	o.ExpirationDate.Set(&v)
 }
+
 // SetExpirationDateNil sets the value for ExpirationDate to be an explicit nil
 func (o *ArtifactsOptionalFields) SetExpirationDateNil() {
 	o.ExpirationDate.Set(nil)
@@ -329,6 +334,7 @@ func (o *ArtifactsOptionalFields) HasLastReviewedDate() bool {
 func (o *ArtifactsOptionalFields) SetLastReviewedDate(v int64) {
 	o.LastReviewedDate.Set(&v)
 }
+
 // SetLastReviewedDateNil sets the value for LastReviewedDate to be an explicit nil
 func (o *ArtifactsOptionalFields) SetLastReviewedDateNil() {
 	o.LastReviewedDate.Set(nil)
@@ -371,6 +377,7 @@ func (o *ArtifactsOptionalFields) HasSignedDate() bool {
 func (o *ArtifactsOptionalFields) SetSignedDate(v int64) {
 	o.SignedDate.Set(&v)
 }
+
 // SetSignedDateNil sets the value for SignedDate to be an explicit nil
 func (o *ArtifactsOptionalFields) SetSignedDateNil() {
 	o.SignedDate.Set(nil)
@@ -382,7 +389,7 @@ func (o *ArtifactsOptionalFields) UnsetSignedDate() {
 }
 
 func (o ArtifactsOptionalFields) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -453,5 +460,3 @@ func (v *NullableArtifactsOptionalFields) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

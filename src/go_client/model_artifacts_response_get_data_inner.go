@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -22,7 +22,7 @@ var _ MappedNullable = &ArtifactsResponseGetDataInner{}
 type ArtifactsResponseGetDataInner struct {
 	// [Required] Unique eMASS system identifier.
 	SystemId *int64 `json:"systemId,omitempty"`
-	// [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. 
+	// [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact.
 	Filename *string `json:"filename,omitempty"`
 	// [Required] Indicates whether an artifact template.
 	IsTemplate NullableBool `json:"isTemplate,omitempty"`
@@ -169,6 +169,7 @@ func (o *ArtifactsResponseGetDataInner) HasIsTemplate() bool {
 func (o *ArtifactsResponseGetDataInner) SetIsTemplate(v bool) {
 	o.IsTemplate.Set(&v)
 }
+
 // SetIsTemplateNil sets the value for IsTemplate to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetIsTemplateNil() {
 	o.IsTemplate.Set(nil)
@@ -275,6 +276,7 @@ func (o *ArtifactsResponseGetDataInner) HasIsInherited() bool {
 func (o *ArtifactsResponseGetDataInner) SetIsInherited(v bool) {
 	o.IsInherited.Set(&v)
 }
+
 // SetIsInheritedNil sets the value for IsInherited to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetIsInheritedNil() {
 	o.IsInherited.Set(nil)
@@ -317,6 +319,7 @@ func (o *ArtifactsResponseGetDataInner) HasCcis() bool {
 func (o *ArtifactsResponseGetDataInner) SetCcis(v string) {
 	o.Ccis.Set(&v)
 }
+
 // SetCcisNil sets the value for Ccis to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetCcisNil() {
 	o.Ccis.Set(nil)
@@ -359,6 +362,7 @@ func (o *ArtifactsResponseGetDataInner) HasMimeContentType() bool {
 func (o *ArtifactsResponseGetDataInner) SetMimeContentType(v string) {
 	o.MimeContentType.Set(&v)
 }
+
 // SetMimeContentTypeNil sets the value for MimeContentType to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetMimeContentTypeNil() {
 	o.MimeContentType.Set(nil)
@@ -401,6 +405,7 @@ func (o *ArtifactsResponseGetDataInner) HasFileSize() bool {
 func (o *ArtifactsResponseGetDataInner) SetFileSize(v string) {
 	o.FileSize.Set(&v)
 }
+
 // SetFileSizeNil sets the value for FileSize to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetFileSizeNil() {
 	o.FileSize.Set(nil)
@@ -443,6 +448,7 @@ func (o *ArtifactsResponseGetDataInner) HasName() bool {
 func (o *ArtifactsResponseGetDataInner) SetName(v string) {
 	o.Name.Set(&v)
 }
+
 // SetNameNil sets the value for Name to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetNameNil() {
 	o.Name.Set(nil)
@@ -485,6 +491,7 @@ func (o *ArtifactsResponseGetDataInner) HasDescription() bool {
 func (o *ArtifactsResponseGetDataInner) SetDescription(v string) {
 	o.Description.Set(&v)
 }
+
 // SetDescriptionNil sets the value for Description to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetDescriptionNil() {
 	o.Description.Set(nil)
@@ -527,6 +534,7 @@ func (o *ArtifactsResponseGetDataInner) HasReferencePageNumber() bool {
 func (o *ArtifactsResponseGetDataInner) SetReferencePageNumber(v string) {
 	o.ReferencePageNumber.Set(&v)
 }
+
 // SetReferencePageNumberNil sets the value for ReferencePageNumber to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetReferencePageNumberNil() {
 	o.ReferencePageNumber.Set(nil)
@@ -601,6 +609,7 @@ func (o *ArtifactsResponseGetDataInner) HasControls() bool {
 func (o *ArtifactsResponseGetDataInner) SetControls(v string) {
 	o.Controls.Set(&v)
 }
+
 // SetControlsNil sets the value for Controls to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetControlsNil() {
 	o.Controls.Set(nil)
@@ -643,6 +652,7 @@ func (o *ArtifactsResponseGetDataInner) HasExpirationDate() bool {
 func (o *ArtifactsResponseGetDataInner) SetExpirationDate(v int64) {
 	o.ExpirationDate.Set(&v)
 }
+
 // SetExpirationDateNil sets the value for ExpirationDate to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetExpirationDateNil() {
 	o.ExpirationDate.Set(nil)
@@ -685,6 +695,7 @@ func (o *ArtifactsResponseGetDataInner) HasLastReviewedDate() bool {
 func (o *ArtifactsResponseGetDataInner) SetLastReviewedDate(v int64) {
 	o.LastReviewedDate.Set(&v)
 }
+
 // SetLastReviewedDateNil sets the value for LastReviewedDate to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetLastReviewedDateNil() {
 	o.LastReviewedDate.Set(nil)
@@ -727,6 +738,7 @@ func (o *ArtifactsResponseGetDataInner) HasSignedDate() bool {
 func (o *ArtifactsResponseGetDataInner) SetSignedDate(v int64) {
 	o.SignedDate.Set(&v)
 }
+
 // SetSignedDateNil sets the value for SignedDate to be an explicit nil
 func (o *ArtifactsResponseGetDataInner) SetSignedDateNil() {
 	o.SignedDate.Set(nil)
@@ -738,7 +750,7 @@ func (o *ArtifactsResponseGetDataInner) UnsetSignedDate() {
 }
 
 func (o ArtifactsResponseGetDataInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -836,5 +848,3 @@ func (v *NullableArtifactsResponseGetDataInner) UnmarshalJSON(src []byte) error 
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

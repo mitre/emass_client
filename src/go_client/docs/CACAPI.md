@@ -30,7 +30,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	requestBody := []interface{}{interface{}(123)} // []interface{} | Example request body for adding control(s) to second role of CAC
 
 	configuration := openapiclient.NewConfiguration()
@@ -51,7 +51,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -102,7 +102,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	controlAcronyms := "controlAcronyms_example" // string | **Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -123,7 +123,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 

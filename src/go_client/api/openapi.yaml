@@ -406,6 +406,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -640,6 +641,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -749,6 +751,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -812,6 +815,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -924,6 +928,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1005,6 +1010,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1066,6 +1072,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1253,6 +1260,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1370,6 +1378,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1432,6 +1441,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1442,6 +1452,7 @@ paths:
         required: true
         schema:
           example: 45
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1513,6 +1524,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1523,6 +1535,7 @@ paths:
         required: true
         schema:
           example: 45
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1584,6 +1597,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1594,6 +1608,7 @@ paths:
         required: true
         schema:
           example: 45
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1683,6 +1698,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1693,6 +1709,7 @@ paths:
         required: true
         schema:
           example: 45
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1779,6 +1796,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1789,6 +1807,7 @@ paths:
         required: true
         schema:
           example: 45
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1852,6 +1871,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1862,6 +1882,7 @@ paths:
         required: true
         schema:
           example: 45
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1872,6 +1893,7 @@ paths:
         required: true
         schema:
           example: 77
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -1940,6 +1962,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2002,6 +2025,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2161,6 +2185,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2278,6 +2303,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2343,6 +2369,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2439,6 +2466,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2511,6 +2539,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2592,6 +2621,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2677,6 +2707,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2758,6 +2789,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2821,6 +2853,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2911,6 +2944,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -2996,6 +3030,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -3059,6 +3094,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -3122,6 +3158,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -3214,6 +3251,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -3301,6 +3339,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -3379,6 +3418,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -3490,6 +3530,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -3581,6 +3622,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -3663,6 +3705,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -3763,6 +3806,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -3870,6 +3914,7 @@ paths:
         required: true
         schema:
           example: 35
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -4159,6 +4204,7 @@ paths:
         required: true
         schema:
           example: 123
+          format: int64
           type: integer
           x-faker: random.number
         style: simple
@@ -9892,6 +9938,7 @@ components:
       required: true
       schema:
         example: 35
+        format: int64
         type: integer
         x-faker: random.number
       style: simple
@@ -9903,6 +9950,7 @@ components:
       required: true
       schema:
         example: 45
+        format: int64
         type: integer
         x-faker: random.number
       style: simple
@@ -9914,6 +9962,7 @@ components:
       required: true
       schema:
         example: 77
+        format: int64
         type: integer
         x-faker: random.number
       style: simple
@@ -9925,6 +9974,7 @@ components:
       required: true
       schema:
         example: 123
+        format: int64
         type: integer
         x-faker: random.number
       style: simple
@@ -10441,14 +10491,51 @@ components:
       required:
       - user-uid
       type: object
+    ControlsRequestPutBodyItem:
+      allOf:
+      - $ref: "#/components/schemas/ControlsRequiredFields"
+      - $ref: "#/components/schemas/ControlsConditionalFields"
+      - $ref: "#/components/schemas/ControlsOptionalFields"
+      - $ref: "#/components/schemas/ControlsReadOnlyFields"
+      example:
+        acronym: AC-3
+        responsibleEntities: Unknown
+        controlDesignation: Common
+        estimatedCompletionDate: 1799644800
+        implementationNarrative: Test Imp. Narrative
+        commonControlProvider: DoD
+        naJustification: System EOL within 120 days
+        slcmCriticality: Test Criticality
+        slcmFrequency: Annually
+        slcmMethod: Automated
+        slcmReporting: Test Reporting
+        slcmTracking: Test Tracking
+        slcmComments: Test SLCM Comments
+        implementationStatus: Planned
+        severity: Low
+        vulnerabiltySummary: Test Vulnerability Summary
+        recommendations: Test Recommendations
+        relevanceOfThreat: Low
+        likelihood: Low
+        impact: Low
+        impactDescription: Impact text
+        residualRiskLevel: Low
+        testMethod: Test
+        mitigations: Test Mitigations
+        applicationLayer: Cloud Computing
+        databaseLayer: Time Sharing Computing
+        operatingSystemLayer: Client Server Computing
+        name: System XYZ
+        ccis: "000001,000002"
+        isInherited: true
+        modifiedByOverlays: Requirements
+        includedStatus: Manually
+        complianceStatus: Status
+      title: One item of ControlsRequestPutBody
     ControlsRequestPutBody:
       additionalProperties: false
       items:
-        allOf:
-        - $ref: "#/components/schemas/ControlsRequiredFields"
-        - $ref: "#/components/schemas/ControlsConditionalFields"
-        - $ref: "#/components/schemas/ControlsOptionalFields"
-        - $ref: "#/components/schemas/ControlsReadOnlyFields"
+        $ref: "#/components/schemas/ControlsRequestPutBodyItem"
       required:
       - acronym
       - controlDesignation
@@ -10492,14 +10579,63 @@ components:
       - testedBy
       title: Test Results Query Body
       type: array
+    PoamRequestPostBodyItem:
+      allOf:
+      - $ref: "#/components/schemas/PoamRequiredFields"
+      - $ref: "#/components/schemas/PoamConditionalFields"
+      - $ref: "#/components/schemas/PoamOptionalFields"
+      - $ref: "#/components/schemas/MilestonesRequiredPost"
+      example:
+        status: Completed
+        vulnerabilityDescription: Description text
+        sourceIdentifyingVulnerability: Source Indentifying Vulnerability text
+        pocOrganization: Army
+        resources: Resource text
+        identifiedInCFOAuditOrOtherReview: true
+        pocFirstName: John
+        pocLastName: Smith
+        pocEmail: smith@ah.com
+        pocPhoneNumber: 555-555-5555
+        severity: Low
+        scheduledCompletionDate: 1799644800
+        completionDate: 1745916276
+        comments: Comments text.
+        personnelResourcesFundedBaseHours: 100
+        personnelResourcesCostCode: "123456"
+        personnelResourcesUnfundedBaseHours: 100
+        personnelResourcesNonfundingObstacle: Not an system of interest
+        personnelResourcesNonfundingObstacleOtherReason: Not an system of interest
+        nonPersonnelResourcesFundedAmount: 0.8008282
+        nonPersonnelResourcesCostCode: nonPersonnelResourcesCostCode
+        nonPersonnelResourcesUnfundedAmount: 6.0274563
+        nonPersonnelResourcesNonfundingObstacle: Not an system of interest
+        nonPersonnelResourcesNonfundingObstacleOtherReason: Not an system of interest
+        externalUid: d6d98b88-c866-4496-9bd4-de7ba48d0f52
+        controlAcronym: AC-3
+        assessmentProcedure: AC-1.4
+        securityChecks: "SV-25123r1_rule,2016-A-0279"
+        rawSeverity: Moderate
+        relevanceOfThreat: Low
+        likelihood: Low
+        impact: Low
+        impactDescription: Impact text
+        residualRiskLevel: Low
+        recommendations: Recommendations text
+        mitigations: Mitigation text
+        resultingResidualRiskLevelAfterProposedMitigations: Low
+        predisposingConditions: The predisposing condition justification
+        threatDescription: The identified threat(s) description
+        devicesAffected: system
+        milestones:
+        - description: Description text
+          scheduledCompletionDate: 1599644800
+        - description: Description text
+          scheduledCompletionDate: 1599644800
+      title: One item of PoamRequestPostBody
     PoamRequestPostBody:
       additionalProperties: false
       items:
-        allOf:
-        - $ref: "#/components/schemas/PoamRequiredFields"
-        - $ref: "#/components/schemas/PoamConditionalFields"
-        - $ref: "#/components/schemas/PoamOptionalFields"
-        - $ref: "#/components/schemas/MilestonesRequiredPost"
+        $ref: "#/components/schemas/PoamRequestPostBodyItem"
       required:
       - pocOrganization
       - resources
@@ -10508,15 +10644,69 @@ components:
       - vulnerabilityDescription
       title: Example request body to add POA&M(s) to a system (systemId)
       type: array
+    PoamRequestPutBodyItem:
+      allOf:
+      - $ref: "#/components/schemas/PoamIds"
+      - $ref: "#/components/schemas/PoamRequiredFields"
+      - $ref: "#/components/schemas/PoamConditionalFields"
+      - $ref: "#/components/schemas/PoamOptionalFields"
+      - $ref: "#/components/schemas/MilestonesRequiredPut"
+      example:
+        systemId: 830
+        poamId: 45
+        displayPoamId: 100000010
+        status: Completed
+        vulnerabilityDescription: Description text
+        sourceIdentifyingVulnerability: Source Indentifying Vulnerability text
+        pocOrganization: Army
+        resources: Resource text
+        identifiedInCFOAuditOrOtherReview: true
+        pocFirstName: John
+        pocLastName: Smith
+        pocEmail: smith@ah.com
+        pocPhoneNumber: 555-555-5555
+        severity: Low
+        scheduledCompletionDate: 1799644800
+        completionDate: 1745916276
+        comments: Comments text.
+        personnelResourcesFundedBaseHours: 100
+        personnelResourcesCostCode: "123456"
+        personnelResourcesUnfundedBaseHours: 100
+        personnelResourcesNonfundingObstacle: Not an system of interest
+        personnelResourcesNonfundingObstacleOtherReason: Not an system of interest
+        nonPersonnelResourcesFundedAmount: 0.8008282
+        nonPersonnelResourcesCostCode: nonPersonnelResourcesCostCode
+        nonPersonnelResourcesUnfundedAmount: 6.0274563
+        nonPersonnelResourcesNonfundingObstacle: Not an system of interest
+        nonPersonnelResourcesNonfundingObstacleOtherReason: Not an system of interest
+        externalUid: d6d98b88-c866-4496-9bd4-de7ba48d0f52
+        controlAcronym: AC-3
+        assessmentProcedure: AC-1.4
+        securityChecks: "SV-25123r1_rule,2016-A-0279"
+        rawSeverity: Moderate
+        relevanceOfThreat: Low
+        likelihood: Low
+        impact: Low
+        impactDescription: Impact text
+        residualRiskLevel: Low
+        recommendations: Recommendations text
+        mitigations: Mitigation text
+        resultingResidualRiskLevelAfterProposedMitigations: Low
+        predisposingConditions: The predisposing condition justification
+        threatDescription: The identified threat(s) description
+        devicesAffected: system
+        milestones:
+        - description: Description text
+          scheduledCompletionDate: 1599644800
+          isActive: true
+        - description: Description text
+          scheduledCompletionDate: 1599644800
+          isActive: true
+      title: One item of PoamRequestPutBody
     PoamRequestPutBody:
       additionalProperties: false
       items:
-        allOf:
-        - $ref: "#/components/schemas/PoamIds"
-        - $ref: "#/components/schemas/PoamRequiredFields"
-        - $ref: "#/components/schemas/PoamConditionalFields"
-        - $ref: "#/components/schemas/PoamOptionalFields"
-        - $ref: "#/components/schemas/MilestonesRequiredPut"
+        $ref: "#/components/schemas/PoamRequestPutBodyItem"
       required:
       - displayPoamId
       - poamId
@@ -10571,12 +10761,28 @@ components:
       - scheduledCompletionDate
       title: Milestones PUT Query Body
       type: array
+    ArtifactsRequestPutBodyItem:
+      allOf:
+      - $ref: "#/components/schemas/ArtifactsRequiredFields"
+      - $ref: "#/components/schemas/ArtifactsOptionalFields"
+      example:
+        filename: AutorizationGuidance.pdf
+        isTemplate: false
+        type: Policy
+        category: Change Request
+        name: E-Authentication Assessment
+        description: Artifact description text
+        referencePageNumber: Reference page number
+        assessmentProcedures: AC-1.1
+        controls: "AC-8,AC-2(4)"
+        expirationDate: 18089586892
+        lastReviewedDate: 1757409188
+        signedDate: 1767409188
+      title: One item of ArtifactsRequestPutBody
     ArtifactsRequestPutBody:
       additionalProperties: false
       items:
-        allOf:
-        - $ref: "#/components/schemas/ArtifactsRequiredFields"
-        - $ref: "#/components/schemas/ArtifactsOptionalFields"
+        $ref: "#/components/schemas/ArtifactsRequestPutBodyItem"
       required:
       - category
       - filename
@@ -10622,52 +10828,176 @@ components:
       - workflow
       title: PAC POST Query Body
       type: array
+    HwBaselineRequestPostBodyItem:
+      allOf:
+      - $ref: "#/components/schemas/HwBaselineRequiredFields"
+      - $ref: "#/components/schemas/HwBaselineConditionalFields"
+      - $ref: "#/components/schemas/HwBaselineOptionalFields"
+      example:
+        assetName: Test Asset Name 11
+        publicFacingFqdn: test.com
+        publicFacingIpAddress: 12.68.239.44
+        publicFacingUrls: test.com
+        componentType: IDS/IPS
+        nickname: Hardware
+        assetIpAddress: 79.102.116.145
+        publicFacing: true
+        virtualAsset: false
+        manufacturer: Test Manufacturer
+        modelNumber: "1.0"
+        serialNumber: 5.2.1.5
+        OsIosFwVersion: Win Server 2000
+        memorySizeType: 32 GB SIM
+        location: Test Location
+        approvalStatus: In Progress
+        criticalAsset: false
+      title: One item of HwBaselineRequestPostBody
     HwBaselineRequestPostBody:
       additionalProperties: false
       items:
-        allOf:
-        - $ref: "#/components/schemas/HwBaselineRequiredFields"
-        - $ref: "#/components/schemas/HwBaselineConditionalFields"
-        - $ref: "#/components/schemas/HwBaselineOptionalFields"
+        $ref: "#/components/schemas/HwBaselineRequestPostBodyItem"
       required:
       - assetName
       title: Example request body to add Hardware Baseline items for a system (systemId)
       type: array
+    HwBaselineRequestPutBodyItem:
+      allOf:
+      - $ref: "#/components/schemas/HwBaselineReadOnlyFields"
+      - $ref: "#/components/schemas/HwBaselineRequiredFields"
+      - $ref: "#/components/schemas/HwBaselineOptionalFields"
+      - $ref: "#/components/schemas/HwBaselineConditionalFields"
+      example:
+        hardwareId: 0bcaba59-a4f4-4918-a267-aedee3ea750d
+        assetName: Test Asset Name 11
+        componentType: IDS/IPS
+        nickname: Hardware
+        assetIpAddress: 79.102.116.145
+        publicFacing: true
+        virtualAsset: false
+        manufacturer: Test Manufacturer
+        modelNumber: "1.0"
+        serialNumber: 5.2.1.5
+        OsIosFwVersion: Win Server 2000
+        memorySizeType: 32 GB SIM
+        location: Test Location
+        approvalStatus: In Progress
+        criticalAsset: false
+        publicFacingFqdn: test.com
+        publicFacingIpAddress: 12.68.239.44
+        publicFacingUrls: test.com
+      title: One item of HwBaselineRequestPutBody
     HwBaselineRequestPutBody:
       additionalProperties: false
       items:
-        allOf:
-        - $ref: "#/components/schemas/HwBaselineReadOnlyFields"
-        - $ref: "#/components/schemas/HwBaselineRequiredFields"
-        - $ref: "#/components/schemas/HwBaselineOptionalFields"
-        - $ref: "#/components/schemas/HwBaselineConditionalFields"
+        $ref: "#/components/schemas/HwBaselineRequestPutBodyItem"
       required:
       - assetName
       - hardwareId
       title: Example request body for updating Hardware Baseline items for a system
         (systemId)
       type: array
+    SwBaselineRequestPostBodyItem:
+      allOf:
+      - $ref: "#/components/schemas/SwBaselineRequiredFields"
+      - $ref: "#/components/schemas/SwBaselineConditionalFields"
+      - $ref: "#/components/schemas/SwBaselineOptionalFields"
+      example:
+        softwareVendor: Test Vendor
+        softwareName: Test Software Name 11
+        version: "1.0"
+        approvalDate: 1715312304
+        softwareType: COTS Application
+        parentSystem: Test Parent System
+        subsystem: Test Subsystem
+        network: Test Network
+        hostingEnvironment: Test Hosting Environment
+        softwareDependencies: Test Dependencies
+        cryptographicHash: Test Cryptographic Hash 32"
+        inServiceData: Test In-Service Data
+        itBudgetUii: Test IT Budget Uii
+        fiscalYear: "2021"
+        popEndDate: 1715312304
+        licenseOrContract: Test License Or Contract 25
+        licenseTerm: Test License Term 25
+        costPerLicense: 250.25
+        totalLicenses: 100
+        totalLicenseCost: 2250.25
+        licensesUsed: 100
+        licensePoc: "Smith, Joe"
+        licenseRenewalDate: 1715312304
+        licenseExpirationDate: 1715312304
+        approvalStatus: In Progress
+        releaseDate: 1715312304
+        maintenanceDate: 1715312304
+        retirementDate: 1715312304
+        endOfLifeSupportDate: 1715312304
+        extendedEndOfLifeSupportDate: 1715312304
+        criticalAsset: false
+        location: Test Location
+        purpose: Test Purpose
+        unsupportedOperatingSystem: false
+        unapprovedSoftwareFromTrm: false
+        approvedWaiver: false
+      title: One item of SwBaselineRequestPostBody
     SwBaselineRequestPostBody:
       additionalProperties: false
       items:
-        allOf:
-        - $ref: "#/components/schemas/SwBaselineRequiredFields"
-        - $ref: "#/components/schemas/SwBaselineConditionalFields"
-        - $ref: "#/components/schemas/SwBaselineOptionalFields"
+        $ref: "#/components/schemas/SwBaselineRequestPostBodyItem"
       required:
       - softwareName
       - softwareVendor
       - version
       title: Example request body to add Software Baseline items for a system (systemId)
       type: array
+    SwBaselineRequestPutBodyItem:
+      allOf:
+      - $ref: "#/components/schemas/SwBaselineReadOnlyFields"
+      - $ref: "#/components/schemas/SwBaselineRequiredFields"
+      - $ref: "#/components/schemas/SwBaselineConditionalFields"
+      - $ref: "#/components/schemas/SwBaselineOptionalFields"
+      example:
+        softwareId: 171fc7d0-6957-4f54-bd51-3b7cbc6c39d5
+        softwareVendor: Test Vendor
+        softwareName: Test Software Name 11
+        version: "1.0"
+        approvalDate: 1715312304
+        softwareType: COTS Application
+        parentSystem: Test Parent System
+        subsystem: Test Subsystem
+        network: Test Network
+        hostingEnvironment: Test Hosting Environment
+        softwareDependencies: Test Dependencies
+        cryptographicHash: Test Cryptographic Hash 32"
+        inServiceData: Test In-Service Data
+        itBudgetUii: Test IT Budget Uii
+        fiscalYear: "2021"
+        popEndDate: 1715312304
+        licenseOrContract: Test License Or Contract 25
+        licenseTerm: Test License Term 25
+        costPerLicense: 250.25
+        totalLicenses: 100
+        totalLicenseCost: 2250.25
+        licensesUsed: 100
+        licensePoc: "Smith, Joe"
+        licenseRenewalDate: 1715312304
+        licenseExpirationDate: 1715312304
+        approvalStatus: In Progress
+        releaseDate: 1715312304
+        maintenanceDate: 1715312304
+        retirementDate: 1715312304
+        endOfLifeSupportDate: 1715312304
+        extendedEndOfLifeSupportDate: 1715312304
+        criticalAsset: false
+        location: Test Location
+        purpose: Test Purpose
+        unsupportedOperatingSystem: false
+        unapprovedSoftwareFromTrm: false
+        approvedWaiver: false
+      title: One item of SwBaselineRequestPutBody
     SwBaselineRequestPutBody:
       additionalProperties: false
       items:
-        allOf:
-        - $ref: "#/components/schemas/SwBaselineReadOnlyFields"
-        - $ref: "#/components/schemas/SwBaselineRequiredFields"
-        - $ref: "#/components/schemas/SwBaselineConditionalFields"
-        - $ref: "#/components/schemas/SwBaselineOptionalFields"
+        $ref: "#/components/schemas/SwBaselineRequestPutBodyItem"
       required:
       - softwareId
       - softwareName
@@ -13442,6 +13772,7 @@ components:
         registrationCompletionDate:
           description: "[Read-Only] Date the system was registered into eMASS."
           example: 1638741770
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -13678,6 +14009,7 @@ components:
         authorizationDate:
           description: "[Read-only] Authorization Date of the system record."
           example: 1638741660
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -13685,6 +14017,7 @@ components:
         authorizationTerminationDate:
           description: "[Read-only] Authorization Termination Date of the system record."
           example: 1638741660
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -13734,6 +14067,7 @@ components:
         securityPlanApprovalDate:
           description: "[Read-only] Approval date of the system's RMF Security Plan."
           example: 1638741660
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -13970,6 +14304,7 @@ components:
           description: "[Read-only] Date the system record's Contingency Plan was\
             \ tested."
           example: 1426957321
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -13992,6 +14327,7 @@ components:
           description: "[Read-Only] Date of the system's latest security review or\
             \ annual assessment."
           example: 1531958400
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14000,6 +14336,7 @@ components:
           description: "[Read-Only] Date when the system's next security review or\
             \ annual assessment is due by."
           example: 1526957321
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14101,6 +14438,7 @@ components:
         privacyImpactAssessmentDate:
           description: "[Read-only] Date in which the system's PIA took place."
           example: 1622048629
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14329,6 +14667,7 @@ components:
           description: "[Read-Only] Indicates the date by which the System needs to\
             \ be deployed to a production environment."
           example: 1638741660
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14349,6 +14688,7 @@ components:
         connectivityAuthorizationDate:
           description: "[Read-Only] The Connectivity Authorization Date."
           example: 1638741660
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14356,6 +14696,7 @@ components:
         connectivityAuthorizationTerminationDate:
           description: "[Read-Only] The Connectivity Authorization Termination Date."
           example: 1638741660
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14409,6 +14750,7 @@ components:
         dadmsExpirationDate:
           description: "[Read-Only] Date the system expires in DADMS. USMC only."
           example: 1638751730
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14468,6 +14810,7 @@ components:
           description: "[Read-Only] The provisional authorization termination date\
             \ of the identified cloud broker. Navy only"
           example: 1638741660
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14627,6 +14970,7 @@ components:
           description: "[Read-Only] Date in which this sytem's Privacy Threshold Analysis\
             \ took place."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14656,6 +15000,7 @@ components:
           description: "[Read-Only] Date this system's EAuthentication Risk Assessment\
             \ took place."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14745,6 +15090,7 @@ components:
         useAuthorizationDate:
           description: "[Read-Only] The system's Use Authorization Date."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14753,6 +15099,7 @@ components:
           description: "[Read-Only] The system's Reciprocity Acceptance Date. Army\
             \ IC only."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14760,6 +15107,7 @@ components:
         useAuthorizationTerminationDate:
           description: "[Read-Only] The system's Use Authorization Termination Date."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14768,6 +15116,7 @@ components:
           description: "[Read-Only] The system's Reciprocity Acceptance Termination\
             \ Date. Army IC only."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14832,6 +15181,7 @@ components:
           description: "[Read-Only] The date the Authority to Connect (ATC) or Interim\
             \ Authority to Connect (IATC) was granted."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14840,6 +15190,7 @@ components:
           description: "[Read-Only] The date the Authority to Connect (ATC) or Interim\
             \ Authority to Connect (IATC) expires."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14854,6 +15205,7 @@ components:
         pendingItemsDueDate:
           description: "[Read-Only] The date the pending items are due."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14884,6 +15236,7 @@ components:
         useConnectAuthorizationDate:
           description: "[Read-Only] The Use/Connect Authorization Date. Navy only."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -14892,6 +15245,7 @@ components:
           description: "[Read-Only] The Use/Connect Authorization Termination Date\
             \ Navy only."
           example: 1715312304
+          format: int64
           nullable: true
           type: integer
           x-faker:
@@ -16288,11 +16642,6 @@ components:
           type: integer
           x-faker: random.number
     ArtifactsRequiredFields:
-      example:
-        filename: AutorizationGuidance.pdf
-        isTemplate: false
-        type: Policy
-        category: Change Request
       properties:
         filename:
           description: |
@@ -16438,12 +16787,6 @@ components:
           type: integer
           x-faker: random.number
     ControlsRequiredFields:
-      example:
-        acronym: AC-3
-        responsibleEntities: Unknown
-        controlDesignation: Common
-        estimatedCompletionDate: 1799644800
-        implementationNarrative: Test Imp. Narrative
       properties:
         acronym:
           description: "[Required] Acronym of the system record."
@@ -16775,10 +17118,6 @@ components:
           type: string
           x-faker: random.word
     PoamIds:
-      example:
-        systemId: 830
-        poamId: 45
-        displayPoamId: 100000010
       properties:
         systemId:
           description: "[Required] Unique eMASS system identifier."
@@ -16800,13 +17139,6 @@ components:
           type: integer
           x-faker: random.number
     PoamRequiredFields:
-      example:
-        status: Completed
-        vulnerabilityDescription: Description text
-        sourceIdentifyingVulnerability: Source Indentifying Vulnerability text
-        pocOrganization: Army
-        resources: Resource text
-        identifiedInCFOAuditOrOtherReview: true
       properties:
         status:
           description: "[Required] The POA&M status"
@@ -17223,8 +17555,6 @@ components:
           type: integer
           x-faker: random.number
     HwBaselineRequiredFields:
-      example:
-        assetName: Test Asset Name 11
       properties:
         assetName:
           description: "[Required] Name of the hardware asset."
@@ -17375,8 +17705,6 @@ components:
           type: boolean
           x-faker: random.boolean
     HwBaselineReadOnlyFields:
-      example:
-        hardwareId: 0bcaba59-a4f4-4918-a267-aedee3ea750d
       properties:
         hardwareId:
           description: "[Read-Only] GUID identifying the specific hardware asset.\
@@ -17394,10 +17722,6 @@ components:
           type: integer
           x-faker: random.number
     SwBaselineRequiredFields:
-      example:
-        softwareVendor: Test Vendor
-        softwareName: Test Software Name 11
-        version: "1.0"
       properties:
         softwareVendor:
           description: "[Required] Vendor of the software asset."
@@ -17679,8 +18003,6 @@ components:
           type: boolean
           x-faker: random.boolean
     SwBaselineReadOnlyFields:
-      example:
-        softwareId: 171fc7d0-6957-4f54-bd51-3b7cbc6c39d5
       properties:
         softwareId:
           description: "[Read-Only] GUID identifying the specific software asset."
@@ -18090,6 +18412,9 @@ components:
       type: object
     MilestonesRequiredPost_milestones_inner:
       additionalProperties: false
+      example:
+        description: Description text
+        scheduledCompletionDate: 1599644800
       properties:
         description:
           description: "[Required] Include milestone description."
@@ -18108,6 +18433,10 @@ components:
       type: object
     MilestonesRequiredPut_milestones_inner:
       additionalProperties: false
+      example:
+        description: Description text
+        scheduledCompletionDate: 1599644800
+        isActive: true
       properties:
         description:
           description: "[Required] Include milestone description."

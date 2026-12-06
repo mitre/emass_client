@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -331,6 +331,7 @@ func (o *ControlsResponseGetDataInner) HasCommonControlProvider() bool {
 func (o *ControlsResponseGetDataInner) SetCommonControlProvider(v string) {
 	o.CommonControlProvider.Set(&v)
 }
+
 // SetCommonControlProviderNil sets the value for CommonControlProvider to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetCommonControlProviderNil() {
 	o.CommonControlProvider.Set(nil)
@@ -373,6 +374,7 @@ func (o *ControlsResponseGetDataInner) HasNaJustification() bool {
 func (o *ControlsResponseGetDataInner) SetNaJustification(v string) {
 	o.NaJustification.Set(&v)
 }
+
 // SetNaJustificationNil sets the value for NaJustification to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetNaJustificationNil() {
 	o.NaJustification.Set(nil)
@@ -415,6 +417,7 @@ func (o *ControlsResponseGetDataInner) HasSlcmCriticality() bool {
 func (o *ControlsResponseGetDataInner) SetSlcmCriticality(v string) {
 	o.SlcmCriticality.Set(&v)
 }
+
 // SetSlcmCriticalityNil sets the value for SlcmCriticality to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetSlcmCriticalityNil() {
 	o.SlcmCriticality.Set(nil)
@@ -457,6 +460,7 @@ func (o *ControlsResponseGetDataInner) HasSlcmFrequency() bool {
 func (o *ControlsResponseGetDataInner) SetSlcmFrequency(v string) {
 	o.SlcmFrequency.Set(&v)
 }
+
 // SetSlcmFrequencyNil sets the value for SlcmFrequency to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetSlcmFrequencyNil() {
 	o.SlcmFrequency.Set(nil)
@@ -499,6 +503,7 @@ func (o *ControlsResponseGetDataInner) HasSlcmMethod() bool {
 func (o *ControlsResponseGetDataInner) SetSlcmMethod(v string) {
 	o.SlcmMethod.Set(&v)
 }
+
 // SetSlcmMethodNil sets the value for SlcmMethod to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetSlcmMethodNil() {
 	o.SlcmMethod.Set(nil)
@@ -541,6 +546,7 @@ func (o *ControlsResponseGetDataInner) HasSlcmReporting() bool {
 func (o *ControlsResponseGetDataInner) SetSlcmReporting(v string) {
 	o.SlcmReporting.Set(&v)
 }
+
 // SetSlcmReportingNil sets the value for SlcmReporting to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetSlcmReportingNil() {
 	o.SlcmReporting.Set(nil)
@@ -583,6 +589,7 @@ func (o *ControlsResponseGetDataInner) HasSlcmTracking() bool {
 func (o *ControlsResponseGetDataInner) SetSlcmTracking(v string) {
 	o.SlcmTracking.Set(&v)
 }
+
 // SetSlcmTrackingNil sets the value for SlcmTracking to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetSlcmTrackingNil() {
 	o.SlcmTracking.Set(nil)
@@ -625,6 +632,7 @@ func (o *ControlsResponseGetDataInner) HasSlcmComments() bool {
 func (o *ControlsResponseGetDataInner) SetSlcmComments(v string) {
 	o.SlcmComments.Set(&v)
 }
+
 // SetSlcmCommentsNil sets the value for SlcmComments to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetSlcmCommentsNil() {
 	o.SlcmComments.Set(nil)
@@ -667,6 +675,7 @@ func (o *ControlsResponseGetDataInner) HasImplementationStatus() bool {
 func (o *ControlsResponseGetDataInner) SetImplementationStatus(v string) {
 	o.ImplementationStatus.Set(&v)
 }
+
 // SetImplementationStatusNil sets the value for ImplementationStatus to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetImplementationStatusNil() {
 	o.ImplementationStatus.Set(nil)
@@ -709,6 +718,7 @@ func (o *ControlsResponseGetDataInner) HasSeverity() bool {
 func (o *ControlsResponseGetDataInner) SetSeverity(v string) {
 	o.Severity.Set(&v)
 }
+
 // SetSeverityNil sets the value for Severity to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetSeverityNil() {
 	o.Severity.Set(nil)
@@ -751,6 +761,7 @@ func (o *ControlsResponseGetDataInner) HasVulnerabiltySummary() bool {
 func (o *ControlsResponseGetDataInner) SetVulnerabiltySummary(v string) {
 	o.VulnerabiltySummary.Set(&v)
 }
+
 // SetVulnerabiltySummaryNil sets the value for VulnerabiltySummary to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetVulnerabiltySummaryNil() {
 	o.VulnerabiltySummary.Set(nil)
@@ -793,6 +804,7 @@ func (o *ControlsResponseGetDataInner) HasRecommendations() bool {
 func (o *ControlsResponseGetDataInner) SetRecommendations(v string) {
 	o.Recommendations.Set(&v)
 }
+
 // SetRecommendationsNil sets the value for Recommendations to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetRecommendationsNil() {
 	o.Recommendations.Set(nil)
@@ -835,6 +847,7 @@ func (o *ControlsResponseGetDataInner) HasRelevanceOfThreat() bool {
 func (o *ControlsResponseGetDataInner) SetRelevanceOfThreat(v string) {
 	o.RelevanceOfThreat.Set(&v)
 }
+
 // SetRelevanceOfThreatNil sets the value for RelevanceOfThreat to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetRelevanceOfThreatNil() {
 	o.RelevanceOfThreat.Set(nil)
@@ -877,6 +890,7 @@ func (o *ControlsResponseGetDataInner) HasLikelihood() bool {
 func (o *ControlsResponseGetDataInner) SetLikelihood(v string) {
 	o.Likelihood.Set(&v)
 }
+
 // SetLikelihoodNil sets the value for Likelihood to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetLikelihoodNil() {
 	o.Likelihood.Set(nil)
@@ -919,6 +933,7 @@ func (o *ControlsResponseGetDataInner) HasImpact() bool {
 func (o *ControlsResponseGetDataInner) SetImpact(v string) {
 	o.Impact.Set(&v)
 }
+
 // SetImpactNil sets the value for Impact to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetImpactNil() {
 	o.Impact.Set(nil)
@@ -961,6 +976,7 @@ func (o *ControlsResponseGetDataInner) HasImpactDescription() bool {
 func (o *ControlsResponseGetDataInner) SetImpactDescription(v string) {
 	o.ImpactDescription.Set(&v)
 }
+
 // SetImpactDescriptionNil sets the value for ImpactDescription to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetImpactDescriptionNil() {
 	o.ImpactDescription.Set(nil)
@@ -1003,6 +1019,7 @@ func (o *ControlsResponseGetDataInner) HasResidualRiskLevel() bool {
 func (o *ControlsResponseGetDataInner) SetResidualRiskLevel(v string) {
 	o.ResidualRiskLevel.Set(&v)
 }
+
 // SetResidualRiskLevelNil sets the value for ResidualRiskLevel to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetResidualRiskLevelNil() {
 	o.ResidualRiskLevel.Set(nil)
@@ -1045,6 +1062,7 @@ func (o *ControlsResponseGetDataInner) HasTestMethod() bool {
 func (o *ControlsResponseGetDataInner) SetTestMethod(v string) {
 	o.TestMethod.Set(&v)
 }
+
 // SetTestMethodNil sets the value for TestMethod to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetTestMethodNil() {
 	o.TestMethod.Set(nil)
@@ -1087,6 +1105,7 @@ func (o *ControlsResponseGetDataInner) HasMitigations() bool {
 func (o *ControlsResponseGetDataInner) SetMitigations(v string) {
 	o.Mitigations.Set(&v)
 }
+
 // SetMitigationsNil sets the value for Mitigations to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetMitigationsNil() {
 	o.Mitigations.Set(nil)
@@ -1129,6 +1148,7 @@ func (o *ControlsResponseGetDataInner) HasApplicationLayer() bool {
 func (o *ControlsResponseGetDataInner) SetApplicationLayer(v string) {
 	o.ApplicationLayer.Set(&v)
 }
+
 // SetApplicationLayerNil sets the value for ApplicationLayer to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetApplicationLayerNil() {
 	o.ApplicationLayer.Set(nil)
@@ -1171,6 +1191,7 @@ func (o *ControlsResponseGetDataInner) HasDatabaseLayer() bool {
 func (o *ControlsResponseGetDataInner) SetDatabaseLayer(v string) {
 	o.DatabaseLayer.Set(&v)
 }
+
 // SetDatabaseLayerNil sets the value for DatabaseLayer to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetDatabaseLayerNil() {
 	o.DatabaseLayer.Set(nil)
@@ -1213,6 +1234,7 @@ func (o *ControlsResponseGetDataInner) HasOperatingSystemLayer() bool {
 func (o *ControlsResponseGetDataInner) SetOperatingSystemLayer(v string) {
 	o.OperatingSystemLayer.Set(&v)
 }
+
 // SetOperatingSystemLayerNil sets the value for OperatingSystemLayer to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetOperatingSystemLayerNil() {
 	o.OperatingSystemLayer.Set(nil)
@@ -1255,6 +1277,7 @@ func (o *ControlsResponseGetDataInner) HasName() bool {
 func (o *ControlsResponseGetDataInner) SetName(v string) {
 	o.Name.Set(&v)
 }
+
 // SetNameNil sets the value for Name to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetNameNil() {
 	o.Name.Set(nil)
@@ -1297,6 +1320,7 @@ func (o *ControlsResponseGetDataInner) HasCcis() bool {
 func (o *ControlsResponseGetDataInner) SetCcis(v string) {
 	o.Ccis.Set(&v)
 }
+
 // SetCcisNil sets the value for Ccis to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetCcisNil() {
 	o.Ccis.Set(nil)
@@ -1339,6 +1363,7 @@ func (o *ControlsResponseGetDataInner) HasIsInherited() bool {
 func (o *ControlsResponseGetDataInner) SetIsInherited(v bool) {
 	o.IsInherited.Set(&v)
 }
+
 // SetIsInheritedNil sets the value for IsInherited to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetIsInheritedNil() {
 	o.IsInherited.Set(nil)
@@ -1381,6 +1406,7 @@ func (o *ControlsResponseGetDataInner) HasModifiedByOverlays() bool {
 func (o *ControlsResponseGetDataInner) SetModifiedByOverlays(v string) {
 	o.ModifiedByOverlays.Set(&v)
 }
+
 // SetModifiedByOverlaysNil sets the value for ModifiedByOverlays to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetModifiedByOverlaysNil() {
 	o.ModifiedByOverlays.Set(nil)
@@ -1423,6 +1449,7 @@ func (o *ControlsResponseGetDataInner) HasIncludedStatus() bool {
 func (o *ControlsResponseGetDataInner) SetIncludedStatus(v string) {
 	o.IncludedStatus.Set(&v)
 }
+
 // SetIncludedStatusNil sets the value for IncludedStatus to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetIncludedStatusNil() {
 	o.IncludedStatus.Set(nil)
@@ -1465,6 +1492,7 @@ func (o *ControlsResponseGetDataInner) HasComplianceStatus() bool {
 func (o *ControlsResponseGetDataInner) SetComplianceStatus(v string) {
 	o.ComplianceStatus.Set(&v)
 }
+
 // SetComplianceStatusNil sets the value for ComplianceStatus to be an explicit nil
 func (o *ControlsResponseGetDataInner) SetComplianceStatusNil() {
 	o.ComplianceStatus.Set(nil)
@@ -1476,7 +1504,7 @@ func (o *ControlsResponseGetDataInner) UnsetComplianceStatus() {
 }
 
 func (o ControlsResponseGetDataInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1625,5 +1653,3 @@ func (v *NullableControlsResponseGetDataInner) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

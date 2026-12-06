@@ -32,7 +32,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	filename := os.NewFile(1234, "some_file") // *os.File | The file to upload. Must be a .zip file if isBulk is set to true, otherwise any acceptable artifact file. Max 30MB per artifact.
 	isBulk := true // bool | **Is Bulk**: If no value is specified, the default is false, and an individual artifact file is expected. When set to true, a .zip file is expected which can contain multiple artifact files.  (optional) (default to false)
 	isTemplate := true // bool | Is the artifact a template?  Indicates whether an artifact is a template (optional)
@@ -57,7 +57,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -112,7 +112,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	artifactsRequestDeleteBodyInner := []openapiclient.ArtifactsRequestDeleteBodyInner{*openapiclient.NewArtifactsRequestDeleteBodyInner()} // []ArtifactsRequestDeleteBodyInner | Delete artifact files for the given System Id
 
 	configuration := openapiclient.NewConfiguration()
@@ -133,7 +133,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -184,7 +184,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	filename := "ArtifactsExporFile.pdf" // string | **File Name**: The file name (to include file-extension). (optional)
 	controlAcronyms := "controlAcronyms_example" // string | **Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional)
 	assessmentProcedures := "assessmentProcedures_example" // string | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). (optional)
@@ -209,7 +209,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -245,7 +245,7 @@ Name | Type | Description  | Notes
 
 ## UpdateArtifactBySystemId
 
-> ArtifactsResponsePutPost UpdateArtifactBySystemId(ctx, systemId).ArtifactsRequiredFields(artifactsRequiredFields).Execute()
+> ArtifactsResponsePutPost UpdateArtifactBySystemId(ctx, systemId).ArtifactsRequestPutBodyItem(artifactsRequestPutBodyItem).Execute()
 
 Update one or many artifacts in a system
 
@@ -264,12 +264,12 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	artifactsRequiredFields := []openapiclient.ArtifactsRequiredFields{*openapiclient.NewArtifactsRequiredFields()} // []ArtifactsRequiredFields | See `information` above for additional instructions
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	artifactsRequestPutBodyItem := []openapiclient.ArtifactsRequestPutBodyItem{*openapiclient.NewArtifactsRequestPutBodyItem()} // []ArtifactsRequestPutBodyItem | See `information` above for additional instructions
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ArtifactsAPI.UpdateArtifactBySystemId(context.Background(), systemId).ArtifactsRequiredFields(artifactsRequiredFields).Execute()
+	resp, r, err := apiClient.ArtifactsAPI.UpdateArtifactBySystemId(context.Background(), systemId).ArtifactsRequestPutBodyItem(artifactsRequestPutBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ArtifactsAPI.UpdateArtifactBySystemId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -285,7 +285,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -295,7 +295,7 @@ Other parameters are passed through a pointer to a apiUpdateArtifactBySystemIdRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **artifactsRequiredFields** | [**[]ArtifactsRequiredFields**](ArtifactsRequiredFields.md) | See &#x60;information&#x60; above for additional instructions | 
+ **artifactsRequestPutBodyItem** | [**[]ArtifactsRequestPutBodyItem**](ArtifactsRequestPutBodyItem.md) | See &#x60;information&#x60; above for additional instructions | 
 
 ### Return type
 

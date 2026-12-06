@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -135,6 +135,7 @@ func (o *SwBaselineOptionalFields) HasSoftwareType() bool {
 func (o *SwBaselineOptionalFields) SetSoftwareType(v string) {
 	o.SoftwareType.Set(&v)
 }
+
 // SetSoftwareTypeNil sets the value for SoftwareType to be an explicit nil
 func (o *SwBaselineOptionalFields) SetSoftwareTypeNil() {
 	o.SoftwareType.Set(nil)
@@ -177,6 +178,7 @@ func (o *SwBaselineOptionalFields) HasParentSystem() bool {
 func (o *SwBaselineOptionalFields) SetParentSystem(v string) {
 	o.ParentSystem.Set(&v)
 }
+
 // SetParentSystemNil sets the value for ParentSystem to be an explicit nil
 func (o *SwBaselineOptionalFields) SetParentSystemNil() {
 	o.ParentSystem.Set(nil)
@@ -219,6 +221,7 @@ func (o *SwBaselineOptionalFields) HasSubsystem() bool {
 func (o *SwBaselineOptionalFields) SetSubsystem(v string) {
 	o.Subsystem.Set(&v)
 }
+
 // SetSubsystemNil sets the value for Subsystem to be an explicit nil
 func (o *SwBaselineOptionalFields) SetSubsystemNil() {
 	o.Subsystem.Set(nil)
@@ -261,6 +264,7 @@ func (o *SwBaselineOptionalFields) HasNetwork() bool {
 func (o *SwBaselineOptionalFields) SetNetwork(v string) {
 	o.Network.Set(&v)
 }
+
 // SetNetworkNil sets the value for Network to be an explicit nil
 func (o *SwBaselineOptionalFields) SetNetworkNil() {
 	o.Network.Set(nil)
@@ -303,6 +307,7 @@ func (o *SwBaselineOptionalFields) HasHostingEnvironment() bool {
 func (o *SwBaselineOptionalFields) SetHostingEnvironment(v string) {
 	o.HostingEnvironment.Set(&v)
 }
+
 // SetHostingEnvironmentNil sets the value for HostingEnvironment to be an explicit nil
 func (o *SwBaselineOptionalFields) SetHostingEnvironmentNil() {
 	o.HostingEnvironment.Set(nil)
@@ -345,6 +350,7 @@ func (o *SwBaselineOptionalFields) HasSoftwareDependencies() bool {
 func (o *SwBaselineOptionalFields) SetSoftwareDependencies(v string) {
 	o.SoftwareDependencies.Set(&v)
 }
+
 // SetSoftwareDependenciesNil sets the value for SoftwareDependencies to be an explicit nil
 func (o *SwBaselineOptionalFields) SetSoftwareDependenciesNil() {
 	o.SoftwareDependencies.Set(nil)
@@ -387,6 +393,7 @@ func (o *SwBaselineOptionalFields) HasCryptographicHash() bool {
 func (o *SwBaselineOptionalFields) SetCryptographicHash(v string) {
 	o.CryptographicHash.Set(&v)
 }
+
 // SetCryptographicHashNil sets the value for CryptographicHash to be an explicit nil
 func (o *SwBaselineOptionalFields) SetCryptographicHashNil() {
 	o.CryptographicHash.Set(nil)
@@ -429,6 +436,7 @@ func (o *SwBaselineOptionalFields) HasInServiceData() bool {
 func (o *SwBaselineOptionalFields) SetInServiceData(v string) {
 	o.InServiceData.Set(&v)
 }
+
 // SetInServiceDataNil sets the value for InServiceData to be an explicit nil
 func (o *SwBaselineOptionalFields) SetInServiceDataNil() {
 	o.InServiceData.Set(nil)
@@ -471,6 +479,7 @@ func (o *SwBaselineOptionalFields) HasItBudgetUii() bool {
 func (o *SwBaselineOptionalFields) SetItBudgetUii(v string) {
 	o.ItBudgetUii.Set(&v)
 }
+
 // SetItBudgetUiiNil sets the value for ItBudgetUii to be an explicit nil
 func (o *SwBaselineOptionalFields) SetItBudgetUiiNil() {
 	o.ItBudgetUii.Set(nil)
@@ -513,6 +522,7 @@ func (o *SwBaselineOptionalFields) HasFiscalYear() bool {
 func (o *SwBaselineOptionalFields) SetFiscalYear(v string) {
 	o.FiscalYear.Set(&v)
 }
+
 // SetFiscalYearNil sets the value for FiscalYear to be an explicit nil
 func (o *SwBaselineOptionalFields) SetFiscalYearNil() {
 	o.FiscalYear.Set(nil)
@@ -555,6 +565,7 @@ func (o *SwBaselineOptionalFields) HasPopEndDate() bool {
 func (o *SwBaselineOptionalFields) SetPopEndDate(v int64) {
 	o.PopEndDate.Set(&v)
 }
+
 // SetPopEndDateNil sets the value for PopEndDate to be an explicit nil
 func (o *SwBaselineOptionalFields) SetPopEndDateNil() {
 	o.PopEndDate.Set(nil)
@@ -597,6 +608,7 @@ func (o *SwBaselineOptionalFields) HasLicenseOrContract() bool {
 func (o *SwBaselineOptionalFields) SetLicenseOrContract(v string) {
 	o.LicenseOrContract.Set(&v)
 }
+
 // SetLicenseOrContractNil sets the value for LicenseOrContract to be an explicit nil
 func (o *SwBaselineOptionalFields) SetLicenseOrContractNil() {
 	o.LicenseOrContract.Set(nil)
@@ -639,6 +651,7 @@ func (o *SwBaselineOptionalFields) HasLicenseTerm() bool {
 func (o *SwBaselineOptionalFields) SetLicenseTerm(v string) {
 	o.LicenseTerm.Set(&v)
 }
+
 // SetLicenseTermNil sets the value for LicenseTerm to be an explicit nil
 func (o *SwBaselineOptionalFields) SetLicenseTermNil() {
 	o.LicenseTerm.Set(nil)
@@ -681,6 +694,7 @@ func (o *SwBaselineOptionalFields) HasCostPerLicense() bool {
 func (o *SwBaselineOptionalFields) SetCostPerLicense(v float64) {
 	o.CostPerLicense.Set(&v)
 }
+
 // SetCostPerLicenseNil sets the value for CostPerLicense to be an explicit nil
 func (o *SwBaselineOptionalFields) SetCostPerLicenseNil() {
 	o.CostPerLicense.Set(nil)
@@ -723,6 +737,7 @@ func (o *SwBaselineOptionalFields) HasTotalLicenses() bool {
 func (o *SwBaselineOptionalFields) SetTotalLicenses(v int64) {
 	o.TotalLicenses.Set(&v)
 }
+
 // SetTotalLicensesNil sets the value for TotalLicenses to be an explicit nil
 func (o *SwBaselineOptionalFields) SetTotalLicensesNil() {
 	o.TotalLicenses.Set(nil)
@@ -765,6 +780,7 @@ func (o *SwBaselineOptionalFields) HasTotalLicenseCost() bool {
 func (o *SwBaselineOptionalFields) SetTotalLicenseCost(v float64) {
 	o.TotalLicenseCost.Set(&v)
 }
+
 // SetTotalLicenseCostNil sets the value for TotalLicenseCost to be an explicit nil
 func (o *SwBaselineOptionalFields) SetTotalLicenseCostNil() {
 	o.TotalLicenseCost.Set(nil)
@@ -807,6 +823,7 @@ func (o *SwBaselineOptionalFields) HasLicensesUsed() bool {
 func (o *SwBaselineOptionalFields) SetLicensesUsed(v int64) {
 	o.LicensesUsed.Set(&v)
 }
+
 // SetLicensesUsedNil sets the value for LicensesUsed to be an explicit nil
 func (o *SwBaselineOptionalFields) SetLicensesUsedNil() {
 	o.LicensesUsed.Set(nil)
@@ -849,6 +866,7 @@ func (o *SwBaselineOptionalFields) HasLicensePoc() bool {
 func (o *SwBaselineOptionalFields) SetLicensePoc(v string) {
 	o.LicensePoc.Set(&v)
 }
+
 // SetLicensePocNil sets the value for LicensePoc to be an explicit nil
 func (o *SwBaselineOptionalFields) SetLicensePocNil() {
 	o.LicensePoc.Set(nil)
@@ -891,6 +909,7 @@ func (o *SwBaselineOptionalFields) HasLicenseRenewalDate() bool {
 func (o *SwBaselineOptionalFields) SetLicenseRenewalDate(v int64) {
 	o.LicenseRenewalDate.Set(&v)
 }
+
 // SetLicenseRenewalDateNil sets the value for LicenseRenewalDate to be an explicit nil
 func (o *SwBaselineOptionalFields) SetLicenseRenewalDateNil() {
 	o.LicenseRenewalDate.Set(nil)
@@ -933,6 +952,7 @@ func (o *SwBaselineOptionalFields) HasLicenseExpirationDate() bool {
 func (o *SwBaselineOptionalFields) SetLicenseExpirationDate(v int64) {
 	o.LicenseExpirationDate.Set(&v)
 }
+
 // SetLicenseExpirationDateNil sets the value for LicenseExpirationDate to be an explicit nil
 func (o *SwBaselineOptionalFields) SetLicenseExpirationDateNil() {
 	o.LicenseExpirationDate.Set(nil)
@@ -975,6 +995,7 @@ func (o *SwBaselineOptionalFields) HasApprovalStatus() bool {
 func (o *SwBaselineOptionalFields) SetApprovalStatus(v string) {
 	o.ApprovalStatus.Set(&v)
 }
+
 // SetApprovalStatusNil sets the value for ApprovalStatus to be an explicit nil
 func (o *SwBaselineOptionalFields) SetApprovalStatusNil() {
 	o.ApprovalStatus.Set(nil)
@@ -1017,6 +1038,7 @@ func (o *SwBaselineOptionalFields) HasReleaseDate() bool {
 func (o *SwBaselineOptionalFields) SetReleaseDate(v int64) {
 	o.ReleaseDate.Set(&v)
 }
+
 // SetReleaseDateNil sets the value for ReleaseDate to be an explicit nil
 func (o *SwBaselineOptionalFields) SetReleaseDateNil() {
 	o.ReleaseDate.Set(nil)
@@ -1059,6 +1081,7 @@ func (o *SwBaselineOptionalFields) HasMaintenanceDate() bool {
 func (o *SwBaselineOptionalFields) SetMaintenanceDate(v int64) {
 	o.MaintenanceDate.Set(&v)
 }
+
 // SetMaintenanceDateNil sets the value for MaintenanceDate to be an explicit nil
 func (o *SwBaselineOptionalFields) SetMaintenanceDateNil() {
 	o.MaintenanceDate.Set(nil)
@@ -1101,6 +1124,7 @@ func (o *SwBaselineOptionalFields) HasRetirementDate() bool {
 func (o *SwBaselineOptionalFields) SetRetirementDate(v int64) {
 	o.RetirementDate.Set(&v)
 }
+
 // SetRetirementDateNil sets the value for RetirementDate to be an explicit nil
 func (o *SwBaselineOptionalFields) SetRetirementDateNil() {
 	o.RetirementDate.Set(nil)
@@ -1143,6 +1167,7 @@ func (o *SwBaselineOptionalFields) HasEndOfLifeSupportDate() bool {
 func (o *SwBaselineOptionalFields) SetEndOfLifeSupportDate(v int64) {
 	o.EndOfLifeSupportDate.Set(&v)
 }
+
 // SetEndOfLifeSupportDateNil sets the value for EndOfLifeSupportDate to be an explicit nil
 func (o *SwBaselineOptionalFields) SetEndOfLifeSupportDateNil() {
 	o.EndOfLifeSupportDate.Set(nil)
@@ -1185,6 +1210,7 @@ func (o *SwBaselineOptionalFields) HasExtendedEndOfLifeSupportDate() bool {
 func (o *SwBaselineOptionalFields) SetExtendedEndOfLifeSupportDate(v int64) {
 	o.ExtendedEndOfLifeSupportDate.Set(&v)
 }
+
 // SetExtendedEndOfLifeSupportDateNil sets the value for ExtendedEndOfLifeSupportDate to be an explicit nil
 func (o *SwBaselineOptionalFields) SetExtendedEndOfLifeSupportDateNil() {
 	o.ExtendedEndOfLifeSupportDate.Set(nil)
@@ -1227,6 +1253,7 @@ func (o *SwBaselineOptionalFields) HasCriticalAsset() bool {
 func (o *SwBaselineOptionalFields) SetCriticalAsset(v bool) {
 	o.CriticalAsset.Set(&v)
 }
+
 // SetCriticalAssetNil sets the value for CriticalAsset to be an explicit nil
 func (o *SwBaselineOptionalFields) SetCriticalAssetNil() {
 	o.CriticalAsset.Set(nil)
@@ -1269,6 +1296,7 @@ func (o *SwBaselineOptionalFields) HasLocation() bool {
 func (o *SwBaselineOptionalFields) SetLocation(v string) {
 	o.Location.Set(&v)
 }
+
 // SetLocationNil sets the value for Location to be an explicit nil
 func (o *SwBaselineOptionalFields) SetLocationNil() {
 	o.Location.Set(nil)
@@ -1311,6 +1339,7 @@ func (o *SwBaselineOptionalFields) HasPurpose() bool {
 func (o *SwBaselineOptionalFields) SetPurpose(v string) {
 	o.Purpose.Set(&v)
 }
+
 // SetPurposeNil sets the value for Purpose to be an explicit nil
 func (o *SwBaselineOptionalFields) SetPurposeNil() {
 	o.Purpose.Set(nil)
@@ -1353,6 +1382,7 @@ func (o *SwBaselineOptionalFields) HasUnsupportedOperatingSystem() bool {
 func (o *SwBaselineOptionalFields) SetUnsupportedOperatingSystem(v bool) {
 	o.UnsupportedOperatingSystem.Set(&v)
 }
+
 // SetUnsupportedOperatingSystemNil sets the value for UnsupportedOperatingSystem to be an explicit nil
 func (o *SwBaselineOptionalFields) SetUnsupportedOperatingSystemNil() {
 	o.UnsupportedOperatingSystem.Set(nil)
@@ -1395,6 +1425,7 @@ func (o *SwBaselineOptionalFields) HasUnapprovedSoftwareFromTrm() bool {
 func (o *SwBaselineOptionalFields) SetUnapprovedSoftwareFromTrm(v bool) {
 	o.UnapprovedSoftwareFromTrm.Set(&v)
 }
+
 // SetUnapprovedSoftwareFromTrmNil sets the value for UnapprovedSoftwareFromTrm to be an explicit nil
 func (o *SwBaselineOptionalFields) SetUnapprovedSoftwareFromTrmNil() {
 	o.UnapprovedSoftwareFromTrm.Set(nil)
@@ -1437,6 +1468,7 @@ func (o *SwBaselineOptionalFields) HasApprovedWaiver() bool {
 func (o *SwBaselineOptionalFields) SetApprovedWaiver(v bool) {
 	o.ApprovedWaiver.Set(&v)
 }
+
 // SetApprovedWaiverNil sets the value for ApprovedWaiver to be an explicit nil
 func (o *SwBaselineOptionalFields) SetApprovedWaiverNil() {
 	o.ApprovedWaiver.Set(nil)
@@ -1448,7 +1480,7 @@ func (o *SwBaselineOptionalFields) UnsetApprovedWaiver() {
 }
 
 func (o SwBaselineOptionalFields) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1591,5 +1623,3 @@ func (v *NullableSwBaselineOptionalFields) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

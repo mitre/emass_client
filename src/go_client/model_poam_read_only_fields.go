@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -30,9 +30,9 @@ type PoamReadOnlyFields struct {
 	ReviewStatus NullableString `json:"reviewStatus,omitempty"`
 	// [Read-Only] Timestamp representing when the POA&M Item was entered into the database.
 	CreatedDate *int64 `json:"createdDate,omitempty"`
-	// [Read-Only] Value returned for a POA&M Item with review status \"Approved\" and has a milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date. 
+	// [Read-Only] Value returned for a POA&M Item with review status \"Approved\" and has a milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date.
 	ExtensionDate NullableInt64 `json:"extensionDate,omitempty"`
-	// [Read-Only] Value returned for a POA&M Item with a review status of \"Approved\" and an unapproved milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date. 
+	// [Read-Only] Value returned for a POA&M Item with a review status of \"Approved\" and an unapproved milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date.
 	PendingExtensionDate NullableInt64 `json:"pendingExtensionDate,omitempty"`
 	// [Read-Only] Lists the filenames of any artifact files attached to the POA&M Item. Multiple values are separated by “; ”.
 	Artifacts NullableString `json:"artifacts,omitempty"`
@@ -87,6 +87,7 @@ func (o *PoamReadOnlyFields) HasConditionId() bool {
 func (o *PoamReadOnlyFields) SetConditionId(v string) {
 	o.ConditionId.Set(&v)
 }
+
 // SetConditionIdNil sets the value for ConditionId to be an explicit nil
 func (o *PoamReadOnlyFields) SetConditionIdNil() {
 	o.ConditionId.Set(nil)
@@ -129,6 +130,7 @@ func (o *PoamReadOnlyFields) HasIsInherited() bool {
 func (o *PoamReadOnlyFields) SetIsInherited(v bool) {
 	o.IsInherited.Set(&v)
 }
+
 // SetIsInheritedNil sets the value for IsInherited to be an explicit nil
 func (o *PoamReadOnlyFields) SetIsInheritedNil() {
 	o.IsInherited.Set(nil)
@@ -171,6 +173,7 @@ func (o *PoamReadOnlyFields) HasCci() bool {
 func (o *PoamReadOnlyFields) SetCci(v string) {
 	o.Cci.Set(&v)
 }
+
 // SetCciNil sets the value for Cci to be an explicit nil
 func (o *PoamReadOnlyFields) SetCciNil() {
 	o.Cci.Set(nil)
@@ -213,6 +216,7 @@ func (o *PoamReadOnlyFields) HasReviewStatus() bool {
 func (o *PoamReadOnlyFields) SetReviewStatus(v string) {
 	o.ReviewStatus.Set(&v)
 }
+
 // SetReviewStatusNil sets the value for ReviewStatus to be an explicit nil
 func (o *PoamReadOnlyFields) SetReviewStatusNil() {
 	o.ReviewStatus.Set(nil)
@@ -287,6 +291,7 @@ func (o *PoamReadOnlyFields) HasExtensionDate() bool {
 func (o *PoamReadOnlyFields) SetExtensionDate(v int64) {
 	o.ExtensionDate.Set(&v)
 }
+
 // SetExtensionDateNil sets the value for ExtensionDate to be an explicit nil
 func (o *PoamReadOnlyFields) SetExtensionDateNil() {
 	o.ExtensionDate.Set(nil)
@@ -329,6 +334,7 @@ func (o *PoamReadOnlyFields) HasPendingExtensionDate() bool {
 func (o *PoamReadOnlyFields) SetPendingExtensionDate(v int64) {
 	o.PendingExtensionDate.Set(&v)
 }
+
 // SetPendingExtensionDateNil sets the value for PendingExtensionDate to be an explicit nil
 func (o *PoamReadOnlyFields) SetPendingExtensionDateNil() {
 	o.PendingExtensionDate.Set(nil)
@@ -371,6 +377,7 @@ func (o *PoamReadOnlyFields) HasArtifacts() bool {
 func (o *PoamReadOnlyFields) SetArtifacts(v string) {
 	o.Artifacts.Set(&v)
 }
+
 // SetArtifactsNil sets the value for Artifacts to be an explicit nil
 func (o *PoamReadOnlyFields) SetArtifactsNil() {
 	o.Artifacts.Set(nil)
@@ -382,7 +389,7 @@ func (o *PoamReadOnlyFields) UnsetArtifacts() {
 }
 
 func (o PoamReadOnlyFields) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -453,5 +460,3 @@ func (v *NullablePoamReadOnlyFields) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

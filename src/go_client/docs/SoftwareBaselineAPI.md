@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## AddSwBaselineAssets
 
-> SwBaselineResponsePostPut AddSwBaselineAssets(ctx, systemId).SwBaselineRequiredFields(swBaselineRequiredFields).Execute()
+> SwBaselineResponsePostPut AddSwBaselineAssets(ctx, systemId).SwBaselineRequestPostBodyItem(swBaselineRequestPostBodyItem).Execute()
 
 Add one or many software assets in a system
 
@@ -32,12 +32,12 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	swBaselineRequiredFields := []openapiclient.SwBaselineRequiredFields{*openapiclient.NewSwBaselineRequiredFields()} // []SwBaselineRequiredFields | Example request body for adding software baseline assets to an existing System (systemId)
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	swBaselineRequestPostBodyItem := []openapiclient.SwBaselineRequestPostBodyItem{*openapiclient.NewSwBaselineRequestPostBodyItem()} // []SwBaselineRequestPostBodyItem | Example request body for adding software baseline assets to an existing System (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SoftwareBaselineAPI.AddSwBaselineAssets(context.Background(), systemId).SwBaselineRequiredFields(swBaselineRequiredFields).Execute()
+	resp, r, err := apiClient.SoftwareBaselineAPI.AddSwBaselineAssets(context.Background(), systemId).SwBaselineRequestPostBodyItem(swBaselineRequestPostBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SoftwareBaselineAPI.AddSwBaselineAssets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -53,7 +53,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -63,7 +63,7 @@ Other parameters are passed through a pointer to a apiAddSwBaselineAssetsRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **swBaselineRequiredFields** | [**[]SwBaselineRequiredFields**](SwBaselineRequiredFields.md) | Example request body for adding software baseline assets to an existing System (systemId) | 
+ **swBaselineRequestPostBodyItem** | [**[]SwBaselineRequestPostBodyItem**](SwBaselineRequestPostBodyItem.md) | Example request body for adding software baseline assets to an existing System (systemId) | 
 
 ### Return type
 
@@ -104,7 +104,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	swBaselineRequestDeleteBodyInner := []openapiclient.SwBaselineRequestDeleteBodyInner{*openapiclient.NewSwBaselineRequestDeleteBodyInner()} // []SwBaselineRequestDeleteBodyInner | Example request body for deleting one or many Software Baseline assets
 
 	configuration := openapiclient.NewConfiguration()
@@ -125,7 +125,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -176,7 +176,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	pageIndex := int32(56) // int32 | **Page Index**: If no value is specified, the default returns results from the first page with an index of 0.  (optional) (default to 0)
 	pageSize := int32(56) // int32 | **Page Size**: If no value is specified, the default returns 20000 per page.  (optional) (default to 20000)
 
@@ -198,7 +198,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -231,7 +231,7 @@ Name | Type | Description  | Notes
 
 ## UpdateSwBaselineAssets
 
-> SwBaselineResponsePostPut UpdateSwBaselineAssets(ctx, systemId).SwBaselineReadOnlyFields(swBaselineReadOnlyFields).Execute()
+> SwBaselineResponsePostPut UpdateSwBaselineAssets(ctx, systemId).SwBaselineRequestPutBodyItem(swBaselineRequestPutBodyItem).Execute()
 
 Update one or many software assets in a system
 
@@ -250,12 +250,12 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	swBaselineReadOnlyFields := []openapiclient.SwBaselineReadOnlyFields{*openapiclient.NewSwBaselineReadOnlyFields()} // []SwBaselineReadOnlyFields | Example request body for updating software baseline assets to an existing System (systemId)
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	swBaselineRequestPutBodyItem := []openapiclient.SwBaselineRequestPutBodyItem{*openapiclient.NewSwBaselineRequestPutBodyItem()} // []SwBaselineRequestPutBodyItem | Example request body for updating software baseline assets to an existing System (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SoftwareBaselineAPI.UpdateSwBaselineAssets(context.Background(), systemId).SwBaselineReadOnlyFields(swBaselineReadOnlyFields).Execute()
+	resp, r, err := apiClient.SoftwareBaselineAPI.UpdateSwBaselineAssets(context.Background(), systemId).SwBaselineRequestPutBodyItem(swBaselineRequestPutBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SoftwareBaselineAPI.UpdateSwBaselineAssets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -271,7 +271,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -281,7 +281,7 @@ Other parameters are passed through a pointer to a apiUpdateSwBaselineAssetsRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **swBaselineReadOnlyFields** | [**[]SwBaselineReadOnlyFields**](SwBaselineReadOnlyFields.md) | Example request body for updating software baseline assets to an existing System (systemId) | 
+ **swBaselineRequestPutBodyItem** | [**[]SwBaselineRequestPutBodyItem**](SwBaselineRequestPutBodyItem.md) | Example request body for updating software baseline assets to an existing System (systemId) | 
 
 ### Return type
 

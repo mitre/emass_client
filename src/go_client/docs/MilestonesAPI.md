@@ -33,8 +33,8 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	poamId := int32(45) // int32 | **POA&M Id**: The unique POA&M record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	poamId := int64(45) // int64 | **POA&M Id**: The unique POA&M record identifier.
 	requestBody := []interface{}{interface{}(123)} // []interface{} | Example request body for adding milestones to an existing System (systemId) POA&M (poamId)
 
 	configuration := openapiclient.NewConfiguration()
@@ -55,8 +55,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
-**poamId** | **int32** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
+**poamId** | **int64** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
 
 ### Other Parameters
 
@@ -108,8 +108,8 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	poamId := int32(45) // int32 | **POA&M Id**: The unique POA&M record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	poamId := int64(45) // int64 | **POA&M Id**: The unique POA&M record identifier.
 	milestonesRequestDeleteBodyInner := []openapiclient.MilestonesRequestDeleteBodyInner{*openapiclient.NewMilestonesRequestDeleteBodyInner()} // []MilestonesRequestDeleteBodyInner | Delete the given Milestone Id
 
 	configuration := openapiclient.NewConfiguration()
@@ -130,8 +130,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
-**poamId** | **int32** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
+**poamId** | **int64** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
 
 ### Other Parameters
 
@@ -183,8 +183,8 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	poamId := int32(45) // int32 | **POA&M Id**: The unique POA&M record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	poamId := int64(45) // int64 | **POA&M Id**: The unique POA&M record identifier.
 	scheduledCompletionDateStart := "scheduledCompletionDateStart_example" // string | **Date Started**: Filter query by the scheduled completion start date (Unix date format). (optional)
 	scheduledCompletionDateEnd := "scheduledCompletionDateEnd_example" // string | **Date Ended**: Filter query by the scheduled completion start date (Unix date format). (optional)
 
@@ -206,8 +206,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
-**poamId** | **int32** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
+**poamId** | **int64** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
 
 ### Other Parameters
 
@@ -260,9 +260,9 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	poamId := int32(45) // int32 | **POA&M Id**: The unique POA&M record identifier.
-	milestoneId := int32(77) // int32 | **Milestone Id**: The unique milestone record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	poamId := int64(45) // int64 | **POA&M Id**: The unique POA&M record identifier.
+	milestoneId := int64(77) // int64 | **Milestone Id**: The unique milestone record identifier.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -282,9 +282,9 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
-**poamId** | **int32** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
-**milestoneId** | **int32** | **Milestone Id**: The unique milestone record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
+**poamId** | **int64** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
+**milestoneId** | **int64** | **Milestone Id**: The unique milestone record identifier. | 
 
 ### Other Parameters
 
@@ -336,8 +336,8 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	poamId := int32(45) // int32 | **POA&M Id**: The unique POA&M record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	poamId := int64(45) // int64 | **POA&M Id**: The unique POA&M record identifier.
 	requestBody := []interface{}{interface{}(123)} // []interface{} | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)
 
 	configuration := openapiclient.NewConfiguration()
@@ -358,8 +358,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
-**poamId** | **int32** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
+**poamId** | **int64** | **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
 
 ### Other Parameters
 

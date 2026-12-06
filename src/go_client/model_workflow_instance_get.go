@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -41,8 +41,8 @@ type WorkflowInstanceGet struct {
 	// [Read-Only] Version of the workflow definition.
 	Version NullableInt64 `json:"version,omitempty"`
 	// [Read-Only] Name of the current stage.
-	CurrentStage NullableString `json:"currentStage,omitempty"`
-	Transitions []InstanceTransitions `json:"transitions,omitempty"`
+	CurrentStage NullableString        `json:"currentStage,omitempty"`
+	Transitions  []InstanceTransitions `json:"transitions,omitempty"`
 }
 
 // NewWorkflowInstanceGet instantiates a new WorkflowInstanceGet object
@@ -94,6 +94,7 @@ func (o *WorkflowInstanceGet) HasWorkflowUid() bool {
 func (o *WorkflowInstanceGet) SetWorkflowUid(v string) {
 	o.WorkflowUid.Set(&v)
 }
+
 // SetWorkflowUidNil sets the value for WorkflowUid to be an explicit nil
 func (o *WorkflowInstanceGet) SetWorkflowUidNil() {
 	o.WorkflowUid.Set(nil)
@@ -136,6 +137,7 @@ func (o *WorkflowInstanceGet) HasSystemId() bool {
 func (o *WorkflowInstanceGet) SetSystemId(v int64) {
 	o.SystemId.Set(&v)
 }
+
 // SetSystemIdNil sets the value for SystemId to be an explicit nil
 func (o *WorkflowInstanceGet) SetSystemIdNil() {
 	o.SystemId.Set(nil)
@@ -178,6 +180,7 @@ func (o *WorkflowInstanceGet) HasSystemName() bool {
 func (o *WorkflowInstanceGet) SetSystemName(v string) {
 	o.SystemName.Set(&v)
 }
+
 // SetSystemNameNil sets the value for SystemName to be an explicit nil
 func (o *WorkflowInstanceGet) SetSystemNameNil() {
 	o.SystemName.Set(nil)
@@ -220,6 +223,7 @@ func (o *WorkflowInstanceGet) HasWorkflowInstanceId() bool {
 func (o *WorkflowInstanceGet) SetWorkflowInstanceId(v int64) {
 	o.WorkflowInstanceId.Set(&v)
 }
+
 // SetWorkflowInstanceIdNil sets the value for WorkflowInstanceId to be an explicit nil
 func (o *WorkflowInstanceGet) SetWorkflowInstanceIdNil() {
 	o.WorkflowInstanceId.Set(nil)
@@ -262,6 +266,7 @@ func (o *WorkflowInstanceGet) HasPackageName() bool {
 func (o *WorkflowInstanceGet) SetPackageName(v string) {
 	o.PackageName.Set(&v)
 }
+
 // SetPackageNameNil sets the value for PackageName to be an explicit nil
 func (o *WorkflowInstanceGet) SetPackageNameNil() {
 	o.PackageName.Set(nil)
@@ -304,6 +309,7 @@ func (o *WorkflowInstanceGet) HasCreatedDate() bool {
 func (o *WorkflowInstanceGet) SetCreatedDate(v int64) {
 	o.CreatedDate.Set(&v)
 }
+
 // SetCreatedDateNil sets the value for CreatedDate to be an explicit nil
 func (o *WorkflowInstanceGet) SetCreatedDateNil() {
 	o.CreatedDate.Set(nil)
@@ -346,6 +352,7 @@ func (o *WorkflowInstanceGet) HasLastEditedDate() bool {
 func (o *WorkflowInstanceGet) SetLastEditedDate(v int64) {
 	o.LastEditedDate.Set(&v)
 }
+
 // SetLastEditedDateNil sets the value for LastEditedDate to be an explicit nil
 func (o *WorkflowInstanceGet) SetLastEditedDateNil() {
 	o.LastEditedDate.Set(nil)
@@ -388,6 +395,7 @@ func (o *WorkflowInstanceGet) HasLastEditedBy() bool {
 func (o *WorkflowInstanceGet) SetLastEditedBy(v string) {
 	o.LastEditedBy.Set(&v)
 }
+
 // SetLastEditedByNil sets the value for LastEditedBy to be an explicit nil
 func (o *WorkflowInstanceGet) SetLastEditedByNil() {
 	o.LastEditedBy.Set(nil)
@@ -430,6 +438,7 @@ func (o *WorkflowInstanceGet) HasWorkflow() bool {
 func (o *WorkflowInstanceGet) SetWorkflow(v string) {
 	o.Workflow.Set(&v)
 }
+
 // SetWorkflowNil sets the value for Workflow to be an explicit nil
 func (o *WorkflowInstanceGet) SetWorkflowNil() {
 	o.Workflow.Set(nil)
@@ -472,6 +481,7 @@ func (o *WorkflowInstanceGet) HasVersion() bool {
 func (o *WorkflowInstanceGet) SetVersion(v int64) {
 	o.Version.Set(&v)
 }
+
 // SetVersionNil sets the value for Version to be an explicit nil
 func (o *WorkflowInstanceGet) SetVersionNil() {
 	o.Version.Set(nil)
@@ -514,6 +524,7 @@ func (o *WorkflowInstanceGet) HasCurrentStage() bool {
 func (o *WorkflowInstanceGet) SetCurrentStage(v string) {
 	o.CurrentStage.Set(&v)
 }
+
 // SetCurrentStageNil sets the value for CurrentStage to be an explicit nil
 func (o *WorkflowInstanceGet) SetCurrentStageNil() {
 	o.CurrentStage.Set(nil)
@@ -557,7 +568,7 @@ func (o *WorkflowInstanceGet) SetTransitions(v []InstanceTransitions) {
 }
 
 func (o WorkflowInstanceGet) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -640,5 +651,3 @@ func (v *NullableWorkflowInstanceGet) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

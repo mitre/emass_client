@@ -104,7 +104,7 @@ import (
 )
 
 func main() {
-	workflowInstanceId := int32(123) // int32 | **Workflow Instance Id**: The unique workflow definition identifier.
+	workflowInstanceId := int64(123) // int64 | **Workflow Instance Id**: The unique workflow definition identifier.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -124,7 +124,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**workflowInstanceId** | **int32** | **Workflow Instance Id**: The unique workflow definition identifier. | 
+**workflowInstanceId** | **int64** | **Workflow Instance Id**: The unique workflow definition identifier. | 
 
 ### Other Parameters
 

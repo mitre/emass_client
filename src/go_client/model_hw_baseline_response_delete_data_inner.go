@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -20,10 +20,10 @@ var _ MappedNullable = &HwBaselineResponseDeleteDataInner{}
 
 // HwBaselineResponseDeleteDataInner struct for HwBaselineResponseDeleteDataInner
 type HwBaselineResponseDeleteDataInner struct {
-	SystemId *int64 `json:"systemId,omitempty"`
-	HardwareId *string `json:"hardwareId,omitempty"`
-	Success *bool `json:"success,omitempty"`
-	Errors []interface{} `json:"errors,omitempty"`
+	SystemId   *int64        `json:"systemId,omitempty"`
+	HardwareId *string       `json:"hardwareId,omitempty"`
+	Success    *bool         `json:"success,omitempty"`
+	Errors     []interface{} `json:"errors,omitempty"`
 }
 
 // NewHwBaselineResponseDeleteDataInner instantiates a new HwBaselineResponseDeleteDataInner object
@@ -173,7 +173,7 @@ func (o *HwBaselineResponseDeleteDataInner) SetErrors(v []interface{}) {
 }
 
 func (o HwBaselineResponseDeleteDataInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -232,5 +232,3 @@ func (v *NullableHwBaselineResponseDeleteDataInner) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -48,9 +48,9 @@ type PoamResponseGetPoamsData struct {
 	ReviewStatus NullableString `json:"reviewStatus,omitempty"`
 	// [Read-Only] Timestamp representing when the POA&M Item was entered into the database.
 	CreatedDate *int64 `json:"createdDate,omitempty"`
-	// [Read-Only] Value returned for a POA&M Item with review status \"Approved\" and has a milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date. 
+	// [Read-Only] Value returned for a POA&M Item with review status \"Approved\" and has a milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date.
 	ExtensionDate NullableInt64 `json:"extensionDate,omitempty"`
-	// [Read-Only] Value returned for a POA&M Item with a review status of \"Approved\" and an unapproved milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date. 
+	// [Read-Only] Value returned for a POA&M Item with a review status of \"Approved\" and an unapproved milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date.
 	PendingExtensionDate NullableInt64 `json:"pendingExtensionDate,omitempty"`
 	// [Read-Only] Lists the filenames of any artifact files attached to the POA&M Item. Multiple values are separated by “; ”.
 	Artifacts NullableString `json:"artifacts,omitempty"`
@@ -102,27 +102,27 @@ type PoamResponseGetPoamsData struct {
 	CompletionDate *int64 `json:"completionDate,omitempty"`
 	// [Conditional] Field is required for completed and risk accepted POA&M items. 2000 Characters
 	Comments *string `json:"comments,omitempty"`
-	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only.
 	PersonnelResourcesFundedBaseHours NullableFloat32 `json:"personnelResourcesFundedBaseHours,omitempty"`
-	// [Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. 
+	// [Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only.
 	PersonnelResourcesCostCode NullableString `json:"personnelResourcesCostCode,omitempty"`
-	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only.
 	PersonnelResourcesUnfundedBaseHours NullableFloat32 `json:"personnelResourcesUnfundedBaseHours,omitempty"`
-	// [Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. 
+	// [Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only.
 	PersonnelResourcesNonfundingObstacle NullableString `json:"personnelResourcesNonfundingObstacle,omitempty"`
 	// [Conditional] Required if the value \"Other\" is populated for the field Personnel Resources: Non-Funding Obstacle. VA only.
 	PersonnelResourcesNonfundingObstacleOtherReason NullableString `json:"personnelResourcesNonfundingObstacleOtherReason,omitempty"`
-	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only.
 	NonPersonnelResourcesFundedAmount NullableFloat32 `json:"nonPersonnelResourcesFundedAmount,omitempty"`
-	// [Conditional] Required if Non-Personnel Resources: Funded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. 
+	// [Conditional] Required if Non-Personnel Resources: Funded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only.
 	NonPersonnelResourcesCostCode NullableString `json:"nonPersonnelResourcesCostCode,omitempty"`
-	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+	// [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only.
 	NonPersonnelResourcesUnfundedAmount NullableFloat32 `json:"nonPersonnelResourcesUnfundedAmount,omitempty"`
-	// [Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. 
+	// [Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only.
 	NonPersonnelResourcesNonfundingObstacle NullableString `json:"nonPersonnelResourcesNonfundingObstacle,omitempty"`
 	// [Conditional] Required if the value \"Other\" is populated for the field Non-Personnel Resources: Non-Funding Obstacle. VA only.
-	NonPersonnelResourcesNonfundingObstacleOtherReason NullableString `json:"nonPersonnelResourcesNonfundingObstacleOtherReason,omitempty"`
-	Milestones []MilestonesGet `json:"milestones,omitempty"`
+	NonPersonnelResourcesNonfundingObstacleOtherReason NullableString  `json:"nonPersonnelResourcesNonfundingObstacleOtherReason,omitempty"`
+	Milestones                                         []MilestonesGet `json:"milestones,omitempty"`
 }
 
 // NewPoamResponseGetPoamsData instantiates a new PoamResponseGetPoamsData object
@@ -462,6 +462,7 @@ func (o *PoamResponseGetPoamsData) HasConditionId() bool {
 func (o *PoamResponseGetPoamsData) SetConditionId(v string) {
 	o.ConditionId.Set(&v)
 }
+
 // SetConditionIdNil sets the value for ConditionId to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetConditionIdNil() {
 	o.ConditionId.Set(nil)
@@ -504,6 +505,7 @@ func (o *PoamResponseGetPoamsData) HasIsInherited() bool {
 func (o *PoamResponseGetPoamsData) SetIsInherited(v bool) {
 	o.IsInherited.Set(&v)
 }
+
 // SetIsInheritedNil sets the value for IsInherited to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetIsInheritedNil() {
 	o.IsInherited.Set(nil)
@@ -546,6 +548,7 @@ func (o *PoamResponseGetPoamsData) HasCci() bool {
 func (o *PoamResponseGetPoamsData) SetCci(v string) {
 	o.Cci.Set(&v)
 }
+
 // SetCciNil sets the value for Cci to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetCciNil() {
 	o.Cci.Set(nil)
@@ -588,6 +591,7 @@ func (o *PoamResponseGetPoamsData) HasReviewStatus() bool {
 func (o *PoamResponseGetPoamsData) SetReviewStatus(v string) {
 	o.ReviewStatus.Set(&v)
 }
+
 // SetReviewStatusNil sets the value for ReviewStatus to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetReviewStatusNil() {
 	o.ReviewStatus.Set(nil)
@@ -662,6 +666,7 @@ func (o *PoamResponseGetPoamsData) HasExtensionDate() bool {
 func (o *PoamResponseGetPoamsData) SetExtensionDate(v int64) {
 	o.ExtensionDate.Set(&v)
 }
+
 // SetExtensionDateNil sets the value for ExtensionDate to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetExtensionDateNil() {
 	o.ExtensionDate.Set(nil)
@@ -704,6 +709,7 @@ func (o *PoamResponseGetPoamsData) HasPendingExtensionDate() bool {
 func (o *PoamResponseGetPoamsData) SetPendingExtensionDate(v int64) {
 	o.PendingExtensionDate.Set(&v)
 }
+
 // SetPendingExtensionDateNil sets the value for PendingExtensionDate to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetPendingExtensionDateNil() {
 	o.PendingExtensionDate.Set(nil)
@@ -746,6 +752,7 @@ func (o *PoamResponseGetPoamsData) HasArtifacts() bool {
 func (o *PoamResponseGetPoamsData) SetArtifacts(v string) {
 	o.Artifacts.Set(&v)
 }
+
 // SetArtifactsNil sets the value for Artifacts to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetArtifactsNil() {
 	o.Artifacts.Set(nil)
@@ -1172,6 +1179,7 @@ func (o *PoamResponseGetPoamsData) HasResultingResidualRiskLevelAfterProposedMit
 func (o *PoamResponseGetPoamsData) SetResultingResidualRiskLevelAfterProposedMitigations(v string) {
 	o.ResultingResidualRiskLevelAfterProposedMitigations.Set(&v)
 }
+
 // SetResultingResidualRiskLevelAfterProposedMitigationsNil sets the value for ResultingResidualRiskLevelAfterProposedMitigations to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetResultingResidualRiskLevelAfterProposedMitigationsNil() {
 	o.ResultingResidualRiskLevelAfterProposedMitigations.Set(nil)
@@ -1214,6 +1222,7 @@ func (o *PoamResponseGetPoamsData) HasPredisposingConditions() bool {
 func (o *PoamResponseGetPoamsData) SetPredisposingConditions(v string) {
 	o.PredisposingConditions.Set(&v)
 }
+
 // SetPredisposingConditionsNil sets the value for PredisposingConditions to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetPredisposingConditionsNil() {
 	o.PredisposingConditions.Set(nil)
@@ -1256,6 +1265,7 @@ func (o *PoamResponseGetPoamsData) HasThreatDescription() bool {
 func (o *PoamResponseGetPoamsData) SetThreatDescription(v string) {
 	o.ThreatDescription.Set(&v)
 }
+
 // SetThreatDescriptionNil sets the value for ThreatDescription to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetThreatDescriptionNil() {
 	o.ThreatDescription.Set(nil)
@@ -1298,6 +1308,7 @@ func (o *PoamResponseGetPoamsData) HasDevicesAffected() bool {
 func (o *PoamResponseGetPoamsData) SetDevicesAffected(v string) {
 	o.DevicesAffected.Set(&v)
 }
+
 // SetDevicesAffectedNil sets the value for DevicesAffected to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetDevicesAffectedNil() {
 	o.DevicesAffected.Set(nil)
@@ -1500,6 +1511,7 @@ func (o *PoamResponseGetPoamsData) HasScheduledCompletionDate() bool {
 func (o *PoamResponseGetPoamsData) SetScheduledCompletionDate(v int64) {
 	o.ScheduledCompletionDate.Set(&v)
 }
+
 // SetScheduledCompletionDateNil sets the value for ScheduledCompletionDate to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetScheduledCompletionDateNil() {
 	o.ScheduledCompletionDate.Set(nil)
@@ -1606,6 +1618,7 @@ func (o *PoamResponseGetPoamsData) HasPersonnelResourcesFundedBaseHours() bool {
 func (o *PoamResponseGetPoamsData) SetPersonnelResourcesFundedBaseHours(v float32) {
 	o.PersonnelResourcesFundedBaseHours.Set(&v)
 }
+
 // SetPersonnelResourcesFundedBaseHoursNil sets the value for PersonnelResourcesFundedBaseHours to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetPersonnelResourcesFundedBaseHoursNil() {
 	o.PersonnelResourcesFundedBaseHours.Set(nil)
@@ -1648,6 +1661,7 @@ func (o *PoamResponseGetPoamsData) HasPersonnelResourcesCostCode() bool {
 func (o *PoamResponseGetPoamsData) SetPersonnelResourcesCostCode(v string) {
 	o.PersonnelResourcesCostCode.Set(&v)
 }
+
 // SetPersonnelResourcesCostCodeNil sets the value for PersonnelResourcesCostCode to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetPersonnelResourcesCostCodeNil() {
 	o.PersonnelResourcesCostCode.Set(nil)
@@ -1690,6 +1704,7 @@ func (o *PoamResponseGetPoamsData) HasPersonnelResourcesUnfundedBaseHours() bool
 func (o *PoamResponseGetPoamsData) SetPersonnelResourcesUnfundedBaseHours(v float32) {
 	o.PersonnelResourcesUnfundedBaseHours.Set(&v)
 }
+
 // SetPersonnelResourcesUnfundedBaseHoursNil sets the value for PersonnelResourcesUnfundedBaseHours to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetPersonnelResourcesUnfundedBaseHoursNil() {
 	o.PersonnelResourcesUnfundedBaseHours.Set(nil)
@@ -1732,6 +1747,7 @@ func (o *PoamResponseGetPoamsData) HasPersonnelResourcesNonfundingObstacle() boo
 func (o *PoamResponseGetPoamsData) SetPersonnelResourcesNonfundingObstacle(v string) {
 	o.PersonnelResourcesNonfundingObstacle.Set(&v)
 }
+
 // SetPersonnelResourcesNonfundingObstacleNil sets the value for PersonnelResourcesNonfundingObstacle to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetPersonnelResourcesNonfundingObstacleNil() {
 	o.PersonnelResourcesNonfundingObstacle.Set(nil)
@@ -1774,6 +1790,7 @@ func (o *PoamResponseGetPoamsData) HasPersonnelResourcesNonfundingObstacleOtherR
 func (o *PoamResponseGetPoamsData) SetPersonnelResourcesNonfundingObstacleOtherReason(v string) {
 	o.PersonnelResourcesNonfundingObstacleOtherReason.Set(&v)
 }
+
 // SetPersonnelResourcesNonfundingObstacleOtherReasonNil sets the value for PersonnelResourcesNonfundingObstacleOtherReason to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetPersonnelResourcesNonfundingObstacleOtherReasonNil() {
 	o.PersonnelResourcesNonfundingObstacleOtherReason.Set(nil)
@@ -1816,6 +1833,7 @@ func (o *PoamResponseGetPoamsData) HasNonPersonnelResourcesFundedAmount() bool {
 func (o *PoamResponseGetPoamsData) SetNonPersonnelResourcesFundedAmount(v float32) {
 	o.NonPersonnelResourcesFundedAmount.Set(&v)
 }
+
 // SetNonPersonnelResourcesFundedAmountNil sets the value for NonPersonnelResourcesFundedAmount to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetNonPersonnelResourcesFundedAmountNil() {
 	o.NonPersonnelResourcesFundedAmount.Set(nil)
@@ -1858,6 +1876,7 @@ func (o *PoamResponseGetPoamsData) HasNonPersonnelResourcesCostCode() bool {
 func (o *PoamResponseGetPoamsData) SetNonPersonnelResourcesCostCode(v string) {
 	o.NonPersonnelResourcesCostCode.Set(&v)
 }
+
 // SetNonPersonnelResourcesCostCodeNil sets the value for NonPersonnelResourcesCostCode to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetNonPersonnelResourcesCostCodeNil() {
 	o.NonPersonnelResourcesCostCode.Set(nil)
@@ -1900,6 +1919,7 @@ func (o *PoamResponseGetPoamsData) HasNonPersonnelResourcesUnfundedAmount() bool
 func (o *PoamResponseGetPoamsData) SetNonPersonnelResourcesUnfundedAmount(v float32) {
 	o.NonPersonnelResourcesUnfundedAmount.Set(&v)
 }
+
 // SetNonPersonnelResourcesUnfundedAmountNil sets the value for NonPersonnelResourcesUnfundedAmount to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetNonPersonnelResourcesUnfundedAmountNil() {
 	o.NonPersonnelResourcesUnfundedAmount.Set(nil)
@@ -1942,6 +1962,7 @@ func (o *PoamResponseGetPoamsData) HasNonPersonnelResourcesNonfundingObstacle() 
 func (o *PoamResponseGetPoamsData) SetNonPersonnelResourcesNonfundingObstacle(v string) {
 	o.NonPersonnelResourcesNonfundingObstacle.Set(&v)
 }
+
 // SetNonPersonnelResourcesNonfundingObstacleNil sets the value for NonPersonnelResourcesNonfundingObstacle to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetNonPersonnelResourcesNonfundingObstacleNil() {
 	o.NonPersonnelResourcesNonfundingObstacle.Set(nil)
@@ -1984,6 +2005,7 @@ func (o *PoamResponseGetPoamsData) HasNonPersonnelResourcesNonfundingObstacleOth
 func (o *PoamResponseGetPoamsData) SetNonPersonnelResourcesNonfundingObstacleOtherReason(v string) {
 	o.NonPersonnelResourcesNonfundingObstacleOtherReason.Set(&v)
 }
+
 // SetNonPersonnelResourcesNonfundingObstacleOtherReasonNil sets the value for NonPersonnelResourcesNonfundingObstacleOtherReason to be an explicit nil
 func (o *PoamResponseGetPoamsData) SetNonPersonnelResourcesNonfundingObstacleOtherReasonNil() {
 	o.NonPersonnelResourcesNonfundingObstacleOtherReason.Set(nil)
@@ -2027,7 +2049,7 @@ func (o *PoamResponseGetPoamsData) SetMilestones(v []MilestonesGet) {
 }
 
 func (o PoamResponseGetPoamsData) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -2230,5 +2252,3 @@ func (v *NullablePoamResponseGetPoamsData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

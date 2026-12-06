@@ -30,7 +30,7 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	acronyms := "acronyms_example" // string | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). (optional) (default to "PM-6")
 
 	configuration := openapiclient.NewConfiguration()
@@ -51,7 +51,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -83,7 +83,7 @@ Name | Type | Description  | Notes
 
 ## UpdateControlBySystemId
 
-> ControlsResponsePut UpdateControlBySystemId(ctx, systemId).ControlsRequiredFields(controlsRequiredFields).Execute()
+> ControlsResponsePut UpdateControlBySystemId(ctx, systemId).ControlsRequestPutBodyItem(controlsRequestPutBodyItem).Execute()
 
 Update control information in a system for one or many controls
 
@@ -102,12 +102,12 @@ import (
 )
 
 func main() {
-	systemId := int32(35) // int32 | **System Id**: The unique system record identifier.
-	controlsRequiredFields := []openapiclient.ControlsRequiredFields{*openapiclient.NewControlsRequiredFields()} // []ControlsRequiredFields | Example request body for updating an existing control for a given system.
+	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
+	controlsRequestPutBodyItem := []openapiclient.ControlsRequestPutBodyItem{*openapiclient.NewControlsRequestPutBodyItem()} // []ControlsRequestPutBodyItem | Example request body for updating an existing control for a given system.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ControlsAPI.UpdateControlBySystemId(context.Background(), systemId).ControlsRequiredFields(controlsRequiredFields).Execute()
+	resp, r, err := apiClient.ControlsAPI.UpdateControlBySystemId(context.Background(), systemId).ControlsRequestPutBodyItem(controlsRequestPutBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ControlsAPI.UpdateControlBySystemId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -123,7 +123,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**systemId** | **int32** | **System Id**: The unique system record identifier. | 
+**systemId** | **int64** | **System Id**: The unique system record identifier. | 
 
 ### Other Parameters
 
@@ -133,7 +133,7 @@ Other parameters are passed through a pointer to a apiUpdateControlBySystemIdReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **controlsRequiredFields** | [**[]ControlsRequiredFields**](ControlsRequiredFields.md) | Example request body for updating an existing control for a given system. | 
+ **controlsRequestPutBodyItem** | [**[]ControlsRequestPutBodyItem**](ControlsRequestPutBodyItem.md) | Example request body for updating an existing control for a given system. | 
 
 ### Return type
 

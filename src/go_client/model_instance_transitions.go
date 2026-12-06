@@ -1,7 +1,7 @@
 /*
 Enterprise Mission Assurance Support Service (eMASS)
 
-The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are: 
+The eMASS Representational State Transfer (REST) Application Programming Interface (API) enables users to perform assessments and complete actions associated with system records.  The eMASS API provides an interface for application to communicate eMASS Services. For information on how to register and use the eMASS API reference the [eMASS API Getting Started](eMASSGettingStarted.md).  Additional information about eMASS can be obtain by contacting the National Industrial Security Program (NISP). Points of Contact are:
 
 API version: v3.22
 Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
@@ -83,6 +83,7 @@ func (o *InstanceTransitions) HasComments() bool {
 func (o *InstanceTransitions) SetComments(v string) {
 	o.Comments.Set(&v)
 }
+
 // SetCommentsNil sets the value for Comments to be an explicit nil
 func (o *InstanceTransitions) SetCommentsNil() {
 	o.Comments.Set(nil)
@@ -125,6 +126,7 @@ func (o *InstanceTransitions) HasCreatedBy() bool {
 func (o *InstanceTransitions) SetCreatedBy(v string) {
 	o.CreatedBy.Set(&v)
 }
+
 // SetCreatedByNil sets the value for CreatedBy to be an explicit nil
 func (o *InstanceTransitions) SetCreatedByNil() {
 	o.CreatedBy.Set(nil)
@@ -167,6 +169,7 @@ func (o *InstanceTransitions) HasCreatedDate() bool {
 func (o *InstanceTransitions) SetCreatedDate(v int64) {
 	o.CreatedDate.Set(&v)
 }
+
 // SetCreatedDateNil sets the value for CreatedDate to be an explicit nil
 func (o *InstanceTransitions) SetCreatedDateNil() {
 	o.CreatedDate.Set(nil)
@@ -209,6 +212,7 @@ func (o *InstanceTransitions) HasDescription() bool {
 func (o *InstanceTransitions) SetDescription(v string) {
 	o.Description.Set(&v)
 }
+
 // SetDescriptionNil sets the value for Description to be an explicit nil
 func (o *InstanceTransitions) SetDescriptionNil() {
 	o.Description.Set(nil)
@@ -251,6 +255,7 @@ func (o *InstanceTransitions) HasEndStage() bool {
 func (o *InstanceTransitions) SetEndStage(v string) {
 	o.EndStage.Set(&v)
 }
+
 // SetEndStageNil sets the value for EndStage to be an explicit nil
 func (o *InstanceTransitions) SetEndStageNil() {
 	o.EndStage.Set(nil)
@@ -293,6 +298,7 @@ func (o *InstanceTransitions) HasStartStage() bool {
 func (o *InstanceTransitions) SetStartStage(v string) {
 	o.StartStage.Set(&v)
 }
+
 // SetStartStageNil sets the value for StartStage to be an explicit nil
 func (o *InstanceTransitions) SetStartStageNil() {
 	o.StartStage.Set(nil)
@@ -304,7 +310,7 @@ func (o *InstanceTransitions) UnsetStartStage() {
 }
 
 func (o InstanceTransitions) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -369,5 +375,3 @@ func (v *NullableInstanceTransitions) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-
