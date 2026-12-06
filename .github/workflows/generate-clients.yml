@@ -4,7 +4,7 @@
 # The clients are only generated if the eMASS specification file 
 # (eMASSRestOpenApi.yaml) has been modified. 
 #
-# Clients generated are: Ruby, TypeScript, and Python
+# Clients generated are: Ruby, TypeScript, Python, and Go
 # Publish the newly generated eMASS client API packages to main
 #
 # Action is automatically triggered when: someone pushes to main
@@ -53,6 +53,7 @@ jobs:
         uses: openapi-generators/openapitools-generator-action@v1
         with:
           generator: ruby
+          generator-tag: v7.27.0
           config-file: src/openapi/templates/ruby/ruby-generator-config.json
           template-dir: src/openapi/templates/ruby
           openapi-file: docs/eMASSRestOpenApi.yaml
@@ -62,6 +63,7 @@ jobs:
         uses: openapi-generators/openapitools-generator-action@v1
         with:
           generator: typescript-axios
+          generator-tag: v7.27.0
           config-file: src/openapi/templates/typescript/typescript-generator-config.json
           template-dir: src/openapi/templates/typescript
           openapi-file: docs/eMASSRestOpenApi.yaml
@@ -71,28 +73,76 @@ jobs:
         uses: openapi-generators/openapitools-generator-action@v1
         with:
           generator: python
+          generator-tag: v7.27.0
           config-file: src/openapi/templates/python/python-generator-config.json
           template-dir: src/openapi/templates/python/mustache
           openapi-file: docs/eMASSRestOpenApi.yaml
         if: steps.check-changes.outputs.modified == 'true'
 
+      - name: Generate Go Client 🏭
+        uses: openapi-generators/openapitools-generator-action@v1
+        with:
+          generator: go
+          generator-tag: v7.27.0
+          config-file: src/openapi/templates/go/go-generator-config.json
+          template-dir: src/openapi/templates/go
+          openapi-file: docs/eMASSRestOpenApi.yaml
+          command-args: --global-property apiTests=false
+        if: steps.check-changes.outputs.modified == 'true'
+
+      # Move each generated client into place. Split out of the publish step so
+      # the Go client can be verified where it will live, before anything is
+      # committed: a failure here leaves main untouched.
+      - name: Stage the generated clients 🔧
+        if: steps.check-changes.outputs.modified == 'true'
+        run: |
+          rm -R src/ruby_client && mv ruby-client src/ruby_client
+          rm -R src/typescript_client && mv typescript-axios-client src/typescript_client
+          rm -R src/python_client && mv python-client src/python_client
+          rm -R src/go_client && mv go-client src/go_client
+
+      # A push made with GITHUB_TOKEN does not start other workflows, so Test Go
+      # Client never runs on the commit this job creates. Verifying here is the
+      # only check the regenerated client gets before it reaches main.
+      - name: Set up Go 🔧
+        if: steps.check-changes.outputs.modified == 'true'
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: stable
+
+      # gofmt is run here because the generator's own file post-processing hook
+      # cannot: that runs inside the generator image, which carries no Go. The
+      # generator also writes require blocks the client does not use, so tidy
+      # keeps the published module free of dependencies a consumer would inherit.
+      - name: Format and verify the generated Go client 🔧
+        if: steps.check-changes.outputs.modified == 'true'
+        run: |
+          cd src/go_client
+          gofmt -w .
+          go mod tidy
+          go build ./...
+          go vet ./...
+
+      # The generated module carries no tests of its own. These drive the
+      # regenerated client over a local HTTP server, so a regeneration that
+      # changes behaviour fails before it is committed.
+      - name: Run the Go consumer tests 🧪
+        if: steps.check-changes.outputs.modified == 'true'
+        run: |
+          cd test/go_consumer
+          go test ./... -count=1
+
       # Publish the newly generated eMASS client to the current repo
       - name: Publish Generated Clients to GitHub 🚀
         if: steps.check-changes.outputs.modified == 'true'
-        env: 
+        env:
           CI_COMMIT_MESSAGE: "CI Build Client Artifacts (eMASS Clients)"
           CI_COMMIT_AUTHOR: "CI Pipeline"
           CI_COMMIT_EMAIL: "$(git log -n 1 --pretty=format:%ae)"
         run: |
-          # Remove the src directory and rename the generated clients
-          rm -R src/ruby_client && mv ruby-client src/ruby_client
-          rm -R src/typescript_client && mv typescript-axios-client src/typescript_client
-          rm -R src/python_client && mv python-client src/python_client
-          
-          # Commit and push to the repository
           git config --global user.name "${{ env.CI_COMMIT_AUTHOR }}"
           git config --global user.email "${{ env.CI_COMMIT_EMAIL }}"
-          git add src/ruby_client src/typescript_client src/python_client
+          git add src/ruby_client src/typescript_client src/python_client src/go_client
           git commit -m "${{ env.CI_COMMIT_MESSAGE }}"
           git push -f
           echo "All done now."
