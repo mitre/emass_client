@@ -46,6 +46,16 @@ jobs:
       - name: Testing on ${{ matrix.platform }} for Go ${{ matrix.go-version }}
         run: |
           cd src/go_client
+          # The generation workflow formats the client before committing it, so
+          # unformatted output here means the client was edited by hand.
+          test -z "$(gofmt -l .)" || { gofmt -l .; echo "run gofmt -w ."; exit 1; }
           go build ./...
           go vet ./...
+
+      # The generated module has no tests of its own. These live outside it so a
+      # regeneration cannot delete them, and they check what the client puts on
+      # the wire, which build and vet cannot see.
+      - name: Consumer tests on ${{ matrix.platform }} for Go ${{ matrix.go-version }}
+        run: |
+          cd test/go_consumer
           go test ./... -count=1
