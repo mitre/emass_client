@@ -78,6 +78,8 @@ The Go client differs from the other three in two ways worth knowing:
 #### Regenerating the clients in this repository
 The four clients are generated with the [OpenAPI Generator CLI npm wrapper](https://github.com/OpenAPITools/openapi-generator-cli), configured in `openapitools.json` at the repository root. That file is the one place that sets the generator version and, for each client, the generator name, configuration file, template directory and output directory. `generate-clients.yml` runs the same command.
 
+On a pull request that workflow regenerates the clients and fails if they differ from what the pull request commits. Commit the regenerated clients with the change to the specification, a template or `openapitools.json` that produced them.
+
 Requirements are Node.js 22 or later and a Java runtime. The wrapper downloads the pinned generator jar the first time it runs; Docker is not needed.
 
 ```script

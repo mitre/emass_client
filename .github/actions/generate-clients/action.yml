@@ -1,0 +1,77 @@
+# Regenerates the four eMASS clients in the checked-out repository and verifies
+# the Go client. Used by generate-clients.yml, both to check a pull request and
+# to regenerate on main, so the two cannot drift apart.
+#
+# It leaves the regenerated clients in src/. It commits and pushes nothing; the
+# caller decides what to do with the result.
+name: Generate the eMASS clients
+description: Regenerate the four eMASS clients from the specification and verify the Go client.
+
+runs:
+  using: composite
+  steps:
+    # The generator version and each client's generator, config file, template
+    # directory and output directory are set in openapitools.json;
+    # `npm run generate` reads them, and is the command a developer runs locally.
+    - name: Set up Node 🔧
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 22
+        cache: npm
+
+    - name: Set up Java 🔧
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: 21
+
+    # The generator reports a schema it cannot model as an ERROR and carries on,
+    # which is how an untyped Go request body and a Python client that could not
+    # be imported were once committed. Treat any ERROR as a failure.
+    - name: Generate the clients 🏭
+      shell: bash
+      run: |
+        npm ci
+        set -o pipefail
+        npm run generate 2>&1 | tee "$RUNNER_TEMP/generate.log"
+        if grep -q ' ERROR ' "$RUNNER_TEMP/generate.log"; then
+          echo "The generator reported errors; see the log above."
+          exit 1
+        fi
+
+    # Replace each client wholesale, so a file the generator no longer emits
+    # does not linger.
+    - name: Stage the generated clients 🔧
+      shell: bash
+      run: |
+        rm -R src/ruby_client && mv ruby-client src/ruby_client
+        rm -R src/typescript_client && mv typescript-axios-client src/typescript_client
+        rm -R src/python_client && mv python-client src/python_client
+        rm -R src/go_client && mv go-client src/go_client
+
+    - name: Set up Go 🔧
+      uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+      with:
+        go-version: stable
+        cache-dependency-path: src/go_client/go.sum
+
+    # gofmt is run here because the generator emits unformatted Go. The
+    # generator also writes require blocks the client does not use, so tidy
+    # keeps the published module free of dependencies a consumer would inherit.
+    - name: Format and verify the generated Go client 🔧
+      shell: bash
+      run: |
+        cd src/go_client
+        gofmt -w .
+        go mod tidy
+        go build ./...
+        go vet ./...
+
+    # The generated module carries no tests of its own. These drive the
+    # regenerated client over a local HTTP server, so a regeneration that
+    # changes behaviour fails here.
+    - name: Run the Go consumer tests 🧪
+      shell: bash
+      run: |
+        cd test/go_consumer
+        go test ./... -count=1
