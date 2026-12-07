@@ -75,6 +75,9 @@ class TestSwBaselineRequestPostBodyItem(unittest.TestCase):
             )
         else:
             return SwBaselineRequestPostBodyItem(
+                software_vendor = 'Test Vendor',
+                software_name = 'Test Software Name 11',
+                version = '1.0',
         )
         """
 

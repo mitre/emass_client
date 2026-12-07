@@ -44,6 +44,11 @@ class TestTestResultsRequestPostBodyItem(unittest.TestCase):
             )
         else:
             return TestResultsRequestPostBodyItem(
+                tested_by = 'Smith, Joe',
+                test_date = 1638741660,
+                description = 'Test result description',
+                compliance_status = 'Compliant',
+                assessment_procedure = 'AC-1.1',
         )
         """
 

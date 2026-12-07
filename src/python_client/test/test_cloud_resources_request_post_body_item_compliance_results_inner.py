@@ -49,6 +49,9 @@ class TestCloudResourcesRequestPostBodyItemComplianceResultsInner(unittest.TestC
             )
         else:
             return CloudResourcesRequestPostBodyItemComplianceResultsInner(
+                csp_policy_definition_id = '/providers/sample/policy/namespace/au11_policy',
+                policy_definition_title = 'AU-11 - Audit Record Retention',
+                is_compliant = False,
         )
         """
 

@@ -62,6 +62,10 @@ class TestCloudResourcesRequestPostBodyItem(unittest.TestCase):
             )
         else:
             return CloudResourcesRequestPostBodyItem(
+                provider = 'azure',
+                resource_id = '/subscriptions/123456789/sample/resource/namespace/default',
+                resource_name = 'Storage Resource',
+                resource_type = 'Microsoft.storage.table',
         )
         """
 

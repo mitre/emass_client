@@ -50,6 +50,7 @@ class TestContainerScanRequestPostBodyItemBenchmarksInner(unittest.TestCase):
             )
         else:
             return ContainerScanRequestPostBodyItemBenchmarksInner(
+                benchmark = 'RHEL_8_STIG',
         )
         """
 

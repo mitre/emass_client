@@ -72,6 +72,11 @@ class TestControlsRequestPutBodyItem(unittest.TestCase):
             )
         else:
             return ControlsRequestPutBodyItem(
+                acronym = 'AC-3',
+                responsible_entities = 'Unknown',
+                control_designation = 'Common',
+                estimated_completion_date = 1799644800,
+                implementation_narrative = 'Test Imp. Narrative',
         )
         """
 

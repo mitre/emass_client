@@ -42,6 +42,9 @@ class TestPacRequestPostBodyItem(unittest.TestCase):
             )
         else:
             return PacRequestPostBodyItem(
+                workflow = 'Assess and Authorize',
+                name = 'Package name text',
+                comments = 'Comments text.',
         )
         """
 
