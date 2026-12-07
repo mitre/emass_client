@@ -76,6 +76,10 @@ class TestSwBaselineRequestPutBodyItem(unittest.TestCase):
             )
         else:
             return SwBaselineRequestPutBodyItem(
+                software_id = '171fc7d0-6957-4f54-bd51-3b7cbc6c39d5',
+                software_vendor = 'Test Vendor',
+                software_name = 'Test Software Name 11',
+                version = '1.0',
         )
         """
 

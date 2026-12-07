@@ -42,6 +42,9 @@ class TestMilestonesRequestPutBodyItem(unittest.TestCase):
             )
         else:
             return MilestonesRequestPutBodyItem(
+                milestone_id = 19,
+                description = 'Description text',
+                scheduled_completion_date = 1599644800,
         )
         """
 

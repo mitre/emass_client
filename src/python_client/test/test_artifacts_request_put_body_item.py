@@ -51,6 +51,10 @@ class TestArtifactsRequestPutBodyItem(unittest.TestCase):
             )
         else:
             return ArtifactsRequestPutBodyItem(
+                filename = 'AutorizationGuidance.pdf',
+                is_template = False,
+                type = 'Policy',
+                category = 'Change Request',
         )
         """
 

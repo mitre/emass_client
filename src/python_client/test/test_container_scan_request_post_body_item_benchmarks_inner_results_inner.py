@@ -43,6 +43,9 @@ class TestContainerScanRequestPostBodyItemBenchmarksInnerResultsInner(unittest.T
             )
         else:
             return ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner(
+                rule_id = 'SV-230221r743913_rule',
+                status = 'Pass',
+                last_seen = 1648217219,
         )
         """
 

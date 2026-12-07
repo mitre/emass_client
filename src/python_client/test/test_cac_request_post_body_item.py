@@ -41,6 +41,7 @@ class TestCacRequestPostBodyItem(unittest.TestCase):
             )
         else:
             return CacRequestPostBodyItem(
+                control_acronym = 'AC-3',
         )
         """
 

@@ -61,6 +61,9 @@ class TestContainerScanRequestPostBodyItem(unittest.TestCase):
             )
         else:
             return ContainerScanRequestPostBodyItem(
+                container_id = '157ac21c-49b4-4faf-a4ac-bfefd869ba3b',
+                container_name = 'command-control',
+                time = 1648217219,
         )
         """
 

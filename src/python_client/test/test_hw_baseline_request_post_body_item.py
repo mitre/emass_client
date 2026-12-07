@@ -56,6 +56,7 @@ class TestHwBaselineRequestPostBodyItem(unittest.TestCase):
             )
         else:
             return HwBaselineRequestPostBodyItem(
+                asset_name = 'Test Asset Name 11',
         )
         """
 

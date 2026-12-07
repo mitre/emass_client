@@ -84,6 +84,11 @@ class TestPoamRequestPostBodyItem(unittest.TestCase):
             )
         else:
             return PoamRequestPostBodyItem(
+                status = 'Completed',
+                vulnerability_description = 'Description text',
+                source_identifying_vulnerability = 'Source Indentifying Vulnerability text',
+                poc_organization = 'Army',
+                resources = 'Resource text',
         )
         """
 

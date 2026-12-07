@@ -88,6 +88,13 @@ class TestPoamRequestPutBodyItem(unittest.TestCase):
             )
         else:
             return PoamRequestPutBodyItem(
+                poam_id = 45,
+                display_poam_id = 100000010,
+                status = 'Completed',
+                vulnerability_description = 'Description text',
+                source_identifying_vulnerability = 'Source Indentifying Vulnerability text',
+                poc_organization = 'Army',
+                resources = 'Resource text',
         )
         """
 
