@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SoftwareVendor** | Pointer to **string** | [Required] Vendor of the software asset. | [optional] 
-**SoftwareName** | Pointer to **string** | [Required] Name of the software asset. | [optional] 
-**Version** | Pointer to **string** | [Required] Version of the software asset. | [optional] 
+**SoftwareVendor** | **string** | [Required] Vendor of the software asset. | 
+**SoftwareName** | **string** | [Required] Name of the software asset. | 
+**Version** | **string** | [Required] Version of the software asset. | 
 **ApprovalDate** | Pointer to **NullableInt64** | [Conditional] Approval date of the software asset. If Approval Status is set to \&quot;Unapproved\&quot; or \&quot;In Progress\&quot;, Approval Date will be set to null. | [optional] 
 **SoftwareType** | Pointer to **NullableString** | [Optional] Type of the software asset. | [optional] 
 **ParentSystem** | Pointer to **NullableString** | [Optional] Parent system of the software asset. | [optional] 
@@ -45,7 +45,7 @@ Name | Type | Description | Notes
 
 ### NewSwBaselineRequestPostBodyItem
 
-`func NewSwBaselineRequestPostBodyItem() *SwBaselineRequestPostBodyItem`
+`func NewSwBaselineRequestPostBodyItem(softwareVendor string, softwareName string, version string, ) *SwBaselineRequestPostBodyItem`
 
 NewSwBaselineRequestPostBodyItem instantiates a new SwBaselineRequestPostBodyItem object
 This constructor will assign default values to properties that have it defined,
@@ -79,11 +79,6 @@ and a boolean to check if the value has been set.
 
 SetSoftwareVendor sets SoftwareVendor field to given value.
 
-### HasSoftwareVendor
-
-`func (o *SwBaselineRequestPostBodyItem) HasSoftwareVendor() bool`
-
-HasSoftwareVendor returns a boolean if a field has been set.
 
 ### GetSoftwareName
 
@@ -104,11 +99,6 @@ and a boolean to check if the value has been set.
 
 SetSoftwareName sets SoftwareName field to given value.
 
-### HasSoftwareName
-
-`func (o *SwBaselineRequestPostBodyItem) HasSoftwareName() bool`
-
-HasSoftwareName returns a boolean if a field has been set.
 
 ### GetVersion
 
@@ -129,11 +119,6 @@ and a boolean to check if the value has been set.
 
 SetVersion sets Version field to given value.
 
-### HasVersion
-
-`func (o *SwBaselineRequestPostBodyItem) HasVersion() bool`
-
-HasVersion returns a boolean if a field has been set.
 
 ### GetApprovalDate
 

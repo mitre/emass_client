@@ -39,7 +39,7 @@ class TestCacResponsePost(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.cac_response_post_data_inner.CacResponsePost_data_inner(
+                    emass_client.models.cac_response_post_data_inner.CacResponsePostDataInner(
                         control_acronym = 'AC-3', 
                         success = True, 
                         system_id = 35, 

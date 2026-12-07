@@ -36,7 +36,7 @@ class TestLengthRequired(unittest.TestCase):
         model = LengthRequired()
         if include_optional:
             return LengthRequired(
-                meta = emass_client.models.length_required_meta.Length_Required_meta(
+                meta = emass_client.models.length_required_meta.LengthRequiredMeta(
                     code = 411, 
                     error_message = 'Request was of type POST and failed to provide the server information about the data/content length being submitted', )
             )

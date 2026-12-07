@@ -39,7 +39,7 @@ class TestStaticCodeResponsePost(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.static_code___return_query_from_the_server_for_the_post_call.Static Code - return query from the server for the POST call(
+                    emass_client.models.static_code_return_query_from_the_server_for_the_post_call.StaticCodeReturnQueryFromTheServerForThePOSTCall(
                         application_name = 'Artemis', 
                         version = 'Version 5.0', 
                         success = True, 

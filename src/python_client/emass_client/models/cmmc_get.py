@@ -22,27 +22,28 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_v
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CmmcGet(BaseModel):
     """
     CmmcGet
     """ # noqa: E501
-    operation: Optional[StrictStr] = Field(default=None, description="[Read-Only] Indicates the action that should be taken on the assessment record since the provided sinceDate.")
-    hq_organization_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] The name of the DIB Company.", alias="hqOrganizationName")
-    uei: Optional[StrictStr] = Field(default=None, description="[Read-Only] The Unique Entity Identifier assigned to the DIB Company.")
-    osc_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] The name of the Organization Seeking Certification.", alias="oscName")
-    highest_level_owner_cage_code: Optional[StrictStr] = Field(default=None, description="[Read-Only] Identifies the highest-level CAGE Code associated with a given organization.", alias="highestLevelOwnerCageCode")
-    cage_codes_in_scope: Optional[StrictStr] = Field(default=None, description="[Read-Only] The five position code(s) associated with the Organization Seeking Certification (OSC).", alias="cageCodesInScope")
-    number_of_employees: Optional[StrictInt] = Field(default=None, description="[Read-Only] The number of employees affiliated with the Organization Seeking Certification.", alias="numberOfEmployees")
-    scope: Optional[StrictStr] = Field(default=None, description="[Read-Only] The scope of the OSC assessment.")
-    scope_description: Optional[StrictStr] = Field(default=None, description="[Read-Only] Brief description of the scope of the OSC assessment", alias="scopeDescription")
-    assessment_standard: Optional[StrictStr] = Field(default=None, description="[Read-Only] Version of the CMMC Model used as part of the assessment.", alias="assessmentStandard")
-    assessment_id: Optional[StrictStr] = Field(default=None, description="[Read-Only] Unique identifier for the assessment/certificate.", alias="assessmentId")
-    cmmc_uid: Optional[StrictStr] = Field(default=None, description="[Read-Only] Identifies the unique ID that is associated with a given CMMC certification for an organization.", alias="cmmcUid")
-    overall_score: Optional[StrictInt] = Field(default=None, description="[Read-Only] Identifies the overall calculated score for the assessment based on the assigned values to each applicable security requirement.", alias="overallScore")
-    cmmc_status: Optional[StrictStr] = Field(default=None, description="[Read-Only] The status of the CMMC certification.", alias="cmmcStatus")
-    cmmc_status_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Date of the CMMC status.", alias="cmmcStatusDate")
-    cmmc_status_expiration_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Expiration date of the CMMC status.", alias="cmmcStatusExpirationDate")
+    operation: Optional[StrictStr] = Field(default=None, description="[Read-Only] Indicates the action that should be taken on the assessment record since the provided sinceDate.", json_schema_extra={"examples": ["UPDATED"]})
+    hq_organization_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] The name of the DIB Company.", alias="hqOrganizationName", json_schema_extra={"examples": ["Army"]})
+    uei: Optional[StrictStr] = Field(default=None, description="[Read-Only] The Unique Entity Identifier assigned to the DIB Company.", json_schema_extra={"examples": ["9809123"]})
+    osc_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] The name of the Organization Seeking Certification.", alias="oscName", json_schema_extra={"examples": ["UC Labs"]})
+    highest_level_owner_cage_code: Optional[StrictStr] = Field(default=None, description="[Read-Only] Identifies the highest-level CAGE Code associated with a given organization.", alias="highestLevelOwnerCageCode", json_schema_extra={"examples": ["99D8B"]})
+    cage_codes_in_scope: Optional[StrictStr] = Field(default=None, description="[Read-Only] The five position code(s) associated with the Organization Seeking Certification (OSC).", alias="cageCodesInScope", json_schema_extra={"examples": ["89ED9; 99D8B"]})
+    number_of_employees: Optional[StrictInt] = Field(default=None, description="[Read-Only] The number of employees affiliated with the Organization Seeking Certification.", alias="numberOfEmployees", json_schema_extra={"examples": [100]})
+    scope: Optional[StrictStr] = Field(default=None, description="[Read-Only] The scope of the OSC assessment.", json_schema_extra={"examples": ["Enterprise"]})
+    scope_description: Optional[StrictStr] = Field(default=None, description="[Read-Only] Brief description of the scope of the OSC assessment", alias="scopeDescription", json_schema_extra={"examples": ["Assessment of UC's Lab"]})
+    assessment_standard: Optional[StrictStr] = Field(default=None, description="[Read-Only] Version of the CMMC Model used as part of the assessment.", alias="assessmentStandard", json_schema_extra={"examples": ["NIST SP 800-171 Revision 2"]})
+    assessment_id: Optional[StrictStr] = Field(default=None, description="[Read-Only] Unique identifier for the assessment/certificate.", alias="assessmentId", json_schema_extra={"examples": ["41b89528-a7a8-470a-90f4-c3fd1267d6f7"]})
+    cmmc_uid: Optional[StrictStr] = Field(default=None, description="[Read-Only] Identifies the unique ID that is associated with a given CMMC certification for an organization.", alias="cmmcUid", json_schema_extra={"examples": ["L20000003"]})
+    overall_score: Optional[StrictInt] = Field(default=None, description="[Read-Only] Identifies the overall calculated score for the assessment based on the assigned values to each applicable security requirement.", alias="overallScore", json_schema_extra={"examples": [110]})
+    cmmc_status: Optional[StrictStr] = Field(default=None, description="[Read-Only] The status of the CMMC certification.", alias="cmmcStatus", json_schema_extra={"examples": ["Conditional Level 2 (C3PAO)"]})
+    cmmc_status_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Date of the CMMC status.", alias="cmmcStatusDate", json_schema_extra={"examples": [1715312304]})
+    cmmc_status_expiration_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Expiration date of the CMMC status.", alias="cmmcStatusExpirationDate", json_schema_extra={"examples": [1715312304]})
     __properties: ClassVar[List[str]] = ["operation", "hqOrganizationName", "uei", "oscName", "highestLevelOwnerCageCode", "cageCodesInScope", "numberOfEmployees", "scope", "scopeDescription", "assessmentStandard", "assessmentId", "cmmcUid", "overallScore", "cmmcStatus", "cmmcStatusDate", "cmmcStatusExpirationDate"]
 
     @field_validator('operation')
@@ -56,7 +57,8 @@ class CmmcGet(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -68,8 +70,7 @@ class CmmcGet(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

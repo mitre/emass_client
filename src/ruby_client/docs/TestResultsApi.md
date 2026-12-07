@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost:4010*
 
 ## add_test_results_by_system_id
 
-> <TestResultsResponsePost> add_test_results_by_system_id(system_id, request_body)
+> <TestResultsResponsePost> add_test_results_by_system_id(system_id, test_results_request_post_body_item)
 
 Add one or many test results in a system
 
@@ -41,11 +41,11 @@ end
 
 api_instance = EmassClient::TestResultsApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-request_body = [3.56] # Array<Object> | Example request body to add test results to a system (systemId)
+test_results_request_post_body_item = [EmassClient::TestResultsRequestPostBodyItem.new({tested_by: 'Smith, Joe', test_date: 1638741660, description: 'Test result description', compliance_status: 'Compliant', assessment_procedure: 'AC-1.1'})] # Array<TestResultsRequestPostBodyItem> | Example request body to add test results to a system (systemId)
 
 begin
   # Add one or many test results in a system
-  result = api_instance.add_test_results_by_system_id(system_id, request_body)
+  result = api_instance.add_test_results_by_system_id(system_id, test_results_request_post_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling TestResultsApi->add_test_results_by_system_id: #{e}"
@@ -56,12 +56,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<TestResultsResponsePost>, Integer, Hash)> add_test_results_by_system_id_with_http_info(system_id, request_body)
+> <Array(<TestResultsResponsePost>, Integer, Hash)> add_test_results_by_system_id_with_http_info(system_id, test_results_request_post_body_item)
 
 ```ruby
 begin
   # Add one or many test results in a system
-  data, status_code, headers = api_instance.add_test_results_by_system_id_with_http_info(system_id, request_body)
+  data, status_code, headers = api_instance.add_test_results_by_system_id_with_http_info(system_id, test_results_request_post_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <TestResultsResponsePost>
@@ -75,7 +75,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **request_body** | [**Array&lt;Object&gt;**](Object.md) | Example request body to add test results to a system (systemId) |  |
+| **test_results_request_post_body_item** | [**Array&lt;TestResultsRequestPostBodyItem&gt;**](TestResultsRequestPostBodyItem.md) | Example request body to add test results to a system (systemId) |  |
 
 ### Return type
 

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## AddContainerSansBySystemId
 
-> ContainersResponsePost AddContainerSansBySystemId(ctx, systemId).RequestBody(requestBody).Execute()
+> ContainersResponsePost AddContainerSansBySystemId(ctx, systemId).ContainerScanRequestPostBodyItem(containerScanRequestPostBodyItem).Execute()
 
 Add one or many containers and their scan results
 
@@ -31,11 +31,11 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	requestBody := []interface{}{interface{}(123)} // []interface{} | Example request body for adding containers and their scan results
+	containerScanRequestPostBodyItem := []openapiclient.ContainerScanRequestPostBodyItem{*openapiclient.NewContainerScanRequestPostBodyItem("157ac21c-49b4-4faf-a4ac-bfefd869ba3b", "command-control", int64(1648217219))} // []ContainerScanRequestPostBodyItem | Example request body for adding containers and their scan results
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ContainerScanResultsAPI.AddContainerSansBySystemId(context.Background(), systemId).RequestBody(requestBody).Execute()
+	resp, r, err := apiClient.ContainerScanResultsAPI.AddContainerSansBySystemId(context.Background(), systemId).ContainerScanRequestPostBodyItem(containerScanRequestPostBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ContainerScanResultsAPI.AddContainerSansBySystemId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -61,7 +61,7 @@ Other parameters are passed through a pointer to a apiAddContainerSansBySystemId
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **requestBody** | **[]interface{}** | Example request body for adding containers and their scan results | 
+ **containerScanRequestPostBodyItem** | [**[]ContainerScanRequestPostBodyItem**](ContainerScanRequestPostBodyItem.md) | Example request body for adding containers and their scan results | 
 
 ### Return type
 

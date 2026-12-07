@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **add_container_sans_by_system_id**
-> ContainersResponsePost add_container_sans_by_system_id(system_id, request_body)
+> ContainersResponsePost add_container_sans_by_system_id(system_id, container_scan_request_post_body_item)
 
 Add one or many containers and their scan results
 
@@ -61,8 +61,8 @@ Add containers and their scan results in the assets module for a system `systemI
 
 ```python
 import emass_client
+from emass_client.models.container_scan_request_post_body_item import ContainerScanRequestPostBodyItem
 from emass_client.models.containers_response_post import ContainersResponsePost
-from emass_client.models.object import object
 from emass_client.rest import ApiException
 from pprint import pprint
 
@@ -100,11 +100,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.ContainerScanResultsApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    request_body = None # List[object] | Example request body for adding containers and their scan results
+    container_scan_request_post_body_item = [emass_client.ContainerScanRequestPostBodyItem()] # List[ContainerScanRequestPostBodyItem] | Example request body for adding containers and their scan results
 
     try:
         # Add one or many containers and their scan results
-        api_response = api_instance.add_container_sans_by_system_id(system_id, request_body)
+        api_response = api_instance.add_container_sans_by_system_id(system_id, container_scan_request_post_body_item)
         print("The response of ContainerScanResultsApi->add_container_sans_by_system_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -119,7 +119,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **request_body** | [**List[object]**](object.md)| Example request body for adding containers and their scan results | 
+ **container_scan_request_post_body_item** | [**List[ContainerScanRequestPostBodyItem]**](ContainerScanRequestPostBodyItem.md)| Example request body for adding containers and their scan results | 
 
 ### Return type
 

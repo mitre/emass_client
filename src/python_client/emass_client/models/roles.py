@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from emass_client.models.users import Users
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Roles(BaseModel):
     """
     Roles
     """ # noqa: E501
-    role_category: Optional[StrictStr] = Field(default=None, description="[Required] System role categories", alias="roleCategory")
-    role: Optional[StrictStr] = Field(default=None, description="[Required] System role description")
+    role_category: Optional[StrictStr] = Field(default=None, description="[Required] System role categories", alias="roleCategory", json_schema_extra={"examples": ["PAC"]})
+    role: Optional[StrictStr] = Field(default=None, description="[Required] System role description", json_schema_extra={"examples": ["AO"]})
     users: Optional[List[Users]] = None
     __properties: ClassVar[List[str]] = ["roleCategory", "role", "users"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class Roles(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class Roles(BaseModel):
         _items = []
         if self.users:
             for _item_users in self.users:
-                if _item_users:
-                    _items.append(_item_users.to_dict())
+                _items.append(_item_users.to_dict() if _item_users is not None else None)
             _dict['users'] = _items
         # set to None if users (nullable) is None
         # and model_fields_set contains the field

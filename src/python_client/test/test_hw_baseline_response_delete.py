@@ -39,7 +39,7 @@ class TestHwBaselineResponseDelete(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.hw_baseline_response_delete_data_inner.HwBaselineResponseDelete_data_inner(
+                    emass_client.models.hw_baseline_response_delete_data_inner.HwBaselineResponseDeleteDataInner(
                         system_id = 75, 
                         hardware_id = '0da80542-daa0-4170-85ce-551bcaf4be15', 
                         success = True, 

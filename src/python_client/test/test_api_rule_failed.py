@@ -36,7 +36,7 @@ class TestAPIRuleFailed(unittest.TestCase):
         model = APIRuleFailed()
         if include_optional:
             return APIRuleFailed(
-                meta = emass_client.models.api_rule_failed_meta.API_Rule_Failed_meta(
+                meta = emass_client.models.api_rule_failed_meta.APIRuleFailedMeta(
                     code = 490, 
                     error_message = 'Request has failed because too much data was requested in a single batch. This error is specific to eMASS', )
             )

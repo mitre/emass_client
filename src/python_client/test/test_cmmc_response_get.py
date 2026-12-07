@@ -39,7 +39,7 @@ class TestCmmcResponseGet(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.cmmc___return_query_from_the_server_for_the_get_call.CMMC - return query from the server for the GET call(
+                    emass_client.models.cmmc_return_query_from_the_server_for_the_get_call.CMMCReturnQueryFromTheServerForTheGETCall(
                         operation = 'UPDATED', 
                         hq_organization_name = 'Army', 
                         uei = '9809123', 

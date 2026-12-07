@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ArtifactsRequiredFields(BaseModel):
     """
     ArtifactsRequiredFields
     """ # noqa: E501
-    filename: Optional[StrictStr] = Field(default=None, description="[Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. ")
-    is_template: Optional[StrictBool] = Field(default=None, description="[Required] Indicates whether an artifact template.", alias="isTemplate")
-    type: Optional[StrictStr] = Field(default=None, description="[Required] Artifact type options")
-    category: Optional[StrictStr] = Field(default=None, description="[Required] Artifact category options")
+    filename: Optional[StrictStr] = Field(default=None, description="[Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. ", json_schema_extra={"examples": ["AutorizationGuidance.pdf"]})
+    is_template: Optional[StrictBool] = Field(default=None, description="[Required] Indicates whether an artifact template.", alias="isTemplate", json_schema_extra={"examples": [False]})
+    type: Optional[StrictStr] = Field(default=None, description="[Required] Artifact type options", json_schema_extra={"examples": ["Policy"]})
+    category: Optional[StrictStr] = Field(default=None, description="[Required] Artifact category options", json_schema_extra={"examples": ["Change Request"]})
     __properties: ClassVar[List[str]] = ["filename", "isTemplate", "type", "category"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ArtifactsRequiredFields(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

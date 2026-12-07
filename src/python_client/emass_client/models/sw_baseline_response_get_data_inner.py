@@ -22,52 +22,54 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SwBaselineResponseGetDataInner(BaseModel):
     """
     SwBaselineResponseGetDataInner
     """ # noqa: E501
-    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId")
-    software_id: Optional[StrictStr] = Field(default=None, description="[Read-Only] GUID identifying the specific software asset.", alias="softwareId")
-    software_vendor: Optional[StrictStr] = Field(default=None, description="[Required] Vendor of the software asset.", alias="softwareVendor")
-    software_name: Optional[StrictStr] = Field(default=None, description="[Required] Name of the software asset.", alias="softwareName")
-    version: Optional[StrictStr] = Field(default=None, description="[Required] Version of the software asset.")
-    software_type: Optional[StrictStr] = Field(default=None, description="[Optional] Type of the software asset.", alias="softwareType")
-    parent_system: Optional[StrictStr] = Field(default=None, description="[Optional] Parent system of the software asset.", alias="parentSystem")
-    subsystem: Optional[StrictStr] = Field(default=None, description="[Optional] Subsystem of the software asset.")
-    network: Optional[StrictStr] = Field(default=None, description="[Optional] Network of the software asset.")
-    hosting_environment: Optional[StrictStr] = Field(default=None, description="[Optional] Hosting environment of the software asset.", alias="hostingEnvironment")
-    software_dependencies: Optional[StrictStr] = Field(default=None, description="[Optional] Dependencies of the software asset.", alias="softwareDependencies")
-    cryptographic_hash: Optional[StrictStr] = Field(default=None, description="[Optional] Cryptographic hash of the software asset.", alias="cryptographicHash")
-    in_service_data: Optional[StrictStr] = Field(default=None, description="[Optional] In-service data of the software asset.", alias="inServiceData")
-    it_budget_uii: Optional[StrictStr] = Field(default=None, description="[Optional] IT budget UII of the software asset.", alias="itBudgetUii")
-    fiscal_year: Optional[StrictStr] = Field(default=None, description="[Optional] Fiscal year (FY) of the software asset.", alias="fiscalYear")
-    pop_end_date: Optional[StrictInt] = Field(default=None, description="[Optional] Period of performance (POP) end date of the software asset.", alias="popEndDate")
-    license_or_contract: Optional[StrictStr] = Field(default=None, description="[Optional] License or contract number of the software asset.", alias="licenseOrContract")
-    license_term: Optional[StrictStr] = Field(default=None, description="[Optional] License term of the software asset.", alias="licenseTerm")
-    cost_per_license: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="[Optional] Cost per license of the software asset. Number will be converted to display 2 decimal points.", alias="costPerLicense")
-    total_licenses: Optional[StrictInt] = Field(default=None, description="[Optional] Total licenses of the software asset.", alias="totalLicenses")
-    total_license_cost: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="[Optional] Total license cost of the software asset. Number will be converted to display 2 decimal points.", alias="totalLicenseCost")
-    licenses_used: Optional[StrictInt] = Field(default=None, description="[Optional] Number of licenses used for the software asset.", alias="licensesUsed")
-    license_poc: Optional[StrictStr] = Field(default=None, description="[Optional] Point of contact (POC) for the software asset.", alias="licensePoc")
-    license_renewal_date: Optional[StrictInt] = Field(default=None, description="[Optional] License renewal date for the software asset.", alias="licenseRenewalDate")
-    license_expiration_date: Optional[StrictInt] = Field(default=None, description="[Optional] License expiration date for the software asset.", alias="licenseExpirationDate")
-    approval_status: Optional[StrictStr] = Field(default=None, description="[Optional] Approval status of the software asset.", alias="approvalStatus")
-    release_date: Optional[StrictInt] = Field(default=None, description="[Optional] Release date of the software asset.", alias="releaseDate")
-    maintenance_date: Optional[StrictInt] = Field(default=None, description="[Optional] Maintenance date of the software asset.", alias="maintenanceDate")
-    retirement_date: Optional[StrictInt] = Field(default=None, description="[Optional] Retirement date of the software asset.", alias="retirementDate")
-    end_of_life_support_date: Optional[StrictInt] = Field(default=None, description="[Optional] End of life support date of the software asset.", alias="endOfLifeSupportDate")
-    extended_end_of_life_support_date: Optional[StrictInt] = Field(default=None, description="[Optional] If set, the Extended End of Life/Support Date cannot occur prior to the End of Life/Support Date.", alias="extendedEndOfLifeSupportDate")
-    critical_asset: Optional[StrictBool] = Field(default=None, description="[Optional] Indicates whether the asset is a critical information system asset.", alias="criticalAsset")
-    location: Optional[StrictStr] = Field(default=None, description="[Optional] Location of the software asset.")
-    purpose: Optional[StrictStr] = Field(default=None, description="[Optional] Purpose of the software asset.")
-    unsupported_operating_system: Optional[StrictBool] = Field(default=None, description="[Optional] Unsupported operating system. VA only.", alias="unsupportedOperatingSystem")
-    unapproved_software_from_trm: Optional[StrictBool] = Field(default=None, description="[Optional] Unapproved software from TRM. VA only", alias="unapprovedSoftwareFromTrm")
-    approved_waiver: Optional[StrictBool] = Field(default=None, description="[Optional] Approved waiver. VA only", alias="approvedWaiver")
+    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId", json_schema_extra={"examples": [85]})
+    software_id: Optional[StrictStr] = Field(default=None, description="[Read-Only] GUID identifying the specific software asset.", alias="softwareId", json_schema_extra={"examples": ["171fc7d0-6957-4f54-bd51-3b7cbc6c39d5"]})
+    software_vendor: Optional[StrictStr] = Field(default=None, description="[Required] Vendor of the software asset.", alias="softwareVendor", json_schema_extra={"examples": ["Test Vendor"]})
+    software_name: Optional[StrictStr] = Field(default=None, description="[Required] Name of the software asset.", alias="softwareName", json_schema_extra={"examples": ["Test Software Name 11"]})
+    version: Optional[StrictStr] = Field(default=None, description="[Required] Version of the software asset.", json_schema_extra={"examples": ["1.0"]})
+    software_type: Optional[StrictStr] = Field(default=None, description="[Optional] Type of the software asset.", alias="softwareType", json_schema_extra={"examples": ["COTS Application"]})
+    parent_system: Optional[StrictStr] = Field(default=None, description="[Optional] Parent system of the software asset.", alias="parentSystem", json_schema_extra={"examples": ["Test Parent System"]})
+    subsystem: Optional[StrictStr] = Field(default=None, description="[Optional] Subsystem of the software asset.", json_schema_extra={"examples": ["Test Subsystem"]})
+    network: Optional[StrictStr] = Field(default=None, description="[Optional] Network of the software asset.", json_schema_extra={"examples": ["Test Network"]})
+    hosting_environment: Optional[StrictStr] = Field(default=None, description="[Optional] Hosting environment of the software asset.", alias="hostingEnvironment", json_schema_extra={"examples": ["Test Hosting Environment"]})
+    software_dependencies: Optional[StrictStr] = Field(default=None, description="[Optional] Dependencies of the software asset.", alias="softwareDependencies", json_schema_extra={"examples": ["Test Dependencies"]})
+    cryptographic_hash: Optional[StrictStr] = Field(default=None, description="[Optional] Cryptographic hash of the software asset.", alias="cryptographicHash", json_schema_extra={"examples": ["Test Cryptographic Hash 32\""]})
+    in_service_data: Optional[StrictStr] = Field(default=None, description="[Optional] In-service data of the software asset.", alias="inServiceData", json_schema_extra={"examples": ["Test In-Service Data"]})
+    it_budget_uii: Optional[StrictStr] = Field(default=None, description="[Optional] IT budget UII of the software asset.", alias="itBudgetUii", json_schema_extra={"examples": ["Test IT Budget Uii"]})
+    fiscal_year: Optional[StrictStr] = Field(default=None, description="[Optional] Fiscal year (FY) of the software asset.", alias="fiscalYear", json_schema_extra={"examples": ["2021"]})
+    pop_end_date: Optional[StrictInt] = Field(default=None, description="[Optional] Period of performance (POP) end date of the software asset.", alias="popEndDate", json_schema_extra={"examples": [1715312304]})
+    license_or_contract: Optional[StrictStr] = Field(default=None, description="[Optional] License or contract number of the software asset.", alias="licenseOrContract", json_schema_extra={"examples": ["Test License Or Contract 25"]})
+    license_term: Optional[StrictStr] = Field(default=None, description="[Optional] License term of the software asset.", alias="licenseTerm", json_schema_extra={"examples": ["Test License Term 25"]})
+    cost_per_license: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="[Optional] Cost per license of the software asset. Number will be converted to display 2 decimal points.", alias="costPerLicense", json_schema_extra={"examples": [250.25]})
+    total_licenses: Optional[StrictInt] = Field(default=None, description="[Optional] Total licenses of the software asset.", alias="totalLicenses", json_schema_extra={"examples": [100]})
+    total_license_cost: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="[Optional] Total license cost of the software asset. Number will be converted to display 2 decimal points.", alias="totalLicenseCost", json_schema_extra={"examples": [2250.25]})
+    licenses_used: Optional[StrictInt] = Field(default=None, description="[Optional] Number of licenses used for the software asset.", alias="licensesUsed", json_schema_extra={"examples": [100]})
+    license_poc: Optional[StrictStr] = Field(default=None, description="[Optional] Point of contact (POC) for the software asset.", alias="licensePoc", json_schema_extra={"examples": ["Smith, Joe"]})
+    license_renewal_date: Optional[StrictInt] = Field(default=None, description="[Optional] License renewal date for the software asset.", alias="licenseRenewalDate", json_schema_extra={"examples": [1715312304]})
+    license_expiration_date: Optional[StrictInt] = Field(default=None, description="[Optional] License expiration date for the software asset.", alias="licenseExpirationDate", json_schema_extra={"examples": [1715312304]})
+    approval_status: Optional[StrictStr] = Field(default=None, description="[Optional] Approval status of the software asset.", alias="approvalStatus", json_schema_extra={"examples": ["In Progress"]})
+    release_date: Optional[StrictInt] = Field(default=None, description="[Optional] Release date of the software asset.", alias="releaseDate", json_schema_extra={"examples": [1715312304]})
+    maintenance_date: Optional[StrictInt] = Field(default=None, description="[Optional] Maintenance date of the software asset.", alias="maintenanceDate", json_schema_extra={"examples": [1715312304]})
+    retirement_date: Optional[StrictInt] = Field(default=None, description="[Optional] Retirement date of the software asset.", alias="retirementDate", json_schema_extra={"examples": [1715312304]})
+    end_of_life_support_date: Optional[StrictInt] = Field(default=None, description="[Optional] End of life support date of the software asset.", alias="endOfLifeSupportDate", json_schema_extra={"examples": [1715312304]})
+    extended_end_of_life_support_date: Optional[StrictInt] = Field(default=None, description="[Optional] If set, the Extended End of Life/Support Date cannot occur prior to the End of Life/Support Date.", alias="extendedEndOfLifeSupportDate", json_schema_extra={"examples": [1715312304]})
+    critical_asset: Optional[StrictBool] = Field(default=None, description="[Optional] Indicates whether the asset is a critical information system asset.", alias="criticalAsset", json_schema_extra={"examples": [False]})
+    location: Optional[StrictStr] = Field(default=None, description="[Optional] Location of the software asset.", json_schema_extra={"examples": ["Test Location"]})
+    purpose: Optional[StrictStr] = Field(default=None, description="[Optional] Purpose of the software asset.", json_schema_extra={"examples": ["Test Purpose"]})
+    unsupported_operating_system: Optional[StrictBool] = Field(default=None, description="[Optional] Unsupported operating system. VA only.", alias="unsupportedOperatingSystem", json_schema_extra={"examples": [False]})
+    unapproved_software_from_trm: Optional[StrictBool] = Field(default=None, description="[Optional] Unapproved software from TRM. VA only", alias="unapprovedSoftwareFromTrm", json_schema_extra={"examples": [False]})
+    approved_waiver: Optional[StrictBool] = Field(default=None, description="[Optional] Approved waiver. VA only", alias="approvedWaiver", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["systemId", "softwareId", "softwareVendor", "softwareName", "version", "softwareType", "parentSystem", "subsystem", "network", "hostingEnvironment", "softwareDependencies", "cryptographicHash", "inServiceData", "itBudgetUii", "fiscalYear", "popEndDate", "licenseOrContract", "licenseTerm", "costPerLicense", "totalLicenses", "totalLicenseCost", "licensesUsed", "licensePoc", "licenseRenewalDate", "licenseExpirationDate", "approvalStatus", "releaseDate", "maintenanceDate", "retirementDate", "endOfLifeSupportDate", "extendedEndOfLifeSupportDate", "criticalAsset", "location", "purpose", "unsupportedOperatingSystem", "unapprovedSoftwareFromTrm", "approvedWaiver"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -79,8 +81,7 @@ class SwBaselineResponseGetDataInner(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

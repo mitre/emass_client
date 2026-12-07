@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**HardwareId** | Pointer to **NullableString** | [Read-Only] GUID identifying the specific hardware asset. Required for a PUT call. | [optional] 
-**AssetName** | Pointer to **string** | [Required] Name of the hardware asset. | [optional] 
+**HardwareId** | **NullableString** | [Read-Only] GUID identifying the specific hardware asset. Required for a PUT call. | 
+**AssetName** | **string** | [Required] Name of the hardware asset. | 
 **ComponentType** | Pointer to **NullableString** | [Optional] Type of the hardware asset. | [optional] 
 **Nickname** | Pointer to **NullableString** | [Optional] Nickname of the hardware asset. | [optional] 
 **AssetIpAddress** | Pointer to **NullableString** | [Optional] IP address of the hardware asset. | [optional] 
@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 
 ### NewHwBaselineRequestPutBodyItem
 
-`func NewHwBaselineRequestPutBodyItem() *HwBaselineRequestPutBodyItem`
+`func NewHwBaselineRequestPutBodyItem(hardwareId NullableString, assetName string, ) *HwBaselineRequestPutBodyItem`
 
 NewHwBaselineRequestPutBodyItem instantiates a new HwBaselineRequestPutBodyItem object
 This constructor will assign default values to properties that have it defined,
@@ -61,11 +61,6 @@ and a boolean to check if the value has been set.
 
 SetHardwareId sets HardwareId field to given value.
 
-### HasHardwareId
-
-`func (o *HwBaselineRequestPutBodyItem) HasHardwareId() bool`
-
-HasHardwareId returns a boolean if a field has been set.
 
 ### SetHardwareIdNil
 
@@ -96,11 +91,6 @@ and a boolean to check if the value has been set.
 
 SetAssetName sets AssetName field to given value.
 
-### HasAssetName
-
-`func (o *HwBaselineRequestPutBodyItem) HasAssetName() bool`
-
-HasAssetName returns a boolean if a field has been set.
 
 ### GetComponentType
 

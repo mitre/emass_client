@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CloudResourcesPostDelete(BaseModel):
     """
     CloudResourcesPostDelete
     """ # noqa: E501
-    resource_id: Optional[StrictStr] = Field(default=None, description="[Required] Unique identifier/resource namespace for policy compliance result", alias="resourceId")
-    success: Optional[StrictBool] = None
-    system_id: Optional[StrictInt] = Field(default=None, alias="systemId")
+    resource_id: Optional[StrictStr] = Field(default=None, description="[Required] Unique identifier/resource namespace for policy compliance result", alias="resourceId", json_schema_extra={"examples": ["/subscriptions/123456789/sample/resource/namespace/default"]})
+    success: Optional[StrictBool] = Field(default=None, json_schema_extra={"examples": [True]})
+    system_id: Optional[StrictInt] = Field(default=None, alias="systemId", json_schema_extra={"examples": [35]})
     errors: Optional[Annotated[List[Any], Field(min_length=1, max_length=25)]] = None
     __properties: ClassVar[List[str]] = ["resourceId", "success", "systemId", "errors"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class CloudResourcesPostDelete(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -22,19 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ControlsConditionalFields(BaseModel):
     """
     ControlsConditionalFields
     """ # noqa: E501
-    common_control_provider: Optional[StrictStr] = Field(default=None, description="[Conditional] Indicate the type of Common Control Provider for an Inherited Security Control.", alias="commonControlProvider")
-    na_justification: Optional[StrictStr] = Field(default=None, description="[Conditional] Provide justification for Security Controls deemed Not Applicable to the system.", alias="naJustification")
-    slcm_criticality: Optional[StrictStr] = Field(default=None, description="[Conditional] Criticality of Security Control regarding SLCM. Character Limit = 2,000.", alias="slcmCriticality")
-    slcm_frequency: Optional[StrictStr] = Field(default=None, description="[Conditional] SLCM frequency", alias="slcmFrequency")
-    slcm_method: Optional[StrictStr] = Field(default=None, description="[Conditional] SLCM method utilized", alias="slcmMethod")
-    slcm_reporting: Optional[StrictStr] = Field(default=None, description="[Conditional] Method for reporting Security Control for SLCM. Character Limit = 2,000.", alias="slcmReporting")
-    slcm_tracking: Optional[StrictStr] = Field(default=None, description="[Conditional] How Non-Compliant Security Controls will be tracked for SLCM. Character Limit = 2,000.", alias="slcmTracking")
-    slcm_comments: Optional[StrictStr] = Field(default=None, description="[Conditional] Additional comments for Security Control regarding SLCM. Character Limit = 4,000.", alias="slcmComments")
+    common_control_provider: Optional[StrictStr] = Field(default=None, description="[Conditional] Indicate the type of Common Control Provider for an Inherited Security Control.", alias="commonControlProvider", json_schema_extra={"examples": ["DoD"]})
+    na_justification: Optional[StrictStr] = Field(default=None, description="[Conditional] Provide justification for Security Controls deemed Not Applicable to the system.", alias="naJustification", json_schema_extra={"examples": ["System EOL within 120 days"]})
+    slcm_criticality: Optional[StrictStr] = Field(default=None, description="[Conditional] Criticality of Security Control regarding SLCM. Character Limit = 2,000.", alias="slcmCriticality", json_schema_extra={"examples": ["Test Criticality"]})
+    slcm_frequency: Optional[StrictStr] = Field(default=None, description="[Conditional] SLCM frequency", alias="slcmFrequency", json_schema_extra={"examples": ["Annually"]})
+    slcm_method: Optional[StrictStr] = Field(default=None, description="[Conditional] SLCM method utilized", alias="slcmMethod", json_schema_extra={"examples": ["Automated"]})
+    slcm_reporting: Optional[StrictStr] = Field(default=None, description="[Conditional] Method for reporting Security Control for SLCM. Character Limit = 2,000.", alias="slcmReporting", json_schema_extra={"examples": ["Test Reporting"]})
+    slcm_tracking: Optional[StrictStr] = Field(default=None, description="[Conditional] How Non-Compliant Security Controls will be tracked for SLCM. Character Limit = 2,000.", alias="slcmTracking", json_schema_extra={"examples": ["Test Tracking"]})
+    slcm_comments: Optional[StrictStr] = Field(default=None, description="[Conditional] Additional comments for Security Control regarding SLCM. Character Limit = 4,000.", alias="slcmComments", json_schema_extra={"examples": ["Test SLCM Comments"]})
     __properties: ClassVar[List[str]] = ["commonControlProvider", "naJustification", "slcmCriticality", "slcmFrequency", "slcmMethod", "slcmReporting", "slcmTracking", "slcmComments"]
 
     @field_validator('common_control_provider')
@@ -68,7 +69,8 @@ class ControlsConditionalFields(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -80,8 +82,7 @@ class ControlsConditionalFields(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

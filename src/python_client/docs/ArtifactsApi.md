@@ -108,7 +108,7 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.ArtifactsApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    filename = None # bytearray | The file to upload. Must be a .zip file if isBulk is set to true, otherwise any acceptable artifact file. Max 30MB per artifact.
+    filename = None # bytes | The file to upload. Must be a .zip file if isBulk is set to true, otherwise any acceptable artifact file. Max 30MB per artifact.
     is_bulk = False # bool | **Is Bulk**: If no value is specified, the default is false, and an individual artifact file is expected. When set to true, a .zip file is expected which can contain multiple artifact files.  (optional) (default to False)
     is_template = True # bool | Is the artifact a template?  Indicates whether an artifact is a template (optional)
     type = 'type_example' # str | The type of artifact. Possible values are:  Procedure, Diagram, Policy, Labor, Document, Image, Other, Scan Result, Auditor Report. May also accept custom artifact type values set by system administrators. (optional)
@@ -131,7 +131,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **filename** | **bytearray**| The file to upload. Must be a .zip file if isBulk is set to true, otherwise any acceptable artifact file. Max 30MB per artifact. | 
+ **filename** | **bytes**| The file to upload. Must be a .zip file if isBulk is set to true, otherwise any acceptable artifact file. Max 30MB per artifact. | 
  **is_bulk** | **bool**| **Is Bulk**: If no value is specified, the default is false, and an individual artifact file is expected. When set to true, a .zip file is expected which can contain multiple artifact files.  | [optional] [default to False]
  **is_template** | **bool**| Is the artifact a template?  Indicates whether an artifact is a template | [optional] 
  **type** | **str**| The type of artifact. Possible values are:  Procedure, Diagram, Policy, Labor, Document, Image, Other, Scan Result, Auditor Report. May also accept custom artifact type values set by system administrators. | [optional] 
@@ -378,7 +378,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_artifact_by_system_id**
-> ArtifactsResponsePutPost update_artifact_by_system_id(system_id, artifacts_required_fields)
+> ArtifactsResponsePutPost update_artifact_by_system_id(system_id, artifacts_request_put_body_item)
 
 Update one or many artifacts in a system
 
@@ -415,6 +415,7 @@ rather replace all existing control and cci mappings with the values in the requ
 
 ```python
 import emass_client
+from emass_client.models.artifacts_request_put_body_item import ArtifactsRequestPutBodyItem
 from emass_client.models.artifacts_response_put_post import ArtifactsResponsePutPost
 from emass_client.rest import ApiException
 from pprint import pprint
@@ -453,11 +454,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.ArtifactsApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    artifacts_required_fields = [emass_client.ArtifactsRequiredFields()] # List[ArtifactsRequiredFields] | See `information` above for additional instructions
+    artifacts_request_put_body_item = [emass_client.ArtifactsRequestPutBodyItem()] # List[ArtifactsRequestPutBodyItem] | See `information` above for additional instructions
 
     try:
         # Update one or many artifacts in a system
-        api_response = api_instance.update_artifact_by_system_id(system_id, artifacts_required_fields)
+        api_response = api_instance.update_artifact_by_system_id(system_id, artifacts_request_put_body_item)
         print("The response of ArtifactsApi->update_artifact_by_system_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -472,7 +473,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **artifacts_required_fields** | [**List[ArtifactsRequiredFields]**](ArtifactsRequiredFields.md)| See &#x60;information&#x60; above for additional instructions | 
+ **artifacts_request_put_body_item** | [**List[ArtifactsRequestPutBodyItem]**](ArtifactsRequestPutBodyItem.md)| See &#x60;information&#x60; above for additional instructions | 
 
 ### Return type
 

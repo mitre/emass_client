@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost:4010*
 
 ## add_container_sans_by_system_id
 
-> <ContainersResponsePost> add_container_sans_by_system_id(system_id, request_body)
+> <ContainersResponsePost> add_container_sans_by_system_id(system_id, container_scan_request_post_body_item)
 
 Add one or many containers and their scan results
 
@@ -41,11 +41,11 @@ end
 
 api_instance = EmassClient::ContainerScanResultsApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-request_body = [3.56] # Array<Object> | Example request body for adding containers and their scan results
+container_scan_request_post_body_item = [EmassClient::ContainerScanRequestPostBodyItem.new({container_id: '157ac21c-49b4-4faf-a4ac-bfefd869ba3b', container_name: 'command-control', time: 1648217219})] # Array<ContainerScanRequestPostBodyItem> | Example request body for adding containers and their scan results
 
 begin
   # Add one or many containers and their scan results
-  result = api_instance.add_container_sans_by_system_id(system_id, request_body)
+  result = api_instance.add_container_sans_by_system_id(system_id, container_scan_request_post_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling ContainerScanResultsApi->add_container_sans_by_system_id: #{e}"
@@ -56,12 +56,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ContainersResponsePost>, Integer, Hash)> add_container_sans_by_system_id_with_http_info(system_id, request_body)
+> <Array(<ContainersResponsePost>, Integer, Hash)> add_container_sans_by_system_id_with_http_info(system_id, container_scan_request_post_body_item)
 
 ```ruby
 begin
   # Add one or many containers and their scan results
-  data, status_code, headers = api_instance.add_container_sans_by_system_id_with_http_info(system_id, request_body)
+  data, status_code, headers = api_instance.add_container_sans_by_system_id_with_http_info(system_id, container_scan_request_post_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ContainersResponsePost>
@@ -75,7 +75,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **request_body** | [**Array&lt;Object&gt;**](Object.md) | Example request body for adding containers and their scan results |  |
+| **container_scan_request_post_body_item** | [**Array&lt;ContainerScanRequestPostBodyItem&gt;**](ContainerScanRequestPostBodyItem.md) | Example request body for adding containers and their scan results |  |
 
 ### Return type
 

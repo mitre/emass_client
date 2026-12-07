@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Enterprise Mission Assurance Support Service (eMASS)
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -20,9 +19,9 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictInt, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
+from emass_client.models.cac_request_post_body_item import CacRequestPostBodyItem
 from emass_client.models.cac_response_get import CacResponseGet
 from emass_client.models.cac_response_post import CacResponsePost
-from emass_client.models.object import object
 
 from emass_client.api_client import ApiClient, RequestSerialized
 from emass_client.api_response import ApiResponse
@@ -46,7 +45,7 @@ class CACApi:
     def add_system_cac(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for adding control(s) to second role of CAC")],
+        cac_request_post_body_item: Annotated[List[CacRequestPostBodyItem], Field(description="Example request body for adding control(s) to second role of CAC")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -66,8 +65,8 @@ class CACApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param request_body: Example request body for adding control(s) to second role of CAC (required)
-        :type request_body: List[object]
+        :param cac_request_post_body_item: Example request body for adding control(s) to second role of CAC (required)
+        :type cac_request_post_body_item: List[CacRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -92,7 +91,7 @@ class CACApi:
 
         _param = self._add_system_cac_serialize(
             system_id=system_id,
-            request_body=request_body,
+            cac_request_post_body_item=cac_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -125,7 +124,7 @@ class CACApi:
     def add_system_cac_with_http_info(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for adding control(s) to second role of CAC")],
+        cac_request_post_body_item: Annotated[List[CacRequestPostBodyItem], Field(description="Example request body for adding control(s) to second role of CAC")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -145,8 +144,8 @@ class CACApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param request_body: Example request body for adding control(s) to second role of CAC (required)
-        :type request_body: List[object]
+        :param cac_request_post_body_item: Example request body for adding control(s) to second role of CAC (required)
+        :type cac_request_post_body_item: List[CacRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -171,7 +170,7 @@ class CACApi:
 
         _param = self._add_system_cac_serialize(
             system_id=system_id,
-            request_body=request_body,
+            cac_request_post_body_item=cac_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -204,7 +203,7 @@ class CACApi:
     def add_system_cac_without_preload_content(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for adding control(s) to second role of CAC")],
+        cac_request_post_body_item: Annotated[List[CacRequestPostBodyItem], Field(description="Example request body for adding control(s) to second role of CAC")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -224,8 +223,8 @@ class CACApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param request_body: Example request body for adding control(s) to second role of CAC (required)
-        :type request_body: List[object]
+        :param cac_request_post_body_item: Example request body for adding control(s) to second role of CAC (required)
+        :type cac_request_post_body_item: List[CacRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -250,7 +249,7 @@ class CACApi:
 
         _param = self._add_system_cac_serialize(
             system_id=system_id,
-            request_body=request_body,
+            cac_request_post_body_item=cac_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -278,7 +277,7 @@ class CACApi:
     def _add_system_cac_serialize(
         self,
         system_id,
-        request_body,
+        cac_request_post_body_item,
         _request_auth,
         _content_type,
         _headers,
@@ -288,12 +287,12 @@ class CACApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'request_body': '',
+            'CacRequestPostBodyItem': '',
         }
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -307,12 +306,12 @@ class CACApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if request_body is not None:
-            _body_params = request_body
+        if cac_request_post_body_item is not None:
+            _body_params = cac_request_post_body_item
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -321,7 +320,7 @@ class CACApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -331,7 +330,7 @@ class CACApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -605,7 +604,7 @@ class CACApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -626,7 +625,7 @@ class CACApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'

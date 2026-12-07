@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AssetName** | Pointer to **string** | [Required] Name of the hardware asset. | [optional] 
+**AssetName** | **string** | [Required] Name of the hardware asset. | 
 **PublicFacingFqdn** | Pointer to **NullableString** | [Conditional] Public facing FQDN. Only applicable if Public Facing is set to true. | [optional] 
 **PublicFacingIpAddress** | Pointer to **NullableString** | [Conditional] Public facing IP address. Only applicable if Public Facing is set to true. | [optional] 
 **PublicFacingUrls** | Pointer to **NullableString** | [Conditional] Public facing URLs. Only applicable if Public Facing is set to true. | [optional] 
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewHwBaselineRequestPostBodyItem
 
-`func NewHwBaselineRequestPostBodyItem() *HwBaselineRequestPostBodyItem`
+`func NewHwBaselineRequestPostBodyItem(assetName string, ) *HwBaselineRequestPostBodyItem`
 
 NewHwBaselineRequestPostBodyItem instantiates a new HwBaselineRequestPostBodyItem object
 This constructor will assign default values to properties that have it defined,
@@ -60,11 +60,6 @@ and a boolean to check if the value has been set.
 
 SetAssetName sets AssetName field to given value.
 
-### HasAssetName
-
-`func (o *HwBaselineRequestPostBodyItem) HasAssetName() bool`
-
-HasAssetName returns a boolean if a field has been set.
 
 ### GetPublicFacingFqdn
 

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Filename** | Pointer to **string** | [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact.  | [optional] 
-**IsTemplate** | Pointer to **NullableBool** | [Required] Indicates whether an artifact template. | [optional] 
-**Type** | Pointer to **string** | [Required] Artifact type options | [optional] 
-**Category** | Pointer to **string** | [Required] Artifact category options | [optional] 
+**Filename** | **string** | [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact.  | 
+**IsTemplate** | **NullableBool** | [Required] Indicates whether an artifact template. | 
+**Type** | **string** | [Required] Artifact type options | 
+**Category** | **string** | [Required] Artifact category options | 
 **Name** | Pointer to **NullableString** | [Optional] Artifact name. Character Limit &#x3D; 100. | [optional] 
 **Description** | Pointer to **NullableString** | [Optional] Artifact description. 10,000 Characters. | [optional] 
 **ReferencePageNumber** | Pointer to **NullableString** | [Optional] Artifact reference page number. 50 Characters. | [optional] 
@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 
 ### NewArtifactsRequestPutBodyItem
 
-`func NewArtifactsRequestPutBodyItem() *ArtifactsRequestPutBodyItem`
+`func NewArtifactsRequestPutBodyItem(filename string, isTemplate NullableBool, type_ string, category string, ) *ArtifactsRequestPutBodyItem`
 
 NewArtifactsRequestPutBodyItem instantiates a new ArtifactsRequestPutBodyItem object
 This constructor will assign default values to properties that have it defined,
@@ -55,11 +55,6 @@ and a boolean to check if the value has been set.
 
 SetFilename sets Filename field to given value.
 
-### HasFilename
-
-`func (o *ArtifactsRequestPutBodyItem) HasFilename() bool`
-
-HasFilename returns a boolean if a field has been set.
 
 ### GetIsTemplate
 
@@ -80,11 +75,6 @@ and a boolean to check if the value has been set.
 
 SetIsTemplate sets IsTemplate field to given value.
 
-### HasIsTemplate
-
-`func (o *ArtifactsRequestPutBodyItem) HasIsTemplate() bool`
-
-HasIsTemplate returns a boolean if a field has been set.
 
 ### SetIsTemplateNil
 
@@ -115,11 +105,6 @@ and a boolean to check if the value has been set.
 
 SetType sets Type field to given value.
 
-### HasType
-
-`func (o *ArtifactsRequestPutBodyItem) HasType() bool`
-
-HasType returns a boolean if a field has been set.
 
 ### GetCategory
 
@@ -140,11 +125,6 @@ and a boolean to check if the value has been set.
 
 SetCategory sets Category field to given value.
 
-### HasCategory
-
-`func (o *ArtifactsRequestPutBodyItem) HasCategory() bool`
-
-HasCategory returns a boolean if a field has been set.
 
 ### GetName
 

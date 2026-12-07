@@ -37,7 +37,7 @@ class TestMilestonesRequiredPost(unittest.TestCase):
         if include_optional:
             return MilestonesRequiredPost(
                 milestones = [
-                    emass_client.models.milestones_required_post_milestones_inner.MilestonesRequiredPost_milestones_inner(
+                    emass_client.models.milestones_required_post_milestones_inner.MilestonesRequiredPostMilestonesInner(
                         description = 'Description text', 
                         scheduled_completion_date = 1599644800, )
                     ]

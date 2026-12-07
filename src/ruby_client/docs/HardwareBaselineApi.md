@@ -12,7 +12,7 @@ All URIs are relative to *http://localhost:4010*
 
 ## add_hw_baseline_assets
 
-> <HwBaselineResponsePostPut> add_hw_baseline_assets(system_id, hw_baseline_required_fields)
+> <HwBaselineResponsePostPut> add_hw_baseline_assets(system_id, hw_baseline_request_post_body_item)
 
 Add one or many hardware assets in a system
 
@@ -43,11 +43,11 @@ end
 
 api_instance = EmassClient::HardwareBaselineApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-hw_baseline_required_fields = [EmassClient::HwBaselineRequiredFields.new] # Array<HwBaselineRequiredFields> | Example request body for adding hardware baseline assets to an existing System (systemId)
+hw_baseline_request_post_body_item = [EmassClient::HwBaselineRequestPostBodyItem.new({asset_name: 'Test Asset Name 11'})] # Array<HwBaselineRequestPostBodyItem> | Example request body for adding hardware baseline assets to an existing System (systemId)
 
 begin
   # Add one or many hardware assets in a system
-  result = api_instance.add_hw_baseline_assets(system_id, hw_baseline_required_fields)
+  result = api_instance.add_hw_baseline_assets(system_id, hw_baseline_request_post_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling HardwareBaselineApi->add_hw_baseline_assets: #{e}"
@@ -58,12 +58,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<HwBaselineResponsePostPut>, Integer, Hash)> add_hw_baseline_assets_with_http_info(system_id, hw_baseline_required_fields)
+> <Array(<HwBaselineResponsePostPut>, Integer, Hash)> add_hw_baseline_assets_with_http_info(system_id, hw_baseline_request_post_body_item)
 
 ```ruby
 begin
   # Add one or many hardware assets in a system
-  data, status_code, headers = api_instance.add_hw_baseline_assets_with_http_info(system_id, hw_baseline_required_fields)
+  data, status_code, headers = api_instance.add_hw_baseline_assets_with_http_info(system_id, hw_baseline_request_post_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <HwBaselineResponsePostPut>
@@ -77,7 +77,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **hw_baseline_required_fields** | [**Array&lt;HwBaselineRequiredFields&gt;**](HwBaselineRequiredFields.md) | Example request body for adding hardware baseline assets to an existing System (systemId) |  |
+| **hw_baseline_request_post_body_item** | [**Array&lt;HwBaselineRequestPostBodyItem&gt;**](HwBaselineRequestPostBodyItem.md) | Example request body for adding hardware baseline assets to an existing System (systemId) |  |
 
 ### Return type
 
@@ -265,7 +265,7 @@ end
 
 ## update_hw_baseline_assets
 
-> <HwBaselineResponsePostPut> update_hw_baseline_assets(system_id, hw_baseline_read_only_fields)
+> <HwBaselineResponsePostPut> update_hw_baseline_assets(system_id, hw_baseline_request_put_body_item)
 
 Update one or many hardware assets in a system
 
@@ -296,11 +296,11 @@ end
 
 api_instance = EmassClient::HardwareBaselineApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-hw_baseline_read_only_fields = [EmassClient::HwBaselineReadOnlyFields.new] # Array<HwBaselineReadOnlyFields> | Example request body for updating hardware baseline assets to an existing System (systemId)
+hw_baseline_request_put_body_item = [EmassClient::HwBaselineRequestPutBodyItem.new({hardware_id: '0bcaba59-a4f4-4918-a267-aedee3ea750d', asset_name: 'Test Asset Name 11'})] # Array<HwBaselineRequestPutBodyItem> | Example request body for updating hardware baseline assets to an existing System (systemId)
 
 begin
   # Update one or many hardware assets in a system
-  result = api_instance.update_hw_baseline_assets(system_id, hw_baseline_read_only_fields)
+  result = api_instance.update_hw_baseline_assets(system_id, hw_baseline_request_put_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling HardwareBaselineApi->update_hw_baseline_assets: #{e}"
@@ -311,12 +311,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<HwBaselineResponsePostPut>, Integer, Hash)> update_hw_baseline_assets_with_http_info(system_id, hw_baseline_read_only_fields)
+> <Array(<HwBaselineResponsePostPut>, Integer, Hash)> update_hw_baseline_assets_with_http_info(system_id, hw_baseline_request_put_body_item)
 
 ```ruby
 begin
   # Update one or many hardware assets in a system
-  data, status_code, headers = api_instance.update_hw_baseline_assets_with_http_info(system_id, hw_baseline_read_only_fields)
+  data, status_code, headers = api_instance.update_hw_baseline_assets_with_http_info(system_id, hw_baseline_request_put_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <HwBaselineResponsePostPut>
@@ -330,7 +330,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **hw_baseline_read_only_fields** | [**Array&lt;HwBaselineReadOnlyFields&gt;**](HwBaselineReadOnlyFields.md) | Example request body for updating hardware baseline assets to an existing System (systemId) |  |
+| **hw_baseline_request_put_body_item** | [**Array&lt;HwBaselineRequestPutBodyItem&gt;**](HwBaselineRequestPutBodyItem.md) | Example request body for updating hardware baseline assets to an existing System (systemId) |  |
 
 ### Return type
 

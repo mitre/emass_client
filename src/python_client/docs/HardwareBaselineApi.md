@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **add_hw_baseline_assets**
-> HwBaselineResponsePostPut add_hw_baseline_assets(system_id, hw_baseline_required_fields)
+> HwBaselineResponsePostPut add_hw_baseline_assets(system_id, hw_baseline_request_post_body_item)
 
 Add one or many hardware assets in a system
 
@@ -28,6 +28,7 @@ Adds assets to the Hardware Baseline for given `systemId`
 
 ```python
 import emass_client
+from emass_client.models.hw_baseline_request_post_body_item import HwBaselineRequestPostBodyItem
 from emass_client.models.hw_baseline_response_post_put import HwBaselineResponsePostPut
 from emass_client.rest import ApiException
 from pprint import pprint
@@ -66,11 +67,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.HardwareBaselineApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    hw_baseline_required_fields = [emass_client.HwBaselineRequiredFields()] # List[HwBaselineRequiredFields] | Example request body for adding hardware baseline assets to an existing System (systemId)
+    hw_baseline_request_post_body_item = [emass_client.HwBaselineRequestPostBodyItem()] # List[HwBaselineRequestPostBodyItem] | Example request body for adding hardware baseline assets to an existing System (systemId)
 
     try:
         # Add one or many hardware assets in a system
-        api_response = api_instance.add_hw_baseline_assets(system_id, hw_baseline_required_fields)
+        api_response = api_instance.add_hw_baseline_assets(system_id, hw_baseline_request_post_body_item)
         print("The response of HardwareBaselineApi->add_hw_baseline_assets:\n")
         pprint(api_response)
     except Exception as e:
@@ -85,7 +86,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **hw_baseline_required_fields** | [**List[HwBaselineRequiredFields]**](HwBaselineRequiredFields.md)| Example request body for adding hardware baseline assets to an existing System (systemId) | 
+ **hw_baseline_request_post_body_item** | [**List[HwBaselineRequestPostBodyItem]**](HwBaselineRequestPostBodyItem.md)| Example request body for adding hardware baseline assets to an existing System (systemId) | 
 
 ### Return type
 
@@ -322,7 +323,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_hw_baseline_assets**
-> HwBaselineResponsePostPut update_hw_baseline_assets(system_id, hw_baseline_read_only_fields)
+> HwBaselineResponsePostPut update_hw_baseline_assets(system_id, hw_baseline_request_put_body_item)
 
 Update one or many hardware assets in a system
 
@@ -340,6 +341,7 @@ Updates assets in the Hardware Baseline for given `systemId`
 
 ```python
 import emass_client
+from emass_client.models.hw_baseline_request_put_body_item import HwBaselineRequestPutBodyItem
 from emass_client.models.hw_baseline_response_post_put import HwBaselineResponsePostPut
 from emass_client.rest import ApiException
 from pprint import pprint
@@ -378,11 +380,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.HardwareBaselineApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    hw_baseline_read_only_fields = [emass_client.HwBaselineReadOnlyFields()] # List[HwBaselineReadOnlyFields] | Example request body for updating hardware baseline assets to an existing System (systemId)
+    hw_baseline_request_put_body_item = [emass_client.HwBaselineRequestPutBodyItem()] # List[HwBaselineRequestPutBodyItem] | Example request body for updating hardware baseline assets to an existing System (systemId)
 
     try:
         # Update one or many hardware assets in a system
-        api_response = api_instance.update_hw_baseline_assets(system_id, hw_baseline_read_only_fields)
+        api_response = api_instance.update_hw_baseline_assets(system_id, hw_baseline_request_put_body_item)
         print("The response of HardwareBaselineApi->update_hw_baseline_assets:\n")
         pprint(api_response)
     except Exception as e:
@@ -397,7 +399,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **hw_baseline_read_only_fields** | [**List[HwBaselineReadOnlyFields]**](HwBaselineReadOnlyFields.md)| Example request body for updating hardware baseline assets to an existing System (systemId) | 
+ **hw_baseline_request_put_body_item** | [**List[HwBaselineRequestPutBodyItem]**](HwBaselineRequestPutBodyItem.md)| Example request body for updating hardware baseline assets to an existing System (systemId) | 
 
 ### Return type
 

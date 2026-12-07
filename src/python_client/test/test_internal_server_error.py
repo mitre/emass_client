@@ -36,7 +36,7 @@ class TestInternalServerError(unittest.TestCase):
         model = InternalServerError()
         if include_optional:
             return InternalServerError(
-                meta = emass_client.models.internal_server_error_meta.Internal_Server_Error_meta(
+                meta = emass_client.models.internal_server_error_meta.InternalServerErrorMeta(
                     code = 500, 
                     error_message = 'Server encountered an unexpected condition which prevented it from fulfilling the request', )
             )

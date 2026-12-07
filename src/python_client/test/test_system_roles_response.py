@@ -39,7 +39,7 @@ class TestSystemRolesResponse(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.system_roles_response_data_inner.SystemRolesResponse_data_inner(
+                    emass_client.models.system_roles_response_data_inner.SystemRolesResponseDataInner(
                         role_category = 'PAC', 
                         role = 'PM/IAM', )
                     ]

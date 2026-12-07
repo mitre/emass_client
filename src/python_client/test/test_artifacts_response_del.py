@@ -39,7 +39,7 @@ class TestArtifactsResponseDel(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.artifacts_response_del_data_inner.ArtifactsResponseDel_data_inner(
+                    emass_client.models.artifacts_response_del_data_inner.ArtifactsResponseDelDataInner(
                         filename = 'AutorizationGuidance.pdf', 
                         success = True, 
                         system_id = 35, )

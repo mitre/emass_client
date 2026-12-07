@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class WorkflowInstancesResponseGetPagination(BaseModel):
     """
     WorkflowInstancesResponseGetPagination
     """ # noqa: E501
-    total_count: Optional[StrictInt] = Field(default=None, alias="totalCount")
-    total_pages: Optional[StrictInt] = Field(default=None, alias="totalPages")
-    prev_page_url: Optional[StrictStr] = Field(default=None, alias="prevPageUrl")
-    next_page_url: Optional[StrictStr] = Field(default=None, alias="nextPageUrl")
+    total_count: Optional[StrictInt] = Field(default=None, alias="totalCount", json_schema_extra={"examples": [12]})
+    total_pages: Optional[StrictInt] = Field(default=None, alias="totalPages", json_schema_extra={"examples": [2]})
+    prev_page_url: Optional[StrictStr] = Field(default=None, alias="prevPageUrl", json_schema_extra={"examples": ["https://my.endpoint.url.org/previousPage"]})
+    next_page_url: Optional[StrictStr] = Field(default=None, alias="nextPageUrl", json_schema_extra={"examples": ["https://my.endpoint.url.org/nextPage"]})
     __properties: ClassVar[List[str]] = ["totalCount", "totalPages", "prevPageUrl", "nextPageUrl"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class WorkflowInstancesResponseGetPagination(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

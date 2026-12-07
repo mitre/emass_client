@@ -38,7 +38,7 @@ class TestMilestoneResponseGetMilestone(unittest.TestCase):
             return MilestoneResponseGetMilestone(
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
-                data = emass_client.models.milestones___return_query_from_the_server_for_the_get_call.Milestones - return query from the server for the GET call(
+                data = emass_client.models.milestones_return_query_from_the_server_for_the_get_call.MilestonesReturnQueryFromTheServerForTheGETCall(
                     system_id = 830, 
                     milestone_id = 19, 
                     poam_id = 45, 

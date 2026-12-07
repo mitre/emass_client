@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## AddTestResultsBySystemId
 
-> TestResultsResponsePost AddTestResultsBySystemId(ctx, systemId).RequestBody(requestBody).Execute()
+> TestResultsResponsePost AddTestResultsBySystemId(ctx, systemId).TestResultsRequestPostBodyItem(testResultsRequestPostBodyItem).Execute()
 
 Add one or many test results in a system
 
@@ -31,11 +31,11 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	requestBody := []interface{}{interface{}(123)} // []interface{} | Example request body to add test results to a system (systemId)
+	testResultsRequestPostBodyItem := []openapiclient.TestResultsRequestPostBodyItem{*openapiclient.NewTestResultsRequestPostBodyItem("Smith, Joe", int64(1638741660), "Test result description", "Compliant", "AC-1.1")} // []TestResultsRequestPostBodyItem | Example request body to add test results to a system (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TestResultsAPI.AddTestResultsBySystemId(context.Background(), systemId).RequestBody(requestBody).Execute()
+	resp, r, err := apiClient.TestResultsAPI.AddTestResultsBySystemId(context.Background(), systemId).TestResultsRequestPostBodyItem(testResultsRequestPostBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TestResultsAPI.AddTestResultsBySystemId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -61,7 +61,7 @@ Other parameters are passed through a pointer to a apiAddTestResultsBySystemIdRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **requestBody** | **[]interface{}** | Example request body to add test results to a system (systemId) | 
+ **testResultsRequestPostBodyItem** | [**[]TestResultsRequestPostBodyItem**](TestResultsRequestPostBodyItem.md) | Example request body to add test results to a system (systemId) | 
 
 ### Return type
 

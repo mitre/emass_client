@@ -22,28 +22,30 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class HwBaselineOptionalFields(BaseModel):
     """
     HwBaselineOptionalFields
     """ # noqa: E501
-    component_type: Optional[StrictStr] = Field(default=None, description="[Optional] Type of the hardware asset.", alias="componentType")
-    nickname: Optional[StrictStr] = Field(default=None, description="[Optional] Nickname of the hardware asset.")
-    asset_ip_address: Optional[StrictStr] = Field(default=None, description="[Optional] IP address of the hardware asset.", alias="assetIpAddress")
-    public_facing: Optional[StrictBool] = Field(default=None, description="[Optional] Public facing is defined as any asset that is accessible from a commercial connection.", alias="publicFacing")
-    virtual_asset: Optional[StrictBool] = Field(default=None, description="[Optional] Determine if this is a virtual hardware asset.", alias="virtualAsset")
-    manufacturer: Optional[StrictStr] = Field(default=None, description="[Optional] Manufacturer of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.")
-    model_number: Optional[StrictStr] = Field(default=None, description="[Optional] Model number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden", alias="modelNumber")
-    serial_number: Optional[StrictStr] = Field(default=None, description="[Optional] Serial number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.", alias="serialNumber")
-    os_ios_fw_version: Optional[StrictStr] = Field(default=None, description="[Optional] Operating System, IOS, or Firmware version of the hardware asset.", alias="OsIosFwVersion")
-    memory_size_type: Optional[StrictStr] = Field(default=None, description="[Optional] Memory size / type of the hardware asset.", alias="memorySizeType")
-    location: Optional[StrictStr] = Field(default=None, description="[Optional] Location of the hardware asset.")
-    approval_status: Optional[StrictStr] = Field(default=None, description="[Optional] Approval status of the hardware asset.", alias="approvalStatus")
-    critical_asset: Optional[StrictBool] = Field(default=None, description="[Optional] Indicates whether the asset is a critical information system asset.", alias="criticalAsset")
+    component_type: Optional[StrictStr] = Field(default=None, description="[Optional] Type of the hardware asset.", alias="componentType", json_schema_extra={"examples": ["IDS/IPS"]})
+    nickname: Optional[StrictStr] = Field(default=None, description="[Optional] Nickname of the hardware asset.", json_schema_extra={"examples": ["Hardware"]})
+    asset_ip_address: Optional[StrictStr] = Field(default=None, description="[Optional] IP address of the hardware asset.", alias="assetIpAddress", json_schema_extra={"examples": ["79.102.116.145"]})
+    public_facing: Optional[StrictBool] = Field(default=None, description="[Optional] Public facing is defined as any asset that is accessible from a commercial connection.", alias="publicFacing", json_schema_extra={"examples": [True]})
+    virtual_asset: Optional[StrictBool] = Field(default=None, description="[Optional] Determine if this is a virtual hardware asset.", alias="virtualAsset", json_schema_extra={"examples": [False]})
+    manufacturer: Optional[StrictStr] = Field(default=None, description="[Optional] Manufacturer of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.", json_schema_extra={"examples": ["Test Manufacturer"]})
+    model_number: Optional[StrictStr] = Field(default=None, description="[Optional] Model number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden", alias="modelNumber", json_schema_extra={"examples": ["1.0"]})
+    serial_number: Optional[StrictStr] = Field(default=None, description="[Optional] Serial number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.", alias="serialNumber", json_schema_extra={"examples": ["5.2.1.5"]})
+    os_ios_fw_version: Optional[StrictStr] = Field(default=None, description="[Optional] Operating System, IOS, or Firmware version of the hardware asset.", alias="OsIosFwVersion", json_schema_extra={"examples": ["Win Server 2000"]})
+    memory_size_type: Optional[StrictStr] = Field(default=None, description="[Optional] Memory size / type of the hardware asset.", alias="memorySizeType", json_schema_extra={"examples": ["32 GB SIM"]})
+    location: Optional[StrictStr] = Field(default=None, description="[Optional] Location of the hardware asset.", json_schema_extra={"examples": ["Test Location"]})
+    approval_status: Optional[StrictStr] = Field(default=None, description="[Optional] Approval status of the hardware asset.", alias="approvalStatus", json_schema_extra={"examples": ["In Progress"]})
+    critical_asset: Optional[StrictBool] = Field(default=None, description="[Optional] Indicates whether the asset is a critical information system asset.", alias="criticalAsset", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["componentType", "nickname", "assetIpAddress", "publicFacing", "virtualAsset", "manufacturer", "modelNumber", "serialNumber", "OsIosFwVersion", "memorySizeType", "location", "approvalStatus", "criticalAsset"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class HwBaselineOptionalFields(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

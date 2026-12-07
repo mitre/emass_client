@@ -22,18 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_v
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PacGet(BaseModel):
     """
     PacGet
     """ # noqa: E501
-    workflow: Optional[StrictStr] = Field(default=None, description="[Required] Values include the following:(Assess and Authorize, Assess Only, Security Plan Approval)")
-    name: Optional[StrictStr] = Field(default=None, description="[Required] Package name. 100 Characters.")
-    current_stage_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] Name of the current stage in the active workflow.", alias="currentStageName")
-    current_stage: Optional[StrictInt] = Field(default=None, description="[Read-Only] Number of the current stage in the active workflow.", alias="currentStage")
-    total_stages: Optional[StrictInt] = Field(default=None, description="[Read-Only] Total number of stages in the active workflow.", alias="totalStages")
-    days_at_current_stage: Optional[StrictInt] = Field(default=None, description="[Read-Only] Indicates the number of days at current workflow stage.", alias="daysAtCurrentStage")
-    comments: Optional[StrictStr] = Field(default=None, description="[Required]] Comments submitted upon initiation of the indicated workflow. Character Limit = 4,000.")
+    workflow: Optional[StrictStr] = Field(default=None, description="[Required] Values include the following:(Assess and Authorize, Assess Only, Security Plan Approval)", json_schema_extra={"examples": ["Assess and Authorize"]})
+    name: Optional[StrictStr] = Field(default=None, description="[Required] Package name. 100 Characters.", json_schema_extra={"examples": ["Package name text"]})
+    current_stage_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] Name of the current stage in the active workflow.", alias="currentStageName", json_schema_extra={"examples": ["SCA-R"]})
+    current_stage: Optional[StrictInt] = Field(default=None, description="[Read-Only] Number of the current stage in the active workflow.", alias="currentStage", json_schema_extra={"examples": [4]})
+    total_stages: Optional[StrictInt] = Field(default=None, description="[Read-Only] Total number of stages in the active workflow.", alias="totalStages", json_schema_extra={"examples": [6]})
+    days_at_current_stage: Optional[StrictInt] = Field(default=None, description="[Read-Only] Indicates the number of days at current workflow stage.", alias="daysAtCurrentStage", json_schema_extra={"examples": [2]})
+    comments: Optional[StrictStr] = Field(default=None, description="[Required]] Comments submitted upon initiation of the indicated workflow. Character Limit = 4,000.", json_schema_extra={"examples": ["PAC initial submition comments"]})
     __properties: ClassVar[List[str]] = ["workflow", "name", "currentStageName", "currentStage", "totalStages", "daysAtCurrentStage", "comments"]
 
     @field_validator('workflow')
@@ -47,7 +48,8 @@ class PacGet(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,8 +61,7 @@ class PacGet(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -29,7 +29,14 @@ var ErrCrossHostRedirect = errors.New("eMASS redirected to a different host")
 // replaces.
 const maxRedirects = 10
 
-func refuseCrossHostRedirect(req *http.Request, via []*http.Request) error {
+// RefuseCrossHostRedirect is the CheckRedirect policy of the default HTTP
+// client: it follows a redirect within the host the request was addressed to
+// and refuses one that leaves it, returning an error wrapping
+// ErrCrossHostRedirect. A caller that sets its own Configuration.HTTPClient,
+// for example to present a client certificate, replaces the default client and
+// this policy with it; assign this function to that client's CheckRedirect to
+// keep it.
+func RefuseCrossHostRedirect(req *http.Request, via []*http.Request) error {
 	if req.URL.Host != via[0].URL.Host {
 		return fmt.Errorf("%w: %s", ErrCrossHostRedirect, req.URL.Host)
 	}
@@ -113,7 +120,7 @@ func NewConfiguration() *Configuration {
 		DefaultHeader: make(map[string]string),
 		UserAgent:     "OpenAPI-Generator/3.22.0/go",
 		Debug:         false,
-		HTTPClient:    &http.Client{CheckRedirect: refuseCrossHostRedirect},
+		HTTPClient:    &http.Client{CheckRedirect: RefuseCrossHostRedirect},
 		Servers: ServerConfigurations{
 			{
 				URL:         "http://localhost:4010",

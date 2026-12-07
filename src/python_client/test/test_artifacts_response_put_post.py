@@ -39,7 +39,7 @@ class TestArtifactsResponsePutPost(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.artifacts_response_put_post_data_inner.ArtifactsResponsePutPost_data_inner(
+                    emass_client.models.artifacts_response_put_post_data_inner.ArtifactsResponsePutPostDataInner(
                         filename = 'AutorizationGuidance.pdf', 
                         success = True, 
                         system_id = 35, 

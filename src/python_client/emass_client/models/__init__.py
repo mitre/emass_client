@@ -13,7 +13,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from emass_client.models.api_rule_failed import APIRuleFailed
 from emass_client.models.api_rule_failed_meta import APIRuleFailedMeta
@@ -21,6 +20,7 @@ from emass_client.models.artifacts_ids import ArtifactsIds
 from emass_client.models.artifacts_optional_fields import ArtifactsOptionalFields
 from emass_client.models.artifacts_read_only_fields import ArtifactsReadOnlyFields
 from emass_client.models.artifacts_request_delete_body_inner import ArtifactsRequestDeleteBodyInner
+from emass_client.models.artifacts_request_put_body_item import ArtifactsRequestPutBodyItem
 from emass_client.models.artifacts_required_fields import ArtifactsRequiredFields
 from emass_client.models.artifacts_response_del import ArtifactsResponseDel
 from emass_client.models.artifacts_response_del_data_inner import ArtifactsResponseDelDataInner
@@ -31,17 +31,24 @@ from emass_client.models.artifacts_response_put_post_data_inner import Artifacts
 from emass_client.models.bad_request import BadRequest
 from emass_client.models.bad_request_meta import BadRequestMeta
 from emass_client.models.cac_get import CacGet
+from emass_client.models.cac_request_post_body_item import CacRequestPostBodyItem
 from emass_client.models.cac_response_get import CacResponseGet
 from emass_client.models.cac_response_post import CacResponsePost
 from emass_client.models.cac_response_post_data_inner import CacResponsePostDataInner
 from emass_client.models.cloud_resources_delete import CloudResourcesDelete
 from emass_client.models.cloud_resources_delete_body_inner import CloudResourcesDeleteBodyInner
 from emass_client.models.cloud_resources_post_delete import CloudResourcesPostDelete
+from emass_client.models.cloud_resources_request_post_body_item import CloudResourcesRequestPostBodyItem
+from emass_client.models.cloud_resources_request_post_body_item_compliance_results_inner import CloudResourcesRequestPostBodyItemComplianceResultsInner
+from emass_client.models.cloud_resources_request_post_body_item_tags import CloudResourcesRequestPostBodyItemTags
 from emass_client.models.cloud_resources_response_post import CloudResourcesResponsePost
 from emass_client.models.cmmc_get import CmmcGet
 from emass_client.models.cmmc_response_get import CmmcResponseGet
 from emass_client.models.connectivity_ccsd import ConnectivityCcsd
 from emass_client.models.container_resources_delete_body_inner import ContainerResourcesDeleteBodyInner
+from emass_client.models.container_scan_request_post_body_item import ContainerScanRequestPostBodyItem
+from emass_client.models.container_scan_request_post_body_item_benchmarks_inner import ContainerScanRequestPostBodyItemBenchmarksInner
+from emass_client.models.container_scan_request_post_body_item_benchmarks_inner_results_inner import ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner
 from emass_client.models.containers_resources_post_delete import ContainersResourcesPostDelete
 from emass_client.models.containers_response_delete import ContainersResponseDelete
 from emass_client.models.containers_response_post import ContainersResponsePost
@@ -50,6 +57,7 @@ from emass_client.models.controls_ids import ControlsIds
 from emass_client.models.controls_optional_fields import ControlsOptionalFields
 from emass_client.models.controls_put import ControlsPut
 from emass_client.models.controls_read_only_fields import ControlsReadOnlyFields
+from emass_client.models.controls_request_put_body_item import ControlsRequestPutBodyItem
 from emass_client.models.controls_required_fields import ControlsRequiredFields
 from emass_client.models.controls_response_get import ControlsResponseGet
 from emass_client.models.controls_response_get_data_inner import ControlsResponseGetDataInner
@@ -67,6 +75,8 @@ from emass_client.models.hw_baseline_ids import HwBaselineIds
 from emass_client.models.hw_baseline_optional_fields import HwBaselineOptionalFields
 from emass_client.models.hw_baseline_read_only_fields import HwBaselineReadOnlyFields
 from emass_client.models.hw_baseline_request_delete_body_inner import HwBaselineRequestDeleteBodyInner
+from emass_client.models.hw_baseline_request_post_body_item import HwBaselineRequestPostBodyItem
+from emass_client.models.hw_baseline_request_put_body_item import HwBaselineRequestPutBodyItem
 from emass_client.models.hw_baseline_required_fields import HwBaselineRequiredFields
 from emass_client.models.hw_baseline_response_delete import HwBaselineResponseDelete
 from emass_client.models.hw_baseline_response_delete_data_inner import HwBaselineResponseDeleteDataInner
@@ -90,6 +100,8 @@ from emass_client.models.milestones_fields import MilestonesFields
 from emass_client.models.milestones_get import MilestonesGet
 from emass_client.models.milestones_put_post_delete import MilestonesPutPostDelete
 from emass_client.models.milestones_request_delete_body_inner import MilestonesRequestDeleteBodyInner
+from emass_client.models.milestones_request_post_body_item import MilestonesRequestPostBodyItem
+from emass_client.models.milestones_request_put_body_item import MilestonesRequestPutBodyItem
 from emass_client.models.milestones_required_post import MilestonesRequiredPost
 from emass_client.models.milestones_required_post_milestones_inner import MilestonesRequiredPostMilestonesInner
 from emass_client.models.milestones_required_put import MilestonesRequiredPut
@@ -97,6 +109,7 @@ from emass_client.models.milestones_required_put_milestones_inner import Milesto
 from emass_client.models.not_found import NotFound
 from emass_client.models.pac_get import PacGet
 from emass_client.models.pac_post import PacPost
+from emass_client.models.pac_request_post_body_item import PacRequestPostBodyItem
 from emass_client.models.pac_response_get import PacResponseGet
 from emass_client.models.pac_response_post import PacResponsePost
 from emass_client.models.pagination import Pagination
@@ -106,6 +119,8 @@ from emass_client.models.poam_optional_fields import PoamOptionalFields
 from emass_client.models.poam_post_put_del import PoamPostPutDel
 from emass_client.models.poam_read_only_fields import PoamReadOnlyFields
 from emass_client.models.poam_request_delete_body_inner import PoamRequestDeleteBodyInner
+from emass_client.models.poam_request_post_body_item import PoamRequestPostBodyItem
+from emass_client.models.poam_request_put_body_item import PoamRequestPutBodyItem
 from emass_client.models.poam_required_fields import PoamRequiredFields
 from emass_client.models.poam_response_get_poams import PoamResponseGetPoams
 from emass_client.models.poam_response_get_poams_data import PoamResponseGetPoamsData
@@ -129,6 +144,8 @@ from emass_client.models.sw_baseline_ids import SwBaselineIds
 from emass_client.models.sw_baseline_optional_fields import SwBaselineOptionalFields
 from emass_client.models.sw_baseline_read_only_fields import SwBaselineReadOnlyFields
 from emass_client.models.sw_baseline_request_delete_body_inner import SwBaselineRequestDeleteBodyInner
+from emass_client.models.sw_baseline_request_post_body_item import SwBaselineRequestPostBodyItem
+from emass_client.models.sw_baseline_request_put_body_item import SwBaselineRequestPutBodyItem
 from emass_client.models.sw_baseline_required_fields import SwBaselineRequiredFields
 from emass_client.models.sw_baseline_response_delete import SwBaselineResponseDelete
 from emass_client.models.sw_baseline_response_delete_data_inner import SwBaselineResponseDeleteDataInner
@@ -146,6 +163,7 @@ from emass_client.models.test import Test
 from emass_client.models.test_data import TestData
 from emass_client.models.test_results_get import TestResultsGet
 from emass_client.models.test_results_post import TestResultsPost
+from emass_client.models.test_results_request_post_body_item import TestResultsRequestPostBodyItem
 from emass_client.models.test_results_response_get import TestResultsResponseGet
 from emass_client.models.test_results_response_post import TestResultsResponsePost
 from emass_client.models.unauthorized import Unauthorized
@@ -157,3 +175,4 @@ from emass_client.models.workflow_instance_get import WorkflowInstanceGet
 from emass_client.models.workflow_instance_response_get import WorkflowInstanceResponseGet
 from emass_client.models.workflow_instances_response_get import WorkflowInstancesResponseGet
 from emass_client.models.workflow_instances_response_get_pagination import WorkflowInstancesResponseGetPagination
+

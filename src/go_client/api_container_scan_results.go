@@ -23,15 +23,15 @@ import (
 type ContainerScanResultsAPIService service
 
 type ApiAddContainerSansBySystemIdRequest struct {
-	ctx         context.Context
-	ApiService  *ContainerScanResultsAPIService
-	systemId    int64
-	requestBody *[]interface{}
+	ctx                              context.Context
+	ApiService                       *ContainerScanResultsAPIService
+	systemId                         int64
+	containerScanRequestPostBodyItem *[]ContainerScanRequestPostBodyItem
 }
 
 // Example request body for adding containers and their scan results
-func (r ApiAddContainerSansBySystemIdRequest) RequestBody(requestBody []interface{}) ApiAddContainerSansBySystemIdRequest {
-	r.requestBody = &requestBody
+func (r ApiAddContainerSansBySystemIdRequest) ContainerScanRequestPostBodyItem(containerScanRequestPostBodyItem []ContainerScanRequestPostBodyItem) ApiAddContainerSansBySystemIdRequest {
+	r.containerScanRequestPostBodyItem = &containerScanRequestPostBodyItem
 	return r
 }
 
@@ -118,8 +118,8 @@ func (a *ContainerScanResultsAPIService) AddContainerSansBySystemIdExecute(r Api
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.containerScanRequestPostBodyItem == nil {
+		return localVarReturnValue, nil, reportError("containerScanRequestPostBodyItem is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -140,7 +140,7 @@ func (a *ContainerScanResultsAPIService) AddContainerSansBySystemIdExecute(r Api
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.containerScanRequestPostBodyItem
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

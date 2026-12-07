@@ -18,740 +18,494 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from './common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from './common';
 import type { RequestArgs } from './base';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError, operationServerMap } from './base';
 
-/**
- * 
- * @export
- * @interface APIRuleFailed
- */
 export interface APIRuleFailed {
-    /**
-     * 
-     * @type {APIRuleFailedMeta}
-     * @memberof APIRuleFailed
-     */
     'meta'?: APIRuleFailedMeta;
 }
-/**
- * 
- * @export
- * @interface APIRuleFailedMeta
- */
 export interface APIRuleFailedMeta {
-    /**
-     * 
-     * @type {number}
-     * @memberof APIRuleFailedMeta
-     */
     'code'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof APIRuleFailedMeta
-     */
     'errorMessage'?: string;
 }
-/**
- * 
- * @export
- * @interface ArtifactsIds
- */
 export interface ArtifactsIds {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof ArtifactsIds
      */
     'systemId'?: number;
 }
-/**
- * 
- * @export
- * @interface ArtifactsOptionalFields
- */
 export interface ArtifactsOptionalFields {
     /**
      * [Optional] Artifact name. Character Limit = 100.
-     * @type {string}
-     * @memberof ArtifactsOptionalFields
      */
     'name'?: string | null;
     /**
      * [Optional] Artifact description. 10,000 Characters.
-     * @type {string}
-     * @memberof ArtifactsOptionalFields
      */
     'description'?: string | null;
     /**
      * [Optional] Artifact reference page number. 50 Characters.
-     * @type {string}
-     * @memberof ArtifactsOptionalFields
      */
     'referencePageNumber'?: string | null;
     /**
      * [Optional] The Security Control Assessment Procedure being associated with the artifact.
-     * @type {string}
-     * @memberof ArtifactsOptionalFields
      */
     'assessmentProcedures'?: string;
     /**
      * [Optional] Control acronym associated with the artifact. NIST SP 800-53 Revision 4 defined.
-     * @type {string}
-     * @memberof ArtifactsOptionalFields
      */
     'controls'?: string | null;
     /**
      * [Optional] Date Artifact expires and requires review. In Unix Date format.
-     * @type {number}
-     * @memberof ArtifactsOptionalFields
      */
     'expirationDate'?: number | null;
     /**
      * [Optional] Date Artifact was last reviewed. Unix time format.
-     * @type {number}
-     * @memberof ArtifactsOptionalFields
      */
     'lastReviewedDate'?: number | null;
     /**
      * [Optional] Date artifact was signed. Unix time format.
-     * @type {number}
-     * @memberof ArtifactsOptionalFields
      */
     'signedDate'?: number | null;
 }
-/**
- * 
- * @export
- * @interface ArtifactsReadOnlyFields
- */
 export interface ArtifactsReadOnlyFields {
     /**
      * [Read-only] Indicates whether an artifact is inherited.
-     * @type {boolean}
-     * @memberof ArtifactsReadOnlyFields
      */
     'isInherited'?: boolean | null;
     /**
      * [Read-Only] CCI mapping for Assessment Procedures associated with the artifact.
-     * @type {string}
-     * @memberof ArtifactsReadOnlyFields
      */
     'ccis'?: string | null;
     /**
      * [Read-Only] Standard MIME content type derived from file extension.
-     * @type {string}
-     * @memberof ArtifactsReadOnlyFields
      */
     'mimeContentType'?: string | null;
     /**
      * [Read-Only] File size of attached artifact.
-     * @type {string}
-     * @memberof ArtifactsReadOnlyFields
      */
     'fileSize'?: string | null;
 }
-/**
- * 
- * @export
- * @interface ArtifactsRequestDeleteBodyInner
- */
 export interface ArtifactsRequestDeleteBodyInner {
     /**
      * [Required] File name should match exactly one file within the provided zip file. 1000 Characters.
-     * @type {string}
-     * @memberof ArtifactsRequestDeleteBodyInner
      */
     'filename'?: string;
 }
-/**
- * 
- * @export
- * @interface ArtifactsRequiredFields
- */
+export interface ArtifactsRequestPutBodyItem {
+    /**
+     * [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. 
+     */
+    'filename': string;
+    /**
+     * [Required] Indicates whether an artifact template.
+     */
+    'isTemplate': boolean | null;
+    /**
+     * [Required] Artifact type options
+     */
+    'type': string;
+    /**
+     * [Required] Artifact category options
+     */
+    'category': string;
+    /**
+     * [Optional] Artifact name. Character Limit = 100.
+     */
+    'name'?: string | null;
+    /**
+     * [Optional] Artifact description. 10,000 Characters.
+     */
+    'description'?: string | null;
+    /**
+     * [Optional] Artifact reference page number. 50 Characters.
+     */
+    'referencePageNumber'?: string | null;
+    /**
+     * [Optional] The Security Control Assessment Procedure being associated with the artifact.
+     */
+    'assessmentProcedures'?: string;
+    /**
+     * [Optional] Control acronym associated with the artifact. NIST SP 800-53 Revision 4 defined.
+     */
+    'controls'?: string | null;
+    /**
+     * [Optional] Date Artifact expires and requires review. In Unix Date format.
+     */
+    'expirationDate'?: number | null;
+    /**
+     * [Optional] Date Artifact was last reviewed. Unix time format.
+     */
+    'lastReviewedDate'?: number | null;
+    /**
+     * [Optional] Date artifact was signed. Unix time format.
+     */
+    'signedDate'?: number | null;
+}
 export interface ArtifactsRequiredFields {
     /**
      * [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. 
-     * @type {string}
-     * @memberof ArtifactsRequiredFields
      */
     'filename'?: string;
     /**
      * [Required] Indicates whether an artifact template.
-     * @type {boolean}
-     * @memberof ArtifactsRequiredFields
      */
     'isTemplate'?: boolean | null;
     /**
      * [Required] Artifact type options
-     * @type {string}
-     * @memberof ArtifactsRequiredFields
      */
     'type'?: string;
     /**
      * [Required] Artifact category options
-     * @type {string}
-     * @memberof ArtifactsRequiredFields
      */
     'category'?: string;
 }
-/**
- * 
- * @export
- * @interface ArtifactsResponseDel
- */
 export interface ArtifactsResponseDel {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof ArtifactsResponseDel
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<ArtifactsResponseDelDataInner>}
-     * @memberof ArtifactsResponseDel
-     */
     'data'?: Array<ArtifactsResponseDelDataInner>;
 }
-/**
- * 
- * @export
- * @interface ArtifactsResponseDelDataInner
- */
 export interface ArtifactsResponseDelDataInner {
     /**
      * [Required] File name should match exactly one file within the provided zip file. 1000 Characters.
-     * @type {string}
-     * @memberof ArtifactsResponseDelDataInner
      */
     'filename'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ArtifactsResponseDelDataInner
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof ArtifactsResponseDelDataInner
-     */
     'systemId'?: number;
 }
-/**
- * 
- * @export
- * @interface ArtifactsResponseGet
- */
 export interface ArtifactsResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof ArtifactsResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<ArtifactsResponseGetDataInner>}
-     * @memberof ArtifactsResponseGet
-     */
     'data'?: Array<ArtifactsResponseGetDataInner>;
 }
-/**
- * 
- * @export
- * @interface ArtifactsResponseGetDataInner
- */
 export interface ArtifactsResponseGetDataInner {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'systemId'?: number;
     /**
      * [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. 
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'filename'?: string;
     /**
      * [Required] Indicates whether an artifact template.
-     * @type {boolean}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'isTemplate'?: boolean | null;
     /**
      * [Required] Artifact type options
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'type'?: string;
     /**
      * [Required] Artifact category options
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'category'?: string;
     /**
      * [Read-only] Indicates whether an artifact is inherited.
-     * @type {boolean}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'isInherited'?: boolean | null;
     /**
      * [Read-Only] CCI mapping for Assessment Procedures associated with the artifact.
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'ccis'?: string | null;
     /**
      * [Read-Only] Standard MIME content type derived from file extension.
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'mimeContentType'?: string | null;
     /**
      * [Read-Only] File size of attached artifact.
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'fileSize'?: string | null;
     /**
      * [Optional] Artifact name. Character Limit = 100.
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'name'?: string | null;
     /**
      * [Optional] Artifact description. 10,000 Characters.
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'description'?: string | null;
     /**
      * [Optional] Artifact reference page number. 50 Characters.
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'referencePageNumber'?: string | null;
     /**
      * [Optional] The Security Control Assessment Procedure being associated with the artifact.
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'assessmentProcedures'?: string;
     /**
      * [Optional] Control acronym associated with the artifact. NIST SP 800-53 Revision 4 defined.
-     * @type {string}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'controls'?: string | null;
     /**
      * [Optional] Date Artifact expires and requires review. In Unix Date format.
-     * @type {number}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'expirationDate'?: number | null;
     /**
      * [Optional] Date Artifact was last reviewed. Unix time format.
-     * @type {number}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'lastReviewedDate'?: number | null;
     /**
      * [Optional] Date artifact was signed. Unix time format.
-     * @type {number}
-     * @memberof ArtifactsResponseGetDataInner
      */
     'signedDate'?: number | null;
 }
-/**
- * 
- * @export
- * @interface ArtifactsResponsePutPost
- */
 export interface ArtifactsResponsePutPost {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof ArtifactsResponsePutPost
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<ArtifactsResponsePutPostDataInner>}
-     * @memberof ArtifactsResponsePutPost
-     */
     'data'?: Array<ArtifactsResponsePutPostDataInner>;
 }
-/**
- * 
- * @export
- * @interface ArtifactsResponsePutPostDataInner
- */
 export interface ArtifactsResponsePutPostDataInner {
     /**
      * [Required] File name should match exactly one file within the provided zip file. 1000 Characters.
-     * @type {string}
-     * @memberof ArtifactsResponsePutPostDataInner
      */
     'filename'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ArtifactsResponsePutPostDataInner
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof ArtifactsResponsePutPostDataInner
-     */
     'systemId'?: number;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof ArtifactsResponsePutPostDataInner
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface BadRequest
- */
 export interface BadRequest {
-    /**
-     * 
-     * @type {BadRequestMeta}
-     * @memberof BadRequest
-     */
     'meta'?: BadRequestMeta;
 }
-/**
- * 
- * @export
- * @interface BadRequestMeta
- */
 export interface BadRequestMeta {
-    /**
-     * 
-     * @type {number}
-     * @memberof BadRequestMeta
-     */
     'code'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof BadRequestMeta
-     */
     'errorMessage'?: string;
 }
-/**
- * 
- * @export
- * @interface CacGet
- */
 export interface CacGet {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof CacGet
      */
     'systemId'?: number;
     /**
      * [Required] System acronym name.
-     * @type {string}
-     * @memberof CacGet
      */
     'controlAcronym'?: string;
     /**
      * [Read-only] Compliance status of the control.
-     * @type {string}
-     * @memberof CacGet
      */
     'complianceStatus'?: string | null;
     /**
      * [Read-Only] Role in current stage.
-     * @type {string}
-     * @memberof CacGet
      */
     'currentStageName'?: string | null;
     /**
      * [Read-Only] Current step in the Control Approval Chain.
-     * @type {number}
-     * @memberof CacGet
      */
     'currentStage'?: number | null;
     /**
      * [Read-Only] Total number of steps in Control Approval Chain.
-     * @type {number}
-     * @memberof CacGet
      */
     'totalStages'?: number | null;
     /**
      * [Conditional] Control Approval Chain comments - 2000 Characters.
-     * @type {string}
-     * @memberof CacGet
      */
     'comments'?: string | null;
 }
-/**
- * 
- * @export
- * @interface CacResponseGet
- */
+export interface CacRequestPostBodyItem {
+    /**
+     * [Required] System acronym name.
+     */
+    'controlAcronym': string;
+    /**
+     * [Conditional] Control Approval Chain comments - 2000 Characters.
+     */
+    'comments'?: string;
+}
 export interface CacResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof CacResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<CacGet>}
-     * @memberof CacResponseGet
-     */
     'data'?: Array<CacGet>;
 }
-/**
- * 
- * @export
- * @interface CacResponsePost
- */
 export interface CacResponsePost {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof CacResponsePost
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<CacResponsePostDataInner>}
-     * @memberof CacResponsePost
-     */
     'data'?: Array<CacResponsePostDataInner>;
 }
-/**
- * 
- * @export
- * @interface CacResponsePostDataInner
- */
 export interface CacResponsePostDataInner {
     /**
      * [Required] System acronym name.
-     * @type {string}
-     * @memberof CacResponsePostDataInner
      */
     'controlAcronym'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof CacResponsePostDataInner
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof CacResponsePostDataInner
-     */
     'systemId'?: number;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof CacResponsePostDataInner
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface CloudResourcesDelete
- */
 export interface CloudResourcesDelete {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof CloudResourcesDelete
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<CloudResourcesPostDelete>}
-     * @memberof CloudResourcesDelete
-     */
     'data'?: Array<CloudResourcesPostDelete>;
 }
-/**
- * 
- * @export
- * @interface CloudResourcesDeleteBodyInner
- */
 export interface CloudResourcesDeleteBodyInner {
     /**
      * [Required] Unique item identifier
-     * @type {string}
-     * @memberof CloudResourcesDeleteBodyInner
      */
     'resourceId'?: string;
 }
-/**
- * 
- * @export
- * @interface CloudResourcesPostDelete
- */
 export interface CloudResourcesPostDelete {
     /**
      * [Required] Unique identifier/resource namespace for policy compliance result
-     * @type {string}
-     * @memberof CloudResourcesPostDelete
      */
     'resourceId'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof CloudResourcesPostDelete
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof CloudResourcesPostDelete
-     */
     'systemId'?: number;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof CloudResourcesPostDelete
-     */
     'errors'?: Array<any> | null;
 }
+export interface CloudResourcesRequestPostBodyItem {
+    /**
+     * [Required] Cloud service provider name
+     */
+    'provider': string;
+    /**
+     * [Required] Unique identifier/resource namespace for policy compliance result
+     */
+    'resourceId': string;
+    /**
+     * [Required] Friendly name of Cloud resource
+     */
+    'resourceName': string;
+    /**
+     * [Required] Type of Cloud resource
+     */
+    'resourceType': string;
+    /**
+     * [Optional] Email of POC
+     */
+    'initiatedBy'?: string;
+    /**
+     * [Optional] System/owner\'s CSP account ID/number
+     */
+    'cspAccountId'?: string;
+    /**
+     * [Optional] CSP region of system
+     */
+    'cspRegion'?: string;
+    /**
+     * [Optional] True/false flag for providing results as baseline. If true, all existing compliance results for the resourceId will be replaced by results in the current call
+     */
+    'isBaseline'?: boolean;
+    'tags'?: CloudResourcesRequestPostBodyItemTags;
+    'complianceResults'?: Array<CloudResourcesRequestPostBodyItemComplianceResultsInner>;
+}
+export interface CloudResourcesRequestPostBodyItemComplianceResultsInner {
+    /**
+     * [Required] Unique identifier/compliance namespace for CSP/Resource\'s policy definition/compliance check
+     */
+    'cspPolicyDefinitionId': string;
+    /**
+     * [Required] Friendly policy/compliance check title. Recommend short title
+     */
+    'policyDefinitionTitle': string;
+    /**
+     * [Required] Compliance status of the policy for the identified cloud resource
+     */
+    'isCompliant': boolean;
+    /**
+     * [Optional] Unix date format
+     */
+    'complianceCheckTimestamp'?: number;
+    /**
+     * [Optional] Comma separated correlation to Security Control (e.g. exact NIST Control acronym)
+     */
+    'control'?: string;
+    /**
+     * [Optional] Comma separated correlation to Assessment Procedure (i.e. CCI number for DoD Control Set)
+     */
+    'assessmentProcedure'?: string;
+    /**
+     * [Optional] Reason/comments for compliance result
+     */
+    'complianceReason'?: string;
+    /**
+     * [Optional] Name of policy deployment
+     */
+    'policyDeploymentName'?: string;
+    /**
+     * [Optional] Version of policy deployment
+     */
+    'policyDeploymentVersion'?: string;
+    /**
+     * [Optional] Severity value
+     */
+    'severity'?: CloudResourcesRequestPostBodyItemComplianceResultsInnerSeverityEnum;
+}
+
+export const CloudResourcesRequestPostBodyItemComplianceResultsInnerSeverityEnum = {
+    Low: 'Low',
+    Medium: 'Medium',
+    High: 'High',
+    Critical: 'Critical',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type CloudResourcesRequestPostBodyItemComplianceResultsInnerSeverityEnum = typeof CloudResourcesRequestPostBodyItemComplianceResultsInnerSeverityEnum[keyof typeof CloudResourcesRequestPostBodyItemComplianceResultsInnerSeverityEnum];
+
 /**
- * 
- * @export
- * @interface CloudResourcesResponsePost
+ * [Optional] Informational tags associated to results for other metadata
  */
+export interface CloudResourcesRequestPostBodyItemTags {
+    'test'?: string;
+}
 export interface CloudResourcesResponsePost {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof CloudResourcesResponsePost
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<CloudResourcesPostDelete>}
-     * @memberof CloudResourcesResponsePost
-     */
     'data'?: Array<CloudResourcesPostDelete>;
 }
-/**
- * 
- * @export
- * @interface CmmcGet
- */
 export interface CmmcGet {
     /**
      * [Read-Only] Indicates the action that should be taken on the assessment record since the provided sinceDate.
-     * @type {string}
-     * @memberof CmmcGet
      */
     'operation'?: CmmcGetOperationEnum | null;
     /**
      * [Read-Only] The name of the DIB Company.
-     * @type {string}
-     * @memberof CmmcGet
      */
     'hqOrganizationName'?: string | null;
     /**
      * [Read-Only] The Unique Entity Identifier assigned to the DIB Company.
-     * @type {string}
-     * @memberof CmmcGet
      */
     'uei'?: string | null;
     /**
      * [Read-Only] The name of the Organization Seeking Certification.
-     * @type {string}
-     * @memberof CmmcGet
      */
     'oscName'?: string | null;
     /**
      * [Read-Only] Identifies the highest-level CAGE Code associated with a given organization.
-     * @type {string}
-     * @memberof CmmcGet
      */
     'highestLevelOwnerCageCode'?: string | null;
     /**
      * [Read-Only] The five position code(s) associated with the Organization Seeking Certification (OSC).
-     * @type {string}
-     * @memberof CmmcGet
      */
     'cageCodesInScope'?: string | null;
     /**
      * [Read-Only] The number of employees affiliated with the Organization Seeking Certification.
-     * @type {number}
-     * @memberof CmmcGet
      */
     'numberOfEmployees'?: number | null;
     /**
      * [Read-Only] The scope of the OSC assessment.
-     * @type {string}
-     * @memberof CmmcGet
      */
     'scope'?: string | null;
     /**
      * [Read-Only] Brief description of the scope of the OSC assessment
-     * @type {string}
-     * @memberof CmmcGet
      */
     'scopeDescription'?: string | null;
     /**
      * [Read-Only] Version of the CMMC Model used as part of the assessment.
-     * @type {string}
-     * @memberof CmmcGet
      */
     'assessmentStandard'?: string | null;
     /**
      * [Read-Only] Unique identifier for the assessment/certificate.
-     * @type {string}
-     * @memberof CmmcGet
      */
     'assessmentId'?: string | null;
     /**
      * [Read-Only] Identifies the unique ID that is associated with a given CMMC certification for an organization.
-     * @type {string}
-     * @memberof CmmcGet
      */
     'cmmcUid'?: string | null;
     /**
      * [Read-Only] Identifies the overall calculated score for the assessment based on the assigned values to each applicable security requirement.
-     * @type {number}
-     * @memberof CmmcGet
      */
     'overallScore'?: number;
     /**
      * [Read-Only] The status of the CMMC certification.
-     * @type {string}
-     * @memberof CmmcGet
      */
     'cmmcStatus'?: string | null;
     /**
      * [Read-Only] Date of the CMMC status.
-     * @type {number}
-     * @memberof CmmcGet
      */
     'cmmcStatusDate'?: number | null;
     /**
      * [Read-Only] Expiration date of the CMMC status.
-     * @type {number}
-     * @memberof CmmcGet
      */
     'cmmcStatusExpirationDate'?: number | null;
 }
@@ -760,183 +514,157 @@ export const CmmcGetOperationEnum = {
     Added: 'ADDED',
     Updated: 'UPDATED',
     Deleted: 'DELETED',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type CmmcGetOperationEnum = typeof CmmcGetOperationEnum[keyof typeof CmmcGetOperationEnum];
 
-/**
- * 
- * @export
- * @interface CmmcResponseGet
- */
 export interface CmmcResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof CmmcResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<CmmcGet>}
-     * @memberof CmmcResponseGet
-     */
     'data'?: Array<CmmcGet>;
 }
-/**
- * 
- * @export
- * @interface ConnectivityCcsd
- */
 export interface ConnectivityCcsd {
     /**
      * [Read-Only] Identifier for specific connections to the system.
-     * @type {string}
-     * @memberof ConnectivityCcsd
      */
     'ccsdNumber'?: string | null;
     /**
      * [Read-Only] Choose connection type for the system.
-     * @type {string}
-     * @memberof ConnectivityCcsd
      */
     'connectivity'?: string | null;
 }
-/**
- * 
- * @export
- * @interface ContainerResourcesDeleteBodyInner
- */
 export interface ContainerResourcesDeleteBodyInner {
     /**
      * [Required] Unique item identifier
-     * @type {string}
-     * @memberof ContainerResourcesDeleteBodyInner
      */
     'containerId'?: string;
 }
-/**
- * 
- * @export
- * @interface ContainersResourcesPostDelete
- */
+export interface ContainerScanRequestPostBodyItem {
+    /**
+     * [Required] Unique identifier of the container
+     */
+    'containerId': string;
+    /**
+     * [Required] Friendly name of the container
+     */
+    'containerName': string;
+    /**
+     * [Required] Datetime of scan/result. Unix date format
+     */
+    'time': number;
+    /**
+     * [Optional] Name of pod (e.g. Kubernetes pod)
+     */
+    'podName'?: string;
+    /**
+     * [Optional] IP address of pod
+     */
+    'podIp'?: string;
+    /**
+     * [Optional] Namespace of container in container orchestration (e.g. Kubernetes namespace)
+     */
+    'namespace'?: string;
+    'tags'?: CloudResourcesRequestPostBodyItemTags;
+    'benchmarks'?: Array<ContainerScanRequestPostBodyItemBenchmarksInner>;
+}
+export interface ContainerScanRequestPostBodyItemBenchmarksInner {
+    /**
+     * [Required] Identifier of the benchmark/grouping of compliance results. (e.g. for STIG results, provide the benchmark id for the STIG technology)
+     */
+    'benchmark': string;
+    /**
+     * [Optional] True/false flag for providing results as baseline. If true, all existing compliance results for the provided benchmark within the container will be replaced by results in the current call
+     */
+    'isBaseline'?: boolean;
+    /**
+     * [Optional] The benchmark version.
+     */
+    'version'?: number | null;
+    /**
+     * [Optional] The benchmark release.
+     */
+    'release'?: number | null;
+    'results'?: Array<ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner>;
+}
+export interface ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner {
+    /**
+     * [Required] Identifier for the compliance result, vulnerability, etc. the result is for
+     */
+    'ruleId': string;
+    /**
+     * [Required] Benchmark result status
+     */
+    'status': ContainerScanRequestPostBodyItemBenchmarksInnerResultsInnerStatusEnum;
+    /**
+     * Date last seen, Unix date format
+     */
+    'lastSeen': number;
+    /**
+     * [Optional] Comments for the result
+     */
+    'message'?: string;
+}
+
+export const ContainerScanRequestPostBodyItemBenchmarksInnerResultsInnerStatusEnum = {
+    Pass: 'Pass',
+    Fail: 'Fail',
+    Other: 'Other',
+    NotReviewed: 'Not Reviewed',
+    NotChecked: 'Not Checked',
+    NotApplicable: 'Not Applicable',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ContainerScanRequestPostBodyItemBenchmarksInnerResultsInnerStatusEnum = typeof ContainerScanRequestPostBodyItemBenchmarksInnerResultsInnerStatusEnum[keyof typeof ContainerScanRequestPostBodyItemBenchmarksInnerResultsInnerStatusEnum];
+
 export interface ContainersResourcesPostDelete {
     /**
      * [Required] Unique identifier of the container
-     * @type {string}
-     * @memberof ContainersResourcesPostDelete
      */
     'containerId'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ContainersResourcesPostDelete
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof ContainersResourcesPostDelete
-     */
     'systemId'?: number;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof ContainersResourcesPostDelete
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface ContainersResponseDelete
- */
 export interface ContainersResponseDelete {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof ContainersResponseDelete
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<ContainersResourcesPostDelete>}
-     * @memberof ContainersResponseDelete
-     */
     'data'?: Array<ContainersResourcesPostDelete>;
 }
-/**
- * 
- * @export
- * @interface ContainersResponsePost
- */
 export interface ContainersResponsePost {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof ContainersResponsePost
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<ContainersResourcesPostDelete>}
-     * @memberof ContainersResponsePost
-     */
     'data'?: Array<ContainersResourcesPostDelete>;
 }
-/**
- * 
- * @export
- * @interface ControlsConditionalFields
- */
 export interface ControlsConditionalFields {
     /**
      * [Conditional] Indicate the type of Common Control Provider for an Inherited Security Control.
-     * @type {string}
-     * @memberof ControlsConditionalFields
      */
     'commonControlProvider'?: ControlsConditionalFieldsCommonControlProviderEnum | null;
     /**
      * [Conditional] Provide justification for Security Controls deemed Not Applicable to the system.
-     * @type {string}
-     * @memberof ControlsConditionalFields
      */
     'naJustification'?: string | null;
     /**
      * [Conditional] Criticality of Security Control regarding SLCM. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsConditionalFields
      */
     'slcmCriticality'?: string | null;
     /**
      * [Conditional] SLCM frequency
-     * @type {string}
-     * @memberof ControlsConditionalFields
      */
     'slcmFrequency'?: ControlsConditionalFieldsSlcmFrequencyEnum | null;
     /**
      * [Conditional] SLCM method utilized
-     * @type {string}
-     * @memberof ControlsConditionalFields
      */
     'slcmMethod'?: ControlsConditionalFieldsSlcmMethodEnum | null;
     /**
      * [Conditional] Method for reporting Security Control for SLCM. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsConditionalFields
      */
     'slcmReporting'?: string | null;
     /**
      * [Conditional] How Non-Compliant Security Controls will be tracked for SLCM. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsConditionalFields
      */
     'slcmTracking'?: string | null;
     /**
      * [Conditional] Additional comments for Security Control regarding SLCM. Character Limit = 4,000.
-     * @type {string}
-     * @memberof ControlsConditionalFields
      */
     'slcmComments'?: string | null;
 }
@@ -945,7 +673,7 @@ export const ControlsConditionalFieldsCommonControlProviderEnum = {
     DoD: 'DoD',
     Component: 'Component',
     Enclave: 'Enclave',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsConditionalFieldsCommonControlProviderEnum = typeof ControlsConditionalFieldsCommonControlProviderEnum[keyof typeof ControlsConditionalFieldsCommonControlProviderEnum];
@@ -960,7 +688,7 @@ export const ControlsConditionalFieldsSlcmFrequencyEnum = {
     EveryTwoYears: 'Every Two Years',
     EveryThreeYears: 'Every Three Years',
     Undetermined: 'Undetermined',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsConditionalFieldsSlcmFrequencyEnum = typeof ControlsConditionalFieldsSlcmFrequencyEnum[keyof typeof ControlsConditionalFieldsSlcmFrequencyEnum];
@@ -969,112 +697,72 @@ export const ControlsConditionalFieldsSlcmMethodEnum = {
     SemiAutomated: 'Semi-Automated',
     Manual: 'Manual',
     Undetermined: 'Undetermined',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsConditionalFieldsSlcmMethodEnum = typeof ControlsConditionalFieldsSlcmMethodEnum[keyof typeof ControlsConditionalFieldsSlcmMethodEnum];
 
-/**
- * 
- * @export
- * @interface ControlsIds
- */
 export interface ControlsIds {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof ControlsIds
      */
     'systemId'?: number;
 }
-/**
- * 
- * @export
- * @interface ControlsOptionalFields
- */
 export interface ControlsOptionalFields {
     /**
      * [Optional] Implementation Status of the Security Control for the information system.
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'implementationStatus'?: ControlsOptionalFieldsImplementationStatusEnum | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'severity'?: ControlsOptionalFieldsSeverityEnum | null;
     /**
      * [Optional] Include vulnerability summary. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'vulnerabiltySummary'?: string | null;
     /**
      * [Optional] Include recommendations. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'recommendations'?: string | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'relevanceOfThreat'?: ControlsOptionalFieldsRelevanceOfThreatEnum | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'likelihood'?: ControlsOptionalFieldsLikelihoodEnum | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'impact'?: ControlsOptionalFieldsImpactEnum | null;
     /**
      * [Optional] Include description of Security Control\'s impact.
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'impactDescription'?: string | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'residualRiskLevel'?: ControlsOptionalFieldsResidualRiskLevelEnum | null;
     /**
      * [Optional] Identifies the assessment method / combination that will determine if the security requirements are implemented correctly.
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'testMethod'?: ControlsOptionalFieldsTestMethodEnum | null;
     /**
      * [Optional] Identify any mitigations in place for the Non-Compliant Security Control\'s vulnerabilities. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'mitigations'?: string | null;
     /**
      * [Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Character Limit = 2,000. Navy only.
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'applicationLayer'?: string | null;
     /**
      * [Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'databaseLayer'?: string | null;
     /**
      * [Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.
-     * @type {string}
-     * @memberof ControlsOptionalFields
      */
     'operatingSystemLayer'?: string | null;
 }
@@ -1085,7 +773,7 @@ export const ControlsOptionalFieldsImplementationStatusEnum = {
     Inherited: 'Inherited',
     NotApplicable: 'Not Applicable',
     ManuallyInherited: 'Manually Inherited',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsOptionalFieldsImplementationStatusEnum = typeof ControlsOptionalFieldsImplementationStatusEnum[keyof typeof ControlsOptionalFieldsImplementationStatusEnum];
@@ -1095,7 +783,7 @@ export const ControlsOptionalFieldsSeverityEnum = {
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsOptionalFieldsSeverityEnum = typeof ControlsOptionalFieldsSeverityEnum[keyof typeof ControlsOptionalFieldsSeverityEnum];
@@ -1105,7 +793,7 @@ export const ControlsOptionalFieldsRelevanceOfThreatEnum = {
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsOptionalFieldsRelevanceOfThreatEnum = typeof ControlsOptionalFieldsRelevanceOfThreatEnum[keyof typeof ControlsOptionalFieldsRelevanceOfThreatEnum];
@@ -1115,7 +803,7 @@ export const ControlsOptionalFieldsLikelihoodEnum = {
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsOptionalFieldsLikelihoodEnum = typeof ControlsOptionalFieldsLikelihoodEnum[keyof typeof ControlsOptionalFieldsLikelihoodEnum];
@@ -1125,7 +813,7 @@ export const ControlsOptionalFieldsImpactEnum = {
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsOptionalFieldsImpactEnum = typeof ControlsOptionalFieldsImpactEnum[keyof typeof ControlsOptionalFieldsImpactEnum];
@@ -1135,7 +823,7 @@ export const ControlsOptionalFieldsResidualRiskLevelEnum = {
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsOptionalFieldsResidualRiskLevelEnum = typeof ControlsOptionalFieldsResidualRiskLevelEnum[keyof typeof ControlsOptionalFieldsResidualRiskLevelEnum];
@@ -1147,119 +835,319 @@ export const ControlsOptionalFieldsTestMethodEnum = {
     TestExamine: 'Test, Examine',
     InterviewExamine: 'Interview, Examine',
     TestInterviewExamine: 'Test, Interview, Examine',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsOptionalFieldsTestMethodEnum = typeof ControlsOptionalFieldsTestMethodEnum[keyof typeof ControlsOptionalFieldsTestMethodEnum];
 
-/**
- * 
- * @export
- * @interface ControlsPut
- */
 export interface ControlsPut {
     /**
      * Acronym of the system record.
-     * @type {string}
-     * @memberof ControlsPut
      */
     'acronym'?: string;
     /**
      * Indicates if operations result (success/fail)
-     * @type {boolean}
-     * @memberof ControlsPut
      */
     'success'?: boolean;
     /**
      * The system identifier for the system being updated.
-     * @type {number}
-     * @memberof ControlsPut
      */
     'systemId'?: number;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof ControlsPut
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface ControlsReadOnlyFields
- */
 export interface ControlsReadOnlyFields {
     /**
      * [Read-only] Name of the system record.
-     * @type {string}
-     * @memberof ControlsReadOnlyFields
      */
     'name'?: string | null;
     /**
      * [Read-only] Comma separated list of CCIs associated with the control.
-     * @type {string}
-     * @memberof ControlsReadOnlyFields
      */
     'ccis'?: string | null;
     /**
      * [Read-only] Indicates whether a control is inherited.
-     * @type {boolean}
-     * @memberof ControlsReadOnlyFields
      */
     'isInherited'?: boolean | null;
     /**
      * [Read-only] List of overlays that affect the control.
-     * @type {string}
-     * @memberof ControlsReadOnlyFields
      */
     'modifiedByOverlays'?: string | null;
     /**
      * [Read-only] Indicates the manner by which a control was included in the system\'s categorization.
-     * @type {string}
-     * @memberof ControlsReadOnlyFields
      */
     'includedStatus'?: string | null;
     /**
      * [Read-only] Compliance of the control.
-     * @type {string}
-     * @memberof ControlsReadOnlyFields
      */
     'complianceStatus'?: string | null;
 }
-/**
- * 
- * @export
- * @interface ControlsRequiredFields
- */
+export interface ControlsRequestPutBodyItem {
+    /**
+     * [Required] Acronym of the system record.
+     */
+    'acronym': string;
+    /**
+     * [Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000.
+     */
+    'responsibleEntities': string;
+    /**
+     * [Required] Control designations
+     */
+    'controlDesignation': ControlsRequestPutBodyItemControlDesignationEnum;
+    /**
+     * [Required] Field is required for Implementation Plan. Unix time format.
+     */
+    'estimatedCompletionDate': number;
+    /**
+     * [Required] Includes security control comments. Character Limit 2,000.
+     */
+    'implementationNarrative': string;
+    /**
+     * [Conditional] Indicate the type of Common Control Provider for an Inherited Security Control.
+     */
+    'commonControlProvider'?: ControlsRequestPutBodyItemCommonControlProviderEnum | null;
+    /**
+     * [Conditional] Provide justification for Security Controls deemed Not Applicable to the system.
+     */
+    'naJustification'?: string | null;
+    /**
+     * [Conditional] Criticality of Security Control regarding SLCM. Character Limit = 2,000.
+     */
+    'slcmCriticality'?: string | null;
+    /**
+     * [Conditional] SLCM frequency
+     */
+    'slcmFrequency'?: ControlsRequestPutBodyItemSlcmFrequencyEnum | null;
+    /**
+     * [Conditional] SLCM method utilized
+     */
+    'slcmMethod'?: ControlsRequestPutBodyItemSlcmMethodEnum | null;
+    /**
+     * [Conditional] Method for reporting Security Control for SLCM. Character Limit = 2,000.
+     */
+    'slcmReporting'?: string | null;
+    /**
+     * [Conditional] How Non-Compliant Security Controls will be tracked for SLCM. Character Limit = 2,000.
+     */
+    'slcmTracking'?: string | null;
+    /**
+     * [Conditional] Additional comments for Security Control regarding SLCM. Character Limit = 4,000.
+     */
+    'slcmComments'?: string | null;
+    /**
+     * [Optional] Implementation Status of the Security Control for the information system.
+     */
+    'implementationStatus'?: ControlsRequestPutBodyItemImplementationStatusEnum | null;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'severity'?: ControlsRequestPutBodyItemSeverityEnum | null;
+    /**
+     * [Optional] Include vulnerability summary. Character Limit = 2,000.
+     */
+    'vulnerabiltySummary'?: string | null;
+    /**
+     * [Optional] Include recommendations. Character Limit = 2,000.
+     */
+    'recommendations'?: string | null;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'relevanceOfThreat'?: ControlsRequestPutBodyItemRelevanceOfThreatEnum | null;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'likelihood'?: ControlsRequestPutBodyItemLikelihoodEnum | null;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'impact'?: ControlsRequestPutBodyItemImpactEnum | null;
+    /**
+     * [Optional] Include description of Security Control\'s impact.
+     */
+    'impactDescription'?: string | null;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'residualRiskLevel'?: ControlsRequestPutBodyItemResidualRiskLevelEnum | null;
+    /**
+     * [Optional] Identifies the assessment method / combination that will determine if the security requirements are implemented correctly.
+     */
+    'testMethod'?: ControlsRequestPutBodyItemTestMethodEnum | null;
+    /**
+     * [Optional] Identify any mitigations in place for the Non-Compliant Security Control\'s vulnerabilities. Character Limit = 2,000.
+     */
+    'mitigations'?: string | null;
+    /**
+     * [Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Character Limit = 2,000. Navy only.
+     */
+    'applicationLayer'?: string | null;
+    /**
+     * [Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.
+     */
+    'databaseLayer'?: string | null;
+    /**
+     * [Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.
+     */
+    'operatingSystemLayer'?: string | null;
+    /**
+     * [Read-only] Name of the system record.
+     */
+    'name'?: string | null;
+    /**
+     * [Read-only] Comma separated list of CCIs associated with the control.
+     */
+    'ccis'?: string | null;
+    /**
+     * [Read-only] Indicates whether a control is inherited.
+     */
+    'isInherited'?: boolean | null;
+    /**
+     * [Read-only] List of overlays that affect the control.
+     */
+    'modifiedByOverlays'?: string | null;
+    /**
+     * [Read-only] Indicates the manner by which a control was included in the system\'s categorization.
+     */
+    'includedStatus'?: string | null;
+    /**
+     * [Read-only] Compliance of the control.
+     */
+    'complianceStatus'?: string | null;
+}
+
+export const ControlsRequestPutBodyItemControlDesignationEnum = {
+    Common: 'Common',
+    SystemSpecific: 'System-Specific',
+    Hybrid: 'Hybrid',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemControlDesignationEnum = typeof ControlsRequestPutBodyItemControlDesignationEnum[keyof typeof ControlsRequestPutBodyItemControlDesignationEnum];
+export const ControlsRequestPutBodyItemCommonControlProviderEnum = {
+    DoD: 'DoD',
+    Component: 'Component',
+    Enclave: 'Enclave',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemCommonControlProviderEnum = typeof ControlsRequestPutBodyItemCommonControlProviderEnum[keyof typeof ControlsRequestPutBodyItemCommonControlProviderEnum];
+export const ControlsRequestPutBodyItemSlcmFrequencyEnum = {
+    Constantly: 'Constantly',
+    Daily: 'Daily',
+    Weekly: 'Weekly',
+    Monthly: 'Monthly',
+    Quarterly: 'Quarterly',
+    SemiAnnually: 'Semi-Annually',
+    Annually: 'Annually',
+    EveryTwoYears: 'Every Two Years',
+    EveryThreeYears: 'Every Three Years',
+    Undetermined: 'Undetermined',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemSlcmFrequencyEnum = typeof ControlsRequestPutBodyItemSlcmFrequencyEnum[keyof typeof ControlsRequestPutBodyItemSlcmFrequencyEnum];
+export const ControlsRequestPutBodyItemSlcmMethodEnum = {
+    Automated: 'Automated',
+    SemiAutomated: 'Semi-Automated',
+    Manual: 'Manual',
+    Undetermined: 'Undetermined',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemSlcmMethodEnum = typeof ControlsRequestPutBodyItemSlcmMethodEnum[keyof typeof ControlsRequestPutBodyItemSlcmMethodEnum];
+export const ControlsRequestPutBodyItemImplementationStatusEnum = {
+    Planned: 'Planned',
+    Implemented: 'Implemented',
+    Inherited: 'Inherited',
+    NotApplicable: 'Not Applicable',
+    ManuallyInherited: 'Manually Inherited',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemImplementationStatusEnum = typeof ControlsRequestPutBodyItemImplementationStatusEnum[keyof typeof ControlsRequestPutBodyItemImplementationStatusEnum];
+export const ControlsRequestPutBodyItemSeverityEnum = {
+    VeryLow: 'Very Low',
+    Low: 'Low',
+    Moderate: 'Moderate',
+    High: 'High',
+    VeryHigh: 'Very High',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemSeverityEnum = typeof ControlsRequestPutBodyItemSeverityEnum[keyof typeof ControlsRequestPutBodyItemSeverityEnum];
+export const ControlsRequestPutBodyItemRelevanceOfThreatEnum = {
+    VeryLow: 'Very Low',
+    Low: 'Low',
+    Moderate: 'Moderate',
+    High: 'High',
+    VeryHigh: 'Very High',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemRelevanceOfThreatEnum = typeof ControlsRequestPutBodyItemRelevanceOfThreatEnum[keyof typeof ControlsRequestPutBodyItemRelevanceOfThreatEnum];
+export const ControlsRequestPutBodyItemLikelihoodEnum = {
+    VeryLow: 'Very Low',
+    Low: 'Low',
+    Moderate: 'Moderate',
+    High: 'High',
+    VeryHigh: 'Very High',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemLikelihoodEnum = typeof ControlsRequestPutBodyItemLikelihoodEnum[keyof typeof ControlsRequestPutBodyItemLikelihoodEnum];
+export const ControlsRequestPutBodyItemImpactEnum = {
+    VeryLow: 'Very Low',
+    Low: 'Low',
+    Moderate: 'Moderate',
+    High: 'High',
+    VeryHigh: 'Very High',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemImpactEnum = typeof ControlsRequestPutBodyItemImpactEnum[keyof typeof ControlsRequestPutBodyItemImpactEnum];
+export const ControlsRequestPutBodyItemResidualRiskLevelEnum = {
+    VeryLow: 'Very Low',
+    Low: 'Low',
+    Moderate: 'Moderate',
+    High: 'High',
+    VeryHigh: 'Very High',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemResidualRiskLevelEnum = typeof ControlsRequestPutBodyItemResidualRiskLevelEnum[keyof typeof ControlsRequestPutBodyItemResidualRiskLevelEnum];
+export const ControlsRequestPutBodyItemTestMethodEnum = {
+    Test: 'Test',
+    Interview: 'Interview',
+    Examine: 'Examine',
+    TestInterview: 'Test, Interview',
+    TestExamine: 'Test, Examine',
+    InterviewExamine: 'Interview, Examine',
+    TestInterviewExamine: 'Test, Interview, Examine',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ControlsRequestPutBodyItemTestMethodEnum = typeof ControlsRequestPutBodyItemTestMethodEnum[keyof typeof ControlsRequestPutBodyItemTestMethodEnum];
+
 export interface ControlsRequiredFields {
     /**
      * [Required] Acronym of the system record.
-     * @type {string}
-     * @memberof ControlsRequiredFields
      */
     'acronym'?: string;
     /**
      * [Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000.
-     * @type {string}
-     * @memberof ControlsRequiredFields
      */
     'responsibleEntities'?: string;
     /**
      * [Required] Control designations
-     * @type {string}
-     * @memberof ControlsRequiredFields
      */
     'controlDesignation'?: ControlsRequiredFieldsControlDesignationEnum;
     /**
      * [Required] Field is required for Implementation Plan. Unix time format.
-     * @type {number}
-     * @memberof ControlsRequiredFields
      */
     'estimatedCompletionDate'?: number;
     /**
      * [Required] Includes security control comments. Character Limit 2,000.
-     * @type {string}
-     * @memberof ControlsRequiredFields
      */
     'implementationNarrative'?: string;
 }
@@ -1268,238 +1156,150 @@ export const ControlsRequiredFieldsControlDesignationEnum = {
     Common: 'Common',
     SystemSpecific: 'System-Specific',
     Hybrid: 'Hybrid',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsRequiredFieldsControlDesignationEnum = typeof ControlsRequiredFieldsControlDesignationEnum[keyof typeof ControlsRequiredFieldsControlDesignationEnum];
 
-/**
- * 
- * @export
- * @interface ControlsResponseGet
- */
 export interface ControlsResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof ControlsResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<ControlsResponseGetDataInner>}
-     * @memberof ControlsResponseGet
-     */
     'data'?: Array<ControlsResponseGetDataInner> | null;
 }
-/**
- * 
- * @export
- * @interface ControlsResponseGetDataInner
- */
 export interface ControlsResponseGetDataInner {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof ControlsResponseGetDataInner
      */
     'systemId'?: number;
     /**
      * [Required] Acronym of the system record.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'acronym'?: string;
     /**
      * [Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'responsibleEntities'?: string;
     /**
      * [Required] Control designations
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'controlDesignation'?: ControlsResponseGetDataInnerControlDesignationEnum;
     /**
      * [Required] Field is required for Implementation Plan. Unix time format.
-     * @type {number}
-     * @memberof ControlsResponseGetDataInner
      */
     'estimatedCompletionDate'?: number;
     /**
      * [Required] Includes security control comments. Character Limit 2,000.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'implementationNarrative'?: string;
     /**
      * [Conditional] Indicate the type of Common Control Provider for an Inherited Security Control.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'commonControlProvider'?: ControlsResponseGetDataInnerCommonControlProviderEnum | null;
     /**
      * [Conditional] Provide justification for Security Controls deemed Not Applicable to the system.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'naJustification'?: string | null;
     /**
      * [Conditional] Criticality of Security Control regarding SLCM. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'slcmCriticality'?: string | null;
     /**
      * [Conditional] SLCM frequency
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'slcmFrequency'?: ControlsResponseGetDataInnerSlcmFrequencyEnum | null;
     /**
      * [Conditional] SLCM method utilized
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'slcmMethod'?: ControlsResponseGetDataInnerSlcmMethodEnum | null;
     /**
      * [Conditional] Method for reporting Security Control for SLCM. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'slcmReporting'?: string | null;
     /**
      * [Conditional] How Non-Compliant Security Controls will be tracked for SLCM. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'slcmTracking'?: string | null;
     /**
      * [Conditional] Additional comments for Security Control regarding SLCM. Character Limit = 4,000.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'slcmComments'?: string | null;
     /**
      * [Optional] Implementation Status of the Security Control for the information system.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'implementationStatus'?: ControlsResponseGetDataInnerImplementationStatusEnum | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'severity'?: ControlsResponseGetDataInnerSeverityEnum | null;
     /**
      * [Optional] Include vulnerability summary. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'vulnerabiltySummary'?: string | null;
     /**
      * [Optional] Include recommendations. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'recommendations'?: string | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'relevanceOfThreat'?: ControlsResponseGetDataInnerRelevanceOfThreatEnum | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'likelihood'?: ControlsResponseGetDataInnerLikelihoodEnum | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'impact'?: ControlsResponseGetDataInnerImpactEnum | null;
     /**
      * [Optional] Include description of Security Control\'s impact.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'impactDescription'?: string | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'residualRiskLevel'?: ControlsResponseGetDataInnerResidualRiskLevelEnum | null;
     /**
      * [Optional] Identifies the assessment method / combination that will determine if the security requirements are implemented correctly.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'testMethod'?: ControlsResponseGetDataInnerTestMethodEnum | null;
     /**
      * [Optional] Identify any mitigations in place for the Non-Compliant Security Control\'s vulnerabilities. Character Limit = 2,000.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'mitigations'?: string | null;
     /**
      * [Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Character Limit = 2,000. Navy only.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'applicationLayer'?: string | null;
     /**
      * [Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'databaseLayer'?: string | null;
     /**
      * [Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'operatingSystemLayer'?: string | null;
     /**
      * [Read-only] Name of the system record.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'name'?: string | null;
     /**
      * [Read-only] Comma separated list of CCIs associated with the control.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'ccis'?: string | null;
     /**
      * [Read-only] Indicates whether a control is inherited.
-     * @type {boolean}
-     * @memberof ControlsResponseGetDataInner
      */
     'isInherited'?: boolean | null;
     /**
      * [Read-only] List of overlays that affect the control.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'modifiedByOverlays'?: string | null;
     /**
      * [Read-only] Indicates the manner by which a control was included in the system\'s categorization.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'includedStatus'?: string | null;
     /**
      * [Read-only] Compliance of the control.
-     * @type {string}
-     * @memberof ControlsResponseGetDataInner
      */
     'complianceStatus'?: string | null;
 }
@@ -1508,7 +1308,7 @@ export const ControlsResponseGetDataInnerControlDesignationEnum = {
     Common: 'Common',
     SystemSpecific: 'System-Specific',
     Hybrid: 'Hybrid',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerControlDesignationEnum = typeof ControlsResponseGetDataInnerControlDesignationEnum[keyof typeof ControlsResponseGetDataInnerControlDesignationEnum];
@@ -1516,7 +1316,7 @@ export const ControlsResponseGetDataInnerCommonControlProviderEnum = {
     DoD: 'DoD',
     Component: 'Component',
     Enclave: 'Enclave',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerCommonControlProviderEnum = typeof ControlsResponseGetDataInnerCommonControlProviderEnum[keyof typeof ControlsResponseGetDataInnerCommonControlProviderEnum];
@@ -1531,7 +1331,7 @@ export const ControlsResponseGetDataInnerSlcmFrequencyEnum = {
     EveryTwoYears: 'Every Two Years',
     EveryThreeYears: 'Every Three Years',
     Undetermined: 'Undetermined',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerSlcmFrequencyEnum = typeof ControlsResponseGetDataInnerSlcmFrequencyEnum[keyof typeof ControlsResponseGetDataInnerSlcmFrequencyEnum];
@@ -1540,7 +1340,7 @@ export const ControlsResponseGetDataInnerSlcmMethodEnum = {
     SemiAutomated: 'Semi-Automated',
     Manual: 'Manual',
     Undetermined: 'Undetermined',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerSlcmMethodEnum = typeof ControlsResponseGetDataInnerSlcmMethodEnum[keyof typeof ControlsResponseGetDataInnerSlcmMethodEnum];
@@ -1550,7 +1350,7 @@ export const ControlsResponseGetDataInnerImplementationStatusEnum = {
     Inherited: 'Inherited',
     NotApplicable: 'Not Applicable',
     ManuallyInherited: 'Manually Inherited',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerImplementationStatusEnum = typeof ControlsResponseGetDataInnerImplementationStatusEnum[keyof typeof ControlsResponseGetDataInnerImplementationStatusEnum];
@@ -1560,7 +1360,7 @@ export const ControlsResponseGetDataInnerSeverityEnum = {
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerSeverityEnum = typeof ControlsResponseGetDataInnerSeverityEnum[keyof typeof ControlsResponseGetDataInnerSeverityEnum];
@@ -1570,7 +1370,7 @@ export const ControlsResponseGetDataInnerRelevanceOfThreatEnum = {
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerRelevanceOfThreatEnum = typeof ControlsResponseGetDataInnerRelevanceOfThreatEnum[keyof typeof ControlsResponseGetDataInnerRelevanceOfThreatEnum];
@@ -1580,7 +1380,7 @@ export const ControlsResponseGetDataInnerLikelihoodEnum = {
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerLikelihoodEnum = typeof ControlsResponseGetDataInnerLikelihoodEnum[keyof typeof ControlsResponseGetDataInnerLikelihoodEnum];
@@ -1590,7 +1390,7 @@ export const ControlsResponseGetDataInnerImpactEnum = {
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerImpactEnum = typeof ControlsResponseGetDataInnerImpactEnum[keyof typeof ControlsResponseGetDataInnerImpactEnum];
@@ -1600,7 +1400,7 @@ export const ControlsResponseGetDataInnerResidualRiskLevelEnum = {
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerResidualRiskLevelEnum = typeof ControlsResponseGetDataInnerResidualRiskLevelEnum[keyof typeof ControlsResponseGetDataInnerResidualRiskLevelEnum];
@@ -1612,907 +1412,499 @@ export const ControlsResponseGetDataInnerTestMethodEnum = {
     TestExamine: 'Test, Examine',
     InterviewExamine: 'Interview, Examine',
     TestInterviewExamine: 'Test, Interview, Examine',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type ControlsResponseGetDataInnerTestMethodEnum = typeof ControlsResponseGetDataInnerTestMethodEnum[keyof typeof ControlsResponseGetDataInnerTestMethodEnum];
 
-/**
- * 
- * @export
- * @interface ControlsResponsePut
- */
 export interface ControlsResponsePut {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof ControlsResponsePut
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<ControlsPut>}
-     * @memberof ControlsResponsePut
-     */
     'data'?: Array<ControlsPut>;
 }
-/**
- * 
- * @export
- * @interface Created
- */
 export interface Created {
-    /**
-     * 
-     * @type {CreatedMeta}
-     * @memberof Created
-     */
     'meta'?: CreatedMeta;
 }
-/**
- * 
- * @export
- * @interface CreatedMeta
- */
 export interface CreatedMeta {
-    /**
-     * 
-     * @type {number}
-     * @memberof CreatedMeta
-     */
     'code'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreatedMeta
-     */
     'message'?: string;
 }
-/**
- * 
- * @export
- * @interface DefinitionTransitions
- */
 export interface DefinitionTransitions {
     /**
      * [Read-Only] The landing stage that is active after performing a transition.
-     * @type {string}
-     * @memberof DefinitionTransitions
      */
     'endStage'?: string | null;
     /**
      * [Read-Only] Description that matches the action dropdown that appears for PAC users.
-     * @type {string}
-     * @memberof DefinitionTransitions
      */
     'description'?: string | null;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof DefinitionTransitions
-     */
     'roles'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface DeviceScanResultsResponsePost
- */
 export interface DeviceScanResultsResponsePost {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof DeviceScanResultsResponsePost
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<DeviceScanResultsResponsePostDataInner>}
-     * @memberof DeviceScanResultsResponsePost
-     */
     'data'?: Array<DeviceScanResultsResponsePostDataInner>;
 }
-/**
- * 
- * @export
- * @interface DeviceScanResultsResponsePostDataInner
- */
 export interface DeviceScanResultsResponsePostDataInner {
     /**
      * [Required] single binary file. Specific file extensions are expected depending upon the scanType parameter.
-     * @type {string}
-     * @memberof DeviceScanResultsResponsePostDataInner
      */
     'filename'?: string;
     /**
      * Number of assets imported from the scan file.
-     * @type {number}
-     * @memberof DeviceScanResultsResponsePostDataInner
      */
     'assetsImported'?: number;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof DeviceScanResultsResponsePostDataInner
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof DeviceScanResultsResponsePostDataInner
-     */
     'systemId'?: number;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof DeviceScanResultsResponsePostDataInner
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface Forbidden
- */
 export interface Forbidden {
-    /**
-     * 
-     * @type {ForbiddenMeta}
-     * @memberof Forbidden
-     */
     'meta'?: ForbiddenMeta;
 }
-/**
- * 
- * @export
- * @interface ForbiddenMeta
- */
 export interface ForbiddenMeta {
-    /**
-     * 
-     * @type {number}
-     * @memberof ForbiddenMeta
-     */
     'code'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof ForbiddenMeta
-     */
     'errorMessage'?: string;
 }
-/**
- * 
- * @export
- * @interface GetSystemStatusDetails200Response
- */
 export interface GetSystemStatusDetails200Response {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof GetSystemStatusDetails200Response
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<object>}
-     * @memberof GetSystemStatusDetails200Response
-     */
     'data'?: Array<object>;
-    /**
-     * 
-     * @type {Pagination}
-     * @memberof GetSystemStatusDetails200Response
-     */
     'pagination'?: Pagination;
 }
-/**
- * 
- * @export
- * @interface HwBaselineConditionalFields
- */
 export interface HwBaselineConditionalFields {
     /**
      * [Conditional] Public facing FQDN. Only applicable if Public Facing is set to true.
-     * @type {string}
-     * @memberof HwBaselineConditionalFields
      */
     'publicFacingFqdn'?: string | null;
     /**
      * [Conditional] Public facing IP address. Only applicable if Public Facing is set to true.
-     * @type {string}
-     * @memberof HwBaselineConditionalFields
      */
     'publicFacingIpAddress'?: string | null;
     /**
      * [Conditional] Public facing URLs. Only applicable if Public Facing is set to true.
-     * @type {string}
-     * @memberof HwBaselineConditionalFields
      */
     'publicFacingUrls'?: string | null;
 }
-/**
- * 
- * @export
- * @interface HwBaselineIds
- */
 export interface HwBaselineIds {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof HwBaselineIds
      */
     'systemId'?: number;
 }
-/**
- * 
- * @export
- * @interface HwBaselineOptionalFields
- */
 export interface HwBaselineOptionalFields {
     /**
      * [Optional] Type of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineOptionalFields
      */
     'componentType'?: string | null;
     /**
      * [Optional] Nickname of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineOptionalFields
      */
     'nickname'?: string | null;
     /**
      * [Optional] IP address of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineOptionalFields
      */
     'assetIpAddress'?: string | null;
     /**
      * [Optional] Public facing is defined as any asset that is accessible from a commercial connection.
-     * @type {boolean}
-     * @memberof HwBaselineOptionalFields
      */
     'publicFacing'?: boolean | null;
     /**
      * [Optional] Determine if this is a virtual hardware asset.
-     * @type {boolean}
-     * @memberof HwBaselineOptionalFields
      */
     'virtualAsset'?: boolean | null;
     /**
      * [Optional] Manufacturer of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.
-     * @type {string}
-     * @memberof HwBaselineOptionalFields
      */
     'manufacturer'?: string | null;
     /**
      * [Optional] Model number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden
-     * @type {string}
-     * @memberof HwBaselineOptionalFields
      */
     'modelNumber'?: string | null;
     /**
      * [Optional] Serial number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.
-     * @type {string}
-     * @memberof HwBaselineOptionalFields
      */
     'serialNumber'?: string | null;
     /**
      * [Optional] Operating System, IOS, or Firmware version of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineOptionalFields
      */
     'OsIosFwVersion'?: string | null;
     /**
      * [Optional] Memory size / type of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineOptionalFields
      */
     'memorySizeType'?: string | null;
     /**
      * [Optional] Location of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineOptionalFields
      */
     'location'?: string | null;
     /**
      * [Optional] Approval status of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineOptionalFields
      */
     'approvalStatus'?: string | null;
     /**
      * [Optional] Indicates whether the asset is a critical information system asset.
-     * @type {boolean}
-     * @memberof HwBaselineOptionalFields
      */
     'criticalAsset'?: boolean | null;
 }
-/**
- * 
- * @export
- * @interface HwBaselineReadOnlyFields
- */
 export interface HwBaselineReadOnlyFields {
     /**
      * [Read-Only] GUID identifying the specific hardware asset. Required for a PUT call.
-     * @type {string}
-     * @memberof HwBaselineReadOnlyFields
      */
     'hardwareId'?: string | null;
 }
-/**
- * 
- * @export
- * @interface HwBaselineRequestDeleteBodyInner
- */
 export interface HwBaselineRequestDeleteBodyInner {
-    /**
-     * 
-     * @type {string}
-     * @memberof HwBaselineRequestDeleteBodyInner
-     */
     'hardwareId'?: string;
 }
-/**
- * 
- * @export
- * @interface HwBaselineRequiredFields
- */
-export interface HwBaselineRequiredFields {
+export interface HwBaselineRequestPostBodyItem {
     /**
      * [Required] Name of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineRequiredFields
      */
-    'assetName'?: string;
-}
-/**
- * 
- * @export
- * @interface HwBaselineResponseDelete
- */
-export interface HwBaselineResponseDelete {
+    'assetName': string;
     /**
-     * 
-     * @type {Response200}
-     * @memberof HwBaselineResponseDelete
+     * [Conditional] Public facing FQDN. Only applicable if Public Facing is set to true.
      */
-    'meta'?: Response200;
+    'publicFacingFqdn'?: string | null;
     /**
-     * 
-     * @type {Array<HwBaselineResponseDeleteDataInner>}
-     * @memberof HwBaselineResponseDelete
+     * [Conditional] Public facing IP address. Only applicable if Public Facing is set to true.
      */
-    'data'?: Array<HwBaselineResponseDeleteDataInner>;
-}
-/**
- * 
- * @export
- * @interface HwBaselineResponseDeleteDataInner
- */
-export interface HwBaselineResponseDeleteDataInner {
+    'publicFacingIpAddress'?: string | null;
     /**
-     * 
-     * @type {number}
-     * @memberof HwBaselineResponseDeleteDataInner
+     * [Conditional] Public facing URLs. Only applicable if Public Facing is set to true.
      */
-    'systemId'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof HwBaselineResponseDeleteDataInner
-     */
-    'hardwareId'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof HwBaselineResponseDeleteDataInner
-     */
-    'success'?: boolean;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof HwBaselineResponseDeleteDataInner
-     */
-    'errors'?: Array<any> | null;
-}
-/**
- * 
- * @export
- * @interface HwBaselineResponseGet
- */
-export interface HwBaselineResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof HwBaselineResponseGet
-     */
-    'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<HwBaselineResponseGetDataInner>}
-     * @memberof HwBaselineResponseGet
-     */
-    'data'?: Array<HwBaselineResponseGetDataInner>;
-    /**
-     * 
-     * @type {Pagination}
-     * @memberof HwBaselineResponseGet
-     */
-    'pagination'?: Pagination;
-}
-/**
- * 
- * @export
- * @interface HwBaselineResponseGetDataInner
- */
-export interface HwBaselineResponseGetDataInner {
-    /**
-     * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof HwBaselineResponseGetDataInner
-     */
-    'systemId'?: number;
-    /**
-     * [Read-Only] GUID identifying the specific hardware asset. Required for a PUT call.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
-     */
-    'hardwareId'?: string | null;
-    /**
-     * [Required] Name of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
-     */
-    'assetName'?: string;
+    'publicFacingUrls'?: string | null;
     /**
      * [Optional] Type of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'componentType'?: string | null;
     /**
      * [Optional] Nickname of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'nickname'?: string | null;
     /**
      * [Optional] IP address of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'assetIpAddress'?: string | null;
     /**
      * [Optional] Public facing is defined as any asset that is accessible from a commercial connection.
-     * @type {boolean}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'publicFacing'?: boolean | null;
     /**
      * [Optional] Determine if this is a virtual hardware asset.
-     * @type {boolean}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'virtualAsset'?: boolean | null;
     /**
      * [Optional] Manufacturer of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'manufacturer'?: string | null;
     /**
      * [Optional] Model number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'modelNumber'?: string | null;
     /**
      * [Optional] Serial number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'serialNumber'?: string | null;
     /**
      * [Optional] Operating System, IOS, or Firmware version of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'OsIosFwVersion'?: string | null;
     /**
      * [Optional] Memory size / type of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'memorySizeType'?: string | null;
     /**
      * [Optional] Location of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'location'?: string | null;
     /**
      * [Optional] Approval status of the hardware asset.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'approvalStatus'?: string | null;
     /**
      * [Optional] Indicates whether the asset is a critical information system asset.
-     * @type {boolean}
-     * @memberof HwBaselineResponseGetDataInner
+     */
+    'criticalAsset'?: boolean | null;
+}
+export interface HwBaselineRequestPutBodyItem {
+    /**
+     * [Read-Only] GUID identifying the specific hardware asset. Required for a PUT call.
+     */
+    'hardwareId': string | null;
+    /**
+     * [Required] Name of the hardware asset.
+     */
+    'assetName': string;
+    /**
+     * [Optional] Type of the hardware asset.
+     */
+    'componentType'?: string | null;
+    /**
+     * [Optional] Nickname of the hardware asset.
+     */
+    'nickname'?: string | null;
+    /**
+     * [Optional] IP address of the hardware asset.
+     */
+    'assetIpAddress'?: string | null;
+    /**
+     * [Optional] Public facing is defined as any asset that is accessible from a commercial connection.
+     */
+    'publicFacing'?: boolean | null;
+    /**
+     * [Optional] Determine if this is a virtual hardware asset.
+     */
+    'virtualAsset'?: boolean | null;
+    /**
+     * [Optional] Manufacturer of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.
+     */
+    'manufacturer'?: string | null;
+    /**
+     * [Optional] Model number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden
+     */
+    'modelNumber'?: string | null;
+    /**
+     * [Optional] Serial number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.
+     */
+    'serialNumber'?: string | null;
+    /**
+     * [Optional] Operating System, IOS, or Firmware version of the hardware asset.
+     */
+    'OsIosFwVersion'?: string | null;
+    /**
+     * [Optional] Memory size / type of the hardware asset.
+     */
+    'memorySizeType'?: string | null;
+    /**
+     * [Optional] Location of the hardware asset.
+     */
+    'location'?: string | null;
+    /**
+     * [Optional] Approval status of the hardware asset.
+     */
+    'approvalStatus'?: string | null;
+    /**
+     * [Optional] Indicates whether the asset is a critical information system asset.
      */
     'criticalAsset'?: boolean | null;
     /**
      * [Conditional] Public facing FQDN. Only applicable if Public Facing is set to true.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'publicFacingFqdn'?: string | null;
     /**
      * [Conditional] Public facing IP address. Only applicable if Public Facing is set to true.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'publicFacingIpAddress'?: string | null;
     /**
      * [Conditional] Public facing URLs. Only applicable if Public Facing is set to true.
-     * @type {string}
-     * @memberof HwBaselineResponseGetDataInner
      */
     'publicFacingUrls'?: string | null;
 }
-/**
- * 
- * @export
- * @interface HwBaselineResponsePostPut
- */
-export interface HwBaselineResponsePostPut {
+export interface HwBaselineRequiredFields {
     /**
-     * 
-     * @type {Response200}
-     * @memberof HwBaselineResponsePostPut
+     * [Required] Name of the hardware asset.
      */
-    'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<HwBaselineResponsePostPutDataInner>}
-     * @memberof HwBaselineResponsePostPut
-     */
-    'data'?: Array<HwBaselineResponsePostPutDataInner>;
+    'assetName'?: string;
 }
-/**
- * 
- * @export
- * @interface HwBaselineResponsePostPutDataInner
- */
-export interface HwBaselineResponsePostPutDataInner {
+export interface HwBaselineResponseDelete {
+    'meta'?: Response200;
+    'data'?: Array<HwBaselineResponseDeleteDataInner>;
+}
+export interface HwBaselineResponseDeleteDataInner {
+    'systemId'?: number;
+    'hardwareId'?: string;
+    'success'?: boolean;
+    'errors'?: Array<any> | null;
+}
+export interface HwBaselineResponseGet {
+    'meta'?: Response200;
+    'data'?: Array<HwBaselineResponseGetDataInner>;
+    'pagination'?: Pagination;
+}
+export interface HwBaselineResponseGetDataInner {
     /**
-     * 
-     * @type {number}
-     * @memberof HwBaselineResponsePostPutDataInner
+     * [Required] Unique eMASS system identifier.
      */
     'systemId'?: number;
     /**
-     * 
-     * @type {string}
-     * @memberof HwBaselineResponsePostPutDataInner
+     * [Read-Only] GUID identifying the specific hardware asset. Required for a PUT call.
      */
+    'hardwareId'?: string | null;
+    /**
+     * [Required] Name of the hardware asset.
+     */
+    'assetName'?: string;
+    /**
+     * [Optional] Type of the hardware asset.
+     */
+    'componentType'?: string | null;
+    /**
+     * [Optional] Nickname of the hardware asset.
+     */
+    'nickname'?: string | null;
+    /**
+     * [Optional] IP address of the hardware asset.
+     */
+    'assetIpAddress'?: string | null;
+    /**
+     * [Optional] Public facing is defined as any asset that is accessible from a commercial connection.
+     */
+    'publicFacing'?: boolean | null;
+    /**
+     * [Optional] Determine if this is a virtual hardware asset.
+     */
+    'virtualAsset'?: boolean | null;
+    /**
+     * [Optional] Manufacturer of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.
+     */
+    'manufacturer'?: string | null;
+    /**
+     * [Optional] Model number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden
+     */
+    'modelNumber'?: string | null;
+    /**
+     * [Optional] Serial number of the hardware asset. Populated with \"Virtual\" by default if Virtual Asset is true, however this can be overridden.
+     */
+    'serialNumber'?: string | null;
+    /**
+     * [Optional] Operating System, IOS, or Firmware version of the hardware asset.
+     */
+    'OsIosFwVersion'?: string | null;
+    /**
+     * [Optional] Memory size / type of the hardware asset.
+     */
+    'memorySizeType'?: string | null;
+    /**
+     * [Optional] Location of the hardware asset.
+     */
+    'location'?: string | null;
+    /**
+     * [Optional] Approval status of the hardware asset.
+     */
+    'approvalStatus'?: string | null;
+    /**
+     * [Optional] Indicates whether the asset is a critical information system asset.
+     */
+    'criticalAsset'?: boolean | null;
+    /**
+     * [Conditional] Public facing FQDN. Only applicable if Public Facing is set to true.
+     */
+    'publicFacingFqdn'?: string | null;
+    /**
+     * [Conditional] Public facing IP address. Only applicable if Public Facing is set to true.
+     */
+    'publicFacingIpAddress'?: string | null;
+    /**
+     * [Conditional] Public facing URLs. Only applicable if Public Facing is set to true.
+     */
+    'publicFacingUrls'?: string | null;
+}
+export interface HwBaselineResponsePostPut {
+    'meta'?: Response200;
+    'data'?: Array<HwBaselineResponsePostPutDataInner>;
+}
+export interface HwBaselineResponsePostPutDataInner {
+    'systemId'?: number;
     'hardwareId'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof HwBaselineResponsePostPutDataInner
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof HwBaselineResponsePostPutDataInner
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface InstanceTransitions
- */
 export interface InstanceTransitions {
     /**
      * [Read-Only] Comments entered by the user when performing the transition.
-     * @type {string}
-     * @memberof InstanceTransitions
      */
     'comments'?: string | null;
     /**
      * [Read-Only] User that performed the workflow transition.
-     * @type {string}
-     * @memberof InstanceTransitions
      */
     'createdBy'?: string | null;
     /**
      * [Read-Only] Date the workflow instance or the workflow transition was created.
-     * @type {number}
-     * @memberof InstanceTransitions
      */
     'createdDate'?: number | null;
     /**
      * [Read-Only] Description of the stage transition. This matches the action dropdown that appears for PAC users.
-     * @type {string}
-     * @memberof InstanceTransitions
      */
     'description'?: string | null;
     /**
      * [Read-Only] The landing stage that is active after performing a transition.
-     * @type {string}
-     * @memberof InstanceTransitions
      */
     'endStage'?: string | null;
     /**
      * [Read-Only] The beginning stage that is active before performing a transition.
-     * @type {string}
-     * @memberof InstanceTransitions
      */
     'startStage'?: string | null;
 }
-/**
- * 
- * @export
- * @interface InternalServerError
- */
 export interface InternalServerError {
-    /**
-     * 
-     * @type {InternalServerErrorMeta}
-     * @memberof InternalServerError
-     */
     'meta'?: InternalServerErrorMeta;
 }
-/**
- * 
- * @export
- * @interface InternalServerErrorMeta
- */
 export interface InternalServerErrorMeta {
-    /**
-     * 
-     * @type {number}
-     * @memberof InternalServerErrorMeta
-     */
     'code'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof InternalServerErrorMeta
-     */
     'errorMessage'?: string;
 }
-/**
- * 
- * @export
- * @interface LengthRequired
- */
 export interface LengthRequired {
-    /**
-     * 
-     * @type {LengthRequiredMeta}
-     * @memberof LengthRequired
-     */
     'meta'?: LengthRequiredMeta;
 }
-/**
- * 
- * @export
- * @interface LengthRequiredMeta
- */
 export interface LengthRequiredMeta {
-    /**
-     * 
-     * @type {number}
-     * @memberof LengthRequiredMeta
-     */
     'code'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof LengthRequiredMeta
-     */
     'errorMessage'?: string;
 }
-/**
- * 
- * @export
- * @interface MethodNotAllowed
- */
 export interface MethodNotAllowed {
-    /**
-     * 
-     * @type {MethodNotAllowedMeta}
-     * @memberof MethodNotAllowed
-     */
     'meta'?: MethodNotAllowedMeta;
 }
-/**
- * 
- * @export
- * @interface MethodNotAllowedMeta
- */
 export interface MethodNotAllowedMeta {
-    /**
-     * 
-     * @type {number}
-     * @memberof MethodNotAllowedMeta
-     */
     'code'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof MethodNotAllowedMeta
-     */
     'errorMessage'?: string;
 }
-/**
- * 
- * @export
- * @interface MilestoneResponseDelete
- */
 export interface MilestoneResponseDelete {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof MilestoneResponseDelete
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<MilestonesPutPostDelete>}
-     * @memberof MilestoneResponseDelete
-     */
     'data'?: Array<MilestonesPutPostDelete>;
 }
-/**
- * 
- * @export
- * @interface MilestoneResponseGet
- */
 export interface MilestoneResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof MilestoneResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<MilestonesGet>}
-     * @memberof MilestoneResponseGet
-     */
     'data'?: Array<MilestonesGet>;
 }
-/**
- * 
- * @export
- * @interface MilestoneResponseGetMilestone
- */
 export interface MilestoneResponseGetMilestone {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof MilestoneResponseGetMilestone
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {MilestonesGet}
-     * @memberof MilestoneResponseGetMilestone
-     */
     'data'?: MilestonesGet;
 }
-/**
- * 
- * @export
- * @interface MilestoneResponsePost
- */
 export interface MilestoneResponsePost {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof MilestoneResponsePost
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<MilestonesPutPostDelete>}
-     * @memberof MilestoneResponsePost
-     */
     'data'?: Array<MilestonesPutPostDelete>;
 }
-/**
- * 
- * @export
- * @interface MilestoneResponsePut
- */
 export interface MilestoneResponsePut {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof MilestoneResponsePut
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<MilestonesPutPostDelete>}
-     * @memberof MilestoneResponsePut
-     */
     'data'?: Array<MilestonesPutPostDelete>;
 }
-/**
- * 
- * @export
- * @interface MilestonesFields
- */
 export interface MilestonesFields {
-    /**
-     * 
-     * @type {Array<MilestonesGet>}
-     * @memberof MilestonesFields
-     */
     'milestones'?: Array<MilestonesGet>;
 }
-/**
- * 
- * @export
- * @interface MilestonesGet
- */
 export interface MilestonesGet {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof MilestonesGet
      */
     'systemId'?: number;
     /**
      * [Required] Unique item identifier.
-     * @type {number}
-     * @memberof MilestonesGet
      */
     'milestoneId'?: number;
     /**
      * [Required] Unique item identifier.
-     * @type {number}
-     * @memberof MilestonesGet
      */
     'poamId'?: number;
     /**
      * [Required] Include milestone description.
-     * @type {string}
-     * @memberof MilestonesGet
      */
     'description'?: string;
     /**
      * [Required] Required for ongoing and completed POA&M items. Unix time format.
-     * @type {number}
-     * @memberof MilestonesGet
      */
     'scheduledCompletionDate'?: number;
     /**
      * [Read-Only] Values include the following options: (Not Approved,Under Review,Approved).
-     * @type {string}
-     * @memberof MilestonesGet
      */
     'reviewStatus'?: MilestonesGetReviewStatusEnum | null;
     /**
      * [Read-Only] Last, first name of the user that created the milestone.
-     * @type {string}
-     * @memberof MilestonesGet
      */
     'createdBy'?: string | null;
     /**
      * [Read-Only] Timestamp representing when the milestone was entered into the database.
-     * @type {number}
-     * @memberof MilestonesGet
      */
     'createdDate'?: number;
 }
@@ -2521,202 +1913,125 @@ export const MilestonesGetReviewStatusEnum = {
     NotApproved: 'Not Approved',
     UnderReview: 'Under Review',
     Approved: 'Approved',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type MilestonesGetReviewStatusEnum = typeof MilestonesGetReviewStatusEnum[keyof typeof MilestonesGetReviewStatusEnum];
 
-/**
- * 
- * @export
- * @interface MilestonesPutPostDelete
- */
 export interface MilestonesPutPostDelete {
     /**
      * The system identifier that the POAM was added.
-     * @type {number}
-     * @memberof MilestonesPutPostDelete
      */
     'systemId'?: number;
     /**
      * The newly created POAM identifier
-     * @type {number}
-     * @memberof MilestonesPutPostDelete
      */
     'poamId'?: number;
     /**
      * The Milestone unique item identifier
-     * @type {number}
-     * @memberof MilestonesPutPostDelete
      */
     'milestoneId'?: number;
     /**
      * The unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.
-     * @type {string}
-     * @memberof MilestonesPutPostDelete
      */
     'externalUid'?: string;
     /**
      * Indicates if operations result (success/fail)
-     * @type {boolean}
-     * @memberof MilestonesPutPostDelete
      */
     'success'?: boolean;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof MilestonesPutPostDelete
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface MilestonesRequestDeleteBodyInner
- */
 export interface MilestonesRequestDeleteBodyInner {
     /**
      * [Required] Unique item identifier
-     * @type {number}
-     * @memberof MilestonesRequestDeleteBodyInner
      */
     'milestoneId'?: number;
 }
-/**
- * 
- * @export
- * @interface MilestonesRequiredPost
- */
-export interface MilestonesRequiredPost {
+export interface MilestonesRequestPostBodyItem {
     /**
-     * 
-     * @type {Array<MilestonesRequiredPostMilestonesInner>}
-     * @memberof MilestonesRequiredPost
-     */
-    'milestones'?: Array<MilestonesRequiredPostMilestonesInner>;
-}
-/**
- * 
- * @export
- * @interface MilestonesRequiredPostMilestonesInner
- */
-export interface MilestonesRequiredPostMilestonesInner {
-    /**
-     * [Required] Include milestone description.
-     * @type {string}
-     * @memberof MilestonesRequiredPostMilestonesInner
+     * [Required] Provide a description of the milestone.
      */
     'description': string;
     /**
-     * [Required] Required for ongoing and completed POA&M items. Unix time format.
-     * @type {number}
-     * @memberof MilestonesRequiredPostMilestonesInner
+     * [Required] Unix date format.
      */
     'scheduledCompletionDate': number;
 }
-/**
- * 
- * @export
- * @interface MilestonesRequiredPut
- */
-export interface MilestonesRequiredPut {
+export interface MilestonesRequestPutBodyItem {
     /**
-     * 
-     * @type {Array<MilestonesRequiredPutMilestonesInner>}
-     * @memberof MilestonesRequiredPut
+     * [Required] Unique milestone identifier.
      */
-    'milestones'?: Array<MilestonesRequiredPutMilestonesInner>;
+    'milestoneId': number;
+    /**
+     * [Required] Provide a description of the milestone.
+     */
+    'description': string;
+    /**
+     * [Required] Unix date format.
+     */
+    'scheduledCompletionDate': number;
 }
-/**
- * 
- * @export
- * @interface MilestonesRequiredPutMilestonesInner
- */
-export interface MilestonesRequiredPutMilestonesInner {
+export interface MilestonesRequiredPost {
+    'milestones'?: Array<MilestonesRequiredPostMilestonesInner>;
+}
+export interface MilestonesRequiredPostMilestonesInner {
     /**
      * [Required] Include milestone description.
-     * @type {string}
-     * @memberof MilestonesRequiredPutMilestonesInner
      */
     'description': string;
     /**
      * [Required] Required for ongoing and completed POA&M items. Unix time format.
-     * @type {number}
-     * @memberof MilestonesRequiredPutMilestonesInner
+     */
+    'scheduledCompletionDate': number;
+}
+export interface MilestonesRequiredPut {
+    'milestones'?: Array<MilestonesRequiredPutMilestonesInner>;
+}
+export interface MilestonesRequiredPutMilestonesInner {
+    /**
+     * [Required] Include milestone description.
+     */
+    'description': string;
+    /**
+     * [Required] Required for ongoing and completed POA&M items. Unix time format.
      */
     'scheduledCompletionDate': number;
     /**
      * [Conditional] Optionally used in PUT to delete milestones when updating a POA&M.
-     * @type {boolean}
-     * @memberof MilestonesRequiredPutMilestonesInner
      */
     'isActive': boolean;
 }
-/**
- * 
- * @export
- * @interface NotFound
- */
 export interface NotFound {
-    /**
-     * 
-     * @type {number}
-     * @memberof NotFound
-     */
     'code'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof NotFound
-     */
     'errorMessage'?: string;
 }
-/**
- * 
- * @export
- * @interface PacGet
- */
 export interface PacGet {
     /**
      * [Required] Values include the following:(Assess and Authorize, Assess Only, Security Plan Approval)
-     * @type {string}
-     * @memberof PacGet
      */
     'workflow'?: PacGetWorkflowEnum;
     /**
      * [Required] Package name. 100 Characters.
-     * @type {string}
-     * @memberof PacGet
      */
     'name'?: string;
     /**
      * [Read-Only] Name of the current stage in the active workflow.
-     * @type {string}
-     * @memberof PacGet
      */
     'currentStageName'?: string | null;
     /**
      * [Read-Only] Number of the current stage in the active workflow.
-     * @type {number}
-     * @memberof PacGet
      */
     'currentStage'?: number | null;
     /**
      * [Read-Only] Total number of stages in the active workflow.
-     * @type {number}
-     * @memberof PacGet
      */
     'totalStages'?: number | null;
     /**
      * [Read-Only] Indicates the number of days at current workflow stage.
-     * @type {number}
-     * @memberof PacGet
      */
     'daysAtCurrentStage'?: number | null;
     /**
      * [Required]] Comments submitted upon initiation of the indicated workflow. Character Limit = 4,000.
-     * @type {string}
-     * @memberof PacGet
      */
     'comments'?: string | null;
 }
@@ -2725,40 +2040,18 @@ export const PacGetWorkflowEnum = {
     AssessAndAuthorize: 'Assess and Authorize',
     AssessOnly: 'Assess Only',
     SecurityPlanApproval: 'Security Plan Approval',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PacGetWorkflowEnum = typeof PacGetWorkflowEnum[keyof typeof PacGetWorkflowEnum];
 
-/**
- * 
- * @export
- * @interface PacPost
- */
 export interface PacPost {
     /**
      * [Required] Values include the following:(Assess and Authorize, Assess Only, Security Plan Approval)
-     * @type {string}
-     * @memberof PacPost
      */
     'workflow'?: PacPostWorkflowEnum;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof PacPost
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof PacPost
-     */
     'systemId'?: number;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof PacPost
-     */
     'errors'?: Array<any> | null;
 }
 
@@ -2766,332 +2059,192 @@ export const PacPostWorkflowEnum = {
     AssessAndAuthorize: 'Assess and Authorize',
     AssessOnly: 'Assess Only',
     SecurityPlanApproval: 'Security Plan Approval',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PacPostWorkflowEnum = typeof PacPostWorkflowEnum[keyof typeof PacPostWorkflowEnum];
 
-/**
- * 
- * @export
- * @interface PacResponseGet
- */
+export interface PacRequestPostBodyItem {
+    /**
+     * [Required] The PAC workflow
+     */
+    'workflow': string;
+    /**
+     * [Required] Package name. 100 Characters.
+     */
+    'name': string;
+    /**
+     * [Required] Character Limit = 4,000.
+     */
+    'comments': string;
+}
 export interface PacResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof PacResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<PacGet>}
-     * @memberof PacResponseGet
-     */
     'data'?: Array<PacGet> | null;
 }
-/**
- * 
- * @export
- * @interface PacResponsePost
- */
 export interface PacResponsePost {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof PacResponsePost
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<PacPost>}
-     * @memberof PacResponsePost
-     */
     'data'?: Array<PacPost>;
 }
-/**
- * 
- * @export
- * @interface Pagination
- */
 export interface Pagination {
-    /**
-     * 
-     * @type {number}
-     * @memberof Pagination
-     */
     'pageIndex'?: number;
-    /**
-     * 
-     * @type {number}
-     * @memberof Pagination
-     */
     'pageSize'?: number;
-    /**
-     * 
-     * @type {number}
-     * @memberof Pagination
-     */
     'totalCount'?: number;
-    /**
-     * 
-     * @type {number}
-     * @memberof Pagination
-     */
     'totalPages'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof Pagination
-     */
     'prevPageUrl'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Pagination
-     */
     'nextPageUrl'?: string;
 }
-/**
- * 
- * @export
- * @interface PoamConditionalFields
- */
 export interface PoamConditionalFields {
     /**
      * [Conditional] First name of POC. 100 Characters.
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'pocFirstName'?: string;
     /**
      * [Conditional] Last name of POC. 100 Characters.
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'pocLastName'?: string;
     /**
      * [Conditional] Email address of POC. 100 Characters.
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'pocEmail'?: string;
     /**
      * [Conditional] Phone number of POC (area code) ***-**** format. 100 Characters.
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'pocPhoneNumber'?: string;
     /**
      * [Conditional] Required for approved items. Values include the following options: (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'severity'?: string;
     /**
      * [Conditional] Required for ongoing and completed POA&M items. Unix time format.
-     * @type {number}
-     * @memberof PoamConditionalFields
      */
     'scheduledCompletionDate'?: number | null;
     /**
      * [Conditional] Field is required for completed POA&M items. Unix time format.
-     * @type {number}
-     * @memberof PoamConditionalFields
      */
     'completionDate'?: number;
     /**
      * [Conditional] Field is required for completed and risk accepted POA&M items. 2000 Characters
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'comments'?: string;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamConditionalFields
      */
     'personnelResourcesFundedBaseHours'?: number | null;
     /**
      * [Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'personnelResourcesCostCode'?: string | null;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamConditionalFields
      */
     'personnelResourcesUnfundedBaseHours'?: number | null;
     /**
      * [Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'personnelResourcesNonfundingObstacle'?: string | null;
     /**
      * [Conditional] Required if the value \"Other\" is populated for the field Personnel Resources: Non-Funding Obstacle. VA only.
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'personnelResourcesNonfundingObstacleOtherReason'?: string | null;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamConditionalFields
      */
     'nonPersonnelResourcesFundedAmount'?: number | null;
     /**
      * [Conditional] Required if Non-Personnel Resources: Funded Amount is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'nonPersonnelResourcesCostCode'?: string | null;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamConditionalFields
      */
     'nonPersonnelResourcesUnfundedAmount'?: number | null;
     /**
      * [Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'nonPersonnelResourcesNonfundingObstacle'?: string | null;
     /**
      * [Conditional] Required if the value \"Other\" is populated for the field Non-Personnel Resources: Non-Funding Obstacle. VA only.
-     * @type {string}
-     * @memberof PoamConditionalFields
      */
     'nonPersonnelResourcesNonfundingObstacleOtherReason'?: string | null;
 }
-/**
- * 
- * @export
- * @interface PoamIds
- */
 export interface PoamIds {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof PoamIds
      */
     'systemId'?: number;
     /**
      * [Required] Unique item identifier
-     * @type {number}
-     * @memberof PoamIds
      */
     'poamId'?: number;
     /**
      * [Required] Globally unique identifier for individual POA&M Items, seen on the front-end as ID.
-     * @type {number}
-     * @memberof PoamIds
      */
     'displayPoamId'?: number;
 }
-/**
- * 
- * @export
- * @interface PoamOptionalFields
- */
 export interface PoamOptionalFields {
     /**
      * [Optional] Unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'externalUid'?: string;
     /**
      * [Optional] Control acronym associated with the POA&M Item. NIST SP 800-53 Revision 4 defined.
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'controlAcronym'?: string;
     /**
      * [Optional] The Security Control Assessment Procedure being associated with the POA&M Item.
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'assessmentProcedure'?: string;
     /**
      * [Optional] Security Checks that are associated with the POA&M.
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'securityChecks'?: string;
     /**
      * [Optional] Scan vulnerability ratting Values include the following options: (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'rawSeverity'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'relevanceOfThreat'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'likelihood'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'impact'?: string;
     /**
      * [Optional] Include description of Security Control\'s impact.
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'impactDescription'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'residualRiskLevel'?: string;
     /**
      * [Optional] Include recommendations. Character Limit = 2,000.
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'recommendations'?: string;
     /**
      * [Optional] Include mitigation explanation. 2000 Characters.
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'mitigations'?: string;
     /**
      * [Optional] Indicate the risk level expected after any proposed mitigations are implemented. Proposed mitigations should be appropriately documented as POA&M milestones. Navy only.
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'resultingResidualRiskLevelAfterProposedMitigations'?: PoamOptionalFieldsResultingResidualRiskLevelAfterProposedMitigationsEnum | null;
     /**
      * [Optional] A predisposing condition is a condition existing within an organization, a mission or business process, enterprise architecture, information system/PIT, or environment of operation, which affects (i.e., increases or decreases) the likelihood that threat events, once initiated, result in adverse impacts. Navy only.
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'predisposingConditions'?: string | null;
     /**
      * [Optional] Describe the identified threat(s) and relevance to the information system. Navy only.
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'threatDescription'?: string | null;
     /**
      * [Optional] List any affected devices by hostname. If all devices in the information system are affected, state \'system\' or \'all\'. Navy only
-     * @type {string}
-     * @memberof PoamOptionalFields
      */
     'devicesAffected'?: string | null;
 }
@@ -3102,100 +2255,61 @@ export const PoamOptionalFieldsResultingResidualRiskLevelAfterProposedMitigation
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PoamOptionalFieldsResultingResidualRiskLevelAfterProposedMitigationsEnum = typeof PoamOptionalFieldsResultingResidualRiskLevelAfterProposedMitigationsEnum[keyof typeof PoamOptionalFieldsResultingResidualRiskLevelAfterProposedMitigationsEnum];
 
-/**
- * 
- * @export
- * @interface PoamPostPutDel
- */
 export interface PoamPostPutDel {
     /**
      * The system identifier for the system being updated.
-     * @type {number}
-     * @memberof PoamPostPutDel
      */
     'systemId'?: number;
     /**
      * The newly created POAM identifier
-     * @type {number}
-     * @memberof PoamPostPutDel
      */
     'poamId'?: number;
     /**
      * The unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.
-     * @type {string}
-     * @memberof PoamPostPutDel
      */
     'externalUid'?: string;
     /**
      * Indicates if operations result (success/fail)
-     * @type {boolean}
-     * @memberof PoamPostPutDel
      */
     'success'?: boolean;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof PoamPostPutDel
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface PoamReadOnlyFields
- */
 export interface PoamReadOnlyFields {
     /**
      * [Read-Only] Unique identifier of the authorization term/condition linked to the POA&M Item.
-     * @type {string}
-     * @memberof PoamReadOnlyFields
      */
     'conditionId'?: string | null;
     /**
      * [Read-only] Indicates whether a test result is inherited.
-     * @type {boolean}
-     * @memberof PoamReadOnlyFields
      */
     'isInherited'?: boolean | null;
     /**
      * [Read-Only] CCI associated with POA&M Item.
-     * @type {string}
-     * @memberof PoamReadOnlyFields
      */
     'cci'?: string | null;
     /**
      * [Read-Only] Values include the following options: (Not Approved,Under Review,Approved)
-     * @type {string}
-     * @memberof PoamReadOnlyFields
      */
     'reviewStatus'?: PoamReadOnlyFieldsReviewStatusEnum | null;
     /**
      * [Read-Only] Timestamp representing when the POA&M Item was entered into the database.
-     * @type {number}
-     * @memberof PoamReadOnlyFields
      */
     'createdDate'?: number;
     /**
      * [Read-Only] Value returned for a POA&M Item with review status \"Approved\" and has a milestone with a scheduled completion date that extends beyond the POA&M Item\'s scheduled completion date. 
-     * @type {number}
-     * @memberof PoamReadOnlyFields
      */
     'extensionDate'?: number | null;
     /**
      * [Read-Only] Value returned for a POA&M Item with a review status of \"Approved\" and an unapproved milestone with a scheduled completion date that extends beyond the POA&M Item\'s scheduled completion date. 
-     * @type {number}
-     * @memberof PoamReadOnlyFields
      */
     'pendingExtensionDate'?: number | null;
     /**
      * [Read-Only] Lists the filenames of any artifact files attached to the POA&M Item. Multiple values are separated by “; ”.
-     * @type {string}
-     * @memberof PoamReadOnlyFields
      */
     'artifacts'?: string | null;
 }
@@ -3204,64 +2318,422 @@ export const PoamReadOnlyFieldsReviewStatusEnum = {
     NotApproved: 'Not Approved',
     UnderReview: 'Under Review',
     Approved: 'Approved',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PoamReadOnlyFieldsReviewStatusEnum = typeof PoamReadOnlyFieldsReviewStatusEnum[keyof typeof PoamReadOnlyFieldsReviewStatusEnum];
 
-/**
- * 
- * @export
- * @interface PoamRequestDeleteBodyInner
- */
 export interface PoamRequestDeleteBodyInner {
     /**
      * [Required] Unique item identifier
-     * @type {number}
-     * @memberof PoamRequestDeleteBodyInner
      */
     'poamId'?: number;
 }
-/**
- * 
- * @export
- * @interface PoamRequiredFields
- */
+export interface PoamRequestPostBodyItem {
+    /**
+     * [Required] The POA&M status
+     */
+    'status': PoamRequestPostBodyItemStatusEnum;
+    /**
+     * [Required] Provide a description of the POA&M Item. 2000 Characters.
+     */
+    'vulnerabilityDescription': string;
+    /**
+     * [Required] Include Source Identifying Vulnerability text. 2000 Characters.
+     */
+    'sourceIdentifyingVulnerability': string;
+    /**
+     * [Required] Organization/Office represented. 100 Characters.
+     */
+    'pocOrganization': string;
+    /**
+     * [Required] List of resources used. 250 Characters.
+     */
+    'resources': string;
+    /**
+     * [Required] If not specified, this field will be set to false because it does not accept a null value. VA only
+     */
+    'identifiedInCFOAuditOrOtherReview'?: boolean;
+    /**
+     * [Conditional] First name of POC. 100 Characters.
+     */
+    'pocFirstName'?: string;
+    /**
+     * [Conditional] Last name of POC. 100 Characters.
+     */
+    'pocLastName'?: string;
+    /**
+     * [Conditional] Email address of POC. 100 Characters.
+     */
+    'pocEmail'?: string;
+    /**
+     * [Conditional] Phone number of POC (area code) ***-**** format. 100 Characters.
+     */
+    'pocPhoneNumber'?: string;
+    /**
+     * [Conditional] Required for approved items. Values include the following options: (Very Low, Low, Moderate,High,Very High)
+     */
+    'severity'?: string;
+    /**
+     * [Conditional] Required for ongoing and completed POA&M items. Unix time format.
+     */
+    'scheduledCompletionDate'?: number | null;
+    /**
+     * [Conditional] Field is required for completed POA&M items. Unix time format.
+     */
+    'completionDate'?: number;
+    /**
+     * [Conditional] Field is required for completed and risk accepted POA&M items. 2000 Characters
+     */
+    'comments'?: string;
+    /**
+     * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+     */
+    'personnelResourcesFundedBaseHours'?: number | null;
+    /**
+     * [Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
+     */
+    'personnelResourcesCostCode'?: string | null;
+    /**
+     * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+     */
+    'personnelResourcesUnfundedBaseHours'?: number | null;
+    /**
+     * [Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
+     */
+    'personnelResourcesNonfundingObstacle'?: string | null;
+    /**
+     * [Conditional] Required if the value \"Other\" is populated for the field Personnel Resources: Non-Funding Obstacle. VA only.
+     */
+    'personnelResourcesNonfundingObstacleOtherReason'?: string | null;
+    /**
+     * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+     */
+    'nonPersonnelResourcesFundedAmount'?: number | null;
+    /**
+     * [Conditional] Required if Non-Personnel Resources: Funded Amount is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
+     */
+    'nonPersonnelResourcesCostCode'?: string | null;
+    /**
+     * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+     */
+    'nonPersonnelResourcesUnfundedAmount'?: number | null;
+    /**
+     * [Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
+     */
+    'nonPersonnelResourcesNonfundingObstacle'?: string | null;
+    /**
+     * [Conditional] Required if the value \"Other\" is populated for the field Non-Personnel Resources: Non-Funding Obstacle. VA only.
+     */
+    'nonPersonnelResourcesNonfundingObstacleOtherReason'?: string | null;
+    /**
+     * [Optional] Unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.
+     */
+    'externalUid'?: string;
+    /**
+     * [Optional] Control acronym associated with the POA&M Item. NIST SP 800-53 Revision 4 defined.
+     */
+    'controlAcronym'?: string;
+    /**
+     * [Optional] The Security Control Assessment Procedure being associated with the POA&M Item.
+     */
+    'assessmentProcedure'?: string;
+    /**
+     * [Optional] Security Checks that are associated with the POA&M.
+     */
+    'securityChecks'?: string;
+    /**
+     * [Optional] Scan vulnerability ratting Values include the following options: (Very Low, Low, Moderate,High,Very High)
+     */
+    'rawSeverity'?: string;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'relevanceOfThreat'?: string;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'likelihood'?: string;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'impact'?: string;
+    /**
+     * [Optional] Include description of Security Control\'s impact.
+     */
+    'impactDescription'?: string;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'residualRiskLevel'?: string;
+    /**
+     * [Optional] Include recommendations. Character Limit = 2,000.
+     */
+    'recommendations'?: string;
+    /**
+     * [Optional] Include mitigation explanation. 2000 Characters.
+     */
+    'mitigations'?: string;
+    /**
+     * [Optional] Indicate the risk level expected after any proposed mitigations are implemented. Proposed mitigations should be appropriately documented as POA&M milestones. Navy only.
+     */
+    'resultingResidualRiskLevelAfterProposedMitigations'?: PoamRequestPostBodyItemResultingResidualRiskLevelAfterProposedMitigationsEnum | null;
+    /**
+     * [Optional] A predisposing condition is a condition existing within an organization, a mission or business process, enterprise architecture, information system/PIT, or environment of operation, which affects (i.e., increases or decreases) the likelihood that threat events, once initiated, result in adverse impacts. Navy only.
+     */
+    'predisposingConditions'?: string | null;
+    /**
+     * [Optional] Describe the identified threat(s) and relevance to the information system. Navy only.
+     */
+    'threatDescription'?: string | null;
+    /**
+     * [Optional] List any affected devices by hostname. If all devices in the information system are affected, state \'system\' or \'all\'. Navy only
+     */
+    'devicesAffected'?: string | null;
+    'milestones'?: Array<MilestonesRequiredPostMilestonesInner>;
+}
+
+export const PoamRequestPostBodyItemStatusEnum = {
+    Ongoing: 'Ongoing',
+    RiskAccepted: 'Risk Accepted',
+    Completed: 'Completed',
+    NotApplicable: 'Not Applicable',
+    Archived: 'Archived',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type PoamRequestPostBodyItemStatusEnum = typeof PoamRequestPostBodyItemStatusEnum[keyof typeof PoamRequestPostBodyItemStatusEnum];
+export const PoamRequestPostBodyItemResultingResidualRiskLevelAfterProposedMitigationsEnum = {
+    VeryLow: 'Very Low',
+    Low: 'Low',
+    Moderate: 'Moderate',
+    High: 'High',
+    VeryHigh: 'Very High',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type PoamRequestPostBodyItemResultingResidualRiskLevelAfterProposedMitigationsEnum = typeof PoamRequestPostBodyItemResultingResidualRiskLevelAfterProposedMitigationsEnum[keyof typeof PoamRequestPostBodyItemResultingResidualRiskLevelAfterProposedMitigationsEnum];
+
+export interface PoamRequestPutBodyItem {
+    /**
+     * [Required] Unique eMASS system identifier.
+     */
+    'systemId'?: number;
+    /**
+     * [Required] Unique item identifier
+     */
+    'poamId': number;
+    /**
+     * [Required] Globally unique identifier for individual POA&M Items, seen on the front-end as ID.
+     */
+    'displayPoamId': number;
+    /**
+     * [Required] The POA&M status
+     */
+    'status': PoamRequestPutBodyItemStatusEnum;
+    /**
+     * [Required] Provide a description of the POA&M Item. 2000 Characters.
+     */
+    'vulnerabilityDescription': string;
+    /**
+     * [Required] Include Source Identifying Vulnerability text. 2000 Characters.
+     */
+    'sourceIdentifyingVulnerability': string;
+    /**
+     * [Required] Organization/Office represented. 100 Characters.
+     */
+    'pocOrganization': string;
+    /**
+     * [Required] List of resources used. 250 Characters.
+     */
+    'resources': string;
+    /**
+     * [Required] If not specified, this field will be set to false because it does not accept a null value. VA only
+     */
+    'identifiedInCFOAuditOrOtherReview'?: boolean;
+    /**
+     * [Conditional] First name of POC. 100 Characters.
+     */
+    'pocFirstName'?: string;
+    /**
+     * [Conditional] Last name of POC. 100 Characters.
+     */
+    'pocLastName'?: string;
+    /**
+     * [Conditional] Email address of POC. 100 Characters.
+     */
+    'pocEmail'?: string;
+    /**
+     * [Conditional] Phone number of POC (area code) ***-**** format. 100 Characters.
+     */
+    'pocPhoneNumber'?: string;
+    /**
+     * [Conditional] Required for approved items. Values include the following options: (Very Low, Low, Moderate,High,Very High)
+     */
+    'severity'?: string;
+    /**
+     * [Conditional] Required for ongoing and completed POA&M items. Unix time format.
+     */
+    'scheduledCompletionDate'?: number | null;
+    /**
+     * [Conditional] Field is required for completed POA&M items. Unix time format.
+     */
+    'completionDate'?: number;
+    /**
+     * [Conditional] Field is required for completed and risk accepted POA&M items. 2000 Characters
+     */
+    'comments'?: string;
+    /**
+     * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+     */
+    'personnelResourcesFundedBaseHours'?: number | null;
+    /**
+     * [Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
+     */
+    'personnelResourcesCostCode'?: string | null;
+    /**
+     * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+     */
+    'personnelResourcesUnfundedBaseHours'?: number | null;
+    /**
+     * [Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
+     */
+    'personnelResourcesNonfundingObstacle'?: string | null;
+    /**
+     * [Conditional] Required if the value \"Other\" is populated for the field Personnel Resources: Non-Funding Obstacle. VA only.
+     */
+    'personnelResourcesNonfundingObstacleOtherReason'?: string | null;
+    /**
+     * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+     */
+    'nonPersonnelResourcesFundedAmount'?: number | null;
+    /**
+     * [Conditional] Required if Non-Personnel Resources: Funded Amount is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
+     */
+    'nonPersonnelResourcesCostCode'?: string | null;
+    /**
+     * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
+     */
+    'nonPersonnelResourcesUnfundedAmount'?: number | null;
+    /**
+     * [Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
+     */
+    'nonPersonnelResourcesNonfundingObstacle'?: string | null;
+    /**
+     * [Conditional] Required if the value \"Other\" is populated for the field Non-Personnel Resources: Non-Funding Obstacle. VA only.
+     */
+    'nonPersonnelResourcesNonfundingObstacleOtherReason'?: string | null;
+    /**
+     * [Optional] Unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.
+     */
+    'externalUid'?: string;
+    /**
+     * [Optional] Control acronym associated with the POA&M Item. NIST SP 800-53 Revision 4 defined.
+     */
+    'controlAcronym'?: string;
+    /**
+     * [Optional] The Security Control Assessment Procedure being associated with the POA&M Item.
+     */
+    'assessmentProcedure'?: string;
+    /**
+     * [Optional] Security Checks that are associated with the POA&M.
+     */
+    'securityChecks'?: string;
+    /**
+     * [Optional] Scan vulnerability ratting Values include the following options: (Very Low, Low, Moderate,High,Very High)
+     */
+    'rawSeverity'?: string;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'relevanceOfThreat'?: string;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'likelihood'?: string;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'impact'?: string;
+    /**
+     * [Optional] Include description of Security Control\'s impact.
+     */
+    'impactDescription'?: string;
+    /**
+     * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
+     */
+    'residualRiskLevel'?: string;
+    /**
+     * [Optional] Include recommendations. Character Limit = 2,000.
+     */
+    'recommendations'?: string;
+    /**
+     * [Optional] Include mitigation explanation. 2000 Characters.
+     */
+    'mitigations'?: string;
+    /**
+     * [Optional] Indicate the risk level expected after any proposed mitigations are implemented. Proposed mitigations should be appropriately documented as POA&M milestones. Navy only.
+     */
+    'resultingResidualRiskLevelAfterProposedMitigations'?: PoamRequestPutBodyItemResultingResidualRiskLevelAfterProposedMitigationsEnum | null;
+    /**
+     * [Optional] A predisposing condition is a condition existing within an organization, a mission or business process, enterprise architecture, information system/PIT, or environment of operation, which affects (i.e., increases or decreases) the likelihood that threat events, once initiated, result in adverse impacts. Navy only.
+     */
+    'predisposingConditions'?: string | null;
+    /**
+     * [Optional] Describe the identified threat(s) and relevance to the information system. Navy only.
+     */
+    'threatDescription'?: string | null;
+    /**
+     * [Optional] List any affected devices by hostname. If all devices in the information system are affected, state \'system\' or \'all\'. Navy only
+     */
+    'devicesAffected'?: string | null;
+    'milestones'?: Array<MilestonesRequiredPutMilestonesInner>;
+}
+
+export const PoamRequestPutBodyItemStatusEnum = {
+    Ongoing: 'Ongoing',
+    RiskAccepted: 'Risk Accepted',
+    Completed: 'Completed',
+    NotApplicable: 'Not Applicable',
+    Archived: 'Archived',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type PoamRequestPutBodyItemStatusEnum = typeof PoamRequestPutBodyItemStatusEnum[keyof typeof PoamRequestPutBodyItemStatusEnum];
+export const PoamRequestPutBodyItemResultingResidualRiskLevelAfterProposedMitigationsEnum = {
+    VeryLow: 'Very Low',
+    Low: 'Low',
+    Moderate: 'Moderate',
+    High: 'High',
+    VeryHigh: 'Very High',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type PoamRequestPutBodyItemResultingResidualRiskLevelAfterProposedMitigationsEnum = typeof PoamRequestPutBodyItemResultingResidualRiskLevelAfterProposedMitigationsEnum[keyof typeof PoamRequestPutBodyItemResultingResidualRiskLevelAfterProposedMitigationsEnum];
+
 export interface PoamRequiredFields {
     /**
      * [Required] The POA&M status
-     * @type {string}
-     * @memberof PoamRequiredFields
      */
     'status'?: PoamRequiredFieldsStatusEnum;
     /**
      * [Required] Provide a description of the POA&M Item. 2000 Characters.
-     * @type {string}
-     * @memberof PoamRequiredFields
      */
     'vulnerabilityDescription'?: string;
     /**
      * [Required] Include Source Identifying Vulnerability text. 2000 Characters.
-     * @type {string}
-     * @memberof PoamRequiredFields
      */
     'sourceIdentifyingVulnerability'?: string;
     /**
      * [Required] Organization/Office represented. 100 Characters.
-     * @type {string}
-     * @memberof PoamRequiredFields
      */
     'pocOrganization'?: string;
     /**
      * [Required] List of resources used. 250 Characters.
-     * @type {string}
-     * @memberof PoamRequiredFields
      */
     'resources'?: string;
     /**
      * [Required] If not specified, this field will be set to false because it does not accept a null value. VA only
-     * @type {boolean}
-     * @memberof PoamRequiredFields
      */
     'identifiedInCFOAuditOrOtherReview'?: boolean;
 }
@@ -3272,347 +2744,220 @@ export const PoamRequiredFieldsStatusEnum = {
     Completed: 'Completed',
     NotApplicable: 'Not Applicable',
     Archived: 'Archived',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PoamRequiredFieldsStatusEnum = typeof PoamRequiredFieldsStatusEnum[keyof typeof PoamRequiredFieldsStatusEnum];
 
-/**
- * 
- * @export
- * @interface PoamResponseGetPoams
- */
 export interface PoamResponseGetPoams {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof PoamResponseGetPoams
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {PoamResponseGetPoamsData}
-     * @memberof PoamResponseGetPoams
-     */
     'data'?: PoamResponseGetPoamsData;
 }
-/**
- * 
- * @export
- * @interface PoamResponseGetPoamsData
- */
 export interface PoamResponseGetPoamsData {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'systemId'?: number;
     /**
      * [Required] Unique item identifier
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'poamId'?: number;
     /**
      * [Required] Globally unique identifier for individual POA&M Items, seen on the front-end as ID.
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'displayPoamId'?: number;
     /**
      * [Required] The POA&M status
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'status'?: PoamResponseGetPoamsDataStatusEnum;
     /**
      * [Required] Provide a description of the POA&M Item. 2000 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'vulnerabilityDescription'?: string;
     /**
      * [Required] Include Source Identifying Vulnerability text. 2000 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'sourceIdentifyingVulnerability'?: string;
     /**
      * [Required] Organization/Office represented. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'pocOrganization'?: string;
     /**
      * [Required] List of resources used. 250 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'resources'?: string;
     /**
      * [Required] If not specified, this field will be set to false because it does not accept a null value. VA only
-     * @type {boolean}
-     * @memberof PoamResponseGetPoamsData
      */
     'identifiedInCFOAuditOrOtherReview'?: boolean;
     /**
      * [Read-Only] Unique identifier of the authorization term/condition linked to the POA&M Item.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'conditionId'?: string | null;
     /**
      * [Read-only] Indicates whether a test result is inherited.
-     * @type {boolean}
-     * @memberof PoamResponseGetPoamsData
      */
     'isInherited'?: boolean | null;
     /**
      * [Read-Only] CCI associated with POA&M Item.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'cci'?: string | null;
     /**
      * [Read-Only] Values include the following options: (Not Approved,Under Review,Approved)
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'reviewStatus'?: PoamResponseGetPoamsDataReviewStatusEnum | null;
     /**
      * [Read-Only] Timestamp representing when the POA&M Item was entered into the database.
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'createdDate'?: number;
     /**
      * [Read-Only] Value returned for a POA&M Item with review status \"Approved\" and has a milestone with a scheduled completion date that extends beyond the POA&M Item\'s scheduled completion date. 
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'extensionDate'?: number | null;
     /**
      * [Read-Only] Value returned for a POA&M Item with a review status of \"Approved\" and an unapproved milestone with a scheduled completion date that extends beyond the POA&M Item\'s scheduled completion date. 
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'pendingExtensionDate'?: number | null;
     /**
      * [Read-Only] Lists the filenames of any artifact files attached to the POA&M Item. Multiple values are separated by “; ”.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'artifacts'?: string | null;
     /**
      * [Optional] Unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'externalUid'?: string;
     /**
      * [Optional] Control acronym associated with the POA&M Item. NIST SP 800-53 Revision 4 defined.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'controlAcronym'?: string;
     /**
      * [Optional] The Security Control Assessment Procedure being associated with the POA&M Item.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'assessmentProcedure'?: string;
     /**
      * [Optional] Security Checks that are associated with the POA&M.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'securityChecks'?: string;
     /**
      * [Optional] Scan vulnerability ratting Values include the following options: (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'rawSeverity'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'relevanceOfThreat'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'likelihood'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'impact'?: string;
     /**
      * [Optional] Include description of Security Control\'s impact.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'impactDescription'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'residualRiskLevel'?: string;
     /**
      * [Optional] Include recommendations. Character Limit = 2,000.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'recommendations'?: string;
     /**
      * [Optional] Include mitigation explanation. 2000 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'mitigations'?: string;
     /**
      * [Optional] Indicate the risk level expected after any proposed mitigations are implemented. Proposed mitigations should be appropriately documented as POA&M milestones. Navy only.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'resultingResidualRiskLevelAfterProposedMitigations'?: PoamResponseGetPoamsDataResultingResidualRiskLevelAfterProposedMitigationsEnum | null;
     /**
      * [Optional] A predisposing condition is a condition existing within an organization, a mission or business process, enterprise architecture, information system/PIT, or environment of operation, which affects (i.e., increases or decreases) the likelihood that threat events, once initiated, result in adverse impacts. Navy only.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'predisposingConditions'?: string | null;
     /**
      * [Optional] Describe the identified threat(s) and relevance to the information system. Navy only.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'threatDescription'?: string | null;
     /**
      * [Optional] List any affected devices by hostname. If all devices in the information system are affected, state \'system\' or \'all\'. Navy only
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'devicesAffected'?: string | null;
     /**
      * [Conditional] First name of POC. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'pocFirstName'?: string;
     /**
      * [Conditional] Last name of POC. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'pocLastName'?: string;
     /**
      * [Conditional] Email address of POC. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'pocEmail'?: string;
     /**
      * [Conditional] Phone number of POC (area code) ***-**** format. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'pocPhoneNumber'?: string;
     /**
      * [Conditional] Required for approved items. Values include the following options: (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'severity'?: string;
     /**
      * [Conditional] Required for ongoing and completed POA&M items. Unix time format.
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'scheduledCompletionDate'?: number | null;
     /**
      * [Conditional] Field is required for completed POA&M items. Unix time format.
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'completionDate'?: number;
     /**
      * [Conditional] Field is required for completed and risk accepted POA&M items. 2000 Characters
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'comments'?: string;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'personnelResourcesFundedBaseHours'?: number | null;
     /**
      * [Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'personnelResourcesCostCode'?: string | null;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'personnelResourcesUnfundedBaseHours'?: number | null;
     /**
      * [Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'personnelResourcesNonfundingObstacle'?: string | null;
     /**
      * [Conditional] Required if the value \"Other\" is populated for the field Personnel Resources: Non-Funding Obstacle. VA only.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'personnelResourcesNonfundingObstacleOtherReason'?: string | null;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'nonPersonnelResourcesFundedAmount'?: number | null;
     /**
      * [Conditional] Required if Non-Personnel Resources: Funded Amount is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'nonPersonnelResourcesCostCode'?: string | null;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamResponseGetPoamsData
      */
     'nonPersonnelResourcesUnfundedAmount'?: number | null;
     /**
      * [Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'nonPersonnelResourcesNonfundingObstacle'?: string | null;
     /**
      * [Conditional] Required if the value \"Other\" is populated for the field Non-Personnel Resources: Non-Funding Obstacle. VA only.
-     * @type {string}
-     * @memberof PoamResponseGetPoamsData
      */
     'nonPersonnelResourcesNonfundingObstacleOtherReason'?: string | null;
-    /**
-     * 
-     * @type {Array<MilestonesGet>}
-     * @memberof PoamResponseGetPoamsData
-     */
     'milestones'?: Array<MilestonesGet>;
 }
 
@@ -3622,7 +2967,7 @@ export const PoamResponseGetPoamsDataStatusEnum = {
     Completed: 'Completed',
     NotApplicable: 'Not Applicable',
     Archived: 'Archived',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PoamResponseGetPoamsDataStatusEnum = typeof PoamResponseGetPoamsDataStatusEnum[keyof typeof PoamResponseGetPoamsDataStatusEnum];
@@ -3630,7 +2975,7 @@ export const PoamResponseGetPoamsDataReviewStatusEnum = {
     NotApproved: 'Not Approved',
     UnderReview: 'Under Review',
     Approved: 'Approved',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PoamResponseGetPoamsDataReviewStatusEnum = typeof PoamResponseGetPoamsDataReviewStatusEnum[keyof typeof PoamResponseGetPoamsDataReviewStatusEnum];
@@ -3640,346 +2985,219 @@ export const PoamResponseGetPoamsDataResultingResidualRiskLevelAfterProposedMiti
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PoamResponseGetPoamsDataResultingResidualRiskLevelAfterProposedMitigationsEnum = typeof PoamResponseGetPoamsDataResultingResidualRiskLevelAfterProposedMitigationsEnum[keyof typeof PoamResponseGetPoamsDataResultingResidualRiskLevelAfterProposedMitigationsEnum];
 
-/**
- * 
- * @export
- * @interface PoamResponseGetSystems
- */
 export interface PoamResponseGetSystems {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof PoamResponseGetSystems
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<PoamResponseGetSystemsDataInner>}
-     * @memberof PoamResponseGetSystems
-     */
     'data'?: Array<PoamResponseGetSystemsDataInner>;
 }
-/**
- * 
- * @export
- * @interface PoamResponseGetSystemsDataInner
- */
 export interface PoamResponseGetSystemsDataInner {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'systemId'?: number;
     /**
      * [Required] Unique item identifier
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'poamId'?: number;
     /**
      * [Required] Globally unique identifier for individual POA&M Items, seen on the front-end as ID.
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'displayPoamId'?: number;
     /**
      * [Required] The POA&M status
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'status'?: PoamResponseGetSystemsDataInnerStatusEnum;
     /**
      * [Required] Provide a description of the POA&M Item. 2000 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'vulnerabilityDescription'?: string;
     /**
      * [Required] Include Source Identifying Vulnerability text. 2000 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'sourceIdentifyingVulnerability'?: string;
     /**
      * [Required] Organization/Office represented. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'pocOrganization'?: string;
     /**
      * [Required] List of resources used. 250 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'resources'?: string;
     /**
      * [Required] If not specified, this field will be set to false because it does not accept a null value. VA only
-     * @type {boolean}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'identifiedInCFOAuditOrOtherReview'?: boolean;
     /**
      * [Conditional] First name of POC. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'pocFirstName'?: string;
     /**
      * [Conditional] Last name of POC. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'pocLastName'?: string;
     /**
      * [Conditional] Email address of POC. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'pocEmail'?: string;
     /**
      * [Conditional] Phone number of POC (area code) ***-**** format. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'pocPhoneNumber'?: string;
     /**
      * [Conditional] Required for approved items. Values include the following options: (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'severity'?: string;
     /**
      * [Conditional] Required for ongoing and completed POA&M items. Unix time format.
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'scheduledCompletionDate'?: number | null;
     /**
      * [Conditional] Field is required for completed POA&M items. Unix time format.
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'completionDate'?: number;
     /**
      * [Conditional] Field is required for completed and risk accepted POA&M items. 2000 Characters
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'comments'?: string;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'personnelResourcesFundedBaseHours'?: number | null;
     /**
      * [Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'personnelResourcesCostCode'?: string | null;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'personnelResourcesUnfundedBaseHours'?: number | null;
     /**
      * [Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'personnelResourcesNonfundingObstacle'?: string | null;
     /**
      * [Conditional] Required if the value \"Other\" is populated for the field Personnel Resources: Non-Funding Obstacle. VA only.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'personnelResourcesNonfundingObstacleOtherReason'?: string | null;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'nonPersonnelResourcesFundedAmount'?: number | null;
     /**
      * [Conditional] Required if Non-Personnel Resources: Funded Amount is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'nonPersonnelResourcesCostCode'?: string | null;
     /**
      * [Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. 
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'nonPersonnelResourcesUnfundedAmount'?: number | null;
     /**
      * [Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field\'s lookup table (modifiable by eMASS System Admins). VA only. 
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'nonPersonnelResourcesNonfundingObstacle'?: string | null;
     /**
      * [Conditional] Required if the value \"Other\" is populated for the field Non-Personnel Resources: Non-Funding Obstacle. VA only.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'nonPersonnelResourcesNonfundingObstacleOtherReason'?: string | null;
-    /**
-     * 
-     * @type {Array<MilestonesGet>}
-     * @memberof PoamResponseGetSystemsDataInner
-     */
     'milestones'?: Array<MilestonesGet>;
     /**
      * [Optional] Unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'externalUid'?: string;
     /**
      * [Optional] Control acronym associated with the POA&M Item. NIST SP 800-53 Revision 4 defined.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'controlAcronym'?: string;
     /**
      * [Optional] The Security Control Assessment Procedure being associated with the POA&M Item.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'assessmentProcedure'?: string;
     /**
      * [Optional] Security Checks that are associated with the POA&M.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'securityChecks'?: string;
     /**
      * [Optional] Scan vulnerability ratting Values include the following options: (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'rawSeverity'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'relevanceOfThreat'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'likelihood'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'impact'?: string;
     /**
      * [Optional] Include description of Security Control\'s impact.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'impactDescription'?: string;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'residualRiskLevel'?: string;
     /**
      * [Optional] Include recommendations. Character Limit = 2,000.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'recommendations'?: string;
     /**
      * [Optional] Include mitigation explanation. 2000 Characters.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'mitigations'?: string;
     /**
      * [Optional] Indicate the risk level expected after any proposed mitigations are implemented. Proposed mitigations should be appropriately documented as POA&M milestones. Navy only.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'resultingResidualRiskLevelAfterProposedMitigations'?: PoamResponseGetSystemsDataInnerResultingResidualRiskLevelAfterProposedMitigationsEnum | null;
     /**
      * [Optional] A predisposing condition is a condition existing within an organization, a mission or business process, enterprise architecture, information system/PIT, or environment of operation, which affects (i.e., increases or decreases) the likelihood that threat events, once initiated, result in adverse impacts. Navy only.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'predisposingConditions'?: string | null;
     /**
      * [Optional] Describe the identified threat(s) and relevance to the information system. Navy only.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'threatDescription'?: string | null;
     /**
      * [Optional] List any affected devices by hostname. If all devices in the information system are affected, state \'system\' or \'all\'. Navy only
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'devicesAffected'?: string | null;
     /**
      * [Read-Only] Unique identifier of the authorization term/condition linked to the POA&M Item.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'conditionId'?: string | null;
     /**
      * [Read-only] Indicates whether a test result is inherited.
-     * @type {boolean}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'isInherited'?: boolean | null;
     /**
      * [Read-Only] CCI associated with POA&M Item.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'cci'?: string | null;
     /**
      * [Read-Only] Values include the following options: (Not Approved,Under Review,Approved)
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'reviewStatus'?: PoamResponseGetSystemsDataInnerReviewStatusEnum | null;
     /**
      * [Read-Only] Timestamp representing when the POA&M Item was entered into the database.
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'createdDate'?: number;
     /**
      * [Read-Only] Value returned for a POA&M Item with review status \"Approved\" and has a milestone with a scheduled completion date that extends beyond the POA&M Item\'s scheduled completion date. 
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'extensionDate'?: number | null;
     /**
      * [Read-Only] Value returned for a POA&M Item with a review status of \"Approved\" and an unapproved milestone with a scheduled completion date that extends beyond the POA&M Item\'s scheduled completion date. 
-     * @type {number}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'pendingExtensionDate'?: number | null;
     /**
      * [Read-Only] Lists the filenames of any artifact files attached to the POA&M Item. Multiple values are separated by “; ”.
-     * @type {string}
-     * @memberof PoamResponseGetSystemsDataInner
      */
     'artifacts'?: string | null;
 }
@@ -3990,7 +3208,7 @@ export const PoamResponseGetSystemsDataInnerStatusEnum = {
     Completed: 'Completed',
     NotApplicable: 'Not Applicable',
     Archived: 'Archived',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PoamResponseGetSystemsDataInnerStatusEnum = typeof PoamResponseGetSystemsDataInnerStatusEnum[keyof typeof PoamResponseGetSystemsDataInnerStatusEnum];
@@ -4000,7 +3218,7 @@ export const PoamResponseGetSystemsDataInnerResultingResidualRiskLevelAfterPropo
     Moderate: 'Moderate',
     High: 'High',
     VeryHigh: 'Very High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PoamResponseGetSystemsDataInnerResultingResidualRiskLevelAfterProposedMitigationsEnum = typeof PoamResponseGetSystemsDataInnerResultingResidualRiskLevelAfterProposedMitigationsEnum[keyof typeof PoamResponseGetSystemsDataInnerResultingResidualRiskLevelAfterProposedMitigationsEnum];
@@ -4008,203 +3226,84 @@ export const PoamResponseGetSystemsDataInnerReviewStatusEnum = {
     NotApproved: 'Not Approved',
     UnderReview: 'Under Review',
     Approved: 'Approved',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type PoamResponseGetSystemsDataInnerReviewStatusEnum = typeof PoamResponseGetSystemsDataInnerReviewStatusEnum[keyof typeof PoamResponseGetSystemsDataInnerReviewStatusEnum];
 
-/**
- * 
- * @export
- * @interface PoamResponsePostPutDelete
- */
 export interface PoamResponsePostPutDelete {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof PoamResponsePostPutDelete
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<PoamPostPutDel>}
-     * @memberof PoamResponsePostPutDelete
-     */
     'data'?: Array<PoamPostPutDel>;
 }
-/**
- * 
- * @export
- * @interface Register
- */
 export interface Register {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof Register
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {RegisterData}
-     * @memberof Register
-     */
     'data'?: RegisterData;
 }
-/**
- * 
- * @export
- * @interface RegisterData
- */
 export interface RegisterData {
-    /**
-     * 
-     * @type {string}
-     * @memberof RegisterData
-     */
     'apikey'?: string;
 }
-/**
- * 
- * @export
- * @interface RegisterUserRequestPostBody
- */
 export interface RegisterUserRequestPostBody {
-    /**
-     * 
-     * @type {string}
-     * @memberof RegisterUserRequestPostBody
-     */
     'user-uid': string;
 }
-/**
- * 
- * @export
- * @interface Response200
- */
 export interface Response200 {
-    /**
-     * 
-     * @type {number}
-     * @memberof Response200
-     */
     'code'?: number;
 }
-/**
- * 
- * @export
- * @interface RoleCategory
- */
 export interface RoleCategory {
     /**
      * [Read-only] Unique system record identifier.
-     * @type {number}
-     * @memberof RoleCategory
      */
     'systemId'?: number;
     /**
      * [Read-only] Name of the system record.
-     * @type {string}
-     * @memberof RoleCategory
      */
     'systemName'?: string | null;
     /**
      * [Read-only] Acronym of the system record.
-     * @type {string}
-     * @memberof RoleCategory
      */
     'systemAcronym'?: string | null;
-    /**
-     * 
-     * @type {Array<Roles>}
-     * @memberof RoleCategory
-     */
     'roles'?: Array<Roles> | null;
 }
-/**
- * 
- * @export
- * @interface Roles
- */
 export interface Roles {
     /**
      * [Required] System role categories
-     * @type {string}
-     * @memberof Roles
      */
     'roleCategory'?: string;
     /**
      * [Required] System role description
-     * @type {string}
-     * @memberof Roles
      */
     'role'?: string;
-    /**
-     * 
-     * @type {Array<Users>}
-     * @memberof Roles
-     */
     'users'?: Array<Users> | null;
 }
-/**
- * 
- * @export
- * @interface Stage
- */
 export interface Stage {
     /**
      * [Read-Only] Name of the stage. For older workflows, this will match the user assigned to the stage.
-     * @type {string}
-     * @memberof Stage
      */
     'name'?: string | null;
-    /**
-     * 
-     * @type {Array<DefinitionTransitions>}
-     * @memberof Stage
-     */
     'transitions'?: Array<DefinitionTransitions> | null;
 }
-/**
- * 
- * @export
- * @interface StaticCodeApplicationPost
- */
 export interface StaticCodeApplicationPost {
     /**
      * [Optional] Scan vulnerability ratting
-     * @type {string}
-     * @memberof StaticCodeApplicationPost
      */
     'rawSeverity'?: StaticCodeApplicationPostRawSeverityEnum;
     /**
      * [Required] Name of the software vulnerability or weakness.
-     * @type {string}
-     * @memberof StaticCodeApplicationPost
      */
     'codeCheckName'?: string;
     /**
      * [Required] Number of instances observed for a specified finding.
-     * @type {number}
-     * @memberof StaticCodeApplicationPost
      */
     'count'?: number;
     /**
      * [Required] The date of the scan. Unix date format.
-     * @type {number}
-     * @memberof StaticCodeApplicationPost
      */
     'scanDate'?: number;
     /**
      * [Required] The Common Weakness Enumerator (CWE) identifier.
-     * @type {string}
-     * @memberof StaticCodeApplicationPost
      */
     'cweId'?: string;
     /**
      * [Optional] When used by itself, can clear out all application findings for a single application/version pairing.
-     * @type {boolean}
-     * @memberof StaticCodeApplicationPost
      */
     'clearFindings'?: boolean;
 }
@@ -4215,1861 +3314,1390 @@ export const StaticCodeApplicationPostRawSeverityEnum = {
     Moderate: 'Moderate',
     High: 'High',
     Critical: 'Critical',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type StaticCodeApplicationPostRawSeverityEnum = typeof StaticCodeApplicationPostRawSeverityEnum[keyof typeof StaticCodeApplicationPostRawSeverityEnum];
 
-/**
- * 
- * @export
- * @interface StaticCodePost
- */
 export interface StaticCodePost {
     /**
      * [Required] Name of the software application that was assessed.
-     * @type {string}
-     * @memberof StaticCodePost
      */
     'applicationName'?: string;
     /**
      * [Required] The version of the application.
-     * @type {string}
-     * @memberof StaticCodePost
      */
     'version'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof StaticCodePost
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof StaticCodePost
-     */
     'systemId'?: number;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof StaticCodePost
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface StaticCodeRequestPostBody
- */
 export interface StaticCodeRequestPostBody {
-    /**
-     * 
-     * @type {StaticCodeRequestPostBodyApplication}
-     * @memberof StaticCodeRequestPostBody
-     */
     'application'?: StaticCodeRequestPostBodyApplication;
-    /**
-     * 
-     * @type {Array<StaticCodeApplicationPost>}
-     * @memberof StaticCodeRequestPostBody
-     */
     'applicationFindings'?: Array<StaticCodeApplicationPost>;
 }
-/**
- * 
- * @export
- * @interface StaticCodeRequestPostBodyApplication
- */
 export interface StaticCodeRequestPostBodyApplication {
     /**
      * [Required] Name of the software application that was assessed.
-     * @type {string}
-     * @memberof StaticCodeRequestPostBodyApplication
      */
     'applicationName'?: string;
     /**
      * [Required] The version of the application.
-     * @type {string}
-     * @memberof StaticCodeRequestPostBodyApplication
      */
     'version'?: string;
 }
-/**
- * 
- * @export
- * @interface StaticCodeResponsePost
- */
 export interface StaticCodeResponsePost {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof StaticCodeResponsePost
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<StaticCodePost>}
-     * @memberof StaticCodeResponsePost
-     */
     'data'?: Array<StaticCodePost>;
 }
-/**
- * 
- * @export
- * @interface SwBaselineConditionalFields
- */
 export interface SwBaselineConditionalFields {
     /**
      * [Conditional] Approval date of the software asset. If Approval Status is set to \"Unapproved\" or \"In Progress\", Approval Date will be set to null.
-     * @type {number}
-     * @memberof SwBaselineConditionalFields
      */
     'approvalDate'?: number | null;
 }
-/**
- * 
- * @export
- * @interface SwBaselineIds
- */
 export interface SwBaselineIds {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof SwBaselineIds
      */
     'systemId'?: number;
 }
-/**
- * 
- * @export
- * @interface SwBaselineOptionalFields
- */
 export interface SwBaselineOptionalFields {
     /**
      * [Optional] Type of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'softwareType'?: string | null;
     /**
      * [Optional] Parent system of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'parentSystem'?: string | null;
     /**
      * [Optional] Subsystem of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'subsystem'?: string | null;
     /**
      * [Optional] Network of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'network'?: string | null;
     /**
      * [Optional] Hosting environment of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'hostingEnvironment'?: string | null;
     /**
      * [Optional] Dependencies of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'softwareDependencies'?: string | null;
     /**
      * [Optional] Cryptographic hash of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'cryptographicHash'?: string | null;
     /**
      * [Optional] In-service data of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'inServiceData'?: string | null;
     /**
      * [Optional] IT budget UII of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'itBudgetUii'?: string | null;
     /**
      * [Optional] Fiscal year (FY) of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'fiscalYear'?: string | null;
     /**
      * [Optional] Period of performance (POP) end date of the software asset.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'popEndDate'?: number | null;
     /**
      * [Optional] License or contract number of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'licenseOrContract'?: string | null;
     /**
      * [Optional] License term of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'licenseTerm'?: string | null;
     /**
      * [Optional] Cost per license of the software asset. Number will be converted to display 2 decimal points.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'costPerLicense'?: number | null;
     /**
      * [Optional] Total licenses of the software asset.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'totalLicenses'?: number | null;
     /**
      * [Optional] Total license cost of the software asset. Number will be converted to display 2 decimal points.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'totalLicenseCost'?: number | null;
     /**
      * [Optional] Number of licenses used for the software asset.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'licensesUsed'?: number | null;
     /**
      * [Optional] Point of contact (POC) for the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'licensePoc'?: string | null;
     /**
      * [Optional] License renewal date for the software asset.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'licenseRenewalDate'?: number | null;
     /**
      * [Optional] License expiration date for the software asset.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'licenseExpirationDate'?: number | null;
     /**
      * [Optional] Approval status of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'approvalStatus'?: string | null;
     /**
      * [Optional] Release date of the software asset.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'releaseDate'?: number | null;
     /**
      * [Optional] Maintenance date of the software asset.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'maintenanceDate'?: number | null;
     /**
      * [Optional] Retirement date of the software asset.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'retirementDate'?: number | null;
     /**
      * [Optional] End of life support date of the software asset.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'endOfLifeSupportDate'?: number | null;
     /**
      * [Optional] If set, the Extended End of Life/Support Date cannot occur prior to the End of Life/Support Date.
-     * @type {number}
-     * @memberof SwBaselineOptionalFields
      */
     'extendedEndOfLifeSupportDate'?: number | null;
     /**
      * [Optional] Indicates whether the asset is a critical information system asset.
-     * @type {boolean}
-     * @memberof SwBaselineOptionalFields
      */
     'criticalAsset'?: boolean | null;
     /**
      * [Optional] Location of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'location'?: string | null;
     /**
      * [Optional] Purpose of the software asset.
-     * @type {string}
-     * @memberof SwBaselineOptionalFields
      */
     'purpose'?: string | null;
     /**
      * [Optional] Unsupported operating system. VA only.
-     * @type {boolean}
-     * @memberof SwBaselineOptionalFields
      */
     'unsupportedOperatingSystem'?: boolean | null;
     /**
      * [Optional] Unapproved software from TRM. VA only
-     * @type {boolean}
-     * @memberof SwBaselineOptionalFields
      */
     'unapprovedSoftwareFromTrm'?: boolean | null;
     /**
      * [Optional] Approved waiver. VA only
-     * @type {boolean}
-     * @memberof SwBaselineOptionalFields
      */
     'approvedWaiver'?: boolean | null;
 }
-/**
- * 
- * @export
- * @interface SwBaselineReadOnlyFields
- */
 export interface SwBaselineReadOnlyFields {
     /**
      * [Read-Only] GUID identifying the specific software asset.
-     * @type {string}
-     * @memberof SwBaselineReadOnlyFields
      */
     'softwareId'?: string | null;
 }
-/**
- * 
- * @export
- * @interface SwBaselineRequestDeleteBodyInner
- */
 export interface SwBaselineRequestDeleteBodyInner {
-    /**
-     * 
-     * @type {string}
-     * @memberof SwBaselineRequestDeleteBodyInner
-     */
     'softwareId'?: string;
 }
-/**
- * 
- * @export
- * @interface SwBaselineRequiredFields
- */
+export interface SwBaselineRequestPostBodyItem {
+    /**
+     * [Required] Vendor of the software asset.
+     */
+    'softwareVendor': string;
+    /**
+     * [Required] Name of the software asset.
+     */
+    'softwareName': string;
+    /**
+     * [Required] Version of the software asset.
+     */
+    'version': string;
+    /**
+     * [Conditional] Approval date of the software asset. If Approval Status is set to \"Unapproved\" or \"In Progress\", Approval Date will be set to null.
+     */
+    'approvalDate'?: number | null;
+    /**
+     * [Optional] Type of the software asset.
+     */
+    'softwareType'?: string | null;
+    /**
+     * [Optional] Parent system of the software asset.
+     */
+    'parentSystem'?: string | null;
+    /**
+     * [Optional] Subsystem of the software asset.
+     */
+    'subsystem'?: string | null;
+    /**
+     * [Optional] Network of the software asset.
+     */
+    'network'?: string | null;
+    /**
+     * [Optional] Hosting environment of the software asset.
+     */
+    'hostingEnvironment'?: string | null;
+    /**
+     * [Optional] Dependencies of the software asset.
+     */
+    'softwareDependencies'?: string | null;
+    /**
+     * [Optional] Cryptographic hash of the software asset.
+     */
+    'cryptographicHash'?: string | null;
+    /**
+     * [Optional] In-service data of the software asset.
+     */
+    'inServiceData'?: string | null;
+    /**
+     * [Optional] IT budget UII of the software asset.
+     */
+    'itBudgetUii'?: string | null;
+    /**
+     * [Optional] Fiscal year (FY) of the software asset.
+     */
+    'fiscalYear'?: string | null;
+    /**
+     * [Optional] Period of performance (POP) end date of the software asset.
+     */
+    'popEndDate'?: number | null;
+    /**
+     * [Optional] License or contract number of the software asset.
+     */
+    'licenseOrContract'?: string | null;
+    /**
+     * [Optional] License term of the software asset.
+     */
+    'licenseTerm'?: string | null;
+    /**
+     * [Optional] Cost per license of the software asset. Number will be converted to display 2 decimal points.
+     */
+    'costPerLicense'?: number | null;
+    /**
+     * [Optional] Total licenses of the software asset.
+     */
+    'totalLicenses'?: number | null;
+    /**
+     * [Optional] Total license cost of the software asset. Number will be converted to display 2 decimal points.
+     */
+    'totalLicenseCost'?: number | null;
+    /**
+     * [Optional] Number of licenses used for the software asset.
+     */
+    'licensesUsed'?: number | null;
+    /**
+     * [Optional] Point of contact (POC) for the software asset.
+     */
+    'licensePoc'?: string | null;
+    /**
+     * [Optional] License renewal date for the software asset.
+     */
+    'licenseRenewalDate'?: number | null;
+    /**
+     * [Optional] License expiration date for the software asset.
+     */
+    'licenseExpirationDate'?: number | null;
+    /**
+     * [Optional] Approval status of the software asset.
+     */
+    'approvalStatus'?: string | null;
+    /**
+     * [Optional] Release date of the software asset.
+     */
+    'releaseDate'?: number | null;
+    /**
+     * [Optional] Maintenance date of the software asset.
+     */
+    'maintenanceDate'?: number | null;
+    /**
+     * [Optional] Retirement date of the software asset.
+     */
+    'retirementDate'?: number | null;
+    /**
+     * [Optional] End of life support date of the software asset.
+     */
+    'endOfLifeSupportDate'?: number | null;
+    /**
+     * [Optional] If set, the Extended End of Life/Support Date cannot occur prior to the End of Life/Support Date.
+     */
+    'extendedEndOfLifeSupportDate'?: number | null;
+    /**
+     * [Optional] Indicates whether the asset is a critical information system asset.
+     */
+    'criticalAsset'?: boolean | null;
+    /**
+     * [Optional] Location of the software asset.
+     */
+    'location'?: string | null;
+    /**
+     * [Optional] Purpose of the software asset.
+     */
+    'purpose'?: string | null;
+    /**
+     * [Optional] Unsupported operating system. VA only.
+     */
+    'unsupportedOperatingSystem'?: boolean | null;
+    /**
+     * [Optional] Unapproved software from TRM. VA only
+     */
+    'unapprovedSoftwareFromTrm'?: boolean | null;
+    /**
+     * [Optional] Approved waiver. VA only
+     */
+    'approvedWaiver'?: boolean | null;
+}
+export interface SwBaselineRequestPutBodyItem {
+    /**
+     * [Read-Only] GUID identifying the specific software asset.
+     */
+    'softwareId': string | null;
+    /**
+     * [Required] Vendor of the software asset.
+     */
+    'softwareVendor': string;
+    /**
+     * [Required] Name of the software asset.
+     */
+    'softwareName': string;
+    /**
+     * [Required] Version of the software asset.
+     */
+    'version': string;
+    /**
+     * [Conditional] Approval date of the software asset. If Approval Status is set to \"Unapproved\" or \"In Progress\", Approval Date will be set to null.
+     */
+    'approvalDate'?: number | null;
+    /**
+     * [Optional] Type of the software asset.
+     */
+    'softwareType'?: string | null;
+    /**
+     * [Optional] Parent system of the software asset.
+     */
+    'parentSystem'?: string | null;
+    /**
+     * [Optional] Subsystem of the software asset.
+     */
+    'subsystem'?: string | null;
+    /**
+     * [Optional] Network of the software asset.
+     */
+    'network'?: string | null;
+    /**
+     * [Optional] Hosting environment of the software asset.
+     */
+    'hostingEnvironment'?: string | null;
+    /**
+     * [Optional] Dependencies of the software asset.
+     */
+    'softwareDependencies'?: string | null;
+    /**
+     * [Optional] Cryptographic hash of the software asset.
+     */
+    'cryptographicHash'?: string | null;
+    /**
+     * [Optional] In-service data of the software asset.
+     */
+    'inServiceData'?: string | null;
+    /**
+     * [Optional] IT budget UII of the software asset.
+     */
+    'itBudgetUii'?: string | null;
+    /**
+     * [Optional] Fiscal year (FY) of the software asset.
+     */
+    'fiscalYear'?: string | null;
+    /**
+     * [Optional] Period of performance (POP) end date of the software asset.
+     */
+    'popEndDate'?: number | null;
+    /**
+     * [Optional] License or contract number of the software asset.
+     */
+    'licenseOrContract'?: string | null;
+    /**
+     * [Optional] License term of the software asset.
+     */
+    'licenseTerm'?: string | null;
+    /**
+     * [Optional] Cost per license of the software asset. Number will be converted to display 2 decimal points.
+     */
+    'costPerLicense'?: number | null;
+    /**
+     * [Optional] Total licenses of the software asset.
+     */
+    'totalLicenses'?: number | null;
+    /**
+     * [Optional] Total license cost of the software asset. Number will be converted to display 2 decimal points.
+     */
+    'totalLicenseCost'?: number | null;
+    /**
+     * [Optional] Number of licenses used for the software asset.
+     */
+    'licensesUsed'?: number | null;
+    /**
+     * [Optional] Point of contact (POC) for the software asset.
+     */
+    'licensePoc'?: string | null;
+    /**
+     * [Optional] License renewal date for the software asset.
+     */
+    'licenseRenewalDate'?: number | null;
+    /**
+     * [Optional] License expiration date for the software asset.
+     */
+    'licenseExpirationDate'?: number | null;
+    /**
+     * [Optional] Approval status of the software asset.
+     */
+    'approvalStatus'?: string | null;
+    /**
+     * [Optional] Release date of the software asset.
+     */
+    'releaseDate'?: number | null;
+    /**
+     * [Optional] Maintenance date of the software asset.
+     */
+    'maintenanceDate'?: number | null;
+    /**
+     * [Optional] Retirement date of the software asset.
+     */
+    'retirementDate'?: number | null;
+    /**
+     * [Optional] End of life support date of the software asset.
+     */
+    'endOfLifeSupportDate'?: number | null;
+    /**
+     * [Optional] If set, the Extended End of Life/Support Date cannot occur prior to the End of Life/Support Date.
+     */
+    'extendedEndOfLifeSupportDate'?: number | null;
+    /**
+     * [Optional] Indicates whether the asset is a critical information system asset.
+     */
+    'criticalAsset'?: boolean | null;
+    /**
+     * [Optional] Location of the software asset.
+     */
+    'location'?: string | null;
+    /**
+     * [Optional] Purpose of the software asset.
+     */
+    'purpose'?: string | null;
+    /**
+     * [Optional] Unsupported operating system. VA only.
+     */
+    'unsupportedOperatingSystem'?: boolean | null;
+    /**
+     * [Optional] Unapproved software from TRM. VA only
+     */
+    'unapprovedSoftwareFromTrm'?: boolean | null;
+    /**
+     * [Optional] Approved waiver. VA only
+     */
+    'approvedWaiver'?: boolean | null;
+}
 export interface SwBaselineRequiredFields {
     /**
      * [Required] Vendor of the software asset.
-     * @type {string}
-     * @memberof SwBaselineRequiredFields
      */
     'softwareVendor'?: string;
     /**
      * [Required] Name of the software asset.
-     * @type {string}
-     * @memberof SwBaselineRequiredFields
      */
     'softwareName'?: string;
     /**
      * [Required] Version of the software asset.
-     * @type {string}
-     * @memberof SwBaselineRequiredFields
      */
     'version'?: string;
 }
-/**
- * 
- * @export
- * @interface SwBaselineResponseDelete
- */
 export interface SwBaselineResponseDelete {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof SwBaselineResponseDelete
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<SwBaselineResponseDeleteDataInner>}
-     * @memberof SwBaselineResponseDelete
-     */
     'data'?: Array<SwBaselineResponseDeleteDataInner>;
 }
-/**
- * 
- * @export
- * @interface SwBaselineResponseDeleteDataInner
- */
 export interface SwBaselineResponseDeleteDataInner {
-    /**
-     * 
-     * @type {number}
-     * @memberof SwBaselineResponseDeleteDataInner
-     */
     'systemId'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof SwBaselineResponseDeleteDataInner
-     */
     'softwareId'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof SwBaselineResponseDeleteDataInner
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof SwBaselineResponseDeleteDataInner
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface SwBaselineResponseGet
- */
 export interface SwBaselineResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof SwBaselineResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<SwBaselineResponseGetDataInner>}
-     * @memberof SwBaselineResponseGet
-     */
     'data'?: Array<SwBaselineResponseGetDataInner>;
-    /**
-     * 
-     * @type {Pagination}
-     * @memberof SwBaselineResponseGet
-     */
     'pagination'?: Pagination;
 }
-/**
- * 
- * @export
- * @interface SwBaselineResponseGetDataInner
- */
 export interface SwBaselineResponseGetDataInner {
     /**
      * [Required] Unique eMASS system identifier.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'systemId'?: number;
     /**
      * [Read-Only] GUID identifying the specific software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'softwareId'?: string | null;
     /**
      * [Required] Vendor of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'softwareVendor'?: string;
     /**
      * [Required] Name of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'softwareName'?: string;
     /**
      * [Required] Version of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'version'?: string;
     /**
      * [Optional] Type of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'softwareType'?: string | null;
     /**
      * [Optional] Parent system of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'parentSystem'?: string | null;
     /**
      * [Optional] Subsystem of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'subsystem'?: string | null;
     /**
      * [Optional] Network of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'network'?: string | null;
     /**
      * [Optional] Hosting environment of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'hostingEnvironment'?: string | null;
     /**
      * [Optional] Dependencies of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'softwareDependencies'?: string | null;
     /**
      * [Optional] Cryptographic hash of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'cryptographicHash'?: string | null;
     /**
      * [Optional] In-service data of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'inServiceData'?: string | null;
     /**
      * [Optional] IT budget UII of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'itBudgetUii'?: string | null;
     /**
      * [Optional] Fiscal year (FY) of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'fiscalYear'?: string | null;
     /**
      * [Optional] Period of performance (POP) end date of the software asset.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'popEndDate'?: number | null;
     /**
      * [Optional] License or contract number of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'licenseOrContract'?: string | null;
     /**
      * [Optional] License term of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'licenseTerm'?: string | null;
     /**
      * [Optional] Cost per license of the software asset. Number will be converted to display 2 decimal points.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'costPerLicense'?: number | null;
     /**
      * [Optional] Total licenses of the software asset.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'totalLicenses'?: number | null;
     /**
      * [Optional] Total license cost of the software asset. Number will be converted to display 2 decimal points.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'totalLicenseCost'?: number | null;
     /**
      * [Optional] Number of licenses used for the software asset.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'licensesUsed'?: number | null;
     /**
      * [Optional] Point of contact (POC) for the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'licensePoc'?: string | null;
     /**
      * [Optional] License renewal date for the software asset.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'licenseRenewalDate'?: number | null;
     /**
      * [Optional] License expiration date for the software asset.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'licenseExpirationDate'?: number | null;
     /**
      * [Optional] Approval status of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'approvalStatus'?: string | null;
     /**
      * [Optional] Release date of the software asset.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'releaseDate'?: number | null;
     /**
      * [Optional] Maintenance date of the software asset.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'maintenanceDate'?: number | null;
     /**
      * [Optional] Retirement date of the software asset.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'retirementDate'?: number | null;
     /**
      * [Optional] End of life support date of the software asset.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'endOfLifeSupportDate'?: number | null;
     /**
      * [Optional] If set, the Extended End of Life/Support Date cannot occur prior to the End of Life/Support Date.
-     * @type {number}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'extendedEndOfLifeSupportDate'?: number | null;
     /**
      * [Optional] Indicates whether the asset is a critical information system asset.
-     * @type {boolean}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'criticalAsset'?: boolean | null;
     /**
      * [Optional] Location of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'location'?: string | null;
     /**
      * [Optional] Purpose of the software asset.
-     * @type {string}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'purpose'?: string | null;
     /**
      * [Optional] Unsupported operating system. VA only.
-     * @type {boolean}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'unsupportedOperatingSystem'?: boolean | null;
     /**
      * [Optional] Unapproved software from TRM. VA only
-     * @type {boolean}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'unapprovedSoftwareFromTrm'?: boolean | null;
     /**
      * [Optional] Approved waiver. VA only
-     * @type {boolean}
-     * @memberof SwBaselineResponseGetDataInner
      */
     'approvedWaiver'?: boolean | null;
 }
-/**
- * 
- * @export
- * @interface SwBaselineResponsePostPut
- */
 export interface SwBaselineResponsePostPut {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof SwBaselineResponsePostPut
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<SwBaselineResponsePostPutDataInner>}
-     * @memberof SwBaselineResponsePostPut
-     */
     'data'?: Array<SwBaselineResponsePostPutDataInner>;
 }
-/**
- * 
- * @export
- * @interface SwBaselineResponsePostPutDataInner
- */
 export interface SwBaselineResponsePostPutDataInner {
-    /**
-     * 
-     * @type {number}
-     * @memberof SwBaselineResponsePostPutDataInner
-     */
     'systemId'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof SwBaselineResponsePostPutDataInner
-     */
     'softwareId'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof SwBaselineResponsePostPutDataInner
-     */
     'success'?: boolean;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof SwBaselineResponsePostPutDataInner
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface SystemResponse
- */
 export interface SystemResponse {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof SystemResponse
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Systems}
-     * @memberof SystemResponse
-     */
     'data'?: Systems;
 }
-/**
- * 
- * @export
- * @interface SystemRolesCategoryResponse
- */
 export interface SystemRolesCategoryResponse {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof SystemRolesCategoryResponse
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<RoleCategory>}
-     * @memberof SystemRolesCategoryResponse
-     */
     'data'?: Array<RoleCategory> | null;
 }
-/**
- * 
- * @export
- * @interface SystemRolesResponse
- */
 export interface SystemRolesResponse {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof SystemRolesResponse
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<SystemRolesResponseDataInner>}
-     * @memberof SystemRolesResponse
-     */
     'data'?: Array<SystemRolesResponseDataInner>;
 }
-/**
- * 
- * @export
- * @interface SystemRolesResponseDataInner
- */
 export interface SystemRolesResponseDataInner {
-    /**
-     * 
-     * @type {string}
-     * @memberof SystemRolesResponseDataInner
-     */
     'roleCategory'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SystemRolesResponseDataInner
-     */
     'role'?: string;
 }
-/**
- * 
- * @export
- * @interface Systems
- */
 export interface Systems {
     /**
      * [Read-Only] Date the system was registered into eMASS.
-     * @type {number}
-     * @memberof Systems
      */
     'registrationCompletionDate'?: number | null;
     /**
      * [Read-Only] Identifies the current System Acquisition Phase for programs of record.
-     * @type {string}
-     * @memberof Systems
      */
     'systemLifeCycleAcquisitionPhase'?: string | null;
     /**
      * [Read-Only] Lists applicable tracking indicator(s).
-     * @type {string}
-     * @memberof Systems
      */
     'specialType'?: string | null;
     /**
      * [Read-Only] Provides a brief reason for any tracking indicator(s) selected.
-     * @type {string}
-     * @memberof Systems
      */
     'specialTypeDescription'?: string | null;
     /**
      * [Read-Only] Identifies the appropriate portfolio or capability area. Navy only.
-     * @type {string}
-     * @memberof Systems
      */
     'missionPortfolio'?: string | null;
     /**
      * [Read-Only] Indicates whether Naval Nuclear Propulsion Information (NNPI) is stored, disseminated, or processed through this system. Navy only.
-     * @type {boolean}
-     * @memberof Systems
      */
     'isNNPI'?: boolean | null;
     /**
      * [Read-Only] Indicates whether the system is pursuing an RBC authorization. Navy only.
-     * @type {boolean}
-     * @memberof Systems
      */
     'isRBC'?: boolean | null;
     /**
      * [Read-Only] Indicates if the system has a waiver from OPNAV N2N6G (DDCIO(N)) to proceed with a DIACAP accreditation. Navy and DIACAP only.
-     * @type {boolean}
-     * @memberof Systems
      */
     'isWaiver'?: boolean | null;
     /**
      * [Read-Only] The system record\'s Program Office. Navy only.
-     * @type {string}
-     * @memberof Systems
      */
     'programOffice'?: string | null;
     /**
      * [Read-Only] Vulnerability Remediation Asset Manager (VRAM) identification number. \"N/A\" indicates the system record is not currently registered in VRAM.  Navy only.
-     * @type {string}
-     * @memberof Systems
      */
     'vramId'?: string | null;
     /**
      * [Read-only] Unique system record identifier.
-     * @type {number}
-     * @memberof Systems
      */
     'systemId'?: number;
     /**
      * [Read-only] RMF/DIACAP Policy identifier for the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'policy'?: SystemsPolicyEnum | null;
     /**
      * [Read-Only] Registration type of the system record. Values include (assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider.)
-     * @type {string}
-     * @memberof Systems
      */
     'registrationType'?: SystemsRegistrationTypeEnum | null;
     /**
      * [Read-only] Name of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'name'?: string | null;
     /**
      * [Read-only] Acronym of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'acronym'?: string | null;
     /**
      * [Read-only] Description of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'description'?: string | null;
     /**
      * [Read-Only] Name of the top-level component that owns the system.
-     * @type {string}
-     * @memberof Systems
      */
     'instance'?: string | null;
     /**
      * [Read-Only] Owning organization of the system record. Values match the eMASS instance Organizational Hierarchy.
-     * @type {string}
-     * @memberof Systems
      */
     'owningOrganization'?: string | null;
     /**
      * [Read-only] Secondary organization that owns the system record (i.e. Sub-Organization-level.
-     * @type {string}
-     * @memberof Systems
      */
     'secondaryOrganization'?: string | null;
     /**
      * [Read-only] Version/Release Number of system record.
-     * @type {string}
-     * @memberof Systems
      */
     'versionReleaseNo'?: string | null;
     /**
      * [Read-only] Type of the system record. RMF values include the following options (IS Major Application, IS Enclave, Platform IT System). DIACAP values include the following options (Platform IT Interconnection, AIS Application, Outsourced IT-Based Process (DoD-controlled), Enclave, Outsourced IT-Based Process (service provider shared))
-     * @type {string}
-     * @memberof Systems
      */
     'systemType'?: SystemsSystemTypeEnum | null;
     /**
      * [Read-only] Is the system record a National Security System?
-     * @type {boolean}
-     * @memberof Systems
      */
     'isNSS'?: boolean | null;
     /**
      * [Read-only] Does the system record have a public facing component/presence.
-     * @type {boolean}
-     * @memberof Systems
      */
     'isPublicFacing'?: boolean | null;
     /**
      * [Read-only] Corresponding Cyber Operational Attributes Management System (COAMS) identifier for the system record.
-     * @type {number}
-     * @memberof Systems
      */
     'coamsId'?: number | null;
     /**
      * [Read-only] Identifies if system is a Type Authorization.
-     * @type {boolean}
-     * @memberof Systems
      */
     'isTypeAuthorization'?: boolean | null;
     /**
      * [Read-only] DITPR ID of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'ditprId'?: string;
     /**
      * [Read-Only] Same field as ditprId but displays as apmsId for Army only.
-     * @type {string}
-     * @memberof Systems
      */
     'apmsId'?: string | null;
     /**
      * [Read-Only] Same field as ditprId but displays as vasiId for VA only.
-     * @type {string}
-     * @memberof Systems
      */
     'vasiId'?: string | null;
     /**
      * [Read-only] Authorization Status of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'authorizationStatus'?: string | null;
     /**
      * [Read-only] Authorization Date of the system record.
-     * @type {number}
-     * @memberof Systems
      */
     'authorizationDate'?: number | null;
     /**
      * [Read-only] Authorization Termination Date of the system record.
-     * @type {number}
-     * @memberof Systems
      */
     'authorizationTerminationDate'?: number | null;
     /**
      * [Read-only] Length of system\'s Authorization. Calculated based off of Authorization Date & Authorization Termination Date.
-     * @type {number}
-     * @memberof Systems
      */
     'authorizationLength'?: number | null;
     /**
      * [Read-Only] Document an assessment of overall cybersecurity risk (Very Low, Low, Moderate, High, Very High) and identify the key drivers for assessment.
-     * @type {string}
-     * @memberof Systems
      */
     'securityControlsAssessorExecutiveSummary'?: string | null;
     /**
      * [Read-Only] Document an assessment of overall cybersecurity risk (Very Low, Low, Moderate, High, Very High) and identify the key drivers for assessment. VA only
-     * @type {string}
-     * @memberof Systems
      */
     'riskReviewExecutiveSummary'?: string | null;
     /**
      * [Read-only] Terms/Conditions for receiving and maintaining the system\'s Authorization. Assigned by the Authorizing Official.
-     * @type {string}
-     * @memberof Systems
      */
     'termsForAuth'?: string | null;
     /**
      * [Read-only] Status of the approval of the system\'s RMF Security Plan. Values include the following options (Approved, Denied, Not Yet Approved).
-     * @type {string}
-     * @memberof Systems
      */
     'securityPlanApprovalStatus'?: SystemsSecurityPlanApprovalStatusEnum | null;
     /**
      * [Read-only] Approval date of the system\'s RMF Security Plan.
-     * @type {number}
-     * @memberof Systems
      */
     'securityPlanApprovalDate'?: number | null;
     /**
      * [Read-only] Mission Criticality of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'missionCriticality'?: string | null;
     /**
      * [Read-only] Geographical Association of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'geographicalAssociation'?: string | null;
     /**
      * [Read-only] Ownership of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'systemOwnershipControlled'?: string | null;
     /**
      * [Read-only] Governing Mission Area of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'governingMissionArea'?: string | null;
     /**
      * [Read-only] Primary functional area of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'primaryFunctionalArea'?: string | null;
     /**
      * [Read-only] Secondary functional area of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'secondaryFunctionalArea'?: string | null;
     /**
      * [Read-only] Primary Control Set of the system record. RMF values include the following options (NIST SP 800-53 Revision 4), DIACAP values include the following options (DoDI 8500.2)
-     * @type {string}
-     * @memberof Systems
      */
     'primaryControlSet'?: SystemsPrimaryControlSetEnum | null;
     /**
      * [Read-only] Confidentiality of the system record. RMF values include the following options (High, Moderate, Low)
-     * @type {string}
-     * @memberof Systems
      */
     'confidentiality'?: SystemsConfidentialityEnum | null;
     /**
      * [Read-only] Integrity of the system record. RMF values include the following options (High, Moderate, Low)
-     * @type {string}
-     * @memberof Systems
      */
     'integrity'?: SystemsIntegrityEnum | null;
     /**
      * [Read-only] Availability of the system record. RMF values include the following options (High, Moderate, Low)
-     * @type {string}
-     * @memberof Systems
      */
     'availability'?: SystemsAvailabilityEnum | null;
     /**
      * [Read-only] Overlays applied to the system record. Multiple values are separated by semi-colon \';\'.
-     * @type {string}
-     * @memberof Systems
      */
     'appliedOverlays'?: string | null;
     /**
      * [Read-only] The STIG\'s applied to the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'appliedStigs'?: string | null;
     /**
      * [Read-only] RMF Activity of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'rmfActivity'?: string | null;
     /**
      * [Read-only] Cross Domain Tickets of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'crossDomainTicket'?: string | null;
     /**
      * [Read-Only] DITPR-DON identifier of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'ditprDonId'?: string | null;
     /**
      * [Read-Only] MAC level of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'mac'?: SystemsMacEnum | null;
     /**
      * [Read-Only] DoD Confidentiality level of the system record.
-     * @type {string}
-     * @memberof Systems
      */
     'dodConfidentiality'?: SystemsDodConfidentialityEnum | null;
     /**
      * [Read-Only] Is there a Contingency Plan in place for this system that addresses disruptions in operations?
-     * @type {boolean}
-     * @memberof Systems
      */
     'contingencyPlanRequired'?: boolean | null;
     /**
      * [Read-Only] Filename of the system\'s Contingency Plan artifact.
-     * @type {string}
-     * @memberof Systems
      */
     'contingencyPlanArtifact'?: string | null;
     /**
      * [Read-only] Has the system record\'s Contingency Plan been tested?
-     * @type {boolean}
-     * @memberof Systems
      */
     'contingencyPlanTested'?: boolean | null;
     /**
      * [Read-only] Date the system record\'s Contingency Plan was tested.
-     * @type {number}
-     * @memberof Systems
      */
     'contingencyPlanTestDate'?: number | null;
     /**
      * [Read-Only] Is the system required to complete a Security Review?
-     * @type {boolean}
-     * @memberof Systems
      */
     'securityReviewRequired'?: boolean | null;
     /**
      * [Read-Only] Has a Security Review been completed for this system?
-     * @type {boolean}
-     * @memberof Systems
      */
     'securityReviewCompleted'?: boolean | null;
     /**
      * [Read-Only] Date of the system\'s latest security review or annual assessment.
-     * @type {number}
-     * @memberof Systems
      */
     'securityReviewCompletionDate'?: number | null;
     /**
      * [Read-Only] Date when the system\'s next security review or annual assessment is due by.
-     * @type {number}
-     * @memberof Systems
      */
     'nextSecurityReviewDueDate'?: number | null;
     /**
      * [Read-Only] Does the system record have an Ongoing or Risk Accepted POA&M Item?
-     * @type {boolean}
-     * @memberof Systems
      */
     'hasOpenPoamItem'?: boolean | null;
     /**
      * [Read-Only] Does the system record have an Ongoing or Risk Accepted POA&M Item 90 to 120 days past its Scheduled Completion Date?
-     * @type {boolean}
-     * @memberof Systems
      */
     'hasOpenPoamItem90to120PastScheduledCompletionDate'?: boolean | null;
     /**
      * [Read-Only] Does the system record have an Ongoing or Risk Accepted POA&M Item 120 days past its Scheduled Completion Date?
-     * @type {boolean}
-     * @memberof Systems
      */
     'hasOpenPoamItem120PlusPastScheudledCompletionDate'?: boolean | null;
     /**
      * [Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)
-     * @type {string}
-     * @memberof Systems
      */
     'impact'?: SystemsImpactEnum | null;
     /**
      * [Read-only] Does the system record contain and/or process Controlled Unclassified information?
-     * @type {boolean}
-     * @memberof Systems
      */
     'hasCUI'?: boolean | null;
     /**
      * [Read-only] Does the system record contain and/or process Personally Identifiable Information?
-     * @type {boolean}
-     * @memberof Systems
      */
     'hasPII'?: boolean | null;
     /**
      * [Read-only] Does the system record contain and/or process Personal Health Information?
-     * @type {boolean}
-     * @memberof Systems
      */
     'hasPHI'?: boolean | null;
     /**
      * [Read-Only] Determine if a PPSM registration is required.
-     * @type {string}
-     * @memberof Systems
      */
     'ppsmRegistrationRequired'?: string | null;
     /**
      * [Read-only] Unique identifier for the DoD\'s Ports, Protocols, and Services Management Registry system.
-     * @type {string}
-     * @memberof Systems
      */
     'ppsmRegistryNumber'?: string | null;
     /**
      * [Read-Only] Clarify why a PPSM registraiton is not necessary.
-     * @type {string}
-     * @memberof Systems
      */
     'ppsmRegistrationExemptionJustification'?: string | null;
     /**
      * [Read-only] Identify the interconnected information systems and corresponding identifiers within control CA-3.
-     * @type {string}
-     * @memberof Systems
      */
     'interconnectedInformationSystemAndIdentifiers'?: string | null;
     /**
      * [Read-only] Does the system require a Privacy Impact Assessment?
-     * @type {boolean}
-     * @memberof Systems
      */
     'privacyImpactAssessmentRequired'?: boolean | null;
     /**
      * [Read-only] Status of the PIA, availability values include the following options (Not Started, In Progress, Completed)
-     * @type {string}
-     * @memberof Systems
      */
     'privacyImpactAssessmentStatus'?: SystemsPrivacyImpactAssessmentStatusEnum | null;
     /**
      * [Read-only] Date in which the system\'s PIA took place.
-     * @type {number}
-     * @memberof Systems
      */
     'privacyImpactAssessmentDate'?: number | null;
     /**
      * [Read-Only] Filename of the system\'s PIA artifact.
-     * @type {string}
-     * @memberof Systems
      */
     'privacyImpactAssessmentArtifact'?: string | null;
     /**
      * [Read-only] User-defined field to augment Ad Hoc Reporting.
-     * @type {string}
-     * @memberof Systems
      */
     'userDefinedField1'?: string | null;
     /**
      * [Read-only] User-defined field to augment Ad Hoc Reporting.
-     * @type {string}
-     * @memberof Systems
      */
     'userDefinedField2'?: string | null;
     /**
      * [Read-only] User-defined field to augment Ad Hoc Reporting.
-     * @type {string}
-     * @memberof Systems
      */
     'userDefinedField3'?: string | null;
     /**
      * [Read-only] User-defined field to augment Ad Hoc Reporting.
-     * @type {string}
-     * @memberof Systems
      */
     'userDefinedField4'?: string | null;
     /**
      * [Read-only] User-defined field to augment Ad Hoc Reporting.
-     * @type {string}
-     * @memberof Systems
      */
     'userDefinedField5'?: string | null;
     /**
      * [Read-only] Displays the system\'s current step within the RMF Lifecycle.
-     * @type {string}
-     * @memberof Systems
      */
     'currentRmfLifecycleStep'?: SystemsCurrentRmfLifecycleStepEnum | null;
     /**
      * [Read-only] Include any additional information required by the organization.
-     * @type {string}
-     * @memberof Systems
      */
     'otherInformation'?: string | null;
     /**
      * [Read-only] Indicates if the system reports to the DoD Cyber Hygiene Scorecard.
-     * @type {boolean}
-     * @memberof Systems
      */
     'reportsForScorecard'?: boolean | null;
     /**
      * [Read-Only] The overall classification level of information that the System is approved to collect, process, store, and/or distribute.
-     * @type {string}
-     * @memberof Systems
      */
     'highestSystemDataClassification'?: string | null;
     /**
      * [Read-Only] Same field as highestSystemDataClassification, but displays as overallClassification for NISP only.
-     * @type {string}
-     * @memberof Systems
      */
     'overallClassification'?: string | null;
     /**
      * [Read-Only] Indicates if the system contains High Value Assets. Does not display if value is null
-     * @type {boolean}
-     * @memberof Systems
      */
     'isHVA'?: boolean | null;
     /**
      * [Read-Only] Per OMB Circular A-127, a financial management system includes the core financial systems and the financial portions of mixed systems necessary to support financial management, including automated and manual processes, procedures, and controls, data, hardware, software, and support personnel dedicated to the operation and maintenance of system functions. The following are examples of financial management systems: core financial systems, procurement systems, loan systems, grants systems, payroll systems, budget formulation systems, billing systems, and travel systems. 
-     * @type {boolean}
-     * @memberof Systems
      */
     'isFinancialManagement'?: boolean | null;
     /**
      * [Read-Only] A reciprocity system is any information system that is part of a mutual agreement among participating organizations to accept each other\'s security assessments in order to reuse information system resources and/or to accept each other\'s assessed security posture in order to share information. 
-     * @type {boolean}
-     * @memberof Systems
      */
     'isReciprocity'?: boolean | null;
     /**
      * [Read-Only] The following justifications are acceptable for exemption from reciprocity: (a) the existence of the system is classified (not the data, but the existence of the system) or (b) the system\'s authorization to operate is in the process of being pulled (e.g. DATO, Decommission). 
-     * @type {string}
-     * @memberof Systems
      */
     'reciprocityExemption'?: string | null;
     /**
      * [Read-Only] Is this a cloud-based IS?
-     * @type {boolean}
-     * @memberof Systems
      */
     'cloudComputing'?: boolean | null;
     /**
      * [Read-Only] Values include the following: (Hybrid, Private, Public)
-     * @type {string}
-     * @memberof Systems
      */
     'cloudType'?: SystemsCloudTypeEnum | null;
     /**
      * [Read-Only] The Authority to Connect decision. Values include the following: (Authority to Connect (ATC), Denial of Authority to Connect (DATC), Not Yet Connected, Decommissioned) 
-     * @type {string}
-     * @memberof Systems
      */
     'authorizationToConnectStatus'?: SystemsAuthorizationToConnectStatusEnum | null;
     /**
      * [Read-Only] Software as a Service (SaaS) cloud service model.
-     * @type {boolean}
-     * @memberof Systems
      */
     'isSaaS'?: boolean | null;
     /**
      * [Read-Only] Platform as a Service (PaaS) cloud service model.
-     * @type {boolean}
-     * @memberof Systems
      */
     'isPaaS'?: boolean | null;
     /**
      * [Read-Only] Infrastructure as a Service (IaaS) cloud service model.
-     * @type {boolean}
-     * @memberof Systems
      */
     'isIaaS'?: boolean | null;
     /**
      * [Read-Only] Free text field to include other cloud service models.
-     * @type {string}
-     * @memberof Systems
      */
     'otherServiceModels'?: string | null;
     /**
      * [Read-Only] Indicates the date by which the System needs to be deployed to a production environment.
-     * @type {number}
-     * @memberof Systems
      */
     'needDate'?: number | null;
     /**
      * [Read-Only] The overall risk score of the system
-     * @type {string}
-     * @memberof Systems
      */
     'overallRiskScore'?: string | null;
     /**
      * [Read-Only] Identifies whether a System has been designated as High Risk Review. USCG and Navy only.
-     * @type {boolean}
-     * @memberof Systems
      */
     'isHRR'?: boolean | null;
     /**
      * [Read-Only] The Connectivity Authorization Date.
-     * @type {number}
-     * @memberof Systems
      */
     'connectivityAuthorizationDate'?: number | null;
     /**
      * [Read-Only] The Connectivity Authorization Termination Date.
-     * @type {number}
-     * @memberof Systems
      */
     'connectivityAuthorizationTerminationDate'?: number | null;
     /**
      * [Read-Only] Indicate the date by which the System needs to be deployed to a production environment. VA only.
-     * @type {string}
-     * @memberof Systems
      */
     'systemDevelopmentLifeCycle'?: string | null;
     /**
      * [Read-Only] Is this IS reportable per Federal Information Security Management Act (FISMA) established requirements? VA only
-     * @type {boolean}
-     * @memberof Systems
      */
     'isFISMAReportable'?: boolean | null;
     /**
      * [Read-Only] System Tags for enterprise level, to include CIO and CISO, tracking efforts. VA only.
-     * @type {string}
-     * @memberof Systems
      */
     'groupTagging'?: string | null;
     /**
      * [Read-Only] System Tag explanation(s) for enterprise level, to include CIO and CISO, tracking efforts. VA only.
-     * @type {string}
-     * @memberof Systems
      */
     'groupTagDescriptions'?: string | null;
     /**
      * [Read-Only] The system\'s DADMS ID. USMC only.
-     * @type {string}
-     * @memberof Systems
      */
     'dadmsId'?: string | null;
     /**
      * [Read-Only] Date the system expires in DADMS. USMC only.
-     * @type {number}
-     * @memberof Systems
      */
     'dadmsExpirationDate'?: number | null;
     /**
      * [Read-Only] Identify the type of connectivity for the network/enclave, e.g., DISA circuit (NIPR, SIPR) or HPCMP circuit (DREN, SDREN, Outreach). Navy only.
-     * @type {string}
-     * @memberof Systems
      */
     'enclaveConnectivity'?: string | null;
     /**
      * [Read-Only] Identify the primary computing environment for where the information system is deployed. Navy only.
-     * @type {string}
-     * @memberof Systems
      */
     'environmentType'?: string | null;
     /**
      * [Read-Only] Indicate whether the information system provides inheritable controls. Navy only
-     * @type {boolean}
-     * @memberof Systems
      */
     'navyCommonControlProvider'?: boolean | null;
     /**
      * [Read-Only] Identify the broker responsible for the delivery of commercial cloud services and capabilities. Refer to Navy Commercial Cloud Brokerage Policy. Navy Only
-     * @type {string}
-     * @memberof Systems
      */
     'navyCloudBroker'?: string | null;
     /**
      * [Read-Only] The eMASS ID of the identified cloud broker. Navy only.
-     * @type {number}
-     * @memberof Systems
      */
     'cloudBrokerEmassId'?: number | null;
     /**
      * [Read-Only] The provisional authorization termination date of the identified cloud broker. Navy only
-     * @type {number}
-     * @memberof Systems
      */
     'cloudBrokerProvisionalAuthorizationAtd'?: number | null;
     /**
      * [Read-Only] Indicate whether this is a joint authorization being issued by two or more Authorizing Officials. Navy only
-     * @type {boolean}
-     * @memberof Systems
      */
     'navyJointAuthorization'?: boolean | null;
     /**
      * [Read-Only] Provide all NMCI CLINs associated to the system/services within the authorization boundary. Navy only
-     * @type {string}
-     * @memberof Systems
      */
     'nmciNgenClins'?: string | null;
     /**
      * [Read-Only] Identify the Navy enterprise network where the information system is deployed. Navy only
-     * @type {string}
-     * @memberof Systems
      */
     'enterpriseLocations'?: string | null;
     /**
      * [Read-Only] Systems that have public-facing components/presences are typically required to be documented and registered as part of Organzationally-approved whitelisting processes.
-     * @type {string}
-     * @memberof Systems
      */
     'whitelistId'?: string | null;
     /**
      * [Read-Only] Provide/upload the documentation that identifies or describes the components or aspects of the System that are public-facing (whitelisted).
-     * @type {string}
-     * @memberof Systems
      */
     'whitelistInventory'?: string | null;
     /**
      * [Read-Only] Values include the following options (I,II,III)
-     * @type {string}
-     * @memberof Systems
      */
     'acquisitionCategory'?: string | null;
     /**
      * [Read-Only] Lists the software category.
-     * @type {string}
-     * @memberof Systems
      */
     'softwareCategory'?: string | null;
     /**
      * [Read-Only] Name of the system\'s Cybersecurity Service Provider.
-     * @type {string}
-     * @memberof Systems
      */
     'cybersecurityServiceProvider'?: string | null;
     /**
      * [Read-Only] If Not Applicable, provide the exception justification.
-     * @type {string}
-     * @memberof Systems
      */
     'cybersecurityServiceProviderExceptionJustification'?: string | null;
     /**
      * [Read-Only] MTD represents the total amount of time leaders/managers are willing to accept for a process outage or disruption.
-     * @type {string}
-     * @memberof Systems
      */
     'maximumTolerableDowntime'?: SystemsMaximumTolerableDowntimeEnum | null;
     /**
      * [Read-Only] RTO defines the maximum amount of time a system can remain unavailable before there is an unacceptable impact on other systems, supported business processes, and the MTD.
-     * @type {string}
-     * @memberof Systems
      */
     'recoveryTimeObjective'?: string | null;
     /**
      * [Read-Only] RPO represents the point in time, prior to a disruption or system outage, to which mission/business data can be recovered (given the most recent backup copy of the data) after an outage. The system data/information owner determines an acceptable RPO in terms of amount of tolerable data loss before unacceptable impact occurs.
-     * @type {string}
-     * @memberof Systems
      */
     'recoveryPointObjective'?: string | null;
     /**
      * [Read-Only] Is a Business Impact Analysis in place that identifies critical business processes, MTD, RTO, and RPO?
-     * @type {boolean}
-     * @memberof Systems
      */
     'businessImpactAnalysisRequired'?: boolean | null;
     /**
      * [Read-Only] Filename of the system\'s Business Impact Analysis artifact.
-     * @type {string}
-     * @memberof Systems
      */
     'businessImpactAnalysisArtifact'?: string | null;
     /**
      * [Read-Only] Is there a Incident Response Plan in place for this system that provides the roadmap for implementing the incident response capability?
-     * @type {boolean}
-     * @memberof Systems
      */
     'incidentResponsePlanRequired'?: boolean | null;
     /**
      * [Read-Only] Filename of the system\'s Incident Response Plan artifact.
-     * @type {string}
-     * @memberof Systems
      */
     'incidentResponsePlanArtifact'?: string | null;
     /**
      * [Read-Only] Is there a Disaster Recovery Plan in place for this system that addresses information system disruptions that require relocation?
-     * @type {boolean}
-     * @memberof Systems
      */
     'disasterRecoveryPlanRequired'?: boolean | null;
     /**
      * [Read-Only] Filename of the system\'s Disaster Recovery Plan artifact.
-     * @type {string}
-     * @memberof Systems
      */
     'disasterRecoveryPlanArtifact'?: string | null;
     /**
      * [Read-Only] Indicate whether a Privacy Threshold Analysis (PTA) has been performed for this IS.
-     * @type {boolean}
-     * @memberof Systems
      */
     'privacyThresholdAnalysisCompleted'?: boolean | null;
     /**
      * [Read-Only] Date in which this sytem\'s Privacy Threshold Analysis took place.
-     * @type {number}
-     * @memberof Systems
      */
     'privacyThresholdAnalysisDate'?: number | null;
     /**
      * [Read-Only] Filename of the system\'s Privacy Threshold Analysis artifact.
-     * @type {string}
-     * @memberof Systems
      */
     'privacyThresholdAnalysisArtifact'?: string | null;
     /**
      * [Read-Only] Does this system require a Privacy Act System of Record Notice per DoD 5400.11-R?
-     * @type {boolean}
-     * @memberof Systems
      */
     'privacyActSystemOfRecordsNoticeRequired'?: boolean | null;
     /**
      * [Read-Only] Indicate whether an E-Authentication Risk Assessment has been performed for the system in accordance with OMB M-04-04.
-     * @type {boolean}
-     * @memberof Systems
      */
     'eAuthenticationRiskAssessmentRequired'?: boolean | null;
     /**
      * [Read-Only] Date this system\'s EAuthentication Risk Assessment took place.
-     * @type {number}
-     * @memberof Systems
      */
     'eAuthenticationRiskAssessmentDate'?: number | null;
     /**
      * [Read-Only] Filename of the system\'s Privacy Threshold Analysis artifact.
-     * @type {string}
-     * @memberof Systems
      */
     'eAuthenticationRiskAssessmentArtifact'?: string | null;
     /**
      * [Read-Only] Identify the total number of assets associated with this boundary that are only on IPv4.
-     * @type {number}
-     * @memberof Systems
      */
     'ipv4OnlyAssets'?: number | null;
     /**
      * [Read-Only] Identify the total number of assets associated with this boundary that are only on IPv6.
-     * @type {number}
-     * @memberof Systems
      */
     'ipv6OnlyAssets'?: number | null;
     /**
      * [Read-Only] Identify the total number of assets associated with this boundary that are operating on IPv4/IPv6 dual-stack.
-     * @type {number}
-     * @memberof Systems
      */
     'ipv4Ipv6DualStackAssets'?: number | null;
     /**
      * [Read-Only] Total number of IPv4, IPv6, and dual-stack assets identified. Value calculated upon Save action
-     * @type {number}
-     * @memberof Systems
      */
     'totalIpAssets'?: number | null;
     /**
      * [Read-Only] Identify the organization that generated the existing authorization package, including (where applicable) individual points of contact.
-     * @type {string}
-     * @memberof Systems
      */
     'originatingOrganization'?: string | null;
     /**
      * [Read-Only] Provide a detailed justification as to why this system should be deployed and used within the requesting organization.
-     * @type {string}
-     * @memberof Systems
      */
     'systemUseJustification'?: string | null;
     /**
      * [Read-Only] Filename of the System Use Justification Artifact, including the file extension.
-     * @type {string}
-     * @memberof Systems
      */
     'systemUseJustificationArtifact'?: string | null;
     /**
      * [Read-Only] The system\'s Authority to Use Status.
-     * @type {string}
-     * @memberof Systems
      */
     'authorizationToUseStatus'?: string | null;
     /**
      * [Read-Only] The system\'s Reciprocity Acceptance Status. Army IC only.
-     * @type {string}
-     * @memberof Systems
      */
     'reciprocityAcceptanceStatus'?: string | null;
     /**
      * [Read-Only] The system\'s Use Authorization Date.
-     * @type {number}
-     * @memberof Systems
      */
     'useAuthorizationDate'?: number | null;
     /**
      * [Read-Only] The system\'s Reciprocity Acceptance Date. Army IC only.
-     * @type {number}
-     * @memberof Systems
      */
     'reciprocityAcceptanceDate'?: number | null;
     /**
      * [Read-Only] The system\'s Use Authorization Termination Date.
-     * @type {number}
-     * @memberof Systems
      */
     'useAuthorizationTerminationDate'?: number | null;
     /**
      * [Read-Only] The system\'s Reciprocity Acceptance Termination Date. Army IC only.
-     * @type {number}
-     * @memberof Systems
      */
     'reciprocityAcceptanceTerminationDate'?: number | null;
     /**
      * [Read-Only] The system\'s Terms / Conditions for Use Summary.
-     * @type {string}
-     * @memberof Systems
      */
     'termsConditionsForUseSummary'?: string | null;
     /**
      * [Read-Only] The system\'s Terms / Conditions for Reciprocity Summary. Army IC only.
-     * @type {string}
-     * @memberof Systems
      */
     'termsConditionsForReciprocitySummary'?: string | null;
     /**
      * [Read-Only] Annotate \'Yes\' if your system performs a Primary Mission Essential Function. VA only
-     * @type {boolean}
-     * @memberof Systems
      */
     'primaryMissionEssentialFunction'?: boolean | null;
     /**
      * [Read-Only] The FIPS category \"Availability\" of this system must be marked \"High\" if the system is listed as a PMEF, and the RTO must be 12 hours or shorter. VA only
-     * @type {string}
-     * @memberof Systems
      */
     'pmefDescription'?: string | null;
     /**
      * [Read-Only] Annotate \"Yes\" if your system performs a Mission Essential Function. VA only.
-     * @type {boolean}
-     * @memberof Systems
      */
     'missionEssentialFunction'?: boolean | null;
     /**
      * [Read-Only] MEFs are listed in the OIT Continuity Plan. VA Handbook 0322 will be updated with these MEFs. VA only.
-     * @type {string}
-     * @memberof Systems
      */
     'mefDescription'?: string | null;
     /**
      * [Read-Only] Identify the administration that this information system supports. VA only.
-     * @type {string}
-     * @memberof Systems
      */
     'administration'?: string | null;
     /**
      * [Read-Only] If the Administration field is set to \"Other\", this free-text field becomes required. VA only.
-     * @type {string}
-     * @memberof Systems
      */
     'administrationOtherJustification'?: string | null;
     /**
      * [Read-Only] The date the Authority to Connect (ATC) or Interim Authority to Connect (IATC) was granted.
-     * @type {number}
-     * @memberof Systems
      */
     'atcIatcGrantedDate'?: number | null;
     /**
      * [Read-Only] The date the Authority to Connect (ATC) or Interim Authority to Connect (IATC) expires.
-     * @type {number}
-     * @memberof Systems
      */
     'atcIatcExpirationDate'?: number | null;
     /**
      * [Read-Only] List of pending items required for the Authority to Connect (ATC) or Interim Authority to Connect (IATC).
-     * @type {string}
-     * @memberof Systems
      */
     'atcIatcPendingItems'?: string | null;
     /**
      * [Read-Only] The date the pending items are due.
-     * @type {number}
-     * @memberof Systems
      */
     'pendingItemsDueDate'?: number | null;
     /**
      * [Read-Only] A DoDIN-N system is all encompassing for the following: Navy networks, systems, sites, corporate assets, centrally managed programs, programs of record, standalone, excepted, enterprise, non-enterprise, cloud, NIPRNET, SIPRNET, GENSER Classified, Defense Research Engineering Network (DREN), Secret DREN (SDREN), connected to the DoDIN or through commercial lines that are owned, operated, leased, contracted, maintained, managed, administered, house Navy data, house Navy personally identifiable information, house Navy protected health information, or controlled unclassified information. The DoDIN-N also includes commercial information technology, weapons systems/program manager/program of record/platform information technology, and operational technology. Navy only.
-     * @type {boolean}
-     * @memberof Systems
      */
     'dodinnSystemId'?: boolean | null;
     /**
      * [Read-Only] FCC CRMA/NAO approval for DoDIN-N operations. Navy only.
-     * @type {string}
-     * @memberof Systems
      */
     'authorizationToUseConnectStatus'?: string | null;
     /**
      * [Read-Only] The Use/Connect Authorization Date. Navy only.
-     * @type {number}
-     * @memberof Systems
      */
     'useConnectAuthorizationDate'?: number | null;
     /**
      * [Read-Only] The Use/Connect Authorization Termination Date Navy only.
-     * @type {number}
-     * @memberof Systems
      */
     'useConnectAuthorizationTerminationDate'?: number | null;
     /**
      * [Read-Only] Provide a description (if applicable) of any specific limitations or restrictions placed on the operation of the information system as part of the authorization to use/connect decision. Navy only.
-     * @type {string}
-     * @memberof Systems
      */
     'termsConditionsForUseConnectSummary'?: string | null;
     /**
      * [Read-Only] Identify the number of System Workstations. This data will be used for the National Industrial Security System (NISS) facility categorization. If field is not applicable enter \"0\". NISP only.
-     * @type {number}
-     * @memberof Systems
      */
     'workstations'?: number | null;
     /**
      * [Read-Only] Identify the number of System Servers. This data will be used for the National Industrial Security System (NISS) facility categorization. If field is not applicable enter \"0\". NISP only.
-     * @type {number}
-     * @memberof Systems
      */
     'servers'?: number | null;
-    /**
-     * 
-     * @type {Array<ConnectivityCcsd>}
-     * @memberof Systems
-     */
     'connectivityCcsd'?: Array<ConnectivityCcsd> | null;
 }
 
 export const SystemsPolicyEnum = {
     Rmf: 'RMF',
     Diacap: 'DIACAP',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsPolicyEnum = typeof SystemsPolicyEnum[keyof typeof SystemsPolicyEnum];
@@ -6081,7 +4709,7 @@ export const SystemsRegistrationTypeEnum = {
     Functional: 'Functional',
     CloudServiceProvider: 'Cloud Service Provider',
     AuthorizationToUse: 'Authorization To Use',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsRegistrationTypeEnum = typeof SystemsRegistrationTypeEnum[keyof typeof SystemsRegistrationTypeEnum];
@@ -6095,7 +4723,7 @@ export const SystemsSystemTypeEnum = {
     OutsourcedItBasedProcessDoDControlled: 'Outsourced IT-Based Process (DoD-controlled)',
     Enclave: 'Enclave',
     OutsourcedItBasedProcessServiceProviderShared: 'Outsourced IT-Based Process (service provider shared)',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsSystemTypeEnum = typeof SystemsSystemTypeEnum[keyof typeof SystemsSystemTypeEnum];
@@ -6103,14 +4731,14 @@ export const SystemsSecurityPlanApprovalStatusEnum = {
     Approved: 'Approved',
     NotYetApproved: 'Not Yet Approved',
     Denied: 'Denied',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsSecurityPlanApprovalStatusEnum = typeof SystemsSecurityPlanApprovalStatusEnum[keyof typeof SystemsSecurityPlanApprovalStatusEnum];
 export const SystemsPrimaryControlSetEnum = {
     NistSp80053Revision4: 'NIST SP 800-53 Revision 4',
     DoDi85002: 'DoDI 8500.2',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsPrimaryControlSetEnum = typeof SystemsPrimaryControlSetEnum[keyof typeof SystemsPrimaryControlSetEnum];
@@ -6118,7 +4746,7 @@ export const SystemsConfidentialityEnum = {
     High: 'High',
     Moderate: 'Moderate',
     Low: 'Low',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsConfidentialityEnum = typeof SystemsConfidentialityEnum[keyof typeof SystemsConfidentialityEnum];
@@ -6126,7 +4754,7 @@ export const SystemsIntegrityEnum = {
     High: 'High',
     Moderate: 'Moderate',
     Low: 'Low',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsIntegrityEnum = typeof SystemsIntegrityEnum[keyof typeof SystemsIntegrityEnum];
@@ -6134,7 +4762,7 @@ export const SystemsAvailabilityEnum = {
     High: 'High',
     Moderate: 'Moderate',
     Low: 'Low',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsAvailabilityEnum = typeof SystemsAvailabilityEnum[keyof typeof SystemsAvailabilityEnum];
@@ -6142,7 +4770,7 @@ export const SystemsMacEnum = {
     I: 'I',
     Ii: 'II',
     Iii: 'III',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsMacEnum = typeof SystemsMacEnum[keyof typeof SystemsMacEnum];
@@ -6150,7 +4778,7 @@ export const SystemsDodConfidentialityEnum = {
     Public: 'Public',
     Sensitive: 'Sensitive',
     Classified: 'Classified',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsDodConfidentialityEnum = typeof SystemsDodConfidentialityEnum[keyof typeof SystemsDodConfidentialityEnum];
@@ -6158,7 +4786,7 @@ export const SystemsImpactEnum = {
     Low: 'Low',
     Moderate: 'Moderate',
     High: 'High',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsImpactEnum = typeof SystemsImpactEnum[keyof typeof SystemsImpactEnum];
@@ -6166,7 +4794,7 @@ export const SystemsPrivacyImpactAssessmentStatusEnum = {
     NotStarted: 'Not Started',
     InProgress: 'In Progress',
     Completed: 'Completed',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsPrivacyImpactAssessmentStatusEnum = typeof SystemsPrivacyImpactAssessmentStatusEnum[keyof typeof SystemsPrivacyImpactAssessmentStatusEnum];
@@ -6177,7 +4805,7 @@ export const SystemsCurrentRmfLifecycleStepEnum = {
     _4Assess: '4 - Assess',
     _5Authorize: '5 - Authorize',
     _6Monitor: '6 - Monitor',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsCurrentRmfLifecycleStepEnum = typeof SystemsCurrentRmfLifecycleStepEnum[keyof typeof SystemsCurrentRmfLifecycleStepEnum];
@@ -6185,7 +4813,7 @@ export const SystemsCloudTypeEnum = {
     Hybrid: 'Hybrid',
     Private: 'Private',
     Public: 'Public',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsCloudTypeEnum = typeof SystemsCloudTypeEnum[keyof typeof SystemsCloudTypeEnum];
@@ -6194,7 +4822,7 @@ export const SystemsAuthorizationToConnectStatusEnum = {
     DenialOfAuthorityToConnectDatc: 'Denial of Authority to Connect (DATC)',
     NotYetConnected: 'Not Yet Connected',
     Decommissioned: 'Decommissioned',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsAuthorizationToConnectStatusEnum = typeof SystemsAuthorizationToConnectStatusEnum[keyof typeof SystemsAuthorizationToConnectStatusEnum];
@@ -6203,126 +4831,61 @@ export const SystemsMaximumTolerableDowntimeEnum = {
     LessThan2Hours: 'Less than 2 hours',
     LessThan4Hours: 'Less than 4 hours',
     LessThan6Hours: 'Less than 6 hours',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type SystemsMaximumTolerableDowntimeEnum = typeof SystemsMaximumTolerableDowntimeEnum[keyof typeof SystemsMaximumTolerableDowntimeEnum];
 
-/**
- * 
- * @export
- * @interface SystemsResponse
- */
 export interface SystemsResponse {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof SystemsResponse
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<Systems>}
-     * @memberof SystemsResponse
-     */
     'data'?: Array<Systems>;
 }
-/**
- * 
- * @export
- * @interface Test
- */
 export interface Test {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof Test
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {TestData}
-     * @memberof Test
-     */
     'data'?: TestData;
 }
-/**
- * 
- * @export
- * @interface TestData
- */
 export interface TestData {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof TestData
-     */
     'success'?: boolean;
 }
-/**
- * 
- * @export
- * @interface TestResultsGet
- */
 export interface TestResultsGet {
     /**
      * [Required] Unique eMASS identifier. Will need to provide correct number
-     * @type {number}
-     * @memberof TestResultsGet
      */
     'systemId'?: number;
     /**
      * [Read-Only] Control acronym associated with the test result. NIST SP 800-53 Revision 4 defined.
-     * @type {string}
-     * @memberof TestResultsGet
      */
     'control'?: string | null;
     /**
      * [Required] CCI associated with test result.
-     * @type {string}
-     * @memberof TestResultsGet
      */
     'cci'?: string;
     /**
      * [Required] The Security Control Assessment Procedure being assessed.
-     * @type {string}
-     * @memberof TestResultsGet
      */
     'assessmentProcedure'?: string;
     /**
      * [Read-only] Indicates whether a test result is inherited.
-     * @type {boolean}
-     * @memberof TestResultsGet
      */
     'isInherited'?: boolean | null;
     /**
      * [Required] Last Name, First Name. 100 Characters.
-     * @type {string}
-     * @memberof TestResultsGet
      */
     'testedBy'?: string;
     /**
      * [Required] Unix time format.
-     * @type {number}
-     * @memberof TestResultsGet
      */
     'testDate'?: number;
     /**
      * [Required] Include description of test result. 4000 Characters.
-     * @type {string}
-     * @memberof TestResultsGet
      */
     'description'?: string;
     /**
      * [Read-Only] Indicates the location in the Control Approval Chain when the test result is submitted.
-     * @type {string}
-     * @memberof TestResultsGet
      */
     'type'?: string | null;
     /**
      * [Required] Test result compliance status
-     * @type {string}
-     * @memberof TestResultsGet
      */
     'complianceStatus'?: TestResultsGetComplianceStatusEnum;
 }
@@ -6331,357 +4894,160 @@ export const TestResultsGetComplianceStatusEnum = {
     Compliant: 'Compliant',
     NonCompliant: 'Non-Compliant',
     NotApplicable: 'Not Applicable',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 
 export type TestResultsGetComplianceStatusEnum = typeof TestResultsGetComplianceStatusEnum[keyof typeof TestResultsGetComplianceStatusEnum];
 
-/**
- * 
- * @export
- * @interface TestResultsPost
- */
 export interface TestResultsPost {
     /**
      * CCI associated with test result.
-     * @type {string}
-     * @memberof TestResultsPost
      */
     'cci'?: string;
     /**
      * Indicates if operations result (success/fail)
-     * @type {boolean}
-     * @memberof TestResultsPost
      */
     'success'?: boolean;
     /**
      * The system identifier for the system being updated.
-     * @type {number}
-     * @memberof TestResultsPost
      */
     'systemId'?: number;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof TestResultsPost
-     */
     'errors'?: Array<any> | null;
 }
-/**
- * 
- * @export
- * @interface TestResultsResponseGet
- */
+export interface TestResultsRequestPostBodyItem {
+    /**
+     * [Required] Last Name, First Name. 100 Characters.
+     */
+    'testedBy': string;
+    /**
+     * [Required] Unix time format.
+     */
+    'testDate': number;
+    /**
+     * [Required] Include description of test result. 4000 Characters.
+     */
+    'description': string;
+    /**
+     * [Required] Test result compliance status
+     */
+    'complianceStatus': string;
+    /**
+     * [Required] The Security Control Assessment Procedure being assessed.
+     */
+    'assessmentProcedure': string;
+}
 export interface TestResultsResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof TestResultsResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<TestResultsGet>}
-     * @memberof TestResultsResponseGet
-     */
     'data'?: Array<TestResultsGet>;
 }
-/**
- * 
- * @export
- * @interface TestResultsResponsePost
- */
 export interface TestResultsResponsePost {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof TestResultsResponsePost
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<TestResultsPost>}
-     * @memberof TestResultsResponsePost
-     */
     'data'?: Array<TestResultsPost>;
 }
-/**
- * 
- * @export
- * @interface Unauthorized
- */
 export interface Unauthorized {
-    /**
-     * 
-     * @type {UnauthorizedMeta}
-     * @memberof Unauthorized
-     */
     'meta'?: UnauthorizedMeta;
 }
-/**
- * 
- * @export
- * @interface UnauthorizedMeta
- */
 export interface UnauthorizedMeta {
-    /**
-     * 
-     * @type {number}
-     * @memberof UnauthorizedMeta
-     */
     'code'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof UnauthorizedMeta
-     */
     'errorMessage'?: string;
 }
-/**
- * 
- * @export
- * @interface Users
- */
 export interface Users {
-    /**
-     * 
-     * @type {string}
-     * @memberof Users
-     */
     'firstName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Users
-     */
     'lastName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Users
-     */
     'email'?: string;
 }
-/**
- * 
- * @export
- * @interface WorkflowDefinitionGet
- */
 export interface WorkflowDefinitionGet {
     /**
      * [Read-Only] Unique workflow definition identifier.
-     * @type {string}
-     * @memberof WorkflowDefinitionGet
      */
     'workflowUid'?: string | null;
     /**
      * [Read-Only] The workflow type.
-     * @type {string}
-     * @memberof WorkflowDefinitionGet
      */
     'workflow'?: string | null;
     /**
      * [Read-Only] Version of the workflow definition.
-     * @type {string}
-     * @memberof WorkflowDefinitionGet
      */
     'version'?: string | null;
     /**
      * [Read-Only] Description of the workflow or the stage transition.
-     * @type {string}
-     * @memberof WorkflowDefinitionGet
      */
     'description'?: string | null;
     /**
      * [Read-Only] Returns true if the workflow is available to the site.
-     * @type {boolean}
-     * @memberof WorkflowDefinitionGet
      */
     'isActive'?: boolean | null;
-    /**
-     * 
-     * @type {Array<Stage>}
-     * @memberof WorkflowDefinitionGet
-     */
     'stages'?: Array<Stage> | null;
 }
-/**
- * 
- * @export
- * @interface WorkflowDefinitionResponseGet
- */
 export interface WorkflowDefinitionResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof WorkflowDefinitionResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<WorkflowDefinitionGet>}
-     * @memberof WorkflowDefinitionResponseGet
-     */
     'data'?: Array<WorkflowDefinitionGet>;
 }
-/**
- * 
- * @export
- * @interface WorkflowInstanceGet
- */
 export interface WorkflowInstanceGet {
     /**
      * [Read-Only] Unique workflow definition identifier.
-     * @type {string}
-     * @memberof WorkflowInstanceGet
      */
     'workflowUid'?: string | null;
     /**
      * [Read-only] Unique system record identifier.
-     * @type {number}
-     * @memberof WorkflowInstanceGet
      */
     'systemId'?: number | null;
     /**
      * [Read-Only] The system name.
-     * @type {string}
-     * @memberof WorkflowInstanceGet
      */
     'systemName'?: string | null;
     /**
      * [Read-Only] Unique workflow instance identifier.
-     * @type {number}
-     * @memberof WorkflowInstanceGet
      */
     'workflowInstanceId'?: number | null;
     /**
      * [Read-Only] The package name.
-     * @type {string}
-     * @memberof WorkflowInstanceGet
      */
     'packageName'?: string | null;
     /**
      * [Read-Only] Date the workflow instance or the workflow transition was created.
-     * @type {number}
-     * @memberof WorkflowInstanceGet
      */
     'createdDate'?: number | null;
     /**
      * [Read-Only] Date the workflow was last acted on.
-     * @type {number}
-     * @memberof WorkflowInstanceGet
      */
     'lastEditedDate'?: number | null;
     /**
      * [Read-Only] User that last acted on the workflow.
-     * @type {string}
-     * @memberof WorkflowInstanceGet
      */
     'lastEditedBy'?: string | null;
     /**
      * [Read-Only] The workflow type.
-     * @type {string}
-     * @memberof WorkflowInstanceGet
      */
     'workflow'?: string | null;
     /**
      * [Read-Only] Version of the workflow definition.
-     * @type {number}
-     * @memberof WorkflowInstanceGet
      */
     'version'?: number | null;
     /**
      * [Read-Only] Name of the current stage.
-     * @type {string}
-     * @memberof WorkflowInstanceGet
      */
     'currentStage'?: string | null;
-    /**
-     * 
-     * @type {Array<InstanceTransitions>}
-     * @memberof WorkflowInstanceGet
-     */
     'transitions'?: Array<InstanceTransitions>;
 }
-/**
- * 
- * @export
- * @interface WorkflowInstanceResponseGet
- */
 export interface WorkflowInstanceResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof WorkflowInstanceResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {WorkflowInstanceGet}
-     * @memberof WorkflowInstanceResponseGet
-     */
     'data'?: WorkflowInstanceGet;
 }
-/**
- * 
- * @export
- * @interface WorkflowInstancesResponseGet
- */
 export interface WorkflowInstancesResponseGet {
-    /**
-     * 
-     * @type {Response200}
-     * @memberof WorkflowInstancesResponseGet
-     */
     'meta'?: Response200;
-    /**
-     * 
-     * @type {Array<WorkflowInstanceGet>}
-     * @memberof WorkflowInstancesResponseGet
-     */
     'data'?: Array<WorkflowInstanceGet>;
-    /**
-     * 
-     * @type {WorkflowInstancesResponseGetPagination}
-     * @memberof WorkflowInstancesResponseGet
-     */
     'pagination'?: WorkflowInstancesResponseGetPagination;
 }
-/**
- * 
- * @export
- * @interface WorkflowInstancesResponseGetPagination
- */
 export interface WorkflowInstancesResponseGetPagination {
-    /**
-     * 
-     * @type {number}
-     * @memberof WorkflowInstancesResponseGetPagination
-     */
     'totalCount'?: number;
-    /**
-     * 
-     * @type {number}
-     * @memberof WorkflowInstancesResponseGetPagination
-     */
     'totalPages'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof WorkflowInstancesResponseGetPagination
-     */
     'prevPageUrl'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof WorkflowInstancesResponseGetPagination
-     */
     'nextPageUrl'?: string;
 }
 
 /**
  * ArtifactsApi - axios parameter creator
- * @export
  */
 export const ArtifactsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -6703,7 +5069,7 @@ export const ArtifactsApiAxiosParamCreator = function (configuration?: Configura
             // verify required parameter 'filename' is not null or undefined
             assertParamExists('addArtifactsBySystemId', 'filename', filename)
             const localVarPath = `/api/systems/{systemId}/artifacts`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -6733,22 +5099,21 @@ export const ArtifactsApiAxiosParamCreator = function (configuration?: Configura
             if (isTemplate !== undefined) { 
                 localVarFormParams.append('isTemplate', String(isTemplate) as any);
             }
-    
+
             if (type !== undefined) { 
                 localVarFormParams.append('type', type as any);
             }
-    
+
             if (category !== undefined) { 
                 localVarFormParams.append('category', category as any);
             }
-    
+
             if (filename !== undefined) { 
                 localVarFormParams.append('filename', filename as any);
             }
-    
-    
             localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
-    
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -6773,7 +5138,7 @@ export const ArtifactsApiAxiosParamCreator = function (configuration?: Configura
             // verify required parameter 'artifactsRequestDeleteBodyInner' is not null or undefined
             assertParamExists('deleteArtifact', 'artifactsRequestDeleteBodyInner', artifactsRequestDeleteBodyInner)
             const localVarPath = `/api/systems/{systemId}/artifacts`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -6794,9 +5159,8 @@ export const ArtifactsApiAxiosParamCreator = function (configuration?: Configura
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -6824,7 +5188,7 @@ export const ArtifactsApiAxiosParamCreator = function (configuration?: Configura
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('getSystemArtifacts', 'systemId', systemId)
             const localVarPath = `/api/systems/{systemId}/artifacts`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -6865,8 +5229,8 @@ export const ArtifactsApiAxiosParamCreator = function (configuration?: Configura
                 localVarQueryParameter['systemOnly'] = systemOnly;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -6880,17 +5244,17 @@ export const ArtifactsApiAxiosParamCreator = function (configuration?: Configura
          * Updates an artifact for given `systemId` path parameter<br><br> **Request Body Required Fields** - `filename` - `isTemplate` - `type` - `category`  The example request provides all optional fields  <strong>Information About Updating Artifacts</strong><br>  The PUT request will replace all existing data with the field/value combinations included in the request body.  If any fields are not included, the absent fields will become null.  The fields `name` and `isTemplate` are non-nullable fields. If not specified in the PUT command they will default to the following:   - `name=filename`   - `isTemplate=false`  Also, note that one-to-many fields (`controls` and `ccis`) will also be replaced with the values specified in the PUT.  If existing `control or cci` mappings exist in eMASS, the values in the PUT will not append, but rather replace all existing control and cci mappings with the values in the request body.
          * @summary Update one or many artifacts in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<ArtifactsRequiredFields & ArtifactsOptionalFields>} artifactsRequiredFieldsArtifactsOptionalFields See &#x60;information&#x60; above for additional instructions
+         * @param {Array<ArtifactsRequestPutBodyItem>} artifactsRequestPutBodyItem See &#x60;information&#x60; above for additional instructions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateArtifactBySystemId: async (systemId: number, artifactsRequiredFieldsArtifactsOptionalFields: Array<ArtifactsRequiredFields & ArtifactsOptionalFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateArtifactBySystemId: async (systemId: number, artifactsRequestPutBodyItem: Array<ArtifactsRequestPutBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('updateArtifactBySystemId', 'systemId', systemId)
-            // verify required parameter 'artifactsRequiredFieldsArtifactsOptionalFields' is not null or undefined
-            assertParamExists('updateArtifactBySystemId', 'artifactsRequiredFieldsArtifactsOptionalFields', artifactsRequiredFieldsArtifactsOptionalFields)
+            // verify required parameter 'artifactsRequestPutBodyItem' is not null or undefined
+            assertParamExists('updateArtifactBySystemId', 'artifactsRequestPutBodyItem', artifactsRequestPutBodyItem)
             const localVarPath = `/api/systems/{systemId}/artifacts`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -6911,14 +5275,13 @@ export const ArtifactsApiAxiosParamCreator = function (configuration?: Configura
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(artifactsRequiredFieldsArtifactsOptionalFields, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(artifactsRequestPutBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -6930,7 +5293,6 @@ export const ArtifactsApiAxiosParamCreator = function (configuration?: Configura
 
 /**
  * ArtifactsApi - functional programming interface
- * @export
  */
 export const ArtifactsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ArtifactsApiAxiosParamCreator(configuration)
@@ -6989,12 +5351,12 @@ export const ArtifactsApiFp = function(configuration?: Configuration) {
          * Updates an artifact for given `systemId` path parameter<br><br> **Request Body Required Fields** - `filename` - `isTemplate` - `type` - `category`  The example request provides all optional fields  <strong>Information About Updating Artifacts</strong><br>  The PUT request will replace all existing data with the field/value combinations included in the request body.  If any fields are not included, the absent fields will become null.  The fields `name` and `isTemplate` are non-nullable fields. If not specified in the PUT command they will default to the following:   - `name=filename`   - `isTemplate=false`  Also, note that one-to-many fields (`controls` and `ccis`) will also be replaced with the values specified in the PUT.  If existing `control or cci` mappings exist in eMASS, the values in the PUT will not append, but rather replace all existing control and cci mappings with the values in the request body.
          * @summary Update one or many artifacts in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<ArtifactsRequiredFields & ArtifactsOptionalFields>} artifactsRequiredFieldsArtifactsOptionalFields See &#x60;information&#x60; above for additional instructions
+         * @param {Array<ArtifactsRequestPutBodyItem>} artifactsRequestPutBodyItem See &#x60;information&#x60; above for additional instructions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateArtifactBySystemId(systemId: number, artifactsRequiredFieldsArtifactsOptionalFields: Array<ArtifactsRequiredFields & ArtifactsOptionalFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ArtifactsResponsePutPost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateArtifactBySystemId(systemId, artifactsRequiredFieldsArtifactsOptionalFields, options);
+        async updateArtifactBySystemId(systemId: number, artifactsRequestPutBodyItem: Array<ArtifactsRequestPutBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ArtifactsResponsePutPost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateArtifactBySystemId(systemId, artifactsRequestPutBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ArtifactsApi.updateArtifactBySystemId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -7004,7 +5366,6 @@ export const ArtifactsApiFp = function(configuration?: Configuration) {
 
 /**
  * ArtifactsApi - factory interface
- * @export
  */
 export const ArtifactsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ArtifactsApiFp(configuration)
@@ -7054,21 +5415,18 @@ export const ArtifactsApiFactory = function (configuration?: Configuration, base
          * Updates an artifact for given `systemId` path parameter<br><br> **Request Body Required Fields** - `filename` - `isTemplate` - `type` - `category`  The example request provides all optional fields  <strong>Information About Updating Artifacts</strong><br>  The PUT request will replace all existing data with the field/value combinations included in the request body.  If any fields are not included, the absent fields will become null.  The fields `name` and `isTemplate` are non-nullable fields. If not specified in the PUT command they will default to the following:   - `name=filename`   - `isTemplate=false`  Also, note that one-to-many fields (`controls` and `ccis`) will also be replaced with the values specified in the PUT.  If existing `control or cci` mappings exist in eMASS, the values in the PUT will not append, but rather replace all existing control and cci mappings with the values in the request body.
          * @summary Update one or many artifacts in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<ArtifactsRequiredFields & ArtifactsOptionalFields>} artifactsRequiredFieldsArtifactsOptionalFields See &#x60;information&#x60; above for additional instructions
+         * @param {Array<ArtifactsRequestPutBodyItem>} artifactsRequestPutBodyItem See &#x60;information&#x60; above for additional instructions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateArtifactBySystemId(systemId: number, artifactsRequiredFieldsArtifactsOptionalFields: Array<ArtifactsRequiredFields & ArtifactsOptionalFields>, options?: RawAxiosRequestConfig): AxiosPromise<ArtifactsResponsePutPost> {
-            return localVarFp.updateArtifactBySystemId(systemId, artifactsRequiredFieldsArtifactsOptionalFields, options).then((request) => request(axios, basePath));
+        updateArtifactBySystemId(systemId: number, artifactsRequestPutBodyItem: Array<ArtifactsRequestPutBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<ArtifactsResponsePutPost> {
+            return localVarFp.updateArtifactBySystemId(systemId, artifactsRequestPutBodyItem, options).then((request) => request(axios, basePath));
         },
     };
 };
 
 /**
  * ArtifactsApi - object-oriented interface
- * @export
- * @class ArtifactsApi
- * @extends {BaseAPI}
  */
 export class ArtifactsApi extends BaseAPI {
     /**
@@ -7082,7 +5440,6 @@ export class ArtifactsApi extends BaseAPI {
      * @param {string} [category] The category of artifact. Possible values are:  Implementation Guidance, Evidence.  May also accept custom artifact category values set by system administrators.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ArtifactsApi
      */
     public addArtifactsBySystemId(systemId: number, filename: File, isBulk?: boolean, isTemplate?: boolean, type?: string, category?: string, options?: RawAxiosRequestConfig) {
         return ArtifactsApiFp(this.configuration).addArtifactsBySystemId(systemId, filename, isBulk, isTemplate, type, category, options).then((request) => request(this.axios, this.basePath));
@@ -7095,7 +5452,6 @@ export class ArtifactsApi extends BaseAPI {
      * @param {Array<ArtifactsRequestDeleteBodyInner>} artifactsRequestDeleteBodyInner Delete artifact files for the given System Id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ArtifactsApi
      */
     public deleteArtifact(systemId: number, artifactsRequestDeleteBodyInner: Array<ArtifactsRequestDeleteBodyInner>, options?: RawAxiosRequestConfig) {
         return ArtifactsApiFp(this.configuration).deleteArtifact(systemId, artifactsRequestDeleteBodyInner, options).then((request) => request(this.axios, this.basePath));
@@ -7112,7 +5468,6 @@ export class ArtifactsApi extends BaseAPI {
      * @param {boolean} [systemOnly] **Systems Only**: Indicates that only system(s) information is retrieved.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ArtifactsApi
      */
     public getSystemArtifacts(systemId: number, filename?: string, controlAcronyms?: string, assessmentProcedures?: string, ccis?: string, systemOnly?: boolean, options?: RawAxiosRequestConfig) {
         return ArtifactsApiFp(this.configuration).getSystemArtifacts(systemId, filename, controlAcronyms, assessmentProcedures, ccis, systemOnly, options).then((request) => request(this.axios, this.basePath));
@@ -7122,13 +5477,12 @@ export class ArtifactsApi extends BaseAPI {
      * Updates an artifact for given `systemId` path parameter<br><br> **Request Body Required Fields** - `filename` - `isTemplate` - `type` - `category`  The example request provides all optional fields  <strong>Information About Updating Artifacts</strong><br>  The PUT request will replace all existing data with the field/value combinations included in the request body.  If any fields are not included, the absent fields will become null.  The fields `name` and `isTemplate` are non-nullable fields. If not specified in the PUT command they will default to the following:   - `name=filename`   - `isTemplate=false`  Also, note that one-to-many fields (`controls` and `ccis`) will also be replaced with the values specified in the PUT.  If existing `control or cci` mappings exist in eMASS, the values in the PUT will not append, but rather replace all existing control and cci mappings with the values in the request body.
      * @summary Update one or many artifacts in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<ArtifactsRequiredFields & ArtifactsOptionalFields>} artifactsRequiredFieldsArtifactsOptionalFields See &#x60;information&#x60; above for additional instructions
+     * @param {Array<ArtifactsRequestPutBodyItem>} artifactsRequestPutBodyItem See &#x60;information&#x60; above for additional instructions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ArtifactsApi
      */
-    public updateArtifactBySystemId(systemId: number, artifactsRequiredFieldsArtifactsOptionalFields: Array<ArtifactsRequiredFields & ArtifactsOptionalFields>, options?: RawAxiosRequestConfig) {
-        return ArtifactsApiFp(this.configuration).updateArtifactBySystemId(systemId, artifactsRequiredFieldsArtifactsOptionalFields, options).then((request) => request(this.axios, this.basePath));
+    public updateArtifactBySystemId(systemId: number, artifactsRequestPutBodyItem: Array<ArtifactsRequestPutBodyItem>, options?: RawAxiosRequestConfig) {
+        return ArtifactsApiFp(this.configuration).updateArtifactBySystemId(systemId, artifactsRequestPutBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -7136,7 +5490,6 @@ export class ArtifactsApi extends BaseAPI {
 
 /**
  * ArtifactsExportApi - axios parameter creator
- * @export
  */
 export const ArtifactsExportApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -7155,7 +5508,7 @@ export const ArtifactsExportApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'filename' is not null or undefined
             assertParamExists('getSystemArtifactsExport', 'filename', filename)
             const localVarPath = `/api/systems/{systemId}/artifacts-export`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -7184,8 +5537,8 @@ export const ArtifactsExportApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['compress'] = compress;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -7200,7 +5553,6 @@ export const ArtifactsExportApiAxiosParamCreator = function (configuration?: Con
 
 /**
  * ArtifactsExportApi - functional programming interface
- * @export
  */
 export const ArtifactsExportApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ArtifactsExportApiAxiosParamCreator(configuration)
@@ -7225,7 +5577,6 @@ export const ArtifactsExportApiFp = function(configuration?: Configuration) {
 
 /**
  * ArtifactsExportApi - factory interface
- * @export
  */
 export const ArtifactsExportApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ArtifactsExportApiFp(configuration)
@@ -7247,9 +5598,6 @@ export const ArtifactsExportApiFactory = function (configuration?: Configuration
 
 /**
  * ArtifactsExportApi - object-oriented interface
- * @export
- * @class ArtifactsExportApi
- * @extends {BaseAPI}
  */
 export class ArtifactsExportApi extends BaseAPI {
     /**
@@ -7260,7 +5608,6 @@ export class ArtifactsExportApi extends BaseAPI {
      * @param {boolean} [compress] **Compress File**: Determines if returned file is compressed.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ArtifactsExportApi
      */
     public getSystemArtifactsExport(systemId: number, filename: string, compress?: boolean, options?: RawAxiosRequestConfig) {
         return ArtifactsExportApiFp(this.configuration).getSystemArtifactsExport(systemId, filename, compress, options).then((request) => request(this.axios, this.basePath));
@@ -7271,7 +5618,6 @@ export class ArtifactsExportApi extends BaseAPI {
 
 /**
  * CACApi - axios parameter creator
- * @export
  */
 export const CACApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -7279,17 +5625,17 @@ export const CACApiAxiosParamCreator = function (configuration?: Configuration) 
          * **Request Body Required Fields** - `controlAcronym` - `comments`  **NOTES:** - Comments `comments` are not required at the first role of the CAC but are required at the second role of the CAC. Comments cannot exceed 10,000 characters. - POST requests will only yield successful results if the control is currently sitting at the first role of the CAC. If the control is not currently sitting at the first role, then an error will be returned.
          * @summary Submit control to second role of CAC
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding control(s) to second role of CAC
+         * @param {Array<CacRequestPostBodyItem>} cacRequestPostBodyItem Example request body for adding control(s) to second role of CAC
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addSystemCac: async (systemId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addSystemCac: async (systemId: number, cacRequestPostBodyItem: Array<CacRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addSystemCac', 'systemId', systemId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addSystemCac', 'requestBody', requestBody)
+            // verify required parameter 'cacRequestPostBodyItem' is not null or undefined
+            assertParamExists('addSystemCac', 'cacRequestPostBodyItem', cacRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/approval/cac`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -7310,14 +5656,13 @@ export const CACApiAxiosParamCreator = function (configuration?: Configuration) 
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(cacRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -7336,7 +5681,7 @@ export const CACApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('getSystemCac', 'systemId', systemId)
             const localVarPath = `/api/systems/{systemId}/approval/cac`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -7361,8 +5706,8 @@ export const CACApiAxiosParamCreator = function (configuration?: Configuration) 
                 localVarQueryParameter['controlAcronyms'] = controlAcronyms;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -7377,7 +5722,6 @@ export const CACApiAxiosParamCreator = function (configuration?: Configuration) 
 
 /**
  * CACApi - functional programming interface
- * @export
  */
 export const CACApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CACApiAxiosParamCreator(configuration)
@@ -7386,12 +5730,12 @@ export const CACApiFp = function(configuration?: Configuration) {
          * **Request Body Required Fields** - `controlAcronym` - `comments`  **NOTES:** - Comments `comments` are not required at the first role of the CAC but are required at the second role of the CAC. Comments cannot exceed 10,000 characters. - POST requests will only yield successful results if the control is currently sitting at the first role of the CAC. If the control is not currently sitting at the first role, then an error will be returned.
          * @summary Submit control to second role of CAC
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding control(s) to second role of CAC
+         * @param {Array<CacRequestPostBodyItem>} cacRequestPostBodyItem Example request body for adding control(s) to second role of CAC
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addSystemCac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CacResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addSystemCac(systemId, requestBody, options);
+        async addSystemCac(systemId: number, cacRequestPostBodyItem: Array<CacRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CacResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addSystemCac(systemId, cacRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CACApi.addSystemCac']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -7415,7 +5759,6 @@ export const CACApiFp = function(configuration?: Configuration) {
 
 /**
  * CACApi - factory interface
- * @export
  */
 export const CACApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CACApiFp(configuration)
@@ -7424,12 +5767,12 @@ export const CACApiFactory = function (configuration?: Configuration, basePath?:
          * **Request Body Required Fields** - `controlAcronym` - `comments`  **NOTES:** - Comments `comments` are not required at the first role of the CAC but are required at the second role of the CAC. Comments cannot exceed 10,000 characters. - POST requests will only yield successful results if the control is currently sitting at the first role of the CAC. If the control is not currently sitting at the first role, then an error will be returned.
          * @summary Submit control to second role of CAC
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding control(s) to second role of CAC
+         * @param {Array<CacRequestPostBodyItem>} cacRequestPostBodyItem Example request body for adding control(s) to second role of CAC
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addSystemCac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<CacResponsePost> {
-            return localVarFp.addSystemCac(systemId, requestBody, options).then((request) => request(axios, basePath));
+        addSystemCac(systemId: number, cacRequestPostBodyItem: Array<CacRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<CacResponsePost> {
+            return localVarFp.addSystemCac(systemId, cacRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the location of a system\'s package in the Control Approval Chain (CAC) for matching `systemId` path parameter
@@ -7447,22 +5790,18 @@ export const CACApiFactory = function (configuration?: Configuration, basePath?:
 
 /**
  * CACApi - object-oriented interface
- * @export
- * @class CACApi
- * @extends {BaseAPI}
  */
 export class CACApi extends BaseAPI {
     /**
      * **Request Body Required Fields** - `controlAcronym` - `comments`  **NOTES:** - Comments `comments` are not required at the first role of the CAC but are required at the second role of the CAC. Comments cannot exceed 10,000 characters. - POST requests will only yield successful results if the control is currently sitting at the first role of the CAC. If the control is not currently sitting at the first role, then an error will be returned.
      * @summary Submit control to second role of CAC
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<object>} requestBody Example request body for adding control(s) to second role of CAC
+     * @param {Array<CacRequestPostBodyItem>} cacRequestPostBodyItem Example request body for adding control(s) to second role of CAC
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CACApi
      */
-    public addSystemCac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return CACApiFp(this.configuration).addSystemCac(systemId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addSystemCac(systemId: number, cacRequestPostBodyItem: Array<CacRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return CACApiFp(this.configuration).addSystemCac(systemId, cacRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -7472,7 +5811,6 @@ export class CACApi extends BaseAPI {
      * @param {string} [controlAcronyms] **Control Acronym**: Filter query by given system acronym (single value or comma separated).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CACApi
      */
     public getSystemCac(systemId: number, controlAcronyms?: string, options?: RawAxiosRequestConfig) {
         return CACApiFp(this.configuration).getSystemCac(systemId, controlAcronyms, options).then((request) => request(this.axios, this.basePath));
@@ -7483,7 +5821,6 @@ export class CACApi extends BaseAPI {
 
 /**
  * CMMCAssessmentDashboardsApi - axios parameter creator
- * @export
  */
 export const CMMCAssessmentDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -7537,8 +5874,8 @@ export const CMMCAssessmentDashboardsApiAxiosParamCreator = function (configurat
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -7598,8 +5935,8 @@ export const CMMCAssessmentDashboardsApiAxiosParamCreator = function (configurat
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -7659,8 +5996,8 @@ export const CMMCAssessmentDashboardsApiAxiosParamCreator = function (configurat
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -7720,8 +6057,8 @@ export const CMMCAssessmentDashboardsApiAxiosParamCreator = function (configurat
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -7736,7 +6073,6 @@ export const CMMCAssessmentDashboardsApiAxiosParamCreator = function (configurat
 
 /**
  * CMMCAssessmentDashboardsApi - functional programming interface
- * @export
  */
 export const CMMCAssessmentDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CMMCAssessmentDashboardsApiAxiosParamCreator(configuration)
@@ -7810,7 +6146,6 @@ export const CMMCAssessmentDashboardsApiFp = function(configuration?: Configurat
 
 /**
  * CMMCAssessmentDashboardsApi - factory interface
- * @export
  */
 export const CMMCAssessmentDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CMMCAssessmentDashboardsApiFp(configuration)
@@ -7872,9 +6207,6 @@ export const CMMCAssessmentDashboardsApiFactory = function (configuration?: Conf
 
 /**
  * CMMCAssessmentDashboardsApi - object-oriented interface
- * @export
- * @class CMMCAssessmentDashboardsApi
- * @extends {BaseAPI}
  */
 export class CMMCAssessmentDashboardsApi extends BaseAPI {
     /**
@@ -7886,7 +6218,6 @@ export class CMMCAssessmentDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CMMCAssessmentDashboardsApi
      */
     public getCmmcAssessmentRequirementObjectivesDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return CMMCAssessmentDashboardsApiFp(this.configuration).getCmmcAssessmentRequirementObjectivesDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -7901,7 +6232,6 @@ export class CMMCAssessmentDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CMMCAssessmentDashboardsApi
      */
     public getCmmcAssessmentRequirementsComplianceSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return CMMCAssessmentDashboardsApiFp(this.configuration).getCmmcAssessmentRequirementsComplianceSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -7916,7 +6246,6 @@ export class CMMCAssessmentDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CMMCAssessmentDashboardsApi
      */
     public getCmmcAssessmentSecurityRequirementsDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return CMMCAssessmentDashboardsApiFp(this.configuration).getCmmcAssessmentSecurityRequirementsDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -7931,7 +6260,6 @@ export class CMMCAssessmentDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CMMCAssessmentDashboardsApi
      */
     public getCmmcAssessmentStatusSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return CMMCAssessmentDashboardsApiFp(this.configuration).getCmmcAssessmentStatusSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -7942,7 +6270,6 @@ export class CMMCAssessmentDashboardsApi extends BaseAPI {
 
 /**
  * CMMCAssessmentsApi - axios parameter creator
- * @export
  */
 export const CMMCAssessmentsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -7981,8 +6308,8 @@ export const CMMCAssessmentsApiAxiosParamCreator = function (configuration?: Con
                 localVarQueryParameter['sinceDate'] = sinceDate;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -7997,7 +6324,6 @@ export const CMMCAssessmentsApiAxiosParamCreator = function (configuration?: Con
 
 /**
  * CMMCAssessmentsApi - functional programming interface
- * @export
  */
 export const CMMCAssessmentsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CMMCAssessmentsApiAxiosParamCreator(configuration)
@@ -8020,7 +6346,6 @@ export const CMMCAssessmentsApiFp = function(configuration?: Configuration) {
 
 /**
  * CMMCAssessmentsApi - factory interface
- * @export
  */
 export const CMMCAssessmentsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CMMCAssessmentsApiFp(configuration)
@@ -8040,9 +6365,6 @@ export const CMMCAssessmentsApiFactory = function (configuration?: Configuration
 
 /**
  * CMMCAssessmentsApi - object-oriented interface
- * @export
- * @class CMMCAssessmentsApi
- * @extends {BaseAPI}
  */
 export class CMMCAssessmentsApi extends BaseAPI {
     /**
@@ -8051,7 +6373,6 @@ export class CMMCAssessmentsApi extends BaseAPI {
      * @param {string} sinceDate **Date** CMMC date (Unix date format)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CMMCAssessmentsApi
      */
     public getCmmcAssessments(sinceDate: string, options?: RawAxiosRequestConfig) {
         return CMMCAssessmentsApiFp(this.configuration).getCmmcAssessments(sinceDate, options).then((request) => request(this.axios, this.basePath));
@@ -8062,7 +6383,6 @@ export class CMMCAssessmentsApi extends BaseAPI {
 
 /**
  * CloudResourceResultsApi - axios parameter creator
- * @export
  */
 export const CloudResourceResultsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -8070,17 +6390,17 @@ export const CloudResourceResultsApiAxiosParamCreator = function (configuration?
          * Add cloud resources and their scan results in the assets module for a system `systemId`  **Request Body Required Fields** - `provider` - `resourceId` - `resourceName` - `resourceType` - `complianceResults` (Object Array)   - `cspPolicyDefinitionId`   - `isCompliant`   - `policyDefinitionTitle`  **Example Request Body Required Fields** ``` [   {     \"provider\": \"provide name\",     \"resourceId\": \"resource identification\",     \"resourceName\": \"resource name\",     \"resourceType\": \"resource type\",     \"complianceResults\": [       {         \"cspPolicyDefinitionId\": \"CSP policy definition identification\",         \"policyDefinitionTitle\": \"policy definition title\",         \"isCompliant\": [true or false]       }     ]   } ] ```
          * @summary Add one or many cloud resources and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding cloud resources and their scan results
+         * @param {Array<CloudResourcesRequestPostBodyItem>} cloudResourcesRequestPostBodyItem Example request body for adding cloud resources and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addCloudResourcesBySystemId: async (systemId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addCloudResourcesBySystemId: async (systemId: number, cloudResourcesRequestPostBodyItem: Array<CloudResourcesRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addCloudResourcesBySystemId', 'systemId', systemId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addCloudResourcesBySystemId', 'requestBody', requestBody)
+            // verify required parameter 'cloudResourcesRequestPostBodyItem' is not null or undefined
+            assertParamExists('addCloudResourcesBySystemId', 'cloudResourcesRequestPostBodyItem', cloudResourcesRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/cloud-resource-results`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -8101,14 +6421,13 @@ export const CloudResourceResultsApiAxiosParamCreator = function (configuration?
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(cloudResourcesRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -8129,7 +6448,7 @@ export const CloudResourceResultsApiAxiosParamCreator = function (configuration?
             // verify required parameter 'cloudResourcesDeleteBodyInner' is not null or undefined
             assertParamExists('deleteCloudResources', 'cloudResourcesDeleteBodyInner', cloudResourcesDeleteBodyInner)
             const localVarPath = `/api/systems/{systemId}/cloud-resource-results`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -8150,9 +6469,8 @@ export const CloudResourceResultsApiAxiosParamCreator = function (configuration?
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -8169,7 +6487,6 @@ export const CloudResourceResultsApiAxiosParamCreator = function (configuration?
 
 /**
  * CloudResourceResultsApi - functional programming interface
- * @export
  */
 export const CloudResourceResultsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CloudResourceResultsApiAxiosParamCreator(configuration)
@@ -8178,12 +6495,12 @@ export const CloudResourceResultsApiFp = function(configuration?: Configuration)
          * Add cloud resources and their scan results in the assets module for a system `systemId`  **Request Body Required Fields** - `provider` - `resourceId` - `resourceName` - `resourceType` - `complianceResults` (Object Array)   - `cspPolicyDefinitionId`   - `isCompliant`   - `policyDefinitionTitle`  **Example Request Body Required Fields** ``` [   {     \"provider\": \"provide name\",     \"resourceId\": \"resource identification\",     \"resourceName\": \"resource name\",     \"resourceType\": \"resource type\",     \"complianceResults\": [       {         \"cspPolicyDefinitionId\": \"CSP policy definition identification\",         \"policyDefinitionTitle\": \"policy definition title\",         \"isCompliant\": [true or false]       }     ]   } ] ```
          * @summary Add one or many cloud resources and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding cloud resources and their scan results
+         * @param {Array<CloudResourcesRequestPostBodyItem>} cloudResourcesRequestPostBodyItem Example request body for adding cloud resources and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addCloudResourcesBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CloudResourcesResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addCloudResourcesBySystemId(systemId, requestBody, options);
+        async addCloudResourcesBySystemId(systemId: number, cloudResourcesRequestPostBodyItem: Array<CloudResourcesRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CloudResourcesResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addCloudResourcesBySystemId(systemId, cloudResourcesRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CloudResourceResultsApi.addCloudResourcesBySystemId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8207,7 +6524,6 @@ export const CloudResourceResultsApiFp = function(configuration?: Configuration)
 
 /**
  * CloudResourceResultsApi - factory interface
- * @export
  */
 export const CloudResourceResultsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CloudResourceResultsApiFp(configuration)
@@ -8216,12 +6532,12 @@ export const CloudResourceResultsApiFactory = function (configuration?: Configur
          * Add cloud resources and their scan results in the assets module for a system `systemId`  **Request Body Required Fields** - `provider` - `resourceId` - `resourceName` - `resourceType` - `complianceResults` (Object Array)   - `cspPolicyDefinitionId`   - `isCompliant`   - `policyDefinitionTitle`  **Example Request Body Required Fields** ``` [   {     \"provider\": \"provide name\",     \"resourceId\": \"resource identification\",     \"resourceName\": \"resource name\",     \"resourceType\": \"resource type\",     \"complianceResults\": [       {         \"cspPolicyDefinitionId\": \"CSP policy definition identification\",         \"policyDefinitionTitle\": \"policy definition title\",         \"isCompliant\": [true or false]       }     ]   } ] ```
          * @summary Add one or many cloud resources and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding cloud resources and their scan results
+         * @param {Array<CloudResourcesRequestPostBodyItem>} cloudResourcesRequestPostBodyItem Example request body for adding cloud resources and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addCloudResourcesBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<CloudResourcesResponsePost> {
-            return localVarFp.addCloudResourcesBySystemId(systemId, requestBody, options).then((request) => request(axios, basePath));
+        addCloudResourcesBySystemId(systemId: number, cloudResourcesRequestPostBodyItem: Array<CloudResourcesRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<CloudResourcesResponsePost> {
+            return localVarFp.addCloudResourcesBySystemId(systemId, cloudResourcesRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Removes cloud resources and their scan results in the assets module for a system `systemId`
@@ -8239,22 +6555,18 @@ export const CloudResourceResultsApiFactory = function (configuration?: Configur
 
 /**
  * CloudResourceResultsApi - object-oriented interface
- * @export
- * @class CloudResourceResultsApi
- * @extends {BaseAPI}
  */
 export class CloudResourceResultsApi extends BaseAPI {
     /**
      * Add cloud resources and their scan results in the assets module for a system `systemId`  **Request Body Required Fields** - `provider` - `resourceId` - `resourceName` - `resourceType` - `complianceResults` (Object Array)   - `cspPolicyDefinitionId`   - `isCompliant`   - `policyDefinitionTitle`  **Example Request Body Required Fields** ``` [   {     \"provider\": \"provide name\",     \"resourceId\": \"resource identification\",     \"resourceName\": \"resource name\",     \"resourceType\": \"resource type\",     \"complianceResults\": [       {         \"cspPolicyDefinitionId\": \"CSP policy definition identification\",         \"policyDefinitionTitle\": \"policy definition title\",         \"isCompliant\": [true or false]       }     ]   } ] ```
      * @summary Add one or many cloud resources and their scan results
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<object>} requestBody Example request body for adding cloud resources and their scan results
+     * @param {Array<CloudResourcesRequestPostBodyItem>} cloudResourcesRequestPostBodyItem Example request body for adding cloud resources and their scan results
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CloudResourceResultsApi
      */
-    public addCloudResourcesBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return CloudResourceResultsApiFp(this.configuration).addCloudResourcesBySystemId(systemId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addCloudResourcesBySystemId(systemId: number, cloudResourcesRequestPostBodyItem: Array<CloudResourcesRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return CloudResourceResultsApiFp(this.configuration).addCloudResourcesBySystemId(systemId, cloudResourcesRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -8264,7 +6576,6 @@ export class CloudResourceResultsApi extends BaseAPI {
      * @param {Array<CloudResourcesDeleteBodyInner>} cloudResourcesDeleteBodyInner Delete the given Cloud Resource Id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CloudResourceResultsApi
      */
     public deleteCloudResources(systemId: number, cloudResourcesDeleteBodyInner: Array<CloudResourcesDeleteBodyInner>, options?: RawAxiosRequestConfig) {
         return CloudResourceResultsApiFp(this.configuration).deleteCloudResources(systemId, cloudResourcesDeleteBodyInner, options).then((request) => request(this.axios, this.basePath));
@@ -8275,7 +6586,6 @@ export class CloudResourceResultsApi extends BaseAPI {
 
 /**
  * CoastGuardSystemFISMAMetricsDashboardApi - axios parameter creator
- * @export
  */
 export const CoastGuardSystemFISMAMetricsDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -8329,8 +6639,8 @@ export const CoastGuardSystemFISMAMetricsDashboardApiAxiosParamCreator = functio
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -8345,7 +6655,6 @@ export const CoastGuardSystemFISMAMetricsDashboardApiAxiosParamCreator = functio
 
 /**
  * CoastGuardSystemFISMAMetricsDashboardApi - functional programming interface
- * @export
  */
 export const CoastGuardSystemFISMAMetricsDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CoastGuardSystemFISMAMetricsDashboardApiAxiosParamCreator(configuration)
@@ -8371,7 +6680,6 @@ export const CoastGuardSystemFISMAMetricsDashboardApiFp = function(configuration
 
 /**
  * CoastGuardSystemFISMAMetricsDashboardApi - factory interface
- * @export
  */
 export const CoastGuardSystemFISMAMetricsDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CoastGuardSystemFISMAMetricsDashboardApiFp(configuration)
@@ -8394,9 +6702,6 @@ export const CoastGuardSystemFISMAMetricsDashboardApiFactory = function (configu
 
 /**
  * CoastGuardSystemFISMAMetricsDashboardApi - object-oriented interface
- * @export
- * @class CoastGuardSystemFISMAMetricsDashboardApi
- * @extends {BaseAPI}
  */
 export class CoastGuardSystemFISMAMetricsDashboardApi extends BaseAPI {
     /**
@@ -8408,7 +6713,6 @@ export class CoastGuardSystemFISMAMetricsDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof CoastGuardSystemFISMAMetricsDashboardApi
      */
     public getCoastGuardSystemFismaMetrics(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return CoastGuardSystemFISMAMetricsDashboardApiFp(this.configuration).getCoastGuardSystemFismaMetrics(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -8419,7 +6723,6 @@ export class CoastGuardSystemFISMAMetricsDashboardApi extends BaseAPI {
 
 /**
  * ContainerScanResultsApi - axios parameter creator
- * @export
  */
 export const ContainerScanResultsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -8427,17 +6730,17 @@ export const ContainerScanResultsApiAxiosParamCreator = function (configuration?
          * Add containers and their scan results in the assets module for a system `systemId`.  **Request Body Required Fields** - `containerId` - `containerName` - `time` - `benchmarks` (Object Array)   - `benchmark`   - `results` (Object Array)     - `ruleId`     - `status`     - `lastSeen`  **Example Request Body Required Fields** ``` [   {     \"containerId\": \"container identification\",     \"containerName\": \"container name\",     \"time\": Datetime of scan/result (1648217219),     \"benchmarks\": [       {         \"benchmark\": \"RHEL_8_STIG\",         \"results\": [           {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }, {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }         ]       }     ]   } ] ````
          * @summary Add one or many containers and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding containers and their scan results
+         * @param {Array<ContainerScanRequestPostBodyItem>} containerScanRequestPostBodyItem Example request body for adding containers and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addContainerSansBySystemId: async (systemId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addContainerSansBySystemId: async (systemId: number, containerScanRequestPostBodyItem: Array<ContainerScanRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addContainerSansBySystemId', 'systemId', systemId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addContainerSansBySystemId', 'requestBody', requestBody)
+            // verify required parameter 'containerScanRequestPostBodyItem' is not null or undefined
+            assertParamExists('addContainerSansBySystemId', 'containerScanRequestPostBodyItem', containerScanRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/container-scan-results`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -8458,14 +6761,13 @@ export const ContainerScanResultsApiAxiosParamCreator = function (configuration?
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(containerScanRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -8486,7 +6788,7 @@ export const ContainerScanResultsApiAxiosParamCreator = function (configuration?
             // verify required parameter 'containerResourcesDeleteBodyInner' is not null or undefined
             assertParamExists('deleteContainerSans', 'containerResourcesDeleteBodyInner', containerResourcesDeleteBodyInner)
             const localVarPath = `/api/systems/{systemId}/container-scan-results`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -8507,9 +6809,8 @@ export const ContainerScanResultsApiAxiosParamCreator = function (configuration?
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -8526,7 +6827,6 @@ export const ContainerScanResultsApiAxiosParamCreator = function (configuration?
 
 /**
  * ContainerScanResultsApi - functional programming interface
- * @export
  */
 export const ContainerScanResultsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ContainerScanResultsApiAxiosParamCreator(configuration)
@@ -8535,12 +6835,12 @@ export const ContainerScanResultsApiFp = function(configuration?: Configuration)
          * Add containers and their scan results in the assets module for a system `systemId`.  **Request Body Required Fields** - `containerId` - `containerName` - `time` - `benchmarks` (Object Array)   - `benchmark`   - `results` (Object Array)     - `ruleId`     - `status`     - `lastSeen`  **Example Request Body Required Fields** ``` [   {     \"containerId\": \"container identification\",     \"containerName\": \"container name\",     \"time\": Datetime of scan/result (1648217219),     \"benchmarks\": [       {         \"benchmark\": \"RHEL_8_STIG\",         \"results\": [           {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }, {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }         ]       }     ]   } ] ````
          * @summary Add one or many containers and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding containers and their scan results
+         * @param {Array<ContainerScanRequestPostBodyItem>} containerScanRequestPostBodyItem Example request body for adding containers and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addContainerSansBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContainersResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addContainerSansBySystemId(systemId, requestBody, options);
+        async addContainerSansBySystemId(systemId: number, containerScanRequestPostBodyItem: Array<ContainerScanRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContainersResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addContainerSansBySystemId(systemId, containerScanRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ContainerScanResultsApi.addContainerSansBySystemId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8564,7 +6864,6 @@ export const ContainerScanResultsApiFp = function(configuration?: Configuration)
 
 /**
  * ContainerScanResultsApi - factory interface
- * @export
  */
 export const ContainerScanResultsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ContainerScanResultsApiFp(configuration)
@@ -8573,12 +6872,12 @@ export const ContainerScanResultsApiFactory = function (configuration?: Configur
          * Add containers and their scan results in the assets module for a system `systemId`.  **Request Body Required Fields** - `containerId` - `containerName` - `time` - `benchmarks` (Object Array)   - `benchmark`   - `results` (Object Array)     - `ruleId`     - `status`     - `lastSeen`  **Example Request Body Required Fields** ``` [   {     \"containerId\": \"container identification\",     \"containerName\": \"container name\",     \"time\": Datetime of scan/result (1648217219),     \"benchmarks\": [       {         \"benchmark\": \"RHEL_8_STIG\",         \"results\": [           {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }, {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }         ]       }     ]   } ] ````
          * @summary Add one or many containers and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding containers and their scan results
+         * @param {Array<ContainerScanRequestPostBodyItem>} containerScanRequestPostBodyItem Example request body for adding containers and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addContainerSansBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<ContainersResponsePost> {
-            return localVarFp.addContainerSansBySystemId(systemId, requestBody, options).then((request) => request(axios, basePath));
+        addContainerSansBySystemId(systemId: number, containerScanRequestPostBodyItem: Array<ContainerScanRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<ContainersResponsePost> {
+            return localVarFp.addContainerSansBySystemId(systemId, containerScanRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Removes container scan resources and their scan results in the assets module for a system `systemId`
@@ -8596,22 +6895,18 @@ export const ContainerScanResultsApiFactory = function (configuration?: Configur
 
 /**
  * ContainerScanResultsApi - object-oriented interface
- * @export
- * @class ContainerScanResultsApi
- * @extends {BaseAPI}
  */
 export class ContainerScanResultsApi extends BaseAPI {
     /**
      * Add containers and their scan results in the assets module for a system `systemId`.  **Request Body Required Fields** - `containerId` - `containerName` - `time` - `benchmarks` (Object Array)   - `benchmark`   - `results` (Object Array)     - `ruleId`     - `status`     - `lastSeen`  **Example Request Body Required Fields** ``` [   {     \"containerId\": \"container identification\",     \"containerName\": \"container name\",     \"time\": Datetime of scan/result (1648217219),     \"benchmarks\": [       {         \"benchmark\": \"RHEL_8_STIG\",         \"results\": [           {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }, {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }         ]       }     ]   } ] ````
      * @summary Add one or many containers and their scan results
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<object>} requestBody Example request body for adding containers and their scan results
+     * @param {Array<ContainerScanRequestPostBodyItem>} containerScanRequestPostBodyItem Example request body for adding containers and their scan results
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContainerScanResultsApi
      */
-    public addContainerSansBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return ContainerScanResultsApiFp(this.configuration).addContainerSansBySystemId(systemId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addContainerSansBySystemId(systemId: number, containerScanRequestPostBodyItem: Array<ContainerScanRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return ContainerScanResultsApiFp(this.configuration).addContainerSansBySystemId(systemId, containerScanRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -8621,7 +6916,6 @@ export class ContainerScanResultsApi extends BaseAPI {
      * @param {Array<ContainerResourcesDeleteBodyInner>} containerResourcesDeleteBodyInner Delete the given Container Scan Id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContainerScanResultsApi
      */
     public deleteContainerSans(systemId: number, containerResourcesDeleteBodyInner: Array<ContainerResourcesDeleteBodyInner>, options?: RawAxiosRequestConfig) {
         return ContainerScanResultsApiFp(this.configuration).deleteContainerSans(systemId, containerResourcesDeleteBodyInner, options).then((request) => request(this.axios, this.basePath));
@@ -8632,7 +6926,6 @@ export class ContainerScanResultsApi extends BaseAPI {
 
 /**
  * ControlsApi - axios parameter creator
- * @export
  */
 export const ControlsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -8648,7 +6941,7 @@ export const ControlsApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('getSystemControls', 'systemId', systemId)
             const localVarPath = `/api/systems/{systemId}/controls`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -8673,8 +6966,8 @@ export const ControlsApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['acronyms'] = acronyms;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -8688,17 +6981,17 @@ export const ControlsApiAxiosParamCreator = function (configuration?: Configurat
          * Update a Control for given `systemId`<br>  **Request Body Required Fields** - `acronym` - `responsibleEntities` - `controlDesignation` - `estimatedCompletionDate` - `implementationNarrative`  <br> **Business Rules**  The following **optional fields** (plus the **Request Body Required Fields**) are required based on the Implementation Status (`implementationStatus`) field value:<br>  <table>   <thead>     <tr><th><b>Status</b></th><th><b>Required Fields</b></th></tr>   </thead>   <tbody>     <tr><td><b>Planned</b> or <b>Implemented</b></td><td><code>slcmCriticality, slcmFrequency, slcmMethod, slcmReporting, slcmTracking, slcmComments</code></td></tr>     <tr><td><b>Not Applicable</b></td><td><code>naJustification</code></td></tr>     <tr><td><b>Manually Inherited</b></td><td><code>commonControlProvider, slcmCriticality, slcmFrequency, slcmMethod, slcmReporting, slcmTracking, slcmComments</code></td></tr>   </tbody> </table>   **NOTES:** - Risk Assessment information cannot be updated if a Security Control is `Inherited`. - Risk Assessment information cannot be updated for a DIACAP system record. - Implementation Plan information cannot be saved if the these fields exceed 2,000 character limits:   - `naJustification`,`responsibleEntities`,`implementationNarrative`,`slcmCriticality`   - `slcmFrequency`,`slcmMethod`,`slcmReporting`,`slcmTracking`,`slcmComments` - Implementation Plan or Risk Assessment information cannot be updated if Security Control does not exist in the system record.
          * @summary Update control information in a system for one or many controls
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<ControlsRequiredFields & ControlsConditionalFields & ControlsOptionalFields & ControlsReadOnlyFields>} controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields Example request body for updating an existing control for a given system.
+         * @param {Array<ControlsRequestPutBodyItem>} controlsRequestPutBodyItem Example request body for updating an existing control for a given system.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateControlBySystemId: async (systemId: number, controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields: Array<ControlsRequiredFields & ControlsConditionalFields & ControlsOptionalFields & ControlsReadOnlyFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateControlBySystemId: async (systemId: number, controlsRequestPutBodyItem: Array<ControlsRequestPutBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('updateControlBySystemId', 'systemId', systemId)
-            // verify required parameter 'controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields' is not null or undefined
-            assertParamExists('updateControlBySystemId', 'controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields', controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields)
+            // verify required parameter 'controlsRequestPutBodyItem' is not null or undefined
+            assertParamExists('updateControlBySystemId', 'controlsRequestPutBodyItem', controlsRequestPutBodyItem)
             const localVarPath = `/api/systems/{systemId}/controls`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -8719,14 +7012,13 @@ export const ControlsApiAxiosParamCreator = function (configuration?: Configurat
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(controlsRequestPutBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -8738,7 +7030,6 @@ export const ControlsApiAxiosParamCreator = function (configuration?: Configurat
 
 /**
  * ControlsApi - functional programming interface
- * @export
  */
 export const ControlsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ControlsApiAxiosParamCreator(configuration)
@@ -8761,12 +7052,12 @@ export const ControlsApiFp = function(configuration?: Configuration) {
          * Update a Control for given `systemId`<br>  **Request Body Required Fields** - `acronym` - `responsibleEntities` - `controlDesignation` - `estimatedCompletionDate` - `implementationNarrative`  <br> **Business Rules**  The following **optional fields** (plus the **Request Body Required Fields**) are required based on the Implementation Status (`implementationStatus`) field value:<br>  <table>   <thead>     <tr><th><b>Status</b></th><th><b>Required Fields</b></th></tr>   </thead>   <tbody>     <tr><td><b>Planned</b> or <b>Implemented</b></td><td><code>slcmCriticality, slcmFrequency, slcmMethod, slcmReporting, slcmTracking, slcmComments</code></td></tr>     <tr><td><b>Not Applicable</b></td><td><code>naJustification</code></td></tr>     <tr><td><b>Manually Inherited</b></td><td><code>commonControlProvider, slcmCriticality, slcmFrequency, slcmMethod, slcmReporting, slcmTracking, slcmComments</code></td></tr>   </tbody> </table>   **NOTES:** - Risk Assessment information cannot be updated if a Security Control is `Inherited`. - Risk Assessment information cannot be updated for a DIACAP system record. - Implementation Plan information cannot be saved if the these fields exceed 2,000 character limits:   - `naJustification`,`responsibleEntities`,`implementationNarrative`,`slcmCriticality`   - `slcmFrequency`,`slcmMethod`,`slcmReporting`,`slcmTracking`,`slcmComments` - Implementation Plan or Risk Assessment information cannot be updated if Security Control does not exist in the system record.
          * @summary Update control information in a system for one or many controls
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<ControlsRequiredFields & ControlsConditionalFields & ControlsOptionalFields & ControlsReadOnlyFields>} controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields Example request body for updating an existing control for a given system.
+         * @param {Array<ControlsRequestPutBodyItem>} controlsRequestPutBodyItem Example request body for updating an existing control for a given system.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateControlBySystemId(systemId: number, controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields: Array<ControlsRequiredFields & ControlsConditionalFields & ControlsOptionalFields & ControlsReadOnlyFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ControlsResponsePut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateControlBySystemId(systemId, controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields, options);
+        async updateControlBySystemId(systemId: number, controlsRequestPutBodyItem: Array<ControlsRequestPutBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ControlsResponsePut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateControlBySystemId(systemId, controlsRequestPutBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ControlsApi.updateControlBySystemId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8776,7 +7067,6 @@ export const ControlsApiFp = function(configuration?: Configuration) {
 
 /**
  * ControlsApi - factory interface
- * @export
  */
 export const ControlsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ControlsApiFp(configuration)
@@ -8796,21 +7086,18 @@ export const ControlsApiFactory = function (configuration?: Configuration, baseP
          * Update a Control for given `systemId`<br>  **Request Body Required Fields** - `acronym` - `responsibleEntities` - `controlDesignation` - `estimatedCompletionDate` - `implementationNarrative`  <br> **Business Rules**  The following **optional fields** (plus the **Request Body Required Fields**) are required based on the Implementation Status (`implementationStatus`) field value:<br>  <table>   <thead>     <tr><th><b>Status</b></th><th><b>Required Fields</b></th></tr>   </thead>   <tbody>     <tr><td><b>Planned</b> or <b>Implemented</b></td><td><code>slcmCriticality, slcmFrequency, slcmMethod, slcmReporting, slcmTracking, slcmComments</code></td></tr>     <tr><td><b>Not Applicable</b></td><td><code>naJustification</code></td></tr>     <tr><td><b>Manually Inherited</b></td><td><code>commonControlProvider, slcmCriticality, slcmFrequency, slcmMethod, slcmReporting, slcmTracking, slcmComments</code></td></tr>   </tbody> </table>   **NOTES:** - Risk Assessment information cannot be updated if a Security Control is `Inherited`. - Risk Assessment information cannot be updated for a DIACAP system record. - Implementation Plan information cannot be saved if the these fields exceed 2,000 character limits:   - `naJustification`,`responsibleEntities`,`implementationNarrative`,`slcmCriticality`   - `slcmFrequency`,`slcmMethod`,`slcmReporting`,`slcmTracking`,`slcmComments` - Implementation Plan or Risk Assessment information cannot be updated if Security Control does not exist in the system record.
          * @summary Update control information in a system for one or many controls
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<ControlsRequiredFields & ControlsConditionalFields & ControlsOptionalFields & ControlsReadOnlyFields>} controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields Example request body for updating an existing control for a given system.
+         * @param {Array<ControlsRequestPutBodyItem>} controlsRequestPutBodyItem Example request body for updating an existing control for a given system.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateControlBySystemId(systemId: number, controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields: Array<ControlsRequiredFields & ControlsConditionalFields & ControlsOptionalFields & ControlsReadOnlyFields>, options?: RawAxiosRequestConfig): AxiosPromise<ControlsResponsePut> {
-            return localVarFp.updateControlBySystemId(systemId, controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields, options).then((request) => request(axios, basePath));
+        updateControlBySystemId(systemId: number, controlsRequestPutBodyItem: Array<ControlsRequestPutBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<ControlsResponsePut> {
+            return localVarFp.updateControlBySystemId(systemId, controlsRequestPutBodyItem, options).then((request) => request(axios, basePath));
         },
     };
 };
 
 /**
  * ControlsApi - object-oriented interface
- * @export
- * @class ControlsApi
- * @extends {BaseAPI}
  */
 export class ControlsApi extends BaseAPI {
     /**
@@ -8820,7 +7107,6 @@ export class ControlsApi extends BaseAPI {
      * @param {string} [acronyms] **Acronym**: The system acronym(s) being queried (single value or comma delimited values).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ControlsApi
      */
     public getSystemControls(systemId: number, acronyms?: string, options?: RawAxiosRequestConfig) {
         return ControlsApiFp(this.configuration).getSystemControls(systemId, acronyms, options).then((request) => request(this.axios, this.basePath));
@@ -8830,13 +7116,12 @@ export class ControlsApi extends BaseAPI {
      * Update a Control for given `systemId`<br>  **Request Body Required Fields** - `acronym` - `responsibleEntities` - `controlDesignation` - `estimatedCompletionDate` - `implementationNarrative`  <br> **Business Rules**  The following **optional fields** (plus the **Request Body Required Fields**) are required based on the Implementation Status (`implementationStatus`) field value:<br>  <table>   <thead>     <tr><th><b>Status</b></th><th><b>Required Fields</b></th></tr>   </thead>   <tbody>     <tr><td><b>Planned</b> or <b>Implemented</b></td><td><code>slcmCriticality, slcmFrequency, slcmMethod, slcmReporting, slcmTracking, slcmComments</code></td></tr>     <tr><td><b>Not Applicable</b></td><td><code>naJustification</code></td></tr>     <tr><td><b>Manually Inherited</b></td><td><code>commonControlProvider, slcmCriticality, slcmFrequency, slcmMethod, slcmReporting, slcmTracking, slcmComments</code></td></tr>   </tbody> </table>   **NOTES:** - Risk Assessment information cannot be updated if a Security Control is `Inherited`. - Risk Assessment information cannot be updated for a DIACAP system record. - Implementation Plan information cannot be saved if the these fields exceed 2,000 character limits:   - `naJustification`,`responsibleEntities`,`implementationNarrative`,`slcmCriticality`   - `slcmFrequency`,`slcmMethod`,`slcmReporting`,`slcmTracking`,`slcmComments` - Implementation Plan or Risk Assessment information cannot be updated if Security Control does not exist in the system record.
      * @summary Update control information in a system for one or many controls
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<ControlsRequiredFields & ControlsConditionalFields & ControlsOptionalFields & ControlsReadOnlyFields>} controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields Example request body for updating an existing control for a given system.
+     * @param {Array<ControlsRequestPutBodyItem>} controlsRequestPutBodyItem Example request body for updating an existing control for a given system.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ControlsApi
      */
-    public updateControlBySystemId(systemId: number, controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields: Array<ControlsRequiredFields & ControlsConditionalFields & ControlsOptionalFields & ControlsReadOnlyFields>, options?: RawAxiosRequestConfig) {
-        return ControlsApiFp(this.configuration).updateControlBySystemId(systemId, controlsRequiredFieldsControlsConditionalFieldsControlsOptionalFieldsControlsReadOnlyFields, options).then((request) => request(this.axios, this.basePath));
+    public updateControlBySystemId(systemId: number, controlsRequestPutBodyItem: Array<ControlsRequestPutBodyItem>, options?: RawAxiosRequestConfig) {
+        return ControlsApiFp(this.configuration).updateControlBySystemId(systemId, controlsRequestPutBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -8844,7 +7129,6 @@ export class ControlsApi extends BaseAPI {
 
 /**
  * DeviceScanResultsApi - axios parameter creator
- * @export
  */
 export const DeviceScanResultsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -8866,7 +7150,7 @@ export const DeviceScanResultsApiAxiosParamCreator = function (configuration?: C
             // verify required parameter 'filename' is not null or undefined
             assertParamExists('addScanResultsBySystemId', 'filename', filename)
             const localVarPath = `/api/systems/{systemId}/device-scan-results`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -8900,10 +7184,9 @@ export const DeviceScanResultsApiAxiosParamCreator = function (configuration?: C
             if (filename !== undefined) { 
                 localVarFormParams.append('filename', filename as any);
             }
-    
-    
             localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
-    
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -8919,7 +7202,6 @@ export const DeviceScanResultsApiAxiosParamCreator = function (configuration?: C
 
 /**
  * DeviceScanResultsApi - functional programming interface
- * @export
  */
 export const DeviceScanResultsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = DeviceScanResultsApiAxiosParamCreator(configuration)
@@ -8945,7 +7227,6 @@ export const DeviceScanResultsApiFp = function(configuration?: Configuration) {
 
 /**
  * DeviceScanResultsApi - factory interface
- * @export
  */
 export const DeviceScanResultsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = DeviceScanResultsApiFp(configuration)
@@ -8968,9 +7249,6 @@ export const DeviceScanResultsApiFactory = function (configuration?: Configurati
 
 /**
  * DeviceScanResultsApi - object-oriented interface
- * @export
- * @class DeviceScanResultsApi
- * @extends {BaseAPI}
  */
 export class DeviceScanResultsApi extends BaseAPI {
     /**
@@ -8982,16 +7260,12 @@ export class DeviceScanResultsApi extends BaseAPI {
      * @param {boolean} [isBaseline] **Is Baseline**: Indicates that the imported file represents a baseline scan that includes all findings and results. Importing as a baseline scan, which assumes a common set of scan policies are used when conducting a scan, will replace a device\&#39;s findings for a specific Benchmark. Applicable to ASR/ARF scans only. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DeviceScanResultsApi
      */
     public addScanResultsBySystemId(systemId: number, scanType: AddScanResultsBySystemIdScanTypeEnum, filename: File, isBaseline?: boolean, options?: RawAxiosRequestConfig) {
         return DeviceScanResultsApiFp(this.configuration).addScanResultsBySystemId(systemId, scanType, filename, isBaseline, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
-/**
- * @export
- */
 export const AddScanResultsBySystemIdScanTypeEnum = {
     AcasAsrArf: 'acasAsrArf',
     AcasNessus: 'acasNessus',
@@ -8999,14 +7273,13 @@ export const AddScanResultsBySystemIdScanTypeEnum = {
     DisaStigViewerCmrs: 'disaStigViewerCmrs',
     PolicyAuditor: 'policyAuditor',
     ScapComplianceChecker: 'scapComplianceChecker',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 export type AddScanResultsBySystemIdScanTypeEnum = typeof AddScanResultsBySystemIdScanTypeEnum[keyof typeof AddScanResultsBySystemIdScanTypeEnum];
 
 
 /**
  * HardwareBaselineApi - axios parameter creator
- * @export
  */
 export const HardwareBaselineApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -9014,17 +7287,17 @@ export const HardwareBaselineApiAxiosParamCreator = function (configuration?: Co
          * Adds assets to the Hardware Baseline for given `systemId`  **Request Body Required Fields** - `assetName`
          * @summary Add one or many hardware assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<HwBaselineRequiredFields & HwBaselineConditionalFields & HwBaselineOptionalFields>} hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields Example request body for adding hardware baseline assets to an existing System (systemId)
+         * @param {Array<HwBaselineRequestPostBodyItem>} hwBaselineRequestPostBodyItem Example request body for adding hardware baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addHwBaselineAssets: async (systemId: number, hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields: Array<HwBaselineRequiredFields & HwBaselineConditionalFields & HwBaselineOptionalFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addHwBaselineAssets: async (systemId: number, hwBaselineRequestPostBodyItem: Array<HwBaselineRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addHwBaselineAssets', 'systemId', systemId)
-            // verify required parameter 'hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields' is not null or undefined
-            assertParamExists('addHwBaselineAssets', 'hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields', hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields)
+            // verify required parameter 'hwBaselineRequestPostBodyItem' is not null or undefined
+            assertParamExists('addHwBaselineAssets', 'hwBaselineRequestPostBodyItem', hwBaselineRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/hw-baseline`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -9045,14 +7318,13 @@ export const HardwareBaselineApiAxiosParamCreator = function (configuration?: Co
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(hwBaselineRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -9073,7 +7345,7 @@ export const HardwareBaselineApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'hwBaselineRequestDeleteBodyInner' is not null or undefined
             assertParamExists('deleteHwBaselineAssets', 'hwBaselineRequestDeleteBodyInner', hwBaselineRequestDeleteBodyInner)
             const localVarPath = `/api/systems/{systemId}/hw-baseline`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -9094,9 +7366,8 @@ export const HardwareBaselineApiAxiosParamCreator = function (configuration?: Co
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -9121,7 +7392,7 @@ export const HardwareBaselineApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('getSystemHwBaseline', 'systemId', systemId)
             const localVarPath = `/api/systems/{systemId}/hw-baseline`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -9150,8 +7421,8 @@ export const HardwareBaselineApiAxiosParamCreator = function (configuration?: Co
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -9165,17 +7436,17 @@ export const HardwareBaselineApiAxiosParamCreator = function (configuration?: Co
          * Updates assets in the Hardware Baseline for given `systemId`  **Request Body Required Fields** - `assetName` - `hardwareId`
          * @summary Update one or many hardware assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<HwBaselineReadOnlyFields & HwBaselineRequiredFields & HwBaselineOptionalFields & HwBaselineConditionalFields>} hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields Example request body for updating hardware baseline assets to an existing System (systemId)
+         * @param {Array<HwBaselineRequestPutBodyItem>} hwBaselineRequestPutBodyItem Example request body for updating hardware baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateHwBaselineAssets: async (systemId: number, hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields: Array<HwBaselineReadOnlyFields & HwBaselineRequiredFields & HwBaselineOptionalFields & HwBaselineConditionalFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateHwBaselineAssets: async (systemId: number, hwBaselineRequestPutBodyItem: Array<HwBaselineRequestPutBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('updateHwBaselineAssets', 'systemId', systemId)
-            // verify required parameter 'hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields' is not null or undefined
-            assertParamExists('updateHwBaselineAssets', 'hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields', hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields)
+            // verify required parameter 'hwBaselineRequestPutBodyItem' is not null or undefined
+            assertParamExists('updateHwBaselineAssets', 'hwBaselineRequestPutBodyItem', hwBaselineRequestPutBodyItem)
             const localVarPath = `/api/systems/{systemId}/hw-baseline`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -9196,14 +7467,13 @@ export const HardwareBaselineApiAxiosParamCreator = function (configuration?: Co
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(hwBaselineRequestPutBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -9215,7 +7485,6 @@ export const HardwareBaselineApiAxiosParamCreator = function (configuration?: Co
 
 /**
  * HardwareBaselineApi - functional programming interface
- * @export
  */
 export const HardwareBaselineApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = HardwareBaselineApiAxiosParamCreator(configuration)
@@ -9224,12 +7493,12 @@ export const HardwareBaselineApiFp = function(configuration?: Configuration) {
          * Adds assets to the Hardware Baseline for given `systemId`  **Request Body Required Fields** - `assetName`
          * @summary Add one or many hardware assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<HwBaselineRequiredFields & HwBaselineConditionalFields & HwBaselineOptionalFields>} hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields Example request body for adding hardware baseline assets to an existing System (systemId)
+         * @param {Array<HwBaselineRequestPostBodyItem>} hwBaselineRequestPostBodyItem Example request body for adding hardware baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addHwBaselineAssets(systemId: number, hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields: Array<HwBaselineRequiredFields & HwBaselineConditionalFields & HwBaselineOptionalFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<HwBaselineResponsePostPut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addHwBaselineAssets(systemId, hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields, options);
+        async addHwBaselineAssets(systemId: number, hwBaselineRequestPostBodyItem: Array<HwBaselineRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<HwBaselineResponsePostPut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addHwBaselineAssets(systemId, hwBaselineRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['HardwareBaselineApi.addHwBaselineAssets']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -9267,12 +7536,12 @@ export const HardwareBaselineApiFp = function(configuration?: Configuration) {
          * Updates assets in the Hardware Baseline for given `systemId`  **Request Body Required Fields** - `assetName` - `hardwareId`
          * @summary Update one or many hardware assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<HwBaselineReadOnlyFields & HwBaselineRequiredFields & HwBaselineOptionalFields & HwBaselineConditionalFields>} hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields Example request body for updating hardware baseline assets to an existing System (systemId)
+         * @param {Array<HwBaselineRequestPutBodyItem>} hwBaselineRequestPutBodyItem Example request body for updating hardware baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateHwBaselineAssets(systemId: number, hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields: Array<HwBaselineReadOnlyFields & HwBaselineRequiredFields & HwBaselineOptionalFields & HwBaselineConditionalFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<HwBaselineResponsePostPut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateHwBaselineAssets(systemId, hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields, options);
+        async updateHwBaselineAssets(systemId: number, hwBaselineRequestPutBodyItem: Array<HwBaselineRequestPutBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<HwBaselineResponsePostPut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateHwBaselineAssets(systemId, hwBaselineRequestPutBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['HardwareBaselineApi.updateHwBaselineAssets']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -9282,7 +7551,6 @@ export const HardwareBaselineApiFp = function(configuration?: Configuration) {
 
 /**
  * HardwareBaselineApi - factory interface
- * @export
  */
 export const HardwareBaselineApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = HardwareBaselineApiFp(configuration)
@@ -9291,12 +7559,12 @@ export const HardwareBaselineApiFactory = function (configuration?: Configuratio
          * Adds assets to the Hardware Baseline for given `systemId`  **Request Body Required Fields** - `assetName`
          * @summary Add one or many hardware assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<HwBaselineRequiredFields & HwBaselineConditionalFields & HwBaselineOptionalFields>} hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields Example request body for adding hardware baseline assets to an existing System (systemId)
+         * @param {Array<HwBaselineRequestPostBodyItem>} hwBaselineRequestPostBodyItem Example request body for adding hardware baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addHwBaselineAssets(systemId: number, hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields: Array<HwBaselineRequiredFields & HwBaselineConditionalFields & HwBaselineOptionalFields>, options?: RawAxiosRequestConfig): AxiosPromise<HwBaselineResponsePostPut> {
-            return localVarFp.addHwBaselineAssets(systemId, hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields, options).then((request) => request(axios, basePath));
+        addHwBaselineAssets(systemId: number, hwBaselineRequestPostBodyItem: Array<HwBaselineRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<HwBaselineResponsePostPut> {
+            return localVarFp.addHwBaselineAssets(systemId, hwBaselineRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Remove (delete) one or multiple assets from a system Hardware Baseline
@@ -9325,34 +7593,30 @@ export const HardwareBaselineApiFactory = function (configuration?: Configuratio
          * Updates assets in the Hardware Baseline for given `systemId`  **Request Body Required Fields** - `assetName` - `hardwareId`
          * @summary Update one or many hardware assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<HwBaselineReadOnlyFields & HwBaselineRequiredFields & HwBaselineOptionalFields & HwBaselineConditionalFields>} hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields Example request body for updating hardware baseline assets to an existing System (systemId)
+         * @param {Array<HwBaselineRequestPutBodyItem>} hwBaselineRequestPutBodyItem Example request body for updating hardware baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateHwBaselineAssets(systemId: number, hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields: Array<HwBaselineReadOnlyFields & HwBaselineRequiredFields & HwBaselineOptionalFields & HwBaselineConditionalFields>, options?: RawAxiosRequestConfig): AxiosPromise<HwBaselineResponsePostPut> {
-            return localVarFp.updateHwBaselineAssets(systemId, hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields, options).then((request) => request(axios, basePath));
+        updateHwBaselineAssets(systemId: number, hwBaselineRequestPutBodyItem: Array<HwBaselineRequestPutBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<HwBaselineResponsePostPut> {
+            return localVarFp.updateHwBaselineAssets(systemId, hwBaselineRequestPutBodyItem, options).then((request) => request(axios, basePath));
         },
     };
 };
 
 /**
  * HardwareBaselineApi - object-oriented interface
- * @export
- * @class HardwareBaselineApi
- * @extends {BaseAPI}
  */
 export class HardwareBaselineApi extends BaseAPI {
     /**
      * Adds assets to the Hardware Baseline for given `systemId`  **Request Body Required Fields** - `assetName`
      * @summary Add one or many hardware assets in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<HwBaselineRequiredFields & HwBaselineConditionalFields & HwBaselineOptionalFields>} hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields Example request body for adding hardware baseline assets to an existing System (systemId)
+     * @param {Array<HwBaselineRequestPostBodyItem>} hwBaselineRequestPostBodyItem Example request body for adding hardware baseline assets to an existing System (systemId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof HardwareBaselineApi
      */
-    public addHwBaselineAssets(systemId: number, hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields: Array<HwBaselineRequiredFields & HwBaselineConditionalFields & HwBaselineOptionalFields>, options?: RawAxiosRequestConfig) {
-        return HardwareBaselineApiFp(this.configuration).addHwBaselineAssets(systemId, hwBaselineRequiredFieldsHwBaselineConditionalFieldsHwBaselineOptionalFields, options).then((request) => request(this.axios, this.basePath));
+    public addHwBaselineAssets(systemId: number, hwBaselineRequestPostBodyItem: Array<HwBaselineRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return HardwareBaselineApiFp(this.configuration).addHwBaselineAssets(systemId, hwBaselineRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -9362,7 +7626,6 @@ export class HardwareBaselineApi extends BaseAPI {
      * @param {Array<HwBaselineRequestDeleteBodyInner>} hwBaselineRequestDeleteBodyInner Example request body for deleting one or many Hardware Baseline assets
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof HardwareBaselineApi
      */
     public deleteHwBaselineAssets(systemId: number, hwBaselineRequestDeleteBodyInner: Array<HwBaselineRequestDeleteBodyInner>, options?: RawAxiosRequestConfig) {
         return HardwareBaselineApiFp(this.configuration).deleteHwBaselineAssets(systemId, hwBaselineRequestDeleteBodyInner, options).then((request) => request(this.axios, this.basePath));
@@ -9376,7 +7639,6 @@ export class HardwareBaselineApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof HardwareBaselineApi
      */
     public getSystemHwBaseline(systemId: number, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return HardwareBaselineApiFp(this.configuration).getSystemHwBaseline(systemId, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -9386,13 +7648,12 @@ export class HardwareBaselineApi extends BaseAPI {
      * Updates assets in the Hardware Baseline for given `systemId`  **Request Body Required Fields** - `assetName` - `hardwareId`
      * @summary Update one or many hardware assets in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<HwBaselineReadOnlyFields & HwBaselineRequiredFields & HwBaselineOptionalFields & HwBaselineConditionalFields>} hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields Example request body for updating hardware baseline assets to an existing System (systemId)
+     * @param {Array<HwBaselineRequestPutBodyItem>} hwBaselineRequestPutBodyItem Example request body for updating hardware baseline assets to an existing System (systemId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof HardwareBaselineApi
      */
-    public updateHwBaselineAssets(systemId: number, hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields: Array<HwBaselineReadOnlyFields & HwBaselineRequiredFields & HwBaselineOptionalFields & HwBaselineConditionalFields>, options?: RawAxiosRequestConfig) {
-        return HardwareBaselineApiFp(this.configuration).updateHwBaselineAssets(systemId, hwBaselineReadOnlyFieldsHwBaselineRequiredFieldsHwBaselineOptionalFieldsHwBaselineConditionalFields, options).then((request) => request(this.axios, this.basePath));
+    public updateHwBaselineAssets(systemId: number, hwBaselineRequestPutBodyItem: Array<HwBaselineRequestPutBodyItem>, options?: RawAxiosRequestConfig) {
+        return HardwareBaselineApiFp(this.configuration).updateHwBaselineAssets(systemId, hwBaselineRequestPutBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -9400,7 +7661,6 @@ export class HardwareBaselineApi extends BaseAPI {
 
 /**
  * MilestonesApi - axios parameter creator
- * @export
  */
 export const MilestonesApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -9409,20 +7669,20 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
          * @summary Add milestones to one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPostBodyItem>} milestonesRequestPostBodyItem Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addMilestoneBySystemIdAndPoamId: async (systemId: number, poamId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addMilestoneBySystemIdAndPoamId: async (systemId: number, poamId: number, milestonesRequestPostBodyItem: Array<MilestonesRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addMilestoneBySystemIdAndPoamId', 'systemId', systemId)
             // verify required parameter 'poamId' is not null or undefined
             assertParamExists('addMilestoneBySystemIdAndPoamId', 'poamId', poamId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addMilestoneBySystemIdAndPoamId', 'requestBody', requestBody)
+            // verify required parameter 'milestonesRequestPostBodyItem' is not null or undefined
+            assertParamExists('addMilestoneBySystemIdAndPoamId', 'milestonesRequestPostBodyItem', milestonesRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/poams/{poamId}/milestones`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)))
-                .replace(`{${"poamId"}}`, encodeURIComponent(String(poamId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)))
+                .replace('{poamId}', encodeURIComponent(String(poamId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -9443,14 +7703,13 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(milestonesRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -9474,8 +7733,8 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'milestonesRequestDeleteBodyInner' is not null or undefined
             assertParamExists('deleteMilestone', 'milestonesRequestDeleteBodyInner', milestonesRequestDeleteBodyInner)
             const localVarPath = `/api/systems/{systemId}/poams/{poamId}/milestones`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)))
-                .replace(`{${"poamId"}}`, encodeURIComponent(String(poamId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)))
+                .replace('{poamId}', encodeURIComponent(String(poamId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -9496,9 +7755,8 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -9526,8 +7784,8 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'poamId' is not null or undefined
             assertParamExists('getSystemMilestonesByPoamId', 'poamId', poamId)
             const localVarPath = `/api/systems/{systemId}/poams/{poamId}/milestones`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)))
-                .replace(`{${"poamId"}}`, encodeURIComponent(String(poamId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)))
+                .replace('{poamId}', encodeURIComponent(String(poamId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -9556,8 +7814,8 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
                 localVarQueryParameter['scheduledCompletionDateEnd'] = scheduledCompletionDateEnd;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -9584,9 +7842,9 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'milestoneId' is not null or undefined
             assertParamExists('getSystemMilestonesByPoamIdAndMilestoneId', 'milestoneId', milestoneId)
             const localVarPath = `/api/systems/{systemId}/poams/{poamId}/milestones/{milestoneId}`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)))
-                .replace(`{${"poamId"}}`, encodeURIComponent(String(poamId)))
-                .replace(`{${"milestoneId"}}`, encodeURIComponent(String(milestoneId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)))
+                .replace('{poamId}', encodeURIComponent(String(poamId)))
+                .replace('{milestoneId}', encodeURIComponent(String(milestoneId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -9607,8 +7865,8 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -9623,20 +7881,20 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
          * @summary Update one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPutBodyItem>} milestonesRequestPutBodyItem Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateMilestoneBySystemIdAndPoamId: async (systemId: number, poamId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateMilestoneBySystemIdAndPoamId: async (systemId: number, poamId: number, milestonesRequestPutBodyItem: Array<MilestonesRequestPutBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('updateMilestoneBySystemIdAndPoamId', 'systemId', systemId)
             // verify required parameter 'poamId' is not null or undefined
             assertParamExists('updateMilestoneBySystemIdAndPoamId', 'poamId', poamId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('updateMilestoneBySystemIdAndPoamId', 'requestBody', requestBody)
+            // verify required parameter 'milestonesRequestPutBodyItem' is not null or undefined
+            assertParamExists('updateMilestoneBySystemIdAndPoamId', 'milestonesRequestPutBodyItem', milestonesRequestPutBodyItem)
             const localVarPath = `/api/systems/{systemId}/poams/{poamId}/milestones`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)))
-                .replace(`{${"poamId"}}`, encodeURIComponent(String(poamId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)))
+                .replace('{poamId}', encodeURIComponent(String(poamId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -9657,14 +7915,13 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(milestonesRequestPutBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -9676,7 +7933,6 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
 
 /**
  * MilestonesApi - functional programming interface
- * @export
  */
 export const MilestonesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = MilestonesApiAxiosParamCreator(configuration)
@@ -9686,12 +7942,12 @@ export const MilestonesApiFp = function(configuration?: Configuration) {
          * @summary Add milestones to one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPostBodyItem>} milestonesRequestPostBodyItem Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MilestoneResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options);
+        async addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPostBodyItem: Array<MilestonesRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MilestoneResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MilestonesApi.addMilestoneBySystemIdAndPoamId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -9747,12 +8003,12 @@ export const MilestonesApiFp = function(configuration?: Configuration) {
          * @summary Update one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPutBodyItem>} milestonesRequestPutBodyItem Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MilestoneResponsePut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options);
+        async updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPutBodyItem: Array<MilestonesRequestPutBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MilestoneResponsePut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPutBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MilestonesApi.updateMilestoneBySystemIdAndPoamId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -9762,7 +8018,6 @@ export const MilestonesApiFp = function(configuration?: Configuration) {
 
 /**
  * MilestonesApi - factory interface
- * @export
  */
 export const MilestonesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = MilestonesApiFp(configuration)
@@ -9772,12 +8027,12 @@ export const MilestonesApiFactory = function (configuration?: Configuration, bas
          * @summary Add milestones to one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPostBodyItem>} milestonesRequestPostBodyItem Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<MilestoneResponsePost> {
-            return localVarFp.addMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options).then((request) => request(axios, basePath));
+        addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPostBodyItem: Array<MilestonesRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<MilestoneResponsePost> {
+            return localVarFp.addMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Remove the POA&M matching `systemId` and `poamId` for path parameters and `milstoneId` provide in the Request Body  **NOTE**<br> To delete a milestone the record must be inactive by having the field isActive set to false (`isActive=false`).
@@ -9821,21 +8076,18 @@ export const MilestonesApiFactory = function (configuration?: Configuration, bas
          * @summary Update one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPutBodyItem>} milestonesRequestPutBodyItem Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<MilestoneResponsePut> {
-            return localVarFp.updateMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options).then((request) => request(axios, basePath));
+        updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPutBodyItem: Array<MilestonesRequestPutBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<MilestoneResponsePut> {
+            return localVarFp.updateMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPutBodyItem, options).then((request) => request(axios, basePath));
         },
     };
 };
 
 /**
  * MilestonesApi - object-oriented interface
- * @export
- * @class MilestonesApi
- * @extends {BaseAPI}
  */
 export class MilestonesApi extends BaseAPI {
     /**
@@ -9843,13 +8095,12 @@ export class MilestonesApi extends BaseAPI {
      * @summary Add milestones to one or many POA&M items in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
      * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-     * @param {Array<object>} requestBody Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
+     * @param {Array<MilestonesRequestPostBodyItem>} milestonesRequestPostBodyItem Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof MilestonesApi
      */
-    public addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return MilestonesApiFp(this.configuration).addMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPostBodyItem: Array<MilestonesRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return MilestonesApiFp(this.configuration).addMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -9860,7 +8111,6 @@ export class MilestonesApi extends BaseAPI {
      * @param {Array<MilestonesRequestDeleteBodyInner>} milestonesRequestDeleteBodyInner Delete the given Milestone Id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof MilestonesApi
      */
     public deleteMilestone(systemId: number, poamId: number, milestonesRequestDeleteBodyInner: Array<MilestonesRequestDeleteBodyInner>, options?: RawAxiosRequestConfig) {
         return MilestonesApiFp(this.configuration).deleteMilestone(systemId, poamId, milestonesRequestDeleteBodyInner, options).then((request) => request(this.axios, this.basePath));
@@ -9875,7 +8125,6 @@ export class MilestonesApi extends BaseAPI {
      * @param {string} [scheduledCompletionDateEnd] **Date Ended**: Filter query by the scheduled completion start date (Unix date format).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof MilestonesApi
      */
     public getSystemMilestonesByPoamId(systemId: number, poamId: number, scheduledCompletionDateStart?: string, scheduledCompletionDateEnd?: string, options?: RawAxiosRequestConfig) {
         return MilestonesApiFp(this.configuration).getSystemMilestonesByPoamId(systemId, poamId, scheduledCompletionDateStart, scheduledCompletionDateEnd, options).then((request) => request(this.axios, this.basePath));
@@ -9889,7 +8138,6 @@ export class MilestonesApi extends BaseAPI {
      * @param {number} milestoneId **Milestone Id**: The unique milestone record identifier.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof MilestonesApi
      */
     public getSystemMilestonesByPoamIdAndMilestoneId(systemId: number, poamId: number, milestoneId: number, options?: RawAxiosRequestConfig) {
         return MilestonesApiFp(this.configuration).getSystemMilestonesByPoamIdAndMilestoneId(systemId, poamId, milestoneId, options).then((request) => request(this.axios, this.basePath));
@@ -9900,13 +8148,12 @@ export class MilestonesApi extends BaseAPI {
      * @summary Update one or many POA&M items in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
      * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-     * @param {Array<object>} requestBody Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
+     * @param {Array<MilestonesRequestPutBodyItem>} milestonesRequestPutBodyItem Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof MilestonesApi
      */
-    public updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return MilestonesApiFp(this.configuration).updateMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPutBodyItem: Array<MilestonesRequestPutBodyItem>, options?: RawAxiosRequestConfig) {
+        return MilestonesApiFp(this.configuration).updateMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPutBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -9914,7 +8161,6 @@ export class MilestonesApi extends BaseAPI {
 
 /**
  * OrganizationMigrationStatusDashboardApi - axios parameter creator
- * @export
  */
 export const OrganizationMigrationStatusDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -9968,8 +8214,8 @@ export const OrganizationMigrationStatusDashboardApiAxiosParamCreator = function
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -9984,7 +8230,6 @@ export const OrganizationMigrationStatusDashboardApiAxiosParamCreator = function
 
 /**
  * OrganizationMigrationStatusDashboardApi - functional programming interface
- * @export
  */
 export const OrganizationMigrationStatusDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = OrganizationMigrationStatusDashboardApiAxiosParamCreator(configuration)
@@ -10010,7 +8255,6 @@ export const OrganizationMigrationStatusDashboardApiFp = function(configuration?
 
 /**
  * OrganizationMigrationStatusDashboardApi - factory interface
- * @export
  */
 export const OrganizationMigrationStatusDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = OrganizationMigrationStatusDashboardApiFp(configuration)
@@ -10033,9 +8277,6 @@ export const OrganizationMigrationStatusDashboardApiFactory = function (configur
 
 /**
  * OrganizationMigrationStatusDashboardApi - object-oriented interface
- * @export
- * @class OrganizationMigrationStatusDashboardApi
- * @extends {BaseAPI}
  */
 export class OrganizationMigrationStatusDashboardApi extends BaseAPI {
     /**
@@ -10047,7 +8288,6 @@ export class OrganizationMigrationStatusDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof OrganizationMigrationStatusDashboardApi
      */
     public getOrganizationMigrationStatusSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return OrganizationMigrationStatusDashboardApiFp(this.configuration).getOrganizationMigrationStatusSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -10058,7 +8298,6 @@ export class OrganizationMigrationStatusDashboardApi extends BaseAPI {
 
 /**
  * PACApi - axios parameter creator
- * @export
  */
 export const PACApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -10066,17 +8305,17 @@ export const PACApiAxiosParamCreator = function (configuration?: Configuration) 
          * Adds a Package Approval Chain (PAC) for given `systemId` path parameter  **Request Body Required Fields** - `workflow` - `name` - `comments`
          * @summary Initiate system workflow for review
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding system package to PAC for review
+         * @param {Array<PacRequestPostBodyItem>} pacRequestPostBodyItem Example request body for adding system package to PAC for review
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addSystemPac: async (systemId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addSystemPac: async (systemId: number, pacRequestPostBodyItem: Array<PacRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addSystemPac', 'systemId', systemId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addSystemPac', 'requestBody', requestBody)
+            // verify required parameter 'pacRequestPostBodyItem' is not null or undefined
+            assertParamExists('addSystemPac', 'pacRequestPostBodyItem', pacRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/approval/pac`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10097,14 +8336,13 @@ export const PACApiAxiosParamCreator = function (configuration?: Configuration) 
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(pacRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -10122,7 +8360,7 @@ export const PACApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('getSystemPac', 'systemId', systemId)
             const localVarPath = `/api/systems/{systemId}/approval/pac`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10143,8 +8381,8 @@ export const PACApiAxiosParamCreator = function (configuration?: Configuration) 
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -10159,7 +8397,6 @@ export const PACApiAxiosParamCreator = function (configuration?: Configuration) 
 
 /**
  * PACApi - functional programming interface
- * @export
  */
 export const PACApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = PACApiAxiosParamCreator(configuration)
@@ -10168,12 +8405,12 @@ export const PACApiFp = function(configuration?: Configuration) {
          * Adds a Package Approval Chain (PAC) for given `systemId` path parameter  **Request Body Required Fields** - `workflow` - `name` - `comments`
          * @summary Initiate system workflow for review
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding system package to PAC for review
+         * @param {Array<PacRequestPostBodyItem>} pacRequestPostBodyItem Example request body for adding system package to PAC for review
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addSystemPac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PacResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addSystemPac(systemId, requestBody, options);
+        async addSystemPac(systemId: number, pacRequestPostBodyItem: Array<PacRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PacResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addSystemPac(systemId, pacRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PACApi.addSystemPac']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -10196,7 +8433,6 @@ export const PACApiFp = function(configuration?: Configuration) {
 
 /**
  * PACApi - factory interface
- * @export
  */
 export const PACApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = PACApiFp(configuration)
@@ -10205,12 +8441,12 @@ export const PACApiFactory = function (configuration?: Configuration, basePath?:
          * Adds a Package Approval Chain (PAC) for given `systemId` path parameter  **Request Body Required Fields** - `workflow` - `name` - `comments`
          * @summary Initiate system workflow for review
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding system package to PAC for review
+         * @param {Array<PacRequestPostBodyItem>} pacRequestPostBodyItem Example request body for adding system package to PAC for review
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addSystemPac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<PacResponsePost> {
-            return localVarFp.addSystemPac(systemId, requestBody, options).then((request) => request(axios, basePath));
+        addSystemPac(systemId: number, pacRequestPostBodyItem: Array<PacRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<PacResponsePost> {
+            return localVarFp.addSystemPac(systemId, pacRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the location of a system\'s package in the Package Approval Chain (PAC) for matching `systemId` path parameter  **NOTES:** - If the indicated system has any active workflows, the response will include information   such as the workflow type and the current stage of each workflow. - If there are no active workflows, then a null data member will be returned.
@@ -10227,22 +8463,18 @@ export const PACApiFactory = function (configuration?: Configuration, basePath?:
 
 /**
  * PACApi - object-oriented interface
- * @export
- * @class PACApi
- * @extends {BaseAPI}
  */
 export class PACApi extends BaseAPI {
     /**
      * Adds a Package Approval Chain (PAC) for given `systemId` path parameter  **Request Body Required Fields** - `workflow` - `name` - `comments`
      * @summary Initiate system workflow for review
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<object>} requestBody Example request body for adding system package to PAC for review
+     * @param {Array<PacRequestPostBodyItem>} pacRequestPostBodyItem Example request body for adding system package to PAC for review
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof PACApi
      */
-    public addSystemPac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return PACApiFp(this.configuration).addSystemPac(systemId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addSystemPac(systemId: number, pacRequestPostBodyItem: Array<PacRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return PACApiFp(this.configuration).addSystemPac(systemId, pacRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -10251,7 +8483,6 @@ export class PACApi extends BaseAPI {
      * @param {number} systemId **System Id**: The unique system record identifier.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof PACApi
      */
     public getSystemPac(systemId: number, options?: RawAxiosRequestConfig) {
         return PACApiFp(this.configuration).getSystemPac(systemId, options).then((request) => request(this.axios, this.basePath));
@@ -10262,7 +8493,6 @@ export class PACApi extends BaseAPI {
 
 /**
  * POAMApi - axios parameter creator
- * @export
  */
 export const POAMApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -10270,17 +8500,17 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
          * Add a POA&M for given `systemId`  **Request Body Required Fields** <table>   <thead>     <tr><th><b>Field</b></th><th><b>Require/Condition</b></th></tr>   </thead>   <tbody>     <tr><td><code>status</code></td><td>Always (every POST)</td></tr>     <tr><td><code>vulnerabilityDescription</code></td><td>Always (every POST)</td></tr>     <tr><td><code>sourceIdentifyingVulnerability</code></td><td>Always (every POST)</td></tr>     <tr><td><code>pocOrganization</code></td><td>Always (every POST)</td></tr>     <tr><td><code>resources</code></td><td>Always (every POST)</td></tr>     <tr><td><code>identifiedInCFOAuditOrOtherReview</code></td><td>Required for VA. Optional for Army and USCG.</td></tr>     <tr><td><code>scheduledCompletionDate</code></td><td>Required for ongoing and completed POA&M items</td></tr>     <tr><td><code>pocFirstName</code></td><td>Only if Last Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocLastName</code></td><td>Only if First Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocEmail</code></td><td>Only if First Name, Last Name, or Phone Number have data</td></tr>     <tr><td><code>pocPhoneNumber</code></td><td>Only if First Name, Last Name, or Email have data</td></tr>     <tr><td><code>completionDate</code></td><td>For completed POA&M Item only</td></tr>     <tr><td><code>comments</code></td><td>For completed or Risk Accepted POA&M Items only</td></tr>   </tbody> </table>  **NOTE**: Certain eMASS instances also require the Risk Analysis fields to be populated:   - `severity`   - `relevanceOfThreat`   - `likelihood`   - `impact`   - `residualRiskLevel`   - `mitigations`  </br> **Business Rules**  The following rules apply to the Review Status `status` field value: <table>   <thead><tr><th><b>Value</b></th><th><b>Rule</b></th></tr></thead>   <tbody>     <tr><td><b>Not Approved</b></td><td>POA&M cannot be saved if Milestone Scheduled Completion Date exceeds POA&M Item Scheduled Completion Date</td></tr>     <tr><td><b>Approved</b></td><td>POA&M can only be saved if Milestone Scheduled Completion Date exceeds POA&M Item Scheduled Completion Date</td></tr>     <tr><td></td><td>Are required to have a Severity Value assigned</td></tr>     <tr><td><b>Completed</b> or <b>Ongoing</b></td><td>Cannot be saved without Milestones</td></tr>     <tr><td><b>Risk Accepted</b></td><td>POA&M Item cannot be saved with a Scheduled Completion Date <code>scheduledCompletionDate</code> or have Milestones</td></tr>     <tr><td><b>Approved</b> or <b>Completed</b> or <b>Ongoing</b></td><td>Cannot update Scheduled Completion Date</td></tr>  </tbody> </table>  **Additional Rules** - POA&M Item cannot be saved if associated Security Control or AP is inherited. - Completed POA&M Item cannot be saved if Completion Date (`completionDate`) is in the future. - POA&M Items cannot be updated if they are included in an active package. - Archived POA&M Items cannot be updated. - POA&M Items with a status of \"Not Applicable\" will be updated through test result creation. - If the Security Control or Assessment Procedure does not exist in the system, the POA&M Item maybe imported at the System Level.   **Fields Characters Limitation** - POA&M Item cannot be saved if the Point of Contact (POC) fields exceed 100 characters:   - `pocOrganization` `pocFirstName`, `pocLastName`, `pocEmail`, `pocPhoneNumber` - POA&M Item cannot be saved if Resources (`resource`) field exceeds 250 characters - POA&M Item cannot be saved if the following fields exceeds 2,000 characters:   - `mitigations`, `sourceIdentifyingVulnerability`, `comments`   - Milestones Field: `description` - POA&M Items cannot be saved if Milestone Description (`description`) exceeds 2,000 characters.
          * @summary Add one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPost>} poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost Example request body to add POA&amp;M(s) to a system (systemId)
+         * @param {Array<PoamRequestPostBodyItem>} poamRequestPostBodyItem Example request body to add POA&amp;M(s) to a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addPoamBySystemId: async (systemId: number, poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost: Array<PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPost>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addPoamBySystemId: async (systemId: number, poamRequestPostBodyItem: Array<PoamRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addPoamBySystemId', 'systemId', systemId)
-            // verify required parameter 'poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost' is not null or undefined
-            assertParamExists('addPoamBySystemId', 'poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost', poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost)
+            // verify required parameter 'poamRequestPostBodyItem' is not null or undefined
+            assertParamExists('addPoamBySystemId', 'poamRequestPostBodyItem', poamRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/poams`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10301,14 +8531,13 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(poamRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -10329,7 +8558,7 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'poamRequestDeleteBodyInner' is not null or undefined
             assertParamExists('deletePoam', 'poamRequestDeleteBodyInner', poamRequestDeleteBodyInner)
             const localVarPath = `/api/systems/{systemId}/poams`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10350,9 +8579,8 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -10381,7 +8609,7 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('getSystemPoams', 'systemId', systemId)
             const localVarPath = `/api/systems/{systemId}/poams`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10426,8 +8654,8 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['systemOnly'] = systemOnly;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -10451,8 +8679,8 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'poamId' is not null or undefined
             assertParamExists('getSystemPoamsByPoamId', 'poamId', poamId)
             const localVarPath = `/api/systems/{systemId}/poams/{poamId}`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)))
-                .replace(`{${"poamId"}}`, encodeURIComponent(String(poamId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)))
+                .replace('{poamId}', encodeURIComponent(String(poamId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10473,8 +8701,8 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -10488,17 +8716,17 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
          * Update a POA&M for given `systemId`<br>  **Request Body Required Fields** <table>   <thead>     <tr><th><b>Field</b></th><th><b>Require/Condition</b></th></tr>   </thead>   <tbody>     <tr><td><code>poamId</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>displayPoamId</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>status</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>vulnerabilityDescription</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>sourceIdentifyingVulnerability</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>pocOrganization</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>resources</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>identifiedInCFOAuditOrOtherReview</code></td><td>Required for VA. Optional for Army and USCG.</td></tr>     <tr><td><code>scheduledCompletionDate</code></td><td>Required for ongoing and completed POA&M items</td></tr>     <tr><td><code>pocFirstName</code></td><td>Only if Last Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocLastName</code></td><td>Only if First Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocEmail</code></td><td>Only if First Name, Last Name, or Phone Number have data</td></tr>     <tr><td><code>pocPhoneNumber</code></td><td>Only if First Name, Last Name, or Email have data</td></tr>     <tr><td><code>completionDate</code></td><td>For completed POA&M Item only</td></tr>     <tr><td><code>comments</code></td><td>For completed or Risk Accepted POA&M Items only</td></tr>   </tbody> </table>  **NOTES**: - Certain eMASS instances also require the Risk Analysis fields to be populated:   - `severity`   - `relevanceOfThreat`   - `likelihood`   - `impact`   - `residualRiskLevel`   - `mitigations` - To prevent uploading duplicate/undesired milestones through the POA&M PUT include an `isActive` field for the milestone and set it to equal to false `(isActive=false)`. </br>  **Business Rules:** See business rules for the POST endpoint
          * @summary Update one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<PoamIds & PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPut>} poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut Example request body for updating a POA&amp;M for a system (systemId)
+         * @param {Array<PoamRequestPutBodyItem>} poamRequestPutBodyItem Example request body for updating a POA&amp;M for a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updatePoamBySystemId: async (systemId: number, poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut: Array<PoamIds & PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPut>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updatePoamBySystemId: async (systemId: number, poamRequestPutBodyItem: Array<PoamRequestPutBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('updatePoamBySystemId', 'systemId', systemId)
-            // verify required parameter 'poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut' is not null or undefined
-            assertParamExists('updatePoamBySystemId', 'poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut', poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut)
+            // verify required parameter 'poamRequestPutBodyItem' is not null or undefined
+            assertParamExists('updatePoamBySystemId', 'poamRequestPutBodyItem', poamRequestPutBodyItem)
             const localVarPath = `/api/systems/{systemId}/poams`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10519,14 +8747,13 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(poamRequestPutBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -10538,7 +8765,6 @@ export const POAMApiAxiosParamCreator = function (configuration?: Configuration)
 
 /**
  * POAMApi - functional programming interface
- * @export
  */
 export const POAMApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = POAMApiAxiosParamCreator(configuration)
@@ -10547,12 +8773,12 @@ export const POAMApiFp = function(configuration?: Configuration) {
          * Add a POA&M for given `systemId`  **Request Body Required Fields** <table>   <thead>     <tr><th><b>Field</b></th><th><b>Require/Condition</b></th></tr>   </thead>   <tbody>     <tr><td><code>status</code></td><td>Always (every POST)</td></tr>     <tr><td><code>vulnerabilityDescription</code></td><td>Always (every POST)</td></tr>     <tr><td><code>sourceIdentifyingVulnerability</code></td><td>Always (every POST)</td></tr>     <tr><td><code>pocOrganization</code></td><td>Always (every POST)</td></tr>     <tr><td><code>resources</code></td><td>Always (every POST)</td></tr>     <tr><td><code>identifiedInCFOAuditOrOtherReview</code></td><td>Required for VA. Optional for Army and USCG.</td></tr>     <tr><td><code>scheduledCompletionDate</code></td><td>Required for ongoing and completed POA&M items</td></tr>     <tr><td><code>pocFirstName</code></td><td>Only if Last Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocLastName</code></td><td>Only if First Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocEmail</code></td><td>Only if First Name, Last Name, or Phone Number have data</td></tr>     <tr><td><code>pocPhoneNumber</code></td><td>Only if First Name, Last Name, or Email have data</td></tr>     <tr><td><code>completionDate</code></td><td>For completed POA&M Item only</td></tr>     <tr><td><code>comments</code></td><td>For completed or Risk Accepted POA&M Items only</td></tr>   </tbody> </table>  **NOTE**: Certain eMASS instances also require the Risk Analysis fields to be populated:   - `severity`   - `relevanceOfThreat`   - `likelihood`   - `impact`   - `residualRiskLevel`   - `mitigations`  </br> **Business Rules**  The following rules apply to the Review Status `status` field value: <table>   <thead><tr><th><b>Value</b></th><th><b>Rule</b></th></tr></thead>   <tbody>     <tr><td><b>Not Approved</b></td><td>POA&M cannot be saved if Milestone Scheduled Completion Date exceeds POA&M Item Scheduled Completion Date</td></tr>     <tr><td><b>Approved</b></td><td>POA&M can only be saved if Milestone Scheduled Completion Date exceeds POA&M Item Scheduled Completion Date</td></tr>     <tr><td></td><td>Are required to have a Severity Value assigned</td></tr>     <tr><td><b>Completed</b> or <b>Ongoing</b></td><td>Cannot be saved without Milestones</td></tr>     <tr><td><b>Risk Accepted</b></td><td>POA&M Item cannot be saved with a Scheduled Completion Date <code>scheduledCompletionDate</code> or have Milestones</td></tr>     <tr><td><b>Approved</b> or <b>Completed</b> or <b>Ongoing</b></td><td>Cannot update Scheduled Completion Date</td></tr>  </tbody> </table>  **Additional Rules** - POA&M Item cannot be saved if associated Security Control or AP is inherited. - Completed POA&M Item cannot be saved if Completion Date (`completionDate`) is in the future. - POA&M Items cannot be updated if they are included in an active package. - Archived POA&M Items cannot be updated. - POA&M Items with a status of \"Not Applicable\" will be updated through test result creation. - If the Security Control or Assessment Procedure does not exist in the system, the POA&M Item maybe imported at the System Level.   **Fields Characters Limitation** - POA&M Item cannot be saved if the Point of Contact (POC) fields exceed 100 characters:   - `pocOrganization` `pocFirstName`, `pocLastName`, `pocEmail`, `pocPhoneNumber` - POA&M Item cannot be saved if Resources (`resource`) field exceeds 250 characters - POA&M Item cannot be saved if the following fields exceeds 2,000 characters:   - `mitigations`, `sourceIdentifyingVulnerability`, `comments`   - Milestones Field: `description` - POA&M Items cannot be saved if Milestone Description (`description`) exceeds 2,000 characters.
          * @summary Add one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPost>} poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost Example request body to add POA&amp;M(s) to a system (systemId)
+         * @param {Array<PoamRequestPostBodyItem>} poamRequestPostBodyItem Example request body to add POA&amp;M(s) to a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addPoamBySystemId(systemId: number, poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost: Array<PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPost>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PoamResponsePostPutDelete>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addPoamBySystemId(systemId, poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost, options);
+        async addPoamBySystemId(systemId: number, poamRequestPostBodyItem: Array<PoamRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PoamResponsePostPutDelete>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addPoamBySystemId(systemId, poamRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['POAMApi.addPoamBySystemId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -10608,12 +8834,12 @@ export const POAMApiFp = function(configuration?: Configuration) {
          * Update a POA&M for given `systemId`<br>  **Request Body Required Fields** <table>   <thead>     <tr><th><b>Field</b></th><th><b>Require/Condition</b></th></tr>   </thead>   <tbody>     <tr><td><code>poamId</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>displayPoamId</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>status</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>vulnerabilityDescription</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>sourceIdentifyingVulnerability</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>pocOrganization</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>resources</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>identifiedInCFOAuditOrOtherReview</code></td><td>Required for VA. Optional for Army and USCG.</td></tr>     <tr><td><code>scheduledCompletionDate</code></td><td>Required for ongoing and completed POA&M items</td></tr>     <tr><td><code>pocFirstName</code></td><td>Only if Last Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocLastName</code></td><td>Only if First Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocEmail</code></td><td>Only if First Name, Last Name, or Phone Number have data</td></tr>     <tr><td><code>pocPhoneNumber</code></td><td>Only if First Name, Last Name, or Email have data</td></tr>     <tr><td><code>completionDate</code></td><td>For completed POA&M Item only</td></tr>     <tr><td><code>comments</code></td><td>For completed or Risk Accepted POA&M Items only</td></tr>   </tbody> </table>  **NOTES**: - Certain eMASS instances also require the Risk Analysis fields to be populated:   - `severity`   - `relevanceOfThreat`   - `likelihood`   - `impact`   - `residualRiskLevel`   - `mitigations` - To prevent uploading duplicate/undesired milestones through the POA&M PUT include an `isActive` field for the milestone and set it to equal to false `(isActive=false)`. </br>  **Business Rules:** See business rules for the POST endpoint
          * @summary Update one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<PoamIds & PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPut>} poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut Example request body for updating a POA&amp;M for a system (systemId)
+         * @param {Array<PoamRequestPutBodyItem>} poamRequestPutBodyItem Example request body for updating a POA&amp;M for a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updatePoamBySystemId(systemId: number, poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut: Array<PoamIds & PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPut>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PoamResponsePostPutDelete>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updatePoamBySystemId(systemId, poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut, options);
+        async updatePoamBySystemId(systemId: number, poamRequestPutBodyItem: Array<PoamRequestPutBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PoamResponsePostPutDelete>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updatePoamBySystemId(systemId, poamRequestPutBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['POAMApi.updatePoamBySystemId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -10623,7 +8849,6 @@ export const POAMApiFp = function(configuration?: Configuration) {
 
 /**
  * POAMApi - factory interface
- * @export
  */
 export const POAMApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = POAMApiFp(configuration)
@@ -10632,12 +8857,12 @@ export const POAMApiFactory = function (configuration?: Configuration, basePath?
          * Add a POA&M for given `systemId`  **Request Body Required Fields** <table>   <thead>     <tr><th><b>Field</b></th><th><b>Require/Condition</b></th></tr>   </thead>   <tbody>     <tr><td><code>status</code></td><td>Always (every POST)</td></tr>     <tr><td><code>vulnerabilityDescription</code></td><td>Always (every POST)</td></tr>     <tr><td><code>sourceIdentifyingVulnerability</code></td><td>Always (every POST)</td></tr>     <tr><td><code>pocOrganization</code></td><td>Always (every POST)</td></tr>     <tr><td><code>resources</code></td><td>Always (every POST)</td></tr>     <tr><td><code>identifiedInCFOAuditOrOtherReview</code></td><td>Required for VA. Optional for Army and USCG.</td></tr>     <tr><td><code>scheduledCompletionDate</code></td><td>Required for ongoing and completed POA&M items</td></tr>     <tr><td><code>pocFirstName</code></td><td>Only if Last Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocLastName</code></td><td>Only if First Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocEmail</code></td><td>Only if First Name, Last Name, or Phone Number have data</td></tr>     <tr><td><code>pocPhoneNumber</code></td><td>Only if First Name, Last Name, or Email have data</td></tr>     <tr><td><code>completionDate</code></td><td>For completed POA&M Item only</td></tr>     <tr><td><code>comments</code></td><td>For completed or Risk Accepted POA&M Items only</td></tr>   </tbody> </table>  **NOTE**: Certain eMASS instances also require the Risk Analysis fields to be populated:   - `severity`   - `relevanceOfThreat`   - `likelihood`   - `impact`   - `residualRiskLevel`   - `mitigations`  </br> **Business Rules**  The following rules apply to the Review Status `status` field value: <table>   <thead><tr><th><b>Value</b></th><th><b>Rule</b></th></tr></thead>   <tbody>     <tr><td><b>Not Approved</b></td><td>POA&M cannot be saved if Milestone Scheduled Completion Date exceeds POA&M Item Scheduled Completion Date</td></tr>     <tr><td><b>Approved</b></td><td>POA&M can only be saved if Milestone Scheduled Completion Date exceeds POA&M Item Scheduled Completion Date</td></tr>     <tr><td></td><td>Are required to have a Severity Value assigned</td></tr>     <tr><td><b>Completed</b> or <b>Ongoing</b></td><td>Cannot be saved without Milestones</td></tr>     <tr><td><b>Risk Accepted</b></td><td>POA&M Item cannot be saved with a Scheduled Completion Date <code>scheduledCompletionDate</code> or have Milestones</td></tr>     <tr><td><b>Approved</b> or <b>Completed</b> or <b>Ongoing</b></td><td>Cannot update Scheduled Completion Date</td></tr>  </tbody> </table>  **Additional Rules** - POA&M Item cannot be saved if associated Security Control or AP is inherited. - Completed POA&M Item cannot be saved if Completion Date (`completionDate`) is in the future. - POA&M Items cannot be updated if they are included in an active package. - Archived POA&M Items cannot be updated. - POA&M Items with a status of \"Not Applicable\" will be updated through test result creation. - If the Security Control or Assessment Procedure does not exist in the system, the POA&M Item maybe imported at the System Level.   **Fields Characters Limitation** - POA&M Item cannot be saved if the Point of Contact (POC) fields exceed 100 characters:   - `pocOrganization` `pocFirstName`, `pocLastName`, `pocEmail`, `pocPhoneNumber` - POA&M Item cannot be saved if Resources (`resource`) field exceeds 250 characters - POA&M Item cannot be saved if the following fields exceeds 2,000 characters:   - `mitigations`, `sourceIdentifyingVulnerability`, `comments`   - Milestones Field: `description` - POA&M Items cannot be saved if Milestone Description (`description`) exceeds 2,000 characters.
          * @summary Add one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPost>} poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost Example request body to add POA&amp;M(s) to a system (systemId)
+         * @param {Array<PoamRequestPostBodyItem>} poamRequestPostBodyItem Example request body to add POA&amp;M(s) to a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addPoamBySystemId(systemId: number, poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost: Array<PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPost>, options?: RawAxiosRequestConfig): AxiosPromise<PoamResponsePostPutDelete> {
-            return localVarFp.addPoamBySystemId(systemId, poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost, options).then((request) => request(axios, basePath));
+        addPoamBySystemId(systemId: number, poamRequestPostBodyItem: Array<PoamRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<PoamResponsePostPutDelete> {
+            return localVarFp.addPoamBySystemId(systemId, poamRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Remove the POA&M matching `systemId` path parameter and `poamId` Request Body<br>
@@ -10681,34 +8906,30 @@ export const POAMApiFactory = function (configuration?: Configuration, basePath?
          * Update a POA&M for given `systemId`<br>  **Request Body Required Fields** <table>   <thead>     <tr><th><b>Field</b></th><th><b>Require/Condition</b></th></tr>   </thead>   <tbody>     <tr><td><code>poamId</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>displayPoamId</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>status</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>vulnerabilityDescription</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>sourceIdentifyingVulnerability</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>pocOrganization</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>resources</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>identifiedInCFOAuditOrOtherReview</code></td><td>Required for VA. Optional for Army and USCG.</td></tr>     <tr><td><code>scheduledCompletionDate</code></td><td>Required for ongoing and completed POA&M items</td></tr>     <tr><td><code>pocFirstName</code></td><td>Only if Last Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocLastName</code></td><td>Only if First Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocEmail</code></td><td>Only if First Name, Last Name, or Phone Number have data</td></tr>     <tr><td><code>pocPhoneNumber</code></td><td>Only if First Name, Last Name, or Email have data</td></tr>     <tr><td><code>completionDate</code></td><td>For completed POA&M Item only</td></tr>     <tr><td><code>comments</code></td><td>For completed or Risk Accepted POA&M Items only</td></tr>   </tbody> </table>  **NOTES**: - Certain eMASS instances also require the Risk Analysis fields to be populated:   - `severity`   - `relevanceOfThreat`   - `likelihood`   - `impact`   - `residualRiskLevel`   - `mitigations` - To prevent uploading duplicate/undesired milestones through the POA&M PUT include an `isActive` field for the milestone and set it to equal to false `(isActive=false)`. </br>  **Business Rules:** See business rules for the POST endpoint
          * @summary Update one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<PoamIds & PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPut>} poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut Example request body for updating a POA&amp;M for a system (systemId)
+         * @param {Array<PoamRequestPutBodyItem>} poamRequestPutBodyItem Example request body for updating a POA&amp;M for a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updatePoamBySystemId(systemId: number, poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut: Array<PoamIds & PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPut>, options?: RawAxiosRequestConfig): AxiosPromise<PoamResponsePostPutDelete> {
-            return localVarFp.updatePoamBySystemId(systemId, poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut, options).then((request) => request(axios, basePath));
+        updatePoamBySystemId(systemId: number, poamRequestPutBodyItem: Array<PoamRequestPutBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<PoamResponsePostPutDelete> {
+            return localVarFp.updatePoamBySystemId(systemId, poamRequestPutBodyItem, options).then((request) => request(axios, basePath));
         },
     };
 };
 
 /**
  * POAMApi - object-oriented interface
- * @export
- * @class POAMApi
- * @extends {BaseAPI}
  */
 export class POAMApi extends BaseAPI {
     /**
      * Add a POA&M for given `systemId`  **Request Body Required Fields** <table>   <thead>     <tr><th><b>Field</b></th><th><b>Require/Condition</b></th></tr>   </thead>   <tbody>     <tr><td><code>status</code></td><td>Always (every POST)</td></tr>     <tr><td><code>vulnerabilityDescription</code></td><td>Always (every POST)</td></tr>     <tr><td><code>sourceIdentifyingVulnerability</code></td><td>Always (every POST)</td></tr>     <tr><td><code>pocOrganization</code></td><td>Always (every POST)</td></tr>     <tr><td><code>resources</code></td><td>Always (every POST)</td></tr>     <tr><td><code>identifiedInCFOAuditOrOtherReview</code></td><td>Required for VA. Optional for Army and USCG.</td></tr>     <tr><td><code>scheduledCompletionDate</code></td><td>Required for ongoing and completed POA&M items</td></tr>     <tr><td><code>pocFirstName</code></td><td>Only if Last Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocLastName</code></td><td>Only if First Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocEmail</code></td><td>Only if First Name, Last Name, or Phone Number have data</td></tr>     <tr><td><code>pocPhoneNumber</code></td><td>Only if First Name, Last Name, or Email have data</td></tr>     <tr><td><code>completionDate</code></td><td>For completed POA&M Item only</td></tr>     <tr><td><code>comments</code></td><td>For completed or Risk Accepted POA&M Items only</td></tr>   </tbody> </table>  **NOTE**: Certain eMASS instances also require the Risk Analysis fields to be populated:   - `severity`   - `relevanceOfThreat`   - `likelihood`   - `impact`   - `residualRiskLevel`   - `mitigations`  </br> **Business Rules**  The following rules apply to the Review Status `status` field value: <table>   <thead><tr><th><b>Value</b></th><th><b>Rule</b></th></tr></thead>   <tbody>     <tr><td><b>Not Approved</b></td><td>POA&M cannot be saved if Milestone Scheduled Completion Date exceeds POA&M Item Scheduled Completion Date</td></tr>     <tr><td><b>Approved</b></td><td>POA&M can only be saved if Milestone Scheduled Completion Date exceeds POA&M Item Scheduled Completion Date</td></tr>     <tr><td></td><td>Are required to have a Severity Value assigned</td></tr>     <tr><td><b>Completed</b> or <b>Ongoing</b></td><td>Cannot be saved without Milestones</td></tr>     <tr><td><b>Risk Accepted</b></td><td>POA&M Item cannot be saved with a Scheduled Completion Date <code>scheduledCompletionDate</code> or have Milestones</td></tr>     <tr><td><b>Approved</b> or <b>Completed</b> or <b>Ongoing</b></td><td>Cannot update Scheduled Completion Date</td></tr>  </tbody> </table>  **Additional Rules** - POA&M Item cannot be saved if associated Security Control or AP is inherited. - Completed POA&M Item cannot be saved if Completion Date (`completionDate`) is in the future. - POA&M Items cannot be updated if they are included in an active package. - Archived POA&M Items cannot be updated. - POA&M Items with a status of \"Not Applicable\" will be updated through test result creation. - If the Security Control or Assessment Procedure does not exist in the system, the POA&M Item maybe imported at the System Level.   **Fields Characters Limitation** - POA&M Item cannot be saved if the Point of Contact (POC) fields exceed 100 characters:   - `pocOrganization` `pocFirstName`, `pocLastName`, `pocEmail`, `pocPhoneNumber` - POA&M Item cannot be saved if Resources (`resource`) field exceeds 250 characters - POA&M Item cannot be saved if the following fields exceeds 2,000 characters:   - `mitigations`, `sourceIdentifyingVulnerability`, `comments`   - Milestones Field: `description` - POA&M Items cannot be saved if Milestone Description (`description`) exceeds 2,000 characters.
      * @summary Add one or many POA&M items in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPost>} poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost Example request body to add POA&amp;M(s) to a system (systemId)
+     * @param {Array<PoamRequestPostBodyItem>} poamRequestPostBodyItem Example request body to add POA&amp;M(s) to a system (systemId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof POAMApi
      */
-    public addPoamBySystemId(systemId: number, poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost: Array<PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPost>, options?: RawAxiosRequestConfig) {
-        return POAMApiFp(this.configuration).addPoamBySystemId(systemId, poamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPost, options).then((request) => request(this.axios, this.basePath));
+    public addPoamBySystemId(systemId: number, poamRequestPostBodyItem: Array<PoamRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return POAMApiFp(this.configuration).addPoamBySystemId(systemId, poamRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -10718,7 +8939,6 @@ export class POAMApi extends BaseAPI {
      * @param {Array<PoamRequestDeleteBodyInner>} poamRequestDeleteBodyInner Delete the given POA&amp;M Id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof POAMApi
      */
     public deletePoam(systemId: number, poamRequestDeleteBodyInner: Array<PoamRequestDeleteBodyInner>, options?: RawAxiosRequestConfig) {
         return POAMApiFp(this.configuration).deletePoam(systemId, poamRequestDeleteBodyInner, options).then((request) => request(this.axios, this.basePath));
@@ -10736,7 +8956,6 @@ export class POAMApi extends BaseAPI {
      * @param {boolean} [systemOnly] **Systems Only**: Indicates that only system(s) information is retrieved.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof POAMApi
      */
     public getSystemPoams(systemId: number, scheduledCompletionDateStart?: string, scheduledCompletionDateEnd?: string, controlAcronyms?: string, assessmentProcedures?: string, ccis?: string, systemOnly?: boolean, options?: RawAxiosRequestConfig) {
         return POAMApiFp(this.configuration).getSystemPoams(systemId, scheduledCompletionDateStart, scheduledCompletionDateEnd, controlAcronyms, assessmentProcedures, ccis, systemOnly, options).then((request) => request(this.axios, this.basePath));
@@ -10749,7 +8968,6 @@ export class POAMApi extends BaseAPI {
      * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof POAMApi
      */
     public getSystemPoamsByPoamId(systemId: number, poamId: number, options?: RawAxiosRequestConfig) {
         return POAMApiFp(this.configuration).getSystemPoamsByPoamId(systemId, poamId, options).then((request) => request(this.axios, this.basePath));
@@ -10759,13 +8977,12 @@ export class POAMApi extends BaseAPI {
      * Update a POA&M for given `systemId`<br>  **Request Body Required Fields** <table>   <thead>     <tr><th><b>Field</b></th><th><b>Require/Condition</b></th></tr>   </thead>   <tbody>     <tr><td><code>poamId</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>displayPoamId</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>status</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>vulnerabilityDescription</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>sourceIdentifyingVulnerability</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>pocOrganization</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>resources</code></td><td>Always (every PUT)</td></tr>     <tr><td><code>identifiedInCFOAuditOrOtherReview</code></td><td>Required for VA. Optional for Army and USCG.</td></tr>     <tr><td><code>scheduledCompletionDate</code></td><td>Required for ongoing and completed POA&M items</td></tr>     <tr><td><code>pocFirstName</code></td><td>Only if Last Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocLastName</code></td><td>Only if First Name, Email, or Phone Number have data</td></tr>     <tr><td><code>pocEmail</code></td><td>Only if First Name, Last Name, or Phone Number have data</td></tr>     <tr><td><code>pocPhoneNumber</code></td><td>Only if First Name, Last Name, or Email have data</td></tr>     <tr><td><code>completionDate</code></td><td>For completed POA&M Item only</td></tr>     <tr><td><code>comments</code></td><td>For completed or Risk Accepted POA&M Items only</td></tr>   </tbody> </table>  **NOTES**: - Certain eMASS instances also require the Risk Analysis fields to be populated:   - `severity`   - `relevanceOfThreat`   - `likelihood`   - `impact`   - `residualRiskLevel`   - `mitigations` - To prevent uploading duplicate/undesired milestones through the POA&M PUT include an `isActive` field for the milestone and set it to equal to false `(isActive=false)`. </br>  **Business Rules:** See business rules for the POST endpoint
      * @summary Update one or many POA&M items in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<PoamIds & PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPut>} poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut Example request body for updating a POA&amp;M for a system (systemId)
+     * @param {Array<PoamRequestPutBodyItem>} poamRequestPutBodyItem Example request body for updating a POA&amp;M for a system (systemId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof POAMApi
      */
-    public updatePoamBySystemId(systemId: number, poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut: Array<PoamIds & PoamRequiredFields & PoamConditionalFields & PoamOptionalFields & MilestonesRequiredPut>, options?: RawAxiosRequestConfig) {
-        return POAMApiFp(this.configuration).updatePoamBySystemId(systemId, poamIdsPoamRequiredFieldsPoamConditionalFieldsPoamOptionalFieldsMilestonesRequiredPut, options).then((request) => request(this.axios, this.basePath));
+    public updatePoamBySystemId(systemId: number, poamRequestPutBodyItem: Array<PoamRequestPutBodyItem>, options?: RawAxiosRequestConfig) {
+        return POAMApiFp(this.configuration).updatePoamBySystemId(systemId, poamRequestPutBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -10773,7 +8990,6 @@ export class POAMApi extends BaseAPI {
 
 /**
  * RegistrationApi - axios parameter creator
- * @export
  */
 export const RegistrationApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -10805,8 +9021,8 @@ export const RegistrationApiAxiosParamCreator = function (configuration?: Config
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -10821,7 +9037,6 @@ export const RegistrationApiAxiosParamCreator = function (configuration?: Config
 
 /**
  * RegistrationApi - functional programming interface
- * @export
  */
 export const RegistrationApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = RegistrationApiAxiosParamCreator(configuration)
@@ -10843,7 +9058,6 @@ export const RegistrationApiFp = function(configuration?: Configuration) {
 
 /**
  * RegistrationApi - factory interface
- * @export
  */
 export const RegistrationApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = RegistrationApiFp(configuration)
@@ -10862,9 +9076,6 @@ export const RegistrationApiFactory = function (configuration?: Configuration, b
 
 /**
  * RegistrationApi - object-oriented interface
- * @export
- * @class RegistrationApi
- * @extends {BaseAPI}
  */
 export class RegistrationApi extends BaseAPI {
     /**
@@ -10872,7 +9083,6 @@ export class RegistrationApi extends BaseAPI {
      * @summary Register user certificate and obtain an API key
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof RegistrationApi
      */
     public registerUser(options?: RawAxiosRequestConfig) {
         return RegistrationApiFp(this.configuration).registerUser(options).then((request) => request(this.axios, this.basePath));
@@ -10883,7 +9093,6 @@ export class RegistrationApi extends BaseAPI {
 
 /**
  * SoftwareBaselineApi - axios parameter creator
- * @export
  */
 export const SoftwareBaselineApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -10891,17 +9100,17 @@ export const SoftwareBaselineApiAxiosParamCreator = function (configuration?: Co
          * Adds assets to the Software Baseline for given `systemId`  **Request Body Required Fields** - `softwareVendor` - `softwareName` - `version`
          * @summary Add one or many software assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>} swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields Example request body for adding software baseline assets to an existing System (systemId)
+         * @param {Array<SwBaselineRequestPostBodyItem>} swBaselineRequestPostBodyItem Example request body for adding software baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addSwBaselineAssets: async (systemId: number, swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields: Array<SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addSwBaselineAssets: async (systemId: number, swBaselineRequestPostBodyItem: Array<SwBaselineRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addSwBaselineAssets', 'systemId', systemId)
-            // verify required parameter 'swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields' is not null or undefined
-            assertParamExists('addSwBaselineAssets', 'swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields', swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields)
+            // verify required parameter 'swBaselineRequestPostBodyItem' is not null or undefined
+            assertParamExists('addSwBaselineAssets', 'swBaselineRequestPostBodyItem', swBaselineRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/sw-baseline`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10922,14 +9131,13 @@ export const SoftwareBaselineApiAxiosParamCreator = function (configuration?: Co
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(swBaselineRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -10950,7 +9158,7 @@ export const SoftwareBaselineApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'swBaselineRequestDeleteBodyInner' is not null or undefined
             assertParamExists('deleteSwBaselineAssets', 'swBaselineRequestDeleteBodyInner', swBaselineRequestDeleteBodyInner)
             const localVarPath = `/api/systems/{systemId}/sw-baseline`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10971,9 +9179,8 @@ export const SoftwareBaselineApiAxiosParamCreator = function (configuration?: Co
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -10998,7 +9205,7 @@ export const SoftwareBaselineApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('getSystemSwBaseline', 'systemId', systemId)
             const localVarPath = `/api/systems/{systemId}/sw-baseline`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -11027,8 +9234,8 @@ export const SoftwareBaselineApiAxiosParamCreator = function (configuration?: Co
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -11042,17 +9249,17 @@ export const SoftwareBaselineApiAxiosParamCreator = function (configuration?: Co
          * Updates assets in the Software Baseline for given `systemId`  **Request Body Required Fields** - `softwareId` - `softwareVendor` - `softwareName` - `version`
          * @summary Update one or many software assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<SwBaselineReadOnlyFields & SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>} swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields Example request body for updating software baseline assets to an existing System (systemId)
+         * @param {Array<SwBaselineRequestPutBodyItem>} swBaselineRequestPutBodyItem Example request body for updating software baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateSwBaselineAssets: async (systemId: number, swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields: Array<SwBaselineReadOnlyFields & SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateSwBaselineAssets: async (systemId: number, swBaselineRequestPutBodyItem: Array<SwBaselineRequestPutBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('updateSwBaselineAssets', 'systemId', systemId)
-            // verify required parameter 'swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields' is not null or undefined
-            assertParamExists('updateSwBaselineAssets', 'swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields', swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields)
+            // verify required parameter 'swBaselineRequestPutBodyItem' is not null or undefined
+            assertParamExists('updateSwBaselineAssets', 'swBaselineRequestPutBodyItem', swBaselineRequestPutBodyItem)
             const localVarPath = `/api/systems/{systemId}/sw-baseline`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -11073,14 +9280,13 @@ export const SoftwareBaselineApiAxiosParamCreator = function (configuration?: Co
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(swBaselineRequestPutBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -11092,7 +9298,6 @@ export const SoftwareBaselineApiAxiosParamCreator = function (configuration?: Co
 
 /**
  * SoftwareBaselineApi - functional programming interface
- * @export
  */
 export const SoftwareBaselineApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SoftwareBaselineApiAxiosParamCreator(configuration)
@@ -11101,12 +9306,12 @@ export const SoftwareBaselineApiFp = function(configuration?: Configuration) {
          * Adds assets to the Software Baseline for given `systemId`  **Request Body Required Fields** - `softwareVendor` - `softwareName` - `version`
          * @summary Add one or many software assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>} swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields Example request body for adding software baseline assets to an existing System (systemId)
+         * @param {Array<SwBaselineRequestPostBodyItem>} swBaselineRequestPostBodyItem Example request body for adding software baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addSwBaselineAssets(systemId: number, swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields: Array<SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SwBaselineResponsePostPut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addSwBaselineAssets(systemId, swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields, options);
+        async addSwBaselineAssets(systemId: number, swBaselineRequestPostBodyItem: Array<SwBaselineRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SwBaselineResponsePostPut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addSwBaselineAssets(systemId, swBaselineRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SoftwareBaselineApi.addSwBaselineAssets']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -11144,12 +9349,12 @@ export const SoftwareBaselineApiFp = function(configuration?: Configuration) {
          * Updates assets in the Software Baseline for given `systemId`  **Request Body Required Fields** - `softwareId` - `softwareVendor` - `softwareName` - `version`
          * @summary Update one or many software assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<SwBaselineReadOnlyFields & SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>} swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields Example request body for updating software baseline assets to an existing System (systemId)
+         * @param {Array<SwBaselineRequestPutBodyItem>} swBaselineRequestPutBodyItem Example request body for updating software baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateSwBaselineAssets(systemId: number, swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields: Array<SwBaselineReadOnlyFields & SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SwBaselineResponsePostPut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateSwBaselineAssets(systemId, swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields, options);
+        async updateSwBaselineAssets(systemId: number, swBaselineRequestPutBodyItem: Array<SwBaselineRequestPutBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SwBaselineResponsePostPut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateSwBaselineAssets(systemId, swBaselineRequestPutBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SoftwareBaselineApi.updateSwBaselineAssets']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -11159,7 +9364,6 @@ export const SoftwareBaselineApiFp = function(configuration?: Configuration) {
 
 /**
  * SoftwareBaselineApi - factory interface
- * @export
  */
 export const SoftwareBaselineApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SoftwareBaselineApiFp(configuration)
@@ -11168,12 +9372,12 @@ export const SoftwareBaselineApiFactory = function (configuration?: Configuratio
          * Adds assets to the Software Baseline for given `systemId`  **Request Body Required Fields** - `softwareVendor` - `softwareName` - `version`
          * @summary Add one or many software assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>} swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields Example request body for adding software baseline assets to an existing System (systemId)
+         * @param {Array<SwBaselineRequestPostBodyItem>} swBaselineRequestPostBodyItem Example request body for adding software baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addSwBaselineAssets(systemId: number, swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields: Array<SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>, options?: RawAxiosRequestConfig): AxiosPromise<SwBaselineResponsePostPut> {
-            return localVarFp.addSwBaselineAssets(systemId, swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields, options).then((request) => request(axios, basePath));
+        addSwBaselineAssets(systemId: number, swBaselineRequestPostBodyItem: Array<SwBaselineRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<SwBaselineResponsePostPut> {
+            return localVarFp.addSwBaselineAssets(systemId, swBaselineRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Remove (delete) one or multiple assets from a system Software Baseline
@@ -11202,34 +9406,30 @@ export const SoftwareBaselineApiFactory = function (configuration?: Configuratio
          * Updates assets in the Software Baseline for given `systemId`  **Request Body Required Fields** - `softwareId` - `softwareVendor` - `softwareName` - `version`
          * @summary Update one or many software assets in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<SwBaselineReadOnlyFields & SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>} swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields Example request body for updating software baseline assets to an existing System (systemId)
+         * @param {Array<SwBaselineRequestPutBodyItem>} swBaselineRequestPutBodyItem Example request body for updating software baseline assets to an existing System (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateSwBaselineAssets(systemId: number, swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields: Array<SwBaselineReadOnlyFields & SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>, options?: RawAxiosRequestConfig): AxiosPromise<SwBaselineResponsePostPut> {
-            return localVarFp.updateSwBaselineAssets(systemId, swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields, options).then((request) => request(axios, basePath));
+        updateSwBaselineAssets(systemId: number, swBaselineRequestPutBodyItem: Array<SwBaselineRequestPutBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<SwBaselineResponsePostPut> {
+            return localVarFp.updateSwBaselineAssets(systemId, swBaselineRequestPutBodyItem, options).then((request) => request(axios, basePath));
         },
     };
 };
 
 /**
  * SoftwareBaselineApi - object-oriented interface
- * @export
- * @class SoftwareBaselineApi
- * @extends {BaseAPI}
  */
 export class SoftwareBaselineApi extends BaseAPI {
     /**
      * Adds assets to the Software Baseline for given `systemId`  **Request Body Required Fields** - `softwareVendor` - `softwareName` - `version`
      * @summary Add one or many software assets in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>} swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields Example request body for adding software baseline assets to an existing System (systemId)
+     * @param {Array<SwBaselineRequestPostBodyItem>} swBaselineRequestPostBodyItem Example request body for adding software baseline assets to an existing System (systemId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SoftwareBaselineApi
      */
-    public addSwBaselineAssets(systemId: number, swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields: Array<SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>, options?: RawAxiosRequestConfig) {
-        return SoftwareBaselineApiFp(this.configuration).addSwBaselineAssets(systemId, swBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields, options).then((request) => request(this.axios, this.basePath));
+    public addSwBaselineAssets(systemId: number, swBaselineRequestPostBodyItem: Array<SwBaselineRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return SoftwareBaselineApiFp(this.configuration).addSwBaselineAssets(systemId, swBaselineRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -11239,7 +9439,6 @@ export class SoftwareBaselineApi extends BaseAPI {
      * @param {Array<SwBaselineRequestDeleteBodyInner>} swBaselineRequestDeleteBodyInner Example request body for deleting one or many Software Baseline assets
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SoftwareBaselineApi
      */
     public deleteSwBaselineAssets(systemId: number, swBaselineRequestDeleteBodyInner: Array<SwBaselineRequestDeleteBodyInner>, options?: RawAxiosRequestConfig) {
         return SoftwareBaselineApiFp(this.configuration).deleteSwBaselineAssets(systemId, swBaselineRequestDeleteBodyInner, options).then((request) => request(this.axios, this.basePath));
@@ -11253,7 +9452,6 @@ export class SoftwareBaselineApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SoftwareBaselineApi
      */
     public getSystemSwBaseline(systemId: number, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SoftwareBaselineApiFp(this.configuration).getSystemSwBaseline(systemId, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -11263,13 +9461,12 @@ export class SoftwareBaselineApi extends BaseAPI {
      * Updates assets in the Software Baseline for given `systemId`  **Request Body Required Fields** - `softwareId` - `softwareVendor` - `softwareName` - `version`
      * @summary Update one or many software assets in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<SwBaselineReadOnlyFields & SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>} swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields Example request body for updating software baseline assets to an existing System (systemId)
+     * @param {Array<SwBaselineRequestPutBodyItem>} swBaselineRequestPutBodyItem Example request body for updating software baseline assets to an existing System (systemId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SoftwareBaselineApi
      */
-    public updateSwBaselineAssets(systemId: number, swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields: Array<SwBaselineReadOnlyFields & SwBaselineRequiredFields & SwBaselineConditionalFields & SwBaselineOptionalFields>, options?: RawAxiosRequestConfig) {
-        return SoftwareBaselineApiFp(this.configuration).updateSwBaselineAssets(systemId, swBaselineReadOnlyFieldsSwBaselineRequiredFieldsSwBaselineConditionalFieldsSwBaselineOptionalFields, options).then((request) => request(this.axios, this.basePath));
+    public updateSwBaselineAssets(systemId: number, swBaselineRequestPutBodyItem: Array<SwBaselineRequestPutBodyItem>, options?: RawAxiosRequestConfig) {
+        return SoftwareBaselineApiFp(this.configuration).updateSwBaselineAssets(systemId, swBaselineRequestPutBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -11277,7 +9474,6 @@ export class SoftwareBaselineApi extends BaseAPI {
 
 /**
  * StaticCodeScansApi - axios parameter creator
- * @export
  */
 export const StaticCodeScansApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -11295,7 +9491,7 @@ export const StaticCodeScansApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'staticCodeRequestPostBody' is not null or undefined
             assertParamExists('addStaticCodeScansBySystemId', 'staticCodeRequestPostBody', staticCodeRequestPostBody)
             const localVarPath = `/api/systems/{systemId}/static-code-scans`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -11316,9 +9512,8 @@ export const StaticCodeScansApiAxiosParamCreator = function (configuration?: Con
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -11335,7 +9530,6 @@ export const StaticCodeScansApiAxiosParamCreator = function (configuration?: Con
 
 /**
  * StaticCodeScansApi - functional programming interface
- * @export
  */
 export const StaticCodeScansApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = StaticCodeScansApiAxiosParamCreator(configuration)
@@ -11359,7 +9553,6 @@ export const StaticCodeScansApiFp = function(configuration?: Configuration) {
 
 /**
  * StaticCodeScansApi - factory interface
- * @export
  */
 export const StaticCodeScansApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = StaticCodeScansApiFp(configuration)
@@ -11380,9 +9573,6 @@ export const StaticCodeScansApiFactory = function (configuration?: Configuration
 
 /**
  * StaticCodeScansApi - object-oriented interface
- * @export
- * @class StaticCodeScansApi
- * @extends {BaseAPI}
  */
 export class StaticCodeScansApi extends BaseAPI {
     /**
@@ -11392,7 +9582,6 @@ export class StaticCodeScansApi extends BaseAPI {
      * @param {StaticCodeRequestPostBody} staticCodeRequestPostBody Example request body for adding static code scans or Clear static code scans
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof StaticCodeScansApi
      */
     public addStaticCodeScansBySystemId(systemId: number, staticCodeRequestPostBody: StaticCodeRequestPostBody, options?: RawAxiosRequestConfig) {
         return StaticCodeScansApiFp(this.configuration).addStaticCodeScansBySystemId(systemId, staticCodeRequestPostBody, options).then((request) => request(this.axios, this.basePath));
@@ -11403,7 +9592,6 @@ export class StaticCodeScansApi extends BaseAPI {
 
 /**
  * SystemATCIATCDashboardApi - axios parameter creator
- * @export
  */
 export const SystemATCIATCDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -11457,8 +9645,8 @@ export const SystemATCIATCDashboardApiAxiosParamCreator = function (configuratio
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -11473,7 +9661,6 @@ export const SystemATCIATCDashboardApiAxiosParamCreator = function (configuratio
 
 /**
  * SystemATCIATCDashboardApi - functional programming interface
- * @export
  */
 export const SystemATCIATCDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemATCIATCDashboardApiAxiosParamCreator(configuration)
@@ -11499,7 +9686,6 @@ export const SystemATCIATCDashboardApiFp = function(configuration?: Configuratio
 
 /**
  * SystemATCIATCDashboardApi - factory interface
- * @export
  */
 export const SystemATCIATCDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemATCIATCDashboardApiFp(configuration)
@@ -11522,9 +9708,6 @@ export const SystemATCIATCDashboardApiFactory = function (configuration?: Config
 
 /**
  * SystemATCIATCDashboardApi - object-oriented interface
- * @export
- * @class SystemATCIATCDashboardApi
- * @extends {BaseAPI}
  */
 export class SystemATCIATCDashboardApi extends BaseAPI {
     /**
@@ -11536,7 +9719,6 @@ export class SystemATCIATCDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemATCIATCDashboardApi
      */
     public getSystemAtcIatcDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemATCIATCDashboardApiFp(this.configuration).getSystemAtcIatcDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -11547,7 +9729,6 @@ export class SystemATCIATCDashboardApi extends BaseAPI {
 
 /**
  * SystemApplicationFindingsDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemApplicationFindingsDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -11601,8 +9782,8 @@ export const SystemApplicationFindingsDashboardsApiAxiosParamCreator = function 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -11662,8 +9843,8 @@ export const SystemApplicationFindingsDashboardsApiAxiosParamCreator = function 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -11678,7 +9859,6 @@ export const SystemApplicationFindingsDashboardsApiAxiosParamCreator = function 
 
 /**
  * SystemApplicationFindingsDashboardsApi - functional programming interface
- * @export
  */
 export const SystemApplicationFindingsDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemApplicationFindingsDashboardsApiAxiosParamCreator(configuration)
@@ -11720,7 +9900,6 @@ export const SystemApplicationFindingsDashboardsApiFp = function(configuration?:
 
 /**
  * SystemApplicationFindingsDashboardsApi - factory interface
- * @export
  */
 export const SystemApplicationFindingsDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemApplicationFindingsDashboardsApiFp(configuration)
@@ -11756,9 +9935,6 @@ export const SystemApplicationFindingsDashboardsApiFactory = function (configura
 
 /**
  * SystemApplicationFindingsDashboardsApi - object-oriented interface
- * @export
- * @class SystemApplicationFindingsDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemApplicationFindingsDashboardsApi extends BaseAPI {
     /**
@@ -11770,7 +9946,6 @@ export class SystemApplicationFindingsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemApplicationFindingsDashboardsApi
      */
     public getSystemApplicationFindingsDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemApplicationFindingsDashboardsApiFp(this.configuration).getSystemApplicationFindingsDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -11785,7 +9960,6 @@ export class SystemApplicationFindingsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemApplicationFindingsDashboardsApi
      */
     public getSystemApplicationFindingsSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemApplicationFindingsDashboardsApiFp(this.configuration).getSystemApplicationFindingsSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -11796,7 +9970,6 @@ export class SystemApplicationFindingsDashboardsApi extends BaseAPI {
 
 /**
  * SystemArtifactsDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemArtifactsDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -11850,8 +10023,8 @@ export const SystemArtifactsDashboardsApiAxiosParamCreator = function (configura
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -11911,8 +10084,8 @@ export const SystemArtifactsDashboardsApiAxiosParamCreator = function (configura
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -11927,7 +10100,6 @@ export const SystemArtifactsDashboardsApiAxiosParamCreator = function (configura
 
 /**
  * SystemArtifactsDashboardsApi - functional programming interface
- * @export
  */
 export const SystemArtifactsDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemArtifactsDashboardsApiAxiosParamCreator(configuration)
@@ -11969,7 +10141,6 @@ export const SystemArtifactsDashboardsApiFp = function(configuration?: Configura
 
 /**
  * SystemArtifactsDashboardsApi - factory interface
- * @export
  */
 export const SystemArtifactsDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemArtifactsDashboardsApiFp(configuration)
@@ -12005,9 +10176,6 @@ export const SystemArtifactsDashboardsApiFactory = function (configuration?: Con
 
 /**
  * SystemArtifactsDashboardsApi - object-oriented interface
- * @export
- * @class SystemArtifactsDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemArtifactsDashboardsApi extends BaseAPI {
     /**
@@ -12019,7 +10187,6 @@ export class SystemArtifactsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemArtifactsDashboardsApi
      */
     public getSystemArtifactsDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemArtifactsDashboardsApiFp(this.configuration).getSystemArtifactsDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -12034,7 +10201,6 @@ export class SystemArtifactsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemArtifactsDashboardsApi
      */
     public getSystemArtifactsSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemArtifactsDashboardsApiFp(this.configuration).getSystemArtifactsSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -12045,7 +10211,6 @@ export class SystemArtifactsDashboardsApi extends BaseAPI {
 
 /**
  * SystemAssociationsDashboardApi - axios parameter creator
- * @export
  */
 export const SystemAssociationsDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -12099,8 +10264,8 @@ export const SystemAssociationsDashboardApiAxiosParamCreator = function (configu
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -12115,7 +10280,6 @@ export const SystemAssociationsDashboardApiAxiosParamCreator = function (configu
 
 /**
  * SystemAssociationsDashboardApi - functional programming interface
- * @export
  */
 export const SystemAssociationsDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemAssociationsDashboardApiAxiosParamCreator(configuration)
@@ -12141,7 +10305,6 @@ export const SystemAssociationsDashboardApiFp = function(configuration?: Configu
 
 /**
  * SystemAssociationsDashboardApi - factory interface
- * @export
  */
 export const SystemAssociationsDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemAssociationsDashboardApiFp(configuration)
@@ -12164,9 +10327,6 @@ export const SystemAssociationsDashboardApiFactory = function (configuration?: C
 
 /**
  * SystemAssociationsDashboardApi - object-oriented interface
- * @export
- * @class SystemAssociationsDashboardApi
- * @extends {BaseAPI}
  */
 export class SystemAssociationsDashboardApi extends BaseAPI {
     /**
@@ -12178,7 +10338,6 @@ export class SystemAssociationsDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemAssociationsDashboardApi
      */
     public getSystemAssociationsDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemAssociationsDashboardApiFp(this.configuration).getSystemAssociationsDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -12189,7 +10348,6 @@ export class SystemAssociationsDashboardApi extends BaseAPI {
 
 /**
  * SystemCONMONIntegrationStatusDashboardApi - axios parameter creator
- * @export
  */
 export const SystemCONMONIntegrationStatusDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -12243,8 +10401,8 @@ export const SystemCONMONIntegrationStatusDashboardApiAxiosParamCreator = functi
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -12259,7 +10417,6 @@ export const SystemCONMONIntegrationStatusDashboardApiAxiosParamCreator = functi
 
 /**
  * SystemCONMONIntegrationStatusDashboardApi - functional programming interface
- * @export
  */
 export const SystemCONMONIntegrationStatusDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemCONMONIntegrationStatusDashboardApiAxiosParamCreator(configuration)
@@ -12285,7 +10442,6 @@ export const SystemCONMONIntegrationStatusDashboardApiFp = function(configuratio
 
 /**
  * SystemCONMONIntegrationStatusDashboardApi - factory interface
- * @export
  */
 export const SystemCONMONIntegrationStatusDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemCONMONIntegrationStatusDashboardApiFp(configuration)
@@ -12308,9 +10464,6 @@ export const SystemCONMONIntegrationStatusDashboardApiFactory = function (config
 
 /**
  * SystemCONMONIntegrationStatusDashboardApi - object-oriented interface
- * @export
- * @class SystemCONMONIntegrationStatusDashboardApi
- * @extends {BaseAPI}
  */
 export class SystemCONMONIntegrationStatusDashboardApi extends BaseAPI {
     /**
@@ -12322,7 +10475,6 @@ export class SystemCONMONIntegrationStatusDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemCONMONIntegrationStatusDashboardApi
      */
     public getSystemCommonIntegrationStatusSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemCONMONIntegrationStatusDashboardApiFp(this.configuration).getSystemCommonIntegrationStatusSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -12333,7 +10485,6 @@ export class SystemCONMONIntegrationStatusDashboardApi extends BaseAPI {
 
 /**
  * SystemConnectivityCCSDDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemConnectivityCCSDDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -12387,8 +10538,8 @@ export const SystemConnectivityCCSDDashboardsApiAxiosParamCreator = function (co
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -12448,8 +10599,8 @@ export const SystemConnectivityCCSDDashboardsApiAxiosParamCreator = function (co
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -12464,7 +10615,6 @@ export const SystemConnectivityCCSDDashboardsApiAxiosParamCreator = function (co
 
 /**
  * SystemConnectivityCCSDDashboardsApi - functional programming interface
- * @export
  */
 export const SystemConnectivityCCSDDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemConnectivityCCSDDashboardsApiAxiosParamCreator(configuration)
@@ -12506,7 +10656,6 @@ export const SystemConnectivityCCSDDashboardsApiFp = function(configuration?: Co
 
 /**
  * SystemConnectivityCCSDDashboardsApi - factory interface
- * @export
  */
 export const SystemConnectivityCCSDDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemConnectivityCCSDDashboardsApiFp(configuration)
@@ -12542,9 +10691,6 @@ export const SystemConnectivityCCSDDashboardsApiFactory = function (configuratio
 
 /**
  * SystemConnectivityCCSDDashboardsApi - object-oriented interface
- * @export
- * @class SystemConnectivityCCSDDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemConnectivityCCSDDashboardsApi extends BaseAPI {
     /**
@@ -12556,7 +10702,6 @@ export class SystemConnectivityCCSDDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemConnectivityCCSDDashboardsApi
      */
     public getSystemConnectivityCcsdDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemConnectivityCCSDDashboardsApiFp(this.configuration).getSystemConnectivityCcsdDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -12571,7 +10716,6 @@ export class SystemConnectivityCCSDDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemConnectivityCCSDDashboardsApi
      */
     public getSystemConnectivityCcsdSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemConnectivityCCSDDashboardsApiFp(this.configuration).getSystemConnectivityCcsdSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -12582,7 +10726,6 @@ export class SystemConnectivityCCSDDashboardsApi extends BaseAPI {
 
 /**
  * SystemCriticalAssetsDashboardApi - axios parameter creator
- * @export
  */
 export const SystemCriticalAssetsDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -12636,8 +10779,8 @@ export const SystemCriticalAssetsDashboardApiAxiosParamCreator = function (confi
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -12652,7 +10795,6 @@ export const SystemCriticalAssetsDashboardApiAxiosParamCreator = function (confi
 
 /**
  * SystemCriticalAssetsDashboardApi - functional programming interface
- * @export
  */
 export const SystemCriticalAssetsDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemCriticalAssetsDashboardApiAxiosParamCreator(configuration)
@@ -12678,7 +10820,6 @@ export const SystemCriticalAssetsDashboardApiFp = function(configuration?: Confi
 
 /**
  * SystemCriticalAssetsDashboardApi - factory interface
- * @export
  */
 export const SystemCriticalAssetsDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemCriticalAssetsDashboardApiFp(configuration)
@@ -12701,9 +10842,6 @@ export const SystemCriticalAssetsDashboardApiFactory = function (configuration?:
 
 /**
  * SystemCriticalAssetsDashboardApi - object-oriented interface
- * @export
- * @class SystemCriticalAssetsDashboardApi
- * @extends {BaseAPI}
  */
 export class SystemCriticalAssetsDashboardApi extends BaseAPI {
     /**
@@ -12715,7 +10853,6 @@ export class SystemCriticalAssetsDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemCriticalAssetsDashboardApi
      */
     public getSystemCriticalAssetsSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemCriticalAssetsDashboardApiFp(this.configuration).getSystemCriticalAssetsSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -12726,7 +10863,6 @@ export class SystemCriticalAssetsDashboardApi extends BaseAPI {
 
 /**
  * SystemDeviceFindingsDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemDeviceFindingsDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -12780,8 +10916,8 @@ export const SystemDeviceFindingsDashboardsApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -12841,8 +10977,8 @@ export const SystemDeviceFindingsDashboardsApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -12857,7 +10993,6 @@ export const SystemDeviceFindingsDashboardsApiAxiosParamCreator = function (conf
 
 /**
  * SystemDeviceFindingsDashboardsApi - functional programming interface
- * @export
  */
 export const SystemDeviceFindingsDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemDeviceFindingsDashboardsApiAxiosParamCreator(configuration)
@@ -12899,7 +11034,6 @@ export const SystemDeviceFindingsDashboardsApiFp = function(configuration?: Conf
 
 /**
  * SystemDeviceFindingsDashboardsApi - factory interface
- * @export
  */
 export const SystemDeviceFindingsDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemDeviceFindingsDashboardsApiFp(configuration)
@@ -12935,9 +11069,6 @@ export const SystemDeviceFindingsDashboardsApiFactory = function (configuration?
 
 /**
  * SystemDeviceFindingsDashboardsApi - object-oriented interface
- * @export
- * @class SystemDeviceFindingsDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemDeviceFindingsDashboardsApi extends BaseAPI {
     /**
@@ -12949,7 +11080,6 @@ export class SystemDeviceFindingsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemDeviceFindingsDashboardsApi
      */
     public getSystemDeviceFindingsDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemDeviceFindingsDashboardsApiFp(this.configuration).getSystemDeviceFindingsDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -12964,7 +11094,6 @@ export class SystemDeviceFindingsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemDeviceFindingsDashboardsApi
      */
     public getSystemDeviceFindingsSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemDeviceFindingsDashboardsApiFp(this.configuration).getSystemDeviceFindingsSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -12975,7 +11104,6 @@ export class SystemDeviceFindingsDashboardsApi extends BaseAPI {
 
 /**
  * SystemFISMAMetricsDashboardApi - axios parameter creator
- * @export
  */
 export const SystemFISMAMetricsDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -13029,8 +11157,8 @@ export const SystemFISMAMetricsDashboardApiAxiosParamCreator = function (configu
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -13045,7 +11173,6 @@ export const SystemFISMAMetricsDashboardApiAxiosParamCreator = function (configu
 
 /**
  * SystemFISMAMetricsDashboardApi - functional programming interface
- * @export
  */
 export const SystemFISMAMetricsDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemFISMAMetricsDashboardApiAxiosParamCreator(configuration)
@@ -13071,7 +11198,6 @@ export const SystemFISMAMetricsDashboardApiFp = function(configuration?: Configu
 
 /**
  * SystemFISMAMetricsDashboardApi - factory interface
- * @export
  */
 export const SystemFISMAMetricsDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemFISMAMetricsDashboardApiFp(configuration)
@@ -13094,9 +11220,6 @@ export const SystemFISMAMetricsDashboardApiFactory = function (configuration?: C
 
 /**
  * SystemFISMAMetricsDashboardApi - object-oriented interface
- * @export
- * @class SystemFISMAMetricsDashboardApi
- * @extends {BaseAPI}
  */
 export class SystemFISMAMetricsDashboardApi extends BaseAPI {
     /**
@@ -13108,7 +11231,6 @@ export class SystemFISMAMetricsDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemFISMAMetricsDashboardApi
      */
     public getSystemFismaMetrics(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemFISMAMetricsDashboardApiFp(this.configuration).getSystemFismaMetrics(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -13119,7 +11241,6 @@ export class SystemFISMAMetricsDashboardApi extends BaseAPI {
 
 /**
  * SystemHardwareDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemHardwareDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -13173,8 +11294,8 @@ export const SystemHardwareDashboardsApiAxiosParamCreator = function (configurat
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -13234,8 +11355,8 @@ export const SystemHardwareDashboardsApiAxiosParamCreator = function (configurat
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -13250,7 +11371,6 @@ export const SystemHardwareDashboardsApiAxiosParamCreator = function (configurat
 
 /**
  * SystemHardwareDashboardsApi - functional programming interface
- * @export
  */
 export const SystemHardwareDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemHardwareDashboardsApiAxiosParamCreator(configuration)
@@ -13292,7 +11412,6 @@ export const SystemHardwareDashboardsApiFp = function(configuration?: Configurat
 
 /**
  * SystemHardwareDashboardsApi - factory interface
- * @export
  */
 export const SystemHardwareDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemHardwareDashboardsApiFp(configuration)
@@ -13328,9 +11447,6 @@ export const SystemHardwareDashboardsApiFactory = function (configuration?: Conf
 
 /**
  * SystemHardwareDashboardsApi - object-oriented interface
- * @export
- * @class SystemHardwareDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemHardwareDashboardsApi extends BaseAPI {
     /**
@@ -13342,7 +11458,6 @@ export class SystemHardwareDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemHardwareDashboardsApi
      */
     public getSystemHardwareDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemHardwareDashboardsApiFp(this.configuration).getSystemHardwareDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -13357,7 +11472,6 @@ export class SystemHardwareDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemHardwareDashboardsApi
      */
     public getSystemHardwareSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemHardwareDashboardsApiFp(this.configuration).getSystemHardwareSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -13368,7 +11482,6 @@ export class SystemHardwareDashboardsApi extends BaseAPI {
 
 /**
  * SystemMigrationStatusDashboardApi - axios parameter creator
- * @export
  */
 export const SystemMigrationStatusDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -13422,8 +11535,8 @@ export const SystemMigrationStatusDashboardApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -13438,7 +11551,6 @@ export const SystemMigrationStatusDashboardApiAxiosParamCreator = function (conf
 
 /**
  * SystemMigrationStatusDashboardApi - functional programming interface
- * @export
  */
 export const SystemMigrationStatusDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemMigrationStatusDashboardApiAxiosParamCreator(configuration)
@@ -13464,7 +11576,6 @@ export const SystemMigrationStatusDashboardApiFp = function(configuration?: Conf
 
 /**
  * SystemMigrationStatusDashboardApi - factory interface
- * @export
  */
 export const SystemMigrationStatusDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemMigrationStatusDashboardApiFp(configuration)
@@ -13487,9 +11598,6 @@ export const SystemMigrationStatusDashboardApiFactory = function (configuration?
 
 /**
  * SystemMigrationStatusDashboardApi - object-oriented interface
- * @export
- * @class SystemMigrationStatusDashboardApi
- * @extends {BaseAPI}
  */
 export class SystemMigrationStatusDashboardApi extends BaseAPI {
     /**
@@ -13501,7 +11609,6 @@ export class SystemMigrationStatusDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemMigrationStatusDashboardApi
      */
     public getSystemMigrationStatusSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemMigrationStatusDashboardApiFp(this.configuration).getSystemMigrationStatusSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -13512,7 +11619,6 @@ export class SystemMigrationStatusDashboardApi extends BaseAPI {
 
 /**
  * SystemPOAMDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemPOAMDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -13566,8 +11672,8 @@ export const SystemPOAMDashboardsApiAxiosParamCreator = function (configuration?
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -13627,8 +11733,8 @@ export const SystemPOAMDashboardsApiAxiosParamCreator = function (configuration?
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -13643,7 +11749,6 @@ export const SystemPOAMDashboardsApiAxiosParamCreator = function (configuration?
 
 /**
  * SystemPOAMDashboardsApi - functional programming interface
- * @export
  */
 export const SystemPOAMDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemPOAMDashboardsApiAxiosParamCreator(configuration)
@@ -13685,7 +11790,6 @@ export const SystemPOAMDashboardsApiFp = function(configuration?: Configuration)
 
 /**
  * SystemPOAMDashboardsApi - factory interface
- * @export
  */
 export const SystemPOAMDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemPOAMDashboardsApiFp(configuration)
@@ -13721,9 +11825,6 @@ export const SystemPOAMDashboardsApiFactory = function (configuration?: Configur
 
 /**
  * SystemPOAMDashboardsApi - object-oriented interface
- * @export
- * @class SystemPOAMDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemPOAMDashboardsApi extends BaseAPI {
     /**
@@ -13735,7 +11836,6 @@ export class SystemPOAMDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemPOAMDashboardsApi
      */
     public getSystemPoamDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemPOAMDashboardsApiFp(this.configuration).getSystemPoamDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -13750,7 +11850,6 @@ export class SystemPOAMDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemPOAMDashboardsApi
      */
     public getSystemPoamSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemPOAMDashboardsApiFp(this.configuration).getSystemPoamSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -13761,7 +11860,6 @@ export class SystemPOAMDashboardsApi extends BaseAPI {
 
 /**
  * SystemPortsProtocolsDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemPortsProtocolsDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -13815,8 +11913,8 @@ export const SystemPortsProtocolsDashboardsApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -13876,8 +11974,8 @@ export const SystemPortsProtocolsDashboardsApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -13892,7 +11990,6 @@ export const SystemPortsProtocolsDashboardsApiAxiosParamCreator = function (conf
 
 /**
  * SystemPortsProtocolsDashboardsApi - functional programming interface
- * @export
  */
 export const SystemPortsProtocolsDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemPortsProtocolsDashboardsApiAxiosParamCreator(configuration)
@@ -13934,7 +12031,6 @@ export const SystemPortsProtocolsDashboardsApiFp = function(configuration?: Conf
 
 /**
  * SystemPortsProtocolsDashboardsApi - factory interface
- * @export
  */
 export const SystemPortsProtocolsDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemPortsProtocolsDashboardsApiFp(configuration)
@@ -13970,9 +12066,6 @@ export const SystemPortsProtocolsDashboardsApiFactory = function (configuration?
 
 /**
  * SystemPortsProtocolsDashboardsApi - object-oriented interface
- * @export
- * @class SystemPortsProtocolsDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemPortsProtocolsDashboardsApi extends BaseAPI {
     /**
@@ -13984,7 +12077,6 @@ export class SystemPortsProtocolsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemPortsProtocolsDashboardsApi
      */
     public getSystemPortsProtocolsDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemPortsProtocolsDashboardsApiFp(this.configuration).getSystemPortsProtocolsDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -13999,7 +12091,6 @@ export class SystemPortsProtocolsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemPortsProtocolsDashboardsApi
      */
     public getSystemPortsProtocolsSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemPortsProtocolsDashboardsApiFp(this.configuration).getSystemPortsProtocolsSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -14010,7 +12101,6 @@ export class SystemPortsProtocolsDashboardsApi extends BaseAPI {
 
 /**
  * SystemPrivacyDashboardApi - axios parameter creator
- * @export
  */
 export const SystemPrivacyDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -14064,8 +12154,8 @@ export const SystemPrivacyDashboardApiAxiosParamCreator = function (configuratio
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -14080,7 +12170,6 @@ export const SystemPrivacyDashboardApiAxiosParamCreator = function (configuratio
 
 /**
  * SystemPrivacyDashboardApi - functional programming interface
- * @export
  */
 export const SystemPrivacyDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemPrivacyDashboardApiAxiosParamCreator(configuration)
@@ -14106,7 +12195,6 @@ export const SystemPrivacyDashboardApiFp = function(configuration?: Configuratio
 
 /**
  * SystemPrivacyDashboardApi - factory interface
- * @export
  */
 export const SystemPrivacyDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemPrivacyDashboardApiFp(configuration)
@@ -14129,9 +12217,6 @@ export const SystemPrivacyDashboardApiFactory = function (configuration?: Config
 
 /**
  * SystemPrivacyDashboardApi - object-oriented interface
- * @export
- * @class SystemPrivacyDashboardApi
- * @extends {BaseAPI}
  */
 export class SystemPrivacyDashboardApi extends BaseAPI {
     /**
@@ -14143,7 +12228,6 @@ export class SystemPrivacyDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemPrivacyDashboardApi
      */
     public getSystemPrivacySummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemPrivacyDashboardApiFp(this.configuration).getSystemPrivacySummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -14154,7 +12238,6 @@ export class SystemPrivacyDashboardApi extends BaseAPI {
 
 /**
  * SystemQuestionnaireDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemQuestionnaireDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -14208,8 +12291,8 @@ export const SystemQuestionnaireDashboardsApiAxiosParamCreator = function (confi
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -14269,8 +12352,8 @@ export const SystemQuestionnaireDashboardsApiAxiosParamCreator = function (confi
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -14285,7 +12368,6 @@ export const SystemQuestionnaireDashboardsApiAxiosParamCreator = function (confi
 
 /**
  * SystemQuestionnaireDashboardsApi - functional programming interface
- * @export
  */
 export const SystemQuestionnaireDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemQuestionnaireDashboardsApiAxiosParamCreator(configuration)
@@ -14327,7 +12409,6 @@ export const SystemQuestionnaireDashboardsApiFp = function(configuration?: Confi
 
 /**
  * SystemQuestionnaireDashboardsApi - factory interface
- * @export
  */
 export const SystemQuestionnaireDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemQuestionnaireDashboardsApiFp(configuration)
@@ -14363,9 +12444,6 @@ export const SystemQuestionnaireDashboardsApiFactory = function (configuration?:
 
 /**
  * SystemQuestionnaireDashboardsApi - object-oriented interface
- * @export
- * @class SystemQuestionnaireDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemQuestionnaireDashboardsApi extends BaseAPI {
     /**
@@ -14377,7 +12455,6 @@ export class SystemQuestionnaireDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemQuestionnaireDashboardsApi
      */
     public getSystemQuestionnaireDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemQuestionnaireDashboardsApiFp(this.configuration).getSystemQuestionnaireDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -14392,7 +12469,6 @@ export class SystemQuestionnaireDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemQuestionnaireDashboardsApi
      */
     public getSystemQuestionnaireSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemQuestionnaireDashboardsApiFp(this.configuration).getSystemQuestionnaireSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -14403,7 +12479,6 @@ export class SystemQuestionnaireDashboardsApi extends BaseAPI {
 
 /**
  * SystemRolesApi - axios parameter creator
- * @export
  */
 export const SystemRolesApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -14435,8 +12510,8 @@ export const SystemRolesApiAxiosParamCreator = function (configuration?: Configu
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -14461,7 +12536,7 @@ export const SystemRolesApiAxiosParamCreator = function (configuration?: Configu
             // verify required parameter 'role' is not null or undefined
             assertParamExists('getSystemRolesByCategoryId', 'role', role)
             const localVarPath = `/api/system-roles/{roleCategory}`
-                .replace(`{${"roleCategory"}}`, encodeURIComponent(String(roleCategory)));
+                .replace('{roleCategory}', encodeURIComponent(String(roleCategory)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -14490,8 +12565,8 @@ export const SystemRolesApiAxiosParamCreator = function (configuration?: Configu
                 localVarQueryParameter['policy'] = policy;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -14506,7 +12581,6 @@ export const SystemRolesApiAxiosParamCreator = function (configuration?: Configu
 
 /**
  * SystemRolesApi - functional programming interface
- * @export
  */
 export const SystemRolesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemRolesApiAxiosParamCreator(configuration)
@@ -14543,7 +12617,6 @@ export const SystemRolesApiFp = function(configuration?: Configuration) {
 
 /**
  * SystemRolesApi - factory interface
- * @export
  */
 export const SystemRolesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemRolesApiFp(configuration)
@@ -14574,9 +12647,6 @@ export const SystemRolesApiFactory = function (configuration?: Configuration, ba
 
 /**
  * SystemRolesApi - object-oriented interface
- * @export
- * @class SystemRolesApi
- * @extends {BaseAPI}
  */
 export class SystemRolesApi extends BaseAPI {
     /**
@@ -14584,7 +12654,6 @@ export class SystemRolesApi extends BaseAPI {
      * @summary Get available roles
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemRolesApi
      */
     public getSystemRoles(options?: RawAxiosRequestConfig) {
         return SystemRolesApiFp(this.configuration).getSystemRoles(options).then((request) => request(this.axios, this.basePath));
@@ -14598,38 +12667,30 @@ export class SystemRolesApi extends BaseAPI {
      * @param {GetSystemRolesByCategoryIdPolicyEnum} [policy] **System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemRolesApi
      */
     public getSystemRolesByCategoryId(roleCategory: GetSystemRolesByCategoryIdRoleCategoryEnum, role: string, policy?: GetSystemRolesByCategoryIdPolicyEnum, options?: RawAxiosRequestConfig) {
         return SystemRolesApiFp(this.configuration).getSystemRolesByCategoryId(roleCategory, role, policy, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
-/**
- * @export
- */
 export const GetSystemRolesByCategoryIdRoleCategoryEnum = {
     Cac: 'CAC',
     Pac: 'PAC',
     Other: 'Other',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 export type GetSystemRolesByCategoryIdRoleCategoryEnum = typeof GetSystemRolesByCategoryIdRoleCategoryEnum[keyof typeof GetSystemRolesByCategoryIdRoleCategoryEnum];
-/**
- * @export
- */
 export const GetSystemRolesByCategoryIdPolicyEnum = {
     Diacap: 'diacap',
     Rmf: 'rmf',
     Reporting: 'reporting',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 export type GetSystemRolesByCategoryIdPolicyEnum = typeof GetSystemRolesByCategoryIdPolicyEnum[keyof typeof GetSystemRolesByCategoryIdPolicyEnum];
 
 
 /**
  * SystemSecurityControlsDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemSecurityControlsDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -14683,8 +12744,8 @@ export const SystemSecurityControlsDashboardsApiAxiosParamCreator = function (co
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -14744,8 +12805,8 @@ export const SystemSecurityControlsDashboardsApiAxiosParamCreator = function (co
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -14805,8 +12866,8 @@ export const SystemSecurityControlsDashboardsApiAxiosParamCreator = function (co
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -14821,7 +12882,6 @@ export const SystemSecurityControlsDashboardsApiAxiosParamCreator = function (co
 
 /**
  * SystemSecurityControlsDashboardsApi - functional programming interface
- * @export
  */
 export const SystemSecurityControlsDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemSecurityControlsDashboardsApiAxiosParamCreator(configuration)
@@ -14879,7 +12939,6 @@ export const SystemSecurityControlsDashboardsApiFp = function(configuration?: Co
 
 /**
  * SystemSecurityControlsDashboardsApi - factory interface
- * @export
  */
 export const SystemSecurityControlsDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemSecurityControlsDashboardsApiFp(configuration)
@@ -14928,9 +12987,6 @@ export const SystemSecurityControlsDashboardsApiFactory = function (configuratio
 
 /**
  * SystemSecurityControlsDashboardsApi - object-oriented interface
- * @export
- * @class SystemSecurityControlsDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemSecurityControlsDashboardsApi extends BaseAPI {
     /**
@@ -14942,7 +12998,6 @@ export class SystemSecurityControlsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemSecurityControlsDashboardsApi
      */
     public getSystemAssessmentProceduresDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemSecurityControlsDashboardsApiFp(this.configuration).getSystemAssessmentProceduresDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -14957,7 +13012,6 @@ export class SystemSecurityControlsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemSecurityControlsDashboardsApi
      */
     public getSystemControlComplianceSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemSecurityControlsDashboardsApiFp(this.configuration).getSystemControlComplianceSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -14972,7 +13026,6 @@ export class SystemSecurityControlsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemSecurityControlsDashboardsApi
      */
     public getSystemSecurityControlDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemSecurityControlsDashboardsApiFp(this.configuration).getSystemSecurityControlDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -14983,7 +13036,6 @@ export class SystemSecurityControlsDashboardsApi extends BaseAPI {
 
 /**
  * SystemSensorHardwareDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemSensorHardwareDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -15037,8 +13089,8 @@ export const SystemSensorHardwareDashboardsApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -15098,8 +13150,8 @@ export const SystemSensorHardwareDashboardsApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -15114,7 +13166,6 @@ export const SystemSensorHardwareDashboardsApiAxiosParamCreator = function (conf
 
 /**
  * SystemSensorHardwareDashboardsApi - functional programming interface
- * @export
  */
 export const SystemSensorHardwareDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemSensorHardwareDashboardsApiAxiosParamCreator(configuration)
@@ -15156,7 +13207,6 @@ export const SystemSensorHardwareDashboardsApiFp = function(configuration?: Conf
 
 /**
  * SystemSensorHardwareDashboardsApi - factory interface
- * @export
  */
 export const SystemSensorHardwareDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemSensorHardwareDashboardsApiFp(configuration)
@@ -15192,9 +13242,6 @@ export const SystemSensorHardwareDashboardsApiFactory = function (configuration?
 
 /**
  * SystemSensorHardwareDashboardsApi - object-oriented interface
- * @export
- * @class SystemSensorHardwareDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemSensorHardwareDashboardsApi extends BaseAPI {
     /**
@@ -15206,7 +13253,6 @@ export class SystemSensorHardwareDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemSensorHardwareDashboardsApi
      */
     public getSystemSensorHardwareDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemSensorHardwareDashboardsApiFp(this.configuration).getSystemSensorHardwareDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -15221,7 +13267,6 @@ export class SystemSensorHardwareDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemSensorHardwareDashboardsApi
      */
     public getSystemSensorHardwareSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemSensorHardwareDashboardsApiFp(this.configuration).getSystemSensorHardwareSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -15232,7 +13277,6 @@ export class SystemSensorHardwareDashboardsApi extends BaseAPI {
 
 /**
  * SystemSensorSoftwareDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemSensorSoftwareDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -15286,8 +13330,8 @@ export const SystemSensorSoftwareDashboardsApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -15347,8 +13391,8 @@ export const SystemSensorSoftwareDashboardsApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -15408,8 +13452,8 @@ export const SystemSensorSoftwareDashboardsApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -15424,7 +13468,6 @@ export const SystemSensorSoftwareDashboardsApiAxiosParamCreator = function (conf
 
 /**
  * SystemSensorSoftwareDashboardsApi - functional programming interface
- * @export
  */
 export const SystemSensorSoftwareDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemSensorSoftwareDashboardsApiAxiosParamCreator(configuration)
@@ -15482,7 +13525,6 @@ export const SystemSensorSoftwareDashboardsApiFp = function(configuration?: Conf
 
 /**
  * SystemSensorSoftwareDashboardsApi - factory interface
- * @export
  */
 export const SystemSensorSoftwareDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemSensorSoftwareDashboardsApiFp(configuration)
@@ -15531,9 +13573,6 @@ export const SystemSensorSoftwareDashboardsApiFactory = function (configuration?
 
 /**
  * SystemSensorSoftwareDashboardsApi - object-oriented interface
- * @export
- * @class SystemSensorSoftwareDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemSensorSoftwareDashboardsApi extends BaseAPI {
     /**
@@ -15545,7 +13584,6 @@ export class SystemSensorSoftwareDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemSensorSoftwareDashboardsApi
      */
     public getSystemSensorSoftwareCounts(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemSensorSoftwareDashboardsApiFp(this.configuration).getSystemSensorSoftwareCounts(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -15560,7 +13598,6 @@ export class SystemSensorSoftwareDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemSensorSoftwareDashboardsApi
      */
     public getSystemSensorSoftwareDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemSensorSoftwareDashboardsApiFp(this.configuration).getSystemSensorSoftwareDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -15575,7 +13612,6 @@ export class SystemSensorSoftwareDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemSensorSoftwareDashboardsApi
      */
     public getSystemSensorSoftwareSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemSensorSoftwareDashboardsApiFp(this.configuration).getSystemSensorSoftwareSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -15586,7 +13622,6 @@ export class SystemSensorSoftwareDashboardsApi extends BaseAPI {
 
 /**
  * SystemSoftwareDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemSoftwareDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -15640,8 +13675,8 @@ export const SystemSoftwareDashboardsApiAxiosParamCreator = function (configurat
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -15701,8 +13736,8 @@ export const SystemSoftwareDashboardsApiAxiosParamCreator = function (configurat
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -15717,7 +13752,6 @@ export const SystemSoftwareDashboardsApiAxiosParamCreator = function (configurat
 
 /**
  * SystemSoftwareDashboardsApi - functional programming interface
- * @export
  */
 export const SystemSoftwareDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemSoftwareDashboardsApiAxiosParamCreator(configuration)
@@ -15759,7 +13793,6 @@ export const SystemSoftwareDashboardsApiFp = function(configuration?: Configurat
 
 /**
  * SystemSoftwareDashboardsApi - factory interface
- * @export
  */
 export const SystemSoftwareDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemSoftwareDashboardsApiFp(configuration)
@@ -15795,9 +13828,6 @@ export const SystemSoftwareDashboardsApiFactory = function (configuration?: Conf
 
 /**
  * SystemSoftwareDashboardsApi - object-oriented interface
- * @export
- * @class SystemSoftwareDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemSoftwareDashboardsApi extends BaseAPI {
     /**
@@ -15809,7 +13839,6 @@ export class SystemSoftwareDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemSoftwareDashboardsApi
      */
     public getSystemSoftwareDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemSoftwareDashboardsApiFp(this.configuration).getSystemSoftwareDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -15824,7 +13853,6 @@ export class SystemSoftwareDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemSoftwareDashboardsApi
      */
     public getSystemSoftwareSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemSoftwareDashboardsApiFp(this.configuration).getSystemSoftwareSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -15835,7 +13863,6 @@ export class SystemSoftwareDashboardsApi extends BaseAPI {
 
 /**
  * SystemStatusDashboardApi - axios parameter creator
- * @export
  */
 export const SystemStatusDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -15889,8 +13916,8 @@ export const SystemStatusDashboardApiAxiosParamCreator = function (configuration
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -15905,7 +13932,6 @@ export const SystemStatusDashboardApiAxiosParamCreator = function (configuration
 
 /**
  * SystemStatusDashboardApi - functional programming interface
- * @export
  */
 export const SystemStatusDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemStatusDashboardApiAxiosParamCreator(configuration)
@@ -15931,7 +13957,6 @@ export const SystemStatusDashboardApiFp = function(configuration?: Configuration
 
 /**
  * SystemStatusDashboardApi - factory interface
- * @export
  */
 export const SystemStatusDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemStatusDashboardApiFp(configuration)
@@ -15954,9 +13979,6 @@ export const SystemStatusDashboardApiFactory = function (configuration?: Configu
 
 /**
  * SystemStatusDashboardApi - object-oriented interface
- * @export
- * @class SystemStatusDashboardApi
- * @extends {BaseAPI}
  */
 export class SystemStatusDashboardApi extends BaseAPI {
     /**
@@ -15968,7 +13990,6 @@ export class SystemStatusDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemStatusDashboardApi
      */
     public getSystemStatusDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemStatusDashboardApiFp(this.configuration).getSystemStatusDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -15979,7 +14000,6 @@ export class SystemStatusDashboardApi extends BaseAPI {
 
 /**
  * SystemTermsConditionsDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemTermsConditionsDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -16033,8 +14053,8 @@ export const SystemTermsConditionsDashboardsApiAxiosParamCreator = function (con
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -16094,8 +14114,8 @@ export const SystemTermsConditionsDashboardsApiAxiosParamCreator = function (con
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -16110,7 +14130,6 @@ export const SystemTermsConditionsDashboardsApiAxiosParamCreator = function (con
 
 /**
  * SystemTermsConditionsDashboardsApi - functional programming interface
- * @export
  */
 export const SystemTermsConditionsDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemTermsConditionsDashboardsApiAxiosParamCreator(configuration)
@@ -16152,7 +14171,6 @@ export const SystemTermsConditionsDashboardsApiFp = function(configuration?: Con
 
 /**
  * SystemTermsConditionsDashboardsApi - factory interface
- * @export
  */
 export const SystemTermsConditionsDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemTermsConditionsDashboardsApiFp(configuration)
@@ -16188,9 +14206,6 @@ export const SystemTermsConditionsDashboardsApiFactory = function (configuration
 
 /**
  * SystemTermsConditionsDashboardsApi - object-oriented interface
- * @export
- * @class SystemTermsConditionsDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemTermsConditionsDashboardsApi extends BaseAPI {
     /**
@@ -16202,7 +14217,6 @@ export class SystemTermsConditionsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemTermsConditionsDashboardsApi
      */
     public getSystemTermsConditionsDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemTermsConditionsDashboardsApiFp(this.configuration).getSystemTermsConditionsDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -16217,7 +14231,6 @@ export class SystemTermsConditionsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemTermsConditionsDashboardsApi
      */
     public getSystemTermsConditionsSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemTermsConditionsDashboardsApiFp(this.configuration).getSystemTermsConditionsSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -16228,7 +14241,6 @@ export class SystemTermsConditionsDashboardsApi extends BaseAPI {
 
 /**
  * SystemVulnerabilityDashboardApi - axios parameter creator
- * @export
  */
 export const SystemVulnerabilityDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -16282,8 +14294,8 @@ export const SystemVulnerabilityDashboardApiAxiosParamCreator = function (config
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -16298,7 +14310,6 @@ export const SystemVulnerabilityDashboardApiAxiosParamCreator = function (config
 
 /**
  * SystemVulnerabilityDashboardApi - functional programming interface
- * @export
  */
 export const SystemVulnerabilityDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemVulnerabilityDashboardApiAxiosParamCreator(configuration)
@@ -16324,7 +14335,6 @@ export const SystemVulnerabilityDashboardApiFp = function(configuration?: Config
 
 /**
  * SystemVulnerabilityDashboardApi - factory interface
- * @export
  */
 export const SystemVulnerabilityDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemVulnerabilityDashboardApiFp(configuration)
@@ -16347,9 +14357,6 @@ export const SystemVulnerabilityDashboardApiFactory = function (configuration?: 
 
 /**
  * SystemVulnerabilityDashboardApi - object-oriented interface
- * @export
- * @class SystemVulnerabilityDashboardApi
- * @extends {BaseAPI}
  */
 export class SystemVulnerabilityDashboardApi extends BaseAPI {
     /**
@@ -16361,7 +14368,6 @@ export class SystemVulnerabilityDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemVulnerabilityDashboardApi
      */
     public getSystemVulnerabilitySummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemVulnerabilityDashboardApiFp(this.configuration).getSystemVulnerabilitySummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -16372,7 +14378,6 @@ export class SystemVulnerabilityDashboardApi extends BaseAPI {
 
 /**
  * SystemWorkflowsDashboardsApi - axios parameter creator
- * @export
  */
 export const SystemWorkflowsDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -16426,8 +14431,8 @@ export const SystemWorkflowsDashboardsApiAxiosParamCreator = function (configura
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -16487,8 +14492,8 @@ export const SystemWorkflowsDashboardsApiAxiosParamCreator = function (configura
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -16548,8 +14553,8 @@ export const SystemWorkflowsDashboardsApiAxiosParamCreator = function (configura
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -16564,7 +14569,6 @@ export const SystemWorkflowsDashboardsApiAxiosParamCreator = function (configura
 
 /**
  * SystemWorkflowsDashboardsApi - functional programming interface
- * @export
  */
 export const SystemWorkflowsDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemWorkflowsDashboardsApiAxiosParamCreator(configuration)
@@ -16622,7 +14626,6 @@ export const SystemWorkflowsDashboardsApiFp = function(configuration?: Configura
 
 /**
  * SystemWorkflowsDashboardsApi - factory interface
- * @export
  */
 export const SystemWorkflowsDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemWorkflowsDashboardsApiFp(configuration)
@@ -16671,9 +14674,6 @@ export const SystemWorkflowsDashboardsApiFactory = function (configuration?: Con
 
 /**
  * SystemWorkflowsDashboardsApi - object-oriented interface
- * @export
- * @class SystemWorkflowsDashboardsApi
- * @extends {BaseAPI}
  */
 export class SystemWorkflowsDashboardsApi extends BaseAPI {
     /**
@@ -16685,7 +14685,6 @@ export class SystemWorkflowsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemWorkflowsDashboardsApi
      */
     public getSystemWorkflowsHistoryDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemWorkflowsDashboardsApiFp(this.configuration).getSystemWorkflowsHistoryDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -16700,7 +14699,6 @@ export class SystemWorkflowsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemWorkflowsDashboardsApi
      */
     public getSystemWorkflowsHistoryStageDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemWorkflowsDashboardsApiFp(this.configuration).getSystemWorkflowsHistoryStageDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -16715,7 +14713,6 @@ export class SystemWorkflowsDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemWorkflowsDashboardsApi
      */
     public getSystemWorkflowsHistorySummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return SystemWorkflowsDashboardsApiFp(this.configuration).getSystemWorkflowsHistorySummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -16726,7 +14723,6 @@ export class SystemWorkflowsDashboardsApi extends BaseAPI {
 
 /**
  * SystemsApi - axios parameter creator
- * @export
  */
 export const SystemsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -16742,7 +14738,7 @@ export const SystemsApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('getSystem', 'systemId', systemId)
             const localVarPath = `/api/systems/{systemId}`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -16767,8 +14763,8 @@ export const SystemsApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['policy'] = policy;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -16841,8 +14837,8 @@ export const SystemsApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['reportsForScorecard'] = reportsForScorecard;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -16857,7 +14853,6 @@ export const SystemsApiAxiosParamCreator = function (configuration?: Configurati
 
 /**
  * SystemsApi - functional programming interface
- * @export
  */
 export const SystemsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SystemsApiAxiosParamCreator(configuration)
@@ -16900,7 +14895,6 @@ export const SystemsApiFp = function(configuration?: Configuration) {
 
 /**
  * SystemsApi - factory interface
- * @export
  */
 export const SystemsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SystemsApiFp(configuration)
@@ -16937,9 +14931,6 @@ export const SystemsApiFactory = function (configuration?: Configuration, basePa
 
 /**
  * SystemsApi - object-oriented interface
- * @export
- * @class SystemsApi
- * @extends {BaseAPI}
  */
 export class SystemsApi extends BaseAPI {
     /**
@@ -16949,7 +14940,6 @@ export class SystemsApi extends BaseAPI {
      * @param {GetSystemPolicyEnum} [policy] **System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemsApi
      */
     public getSystem(systemId: number, policy?: GetSystemPolicyEnum, options?: RawAxiosRequestConfig) {
         return SystemsApiFp(this.configuration).getSystem(systemId, policy, options).then((request) => request(this.axios, this.basePath));
@@ -16967,38 +14957,30 @@ export class SystemsApi extends BaseAPI {
      * @param {boolean} [reportsForScorecard] **DoD Cyber Hygiene Scorecard**: Used to filter results to only return systems that report to the DoD Cyber Hygiene Scorecard.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SystemsApi
      */
     public getSystems(coamsId?: string, ditprId?: string, includeDecommissioned?: boolean, includeDitprMetrics?: boolean, policy?: GetSystemsPolicyEnum, registrationType?: string, reportsForScorecard?: boolean, options?: RawAxiosRequestConfig) {
         return SystemsApiFp(this.configuration).getSystems(coamsId, ditprId, includeDecommissioned, includeDitprMetrics, policy, registrationType, reportsForScorecard, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
-/**
- * @export
- */
 export const GetSystemPolicyEnum = {
     Diacap: 'diacap',
     Rmf: 'rmf',
     Reporting: 'reporting',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 export type GetSystemPolicyEnum = typeof GetSystemPolicyEnum[keyof typeof GetSystemPolicyEnum];
-/**
- * @export
- */
 export const GetSystemsPolicyEnum = {
     Diacap: 'diacap',
     Rmf: 'rmf',
     Reporting: 'reporting',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 export type GetSystemsPolicyEnum = typeof GetSystemsPolicyEnum[keyof typeof GetSystemsPolicyEnum];
 
 
 /**
  * TestApi - axios parameter creator
- * @export
  */
 export const TestApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -17030,8 +15012,8 @@ export const TestApiAxiosParamCreator = function (configuration?: Configuration)
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -17046,7 +15028,6 @@ export const TestApiAxiosParamCreator = function (configuration?: Configuration)
 
 /**
  * TestApi - functional programming interface
- * @export
  */
 export const TestApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TestApiAxiosParamCreator(configuration)
@@ -17068,7 +15049,6 @@ export const TestApiFp = function(configuration?: Configuration) {
 
 /**
  * TestApi - factory interface
- * @export
  */
 export const TestApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TestApiFp(configuration)
@@ -17087,9 +15067,6 @@ export const TestApiFactory = function (configuration?: Configuration, basePath?
 
 /**
  * TestApi - object-oriented interface
- * @export
- * @class TestApi
- * @extends {BaseAPI}
  */
 export class TestApi extends BaseAPI {
     /**
@@ -17097,7 +15074,6 @@ export class TestApi extends BaseAPI {
      * @summary Test connection to the API
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TestApi
      */
     public testConnection(options?: RawAxiosRequestConfig) {
         return TestApiFp(this.configuration).testConnection(options).then((request) => request(this.axios, this.basePath));
@@ -17108,7 +15084,6 @@ export class TestApi extends BaseAPI {
 
 /**
  * TestResultsApi - axios parameter creator
- * @export
  */
 export const TestResultsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -17116,17 +15091,17 @@ export const TestResultsApiAxiosParamCreator = function (configuration?: Configu
          * Adds test results for given `systemId`  **Request Body Required Fields** - `testedBy` - `testDate` - `description` - `complianceStatus` - `assessmentProcedure`
          * @summary Add one or many test results in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body to add test results to a system (systemId)
+         * @param {Array<TestResultsRequestPostBodyItem>} testResultsRequestPostBodyItem Example request body to add test results to a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addTestResultsBySystemId: async (systemId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addTestResultsBySystemId: async (systemId: number, testResultsRequestPostBodyItem: Array<TestResultsRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addTestResultsBySystemId', 'systemId', systemId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addTestResultsBySystemId', 'requestBody', requestBody)
+            // verify required parameter 'testResultsRequestPostBodyItem' is not null or undefined
+            assertParamExists('addTestResultsBySystemId', 'testResultsRequestPostBodyItem', testResultsRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/test-results`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -17147,14 +15122,13 @@ export const TestResultsApiAxiosParamCreator = function (configuration?: Configu
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(testResultsRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -17176,7 +15150,7 @@ export const TestResultsApiAxiosParamCreator = function (configuration?: Configu
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('getSystemTestResults', 'systemId', systemId)
             const localVarPath = `/api/systems/{systemId}/test-results`
-                .replace(`{${"systemId"}}`, encodeURIComponent(String(systemId)));
+                .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -17213,8 +15187,8 @@ export const TestResultsApiAxiosParamCreator = function (configuration?: Configu
                 localVarQueryParameter['latestOnly'] = latestOnly;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -17229,7 +15203,6 @@ export const TestResultsApiAxiosParamCreator = function (configuration?: Configu
 
 /**
  * TestResultsApi - functional programming interface
- * @export
  */
 export const TestResultsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TestResultsApiAxiosParamCreator(configuration)
@@ -17238,12 +15211,12 @@ export const TestResultsApiFp = function(configuration?: Configuration) {
          * Adds test results for given `systemId`  **Request Body Required Fields** - `testedBy` - `testDate` - `description` - `complianceStatus` - `assessmentProcedure`
          * @summary Add one or many test results in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body to add test results to a system (systemId)
+         * @param {Array<TestResultsRequestPostBodyItem>} testResultsRequestPostBodyItem Example request body to add test results to a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addTestResultsBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TestResultsResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addTestResultsBySystemId(systemId, requestBody, options);
+        async addTestResultsBySystemId(systemId: number, testResultsRequestPostBodyItem: Array<TestResultsRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TestResultsResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addTestResultsBySystemId(systemId, testResultsRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TestResultsApi.addTestResultsBySystemId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -17270,7 +15243,6 @@ export const TestResultsApiFp = function(configuration?: Configuration) {
 
 /**
  * TestResultsApi - factory interface
- * @export
  */
 export const TestResultsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TestResultsApiFp(configuration)
@@ -17279,12 +15251,12 @@ export const TestResultsApiFactory = function (configuration?: Configuration, ba
          * Adds test results for given `systemId`  **Request Body Required Fields** - `testedBy` - `testDate` - `description` - `complianceStatus` - `assessmentProcedure`
          * @summary Add one or many test results in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body to add test results to a system (systemId)
+         * @param {Array<TestResultsRequestPostBodyItem>} testResultsRequestPostBodyItem Example request body to add test results to a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addTestResultsBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<TestResultsResponsePost> {
-            return localVarFp.addTestResultsBySystemId(systemId, requestBody, options).then((request) => request(axios, basePath));
+        addTestResultsBySystemId(systemId: number, testResultsRequestPostBodyItem: Array<TestResultsRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<TestResultsResponsePost> {
+            return localVarFp.addTestResultsBySystemId(systemId, testResultsRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns system test results information for matching parameters.<br>
@@ -17305,22 +15277,18 @@ export const TestResultsApiFactory = function (configuration?: Configuration, ba
 
 /**
  * TestResultsApi - object-oriented interface
- * @export
- * @class TestResultsApi
- * @extends {BaseAPI}
  */
 export class TestResultsApi extends BaseAPI {
     /**
      * Adds test results for given `systemId`  **Request Body Required Fields** - `testedBy` - `testDate` - `description` - `complianceStatus` - `assessmentProcedure`
      * @summary Add one or many test results in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<object>} requestBody Example request body to add test results to a system (systemId)
+     * @param {Array<TestResultsRequestPostBodyItem>} testResultsRequestPostBodyItem Example request body to add test results to a system (systemId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TestResultsApi
      */
-    public addTestResultsBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return TestResultsApiFp(this.configuration).addTestResultsBySystemId(systemId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addTestResultsBySystemId(systemId: number, testResultsRequestPostBodyItem: Array<TestResultsRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return TestResultsApiFp(this.configuration).addTestResultsBySystemId(systemId, testResultsRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -17333,7 +15301,6 @@ export class TestResultsApi extends BaseAPI {
      * @param {boolean} [latestOnly] **Latest Results Only**: Indicates that only the latest test resultes are retrieved.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof TestResultsApi
      */
     public getSystemTestResults(systemId: number, controlAcronyms?: string, assessmentProcedures?: string, ccis?: string, latestOnly?: boolean, options?: RawAxiosRequestConfig) {
         return TestResultsApiFp(this.configuration).getSystemTestResults(systemId, controlAcronyms, assessmentProcedures, ccis, latestOnly, options).then((request) => request(this.axios, this.basePath));
@@ -17344,7 +15311,6 @@ export class TestResultsApi extends BaseAPI {
 
 /**
  * UserSystemAssignmentsDashboardApi - axios parameter creator
- * @export
  */
 export const UserSystemAssignmentsDashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -17398,8 +15364,8 @@ export const UserSystemAssignmentsDashboardApiAxiosParamCreator = function (conf
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -17414,7 +15380,6 @@ export const UserSystemAssignmentsDashboardApiAxiosParamCreator = function (conf
 
 /**
  * UserSystemAssignmentsDashboardApi - functional programming interface
- * @export
  */
 export const UserSystemAssignmentsDashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = UserSystemAssignmentsDashboardApiAxiosParamCreator(configuration)
@@ -17440,7 +15405,6 @@ export const UserSystemAssignmentsDashboardApiFp = function(configuration?: Conf
 
 /**
  * UserSystemAssignmentsDashboardApi - factory interface
- * @export
  */
 export const UserSystemAssignmentsDashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = UserSystemAssignmentsDashboardApiFp(configuration)
@@ -17463,9 +15427,6 @@ export const UserSystemAssignmentsDashboardApiFactory = function (configuration?
 
 /**
  * UserSystemAssignmentsDashboardApi - object-oriented interface
- * @export
- * @class UserSystemAssignmentsDashboardApi
- * @extends {BaseAPI}
  */
 export class UserSystemAssignmentsDashboardApi extends BaseAPI {
     /**
@@ -17477,7 +15438,6 @@ export class UserSystemAssignmentsDashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof UserSystemAssignmentsDashboardApi
      */
     public getUserSystemAssignmentsDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return UserSystemAssignmentsDashboardApiFp(this.configuration).getUserSystemAssignmentsDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -17488,7 +15448,6 @@ export class UserSystemAssignmentsDashboardApi extends BaseAPI {
 
 /**
  * VAOMBFISMADashboardApi - axios parameter creator
- * @export
  */
 export const VAOMBFISMADashboardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -17542,8 +15501,8 @@ export const VAOMBFISMADashboardApiAxiosParamCreator = function (configuration?:
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -17558,7 +15517,6 @@ export const VAOMBFISMADashboardApiAxiosParamCreator = function (configuration?:
 
 /**
  * VAOMBFISMADashboardApi - functional programming interface
- * @export
  */
 export const VAOMBFISMADashboardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = VAOMBFISMADashboardApiAxiosParamCreator(configuration)
@@ -17584,7 +15542,6 @@ export const VAOMBFISMADashboardApiFp = function(configuration?: Configuration) 
 
 /**
  * VAOMBFISMADashboardApi - factory interface
- * @export
  */
 export const VAOMBFISMADashboardApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = VAOMBFISMADashboardApiFp(configuration)
@@ -17607,9 +15564,6 @@ export const VAOMBFISMADashboardApiFactory = function (configuration?: Configura
 
 /**
  * VAOMBFISMADashboardApi - object-oriented interface
- * @export
- * @class VAOMBFISMADashboardApi
- * @extends {BaseAPI}
  */
 export class VAOMBFISMADashboardApi extends BaseAPI {
     /**
@@ -17621,7 +15575,6 @@ export class VAOMBFISMADashboardApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VAOMBFISMADashboardApi
      */
     public getVaOmbFsmaSaopSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return VAOMBFISMADashboardApiFp(this.configuration).getVaOmbFsmaSaopSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -17632,7 +15585,6 @@ export class VAOMBFISMADashboardApi extends BaseAPI {
 
 /**
  * VASystemDashboardsApi - axios parameter creator
- * @export
  */
 export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -17686,8 +15638,8 @@ export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -17747,8 +15699,8 @@ export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -17808,8 +15760,8 @@ export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -17869,8 +15821,8 @@ export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -17930,8 +15882,8 @@ export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -17991,8 +15943,8 @@ export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -18052,8 +16004,8 @@ export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -18113,8 +16065,8 @@ export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -18174,8 +16126,8 @@ export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['pageSize'] = pageSize;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -18190,7 +16142,6 @@ export const VASystemDashboardsApiAxiosParamCreator = function (configuration?: 
 
 /**
  * VASystemDashboardsApi - functional programming interface
- * @export
  */
 export const VASystemDashboardsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = VASystemDashboardsApiAxiosParamCreator(configuration)
@@ -18344,7 +16295,6 @@ export const VASystemDashboardsApiFp = function(configuration?: Configuration) {
 
 /**
  * VASystemDashboardsApi - factory interface
- * @export
  */
 export const VASystemDashboardsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = VASystemDashboardsApiFp(configuration)
@@ -18471,9 +16421,6 @@ export const VASystemDashboardsApiFactory = function (configuration?: Configurat
 
 /**
  * VASystemDashboardsApi - object-oriented interface
- * @export
- * @class VASystemDashboardsApi
- * @extends {BaseAPI}
  */
 export class VASystemDashboardsApi extends BaseAPI {
     /**
@@ -18485,7 +16432,6 @@ export class VASystemDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VASystemDashboardsApi
      */
     public getVaSystemA2Summary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return VASystemDashboardsApiFp(this.configuration).getVaSystemA2Summary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -18500,7 +16446,6 @@ export class VASystemDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VASystemDashboardsApi
      */
     public getVaSystemAaSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return VASystemDashboardsApiFp(this.configuration).getVaSystemAaSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -18515,7 +16460,6 @@ export class VASystemDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VASystemDashboardsApi
      */
     public getVaSystemFismaInvetoryCryptoSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return VASystemDashboardsApiFp(this.configuration).getVaSystemFismaInvetoryCryptoSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -18530,7 +16474,6 @@ export class VASystemDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VASystemDashboardsApi
      */
     public getVaSystemFismaInvetorySummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return VASystemDashboardsApiFp(this.configuration).getVaSystemFismaInvetorySummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -18545,7 +16488,6 @@ export class VASystemDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VASystemDashboardsApi
      */
     public getVaSystemIcampTableauPoamDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return VASystemDashboardsApiFp(this.configuration).getVaSystemIcampTableauPoamDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -18560,7 +16502,6 @@ export class VASystemDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VASystemDashboardsApi
      */
     public getVaSystemPl109ReportingSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return VASystemDashboardsApiFp(this.configuration).getVaSystemPl109ReportingSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -18575,7 +16516,6 @@ export class VASystemDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VASystemDashboardsApi
      */
     public getVaSystemThreatArchitectureDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return VASystemDashboardsApiFp(this.configuration).getVaSystemThreatArchitectureDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -18590,7 +16530,6 @@ export class VASystemDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VASystemDashboardsApi
      */
     public getVaSystemThreatRiskSummary(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return VASystemDashboardsApiFp(this.configuration).getVaSystemThreatRiskSummary(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -18605,7 +16544,6 @@ export class VASystemDashboardsApi extends BaseAPI {
      * @param {number} [pageSize] **Page Size**: If no value is specified, the default returns 20000 per page. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof VASystemDashboardsApi
      */
     public getVaSystemThreatSourceDetails(orgId: number, excludeinherited?: boolean, pageIndex?: number, pageSize?: number, options?: RawAxiosRequestConfig) {
         return VASystemDashboardsApiFp(this.configuration).getVaSystemThreatSourceDetails(orgId, excludeinherited, pageIndex, pageSize, options).then((request) => request(this.axios, this.basePath));
@@ -18616,7 +16554,6 @@ export class VASystemDashboardsApi extends BaseAPI {
 
 /**
  * WorkflowDefinitionsApi - axios parameter creator
- * @export
  */
 export const WorkflowDefinitionsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -18658,8 +16595,8 @@ export const WorkflowDefinitionsApiAxiosParamCreator = function (configuration?:
                 localVarQueryParameter['registrationType'] = registrationType;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -18674,7 +16611,6 @@ export const WorkflowDefinitionsApiAxiosParamCreator = function (configuration?:
 
 /**
  * WorkflowDefinitionsApi - functional programming interface
- * @export
  */
 export const WorkflowDefinitionsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WorkflowDefinitionsApiAxiosParamCreator(configuration)
@@ -18698,7 +16634,6 @@ export const WorkflowDefinitionsApiFp = function(configuration?: Configuration) 
 
 /**
  * WorkflowDefinitionsApi - factory interface
- * @export
  */
 export const WorkflowDefinitionsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WorkflowDefinitionsApiFp(configuration)
@@ -18719,9 +16654,6 @@ export const WorkflowDefinitionsApiFactory = function (configuration?: Configura
 
 /**
  * WorkflowDefinitionsApi - object-oriented interface
- * @export
- * @class WorkflowDefinitionsApi
- * @extends {BaseAPI}
  */
 export class WorkflowDefinitionsApi extends BaseAPI {
     /**
@@ -18731,7 +16663,6 @@ export class WorkflowDefinitionsApi extends BaseAPI {
      * @param {string} [registrationType] **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WorkflowDefinitionsApi
      */
     public getWorkflowDefinitions(includeInactive?: boolean, registrationType?: string, options?: RawAxiosRequestConfig) {
         return WorkflowDefinitionsApiFp(this.configuration).getWorkflowDefinitions(includeInactive, registrationType, options).then((request) => request(this.axios, this.basePath));
@@ -18742,7 +16673,6 @@ export class WorkflowDefinitionsApi extends BaseAPI {
 
 /**
  * WorkflowInstancesApi - axios parameter creator
- * @export
  */
 export const WorkflowInstancesApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -18799,8 +16729,8 @@ export const WorkflowInstancesApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['status'] = status;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -18821,7 +16751,7 @@ export const WorkflowInstancesApiAxiosParamCreator = function (configuration?: C
             // verify required parameter 'workflowInstanceId' is not null or undefined
             assertParamExists('getSystemWorkflowInstancesByWorkflowInstanceId', 'workflowInstanceId', workflowInstanceId)
             const localVarPath = `/api/workflows/instances/{workflowInstanceId}`
-                .replace(`{${"workflowInstanceId"}}`, encodeURIComponent(String(workflowInstanceId)));
+                .replace('{workflowInstanceId}', encodeURIComponent(String(workflowInstanceId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -18842,8 +16772,8 @@ export const WorkflowInstancesApiAxiosParamCreator = function (configuration?: C
             // authentication userId required
             await setApiKeyToObject(localVarHeaderParameter, "user-uid", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -18858,7 +16788,6 @@ export const WorkflowInstancesApiAxiosParamCreator = function (configuration?: C
 
 /**
  * WorkflowInstancesApi - functional programming interface
- * @export
  */
 export const WorkflowInstancesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WorkflowInstancesApiAxiosParamCreator(configuration)
@@ -18898,7 +16827,6 @@ export const WorkflowInstancesApiFp = function(configuration?: Configuration) {
 
 /**
  * WorkflowInstancesApi - factory interface
- * @export
  */
 export const WorkflowInstancesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WorkflowInstancesApiFp(configuration)
@@ -18932,9 +16860,6 @@ export const WorkflowInstancesApiFactory = function (configuration?: Configurati
 
 /**
  * WorkflowInstancesApi - object-oriented interface
- * @export
- * @class WorkflowInstancesApi
- * @extends {BaseAPI}
  */
 export class WorkflowInstancesApi extends BaseAPI {
     /**
@@ -18947,7 +16872,6 @@ export class WorkflowInstancesApi extends BaseAPI {
      * @param {GetSystemWorkflowInstancesStatusEnum} [status] **Status**: Filter by status. If no value is specified, the default returns all to include both active and inactive workflows. Note: Any workflows at a current stage of Complete or Cancelled are inactive. Ongoing workflows currently at other stages are active. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WorkflowInstancesApi
      */
     public getSystemWorkflowInstances(includeComments?: boolean, includeDecommissionSystems?: boolean, pageIndex?: number, sinceDate?: string, status?: GetSystemWorkflowInstancesStatusEnum, options?: RawAxiosRequestConfig) {
         return WorkflowInstancesApiFp(this.configuration).getSystemWorkflowInstances(includeComments, includeDecommissionSystems, pageIndex, sinceDate, status, options).then((request) => request(this.axios, this.basePath));
@@ -18959,21 +16883,17 @@ export class WorkflowInstancesApi extends BaseAPI {
      * @param {number} workflowInstanceId **Workflow Instance Id**: The unique workflow definition identifier.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WorkflowInstancesApi
      */
     public getSystemWorkflowInstancesByWorkflowInstanceId(workflowInstanceId: number, options?: RawAxiosRequestConfig) {
         return WorkflowInstancesApiFp(this.configuration).getSystemWorkflowInstancesByWorkflowInstanceId(workflowInstanceId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
-/**
- * @export
- */
 export const GetSystemWorkflowInstancesStatusEnum = {
     Active: 'active',
     Inactive: 'inactive',
     All: 'all',
-    UnknownDefaultOpenApi: '11184809'
+    UnknownDefaultOpenApi: '11184809',
 } as const;
 export type GetSystemWorkflowInstancesStatusEnum = typeof GetSystemWorkflowInstancesStatusEnum[keyof typeof GetSystemWorkflowInstancesStatusEnum];
 

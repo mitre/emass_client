@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## AddSystemCac
 
-> CacResponsePost AddSystemCac(ctx, systemId).RequestBody(requestBody).Execute()
+> CacResponsePost AddSystemCac(ctx, systemId).CacRequestPostBodyItem(cacRequestPostBodyItem).Execute()
 
 Submit control to second role of CAC
 
@@ -31,11 +31,11 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	requestBody := []interface{}{interface{}(123)} // []interface{} | Example request body for adding control(s) to second role of CAC
+	cacRequestPostBodyItem := []openapiclient.CacRequestPostBodyItem{*openapiclient.NewCacRequestPostBodyItem("AC-3")} // []CacRequestPostBodyItem | Example request body for adding control(s) to second role of CAC
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CACAPI.AddSystemCac(context.Background(), systemId).RequestBody(requestBody).Execute()
+	resp, r, err := apiClient.CACAPI.AddSystemCac(context.Background(), systemId).CacRequestPostBodyItem(cacRequestPostBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `CACAPI.AddSystemCac``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -61,7 +61,7 @@ Other parameters are passed through a pointer to a apiAddSystemCacRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **requestBody** | **[]interface{}** | Example request body for adding control(s) to second role of CAC | 
+ **cacRequestPostBodyItem** | [**[]CacRequestPostBodyItem**](CacRequestPostBodyItem.md) | Example request body for adding control(s) to second role of CAC | 
 
 ### Return type
 

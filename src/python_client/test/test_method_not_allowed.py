@@ -36,7 +36,7 @@ class TestMethodNotAllowed(unittest.TestCase):
         model = MethodNotAllowed()
         if include_optional:
             return MethodNotAllowed(
-                meta = emass_client.models.method_not_allowed_meta.Method_Not_Allowed_meta(
+                meta = emass_client.models.method_not_allowed_meta.MethodNotAllowedMeta(
                     code = 405, 
                     error_message = 'Request was made with a verb (GET, POST, etc.) that is not permitted for the endpoint', )
             )
