@@ -273,3 +273,63 @@ func TestSameHostRedirectIsFollowed(t *testing.T) {
 		t.Errorf("server saw %d requests, want 2 (the redirect and the follow)", hits)
 	}
 }
+
+// A caller that supplies its own HTTP client -- which every caller using a
+// client certificate must -- replaces the default and its redirect guard with
+// it. The guard is exported so that client can carry it too; this is the
+// arrangement the README's client-certificate example shows.
+func TestCallerSuppliedClientCanKeepTheRedirectGuard(t *testing.T) {
+	var second []recorded
+	elsewhere := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		second = append(second, recorded{r.Method, r.URL.Path, r.URL.RawQuery, r.Header.Clone(), nil})
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"data":[]}`)
+	}))
+	t.Cleanup(elsewhere.Close)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, elsewhere.URL+r.URL.Path, http.StatusFound)
+	}))
+	t.Cleanup(srv.Close)
+
+	cfg := emass.NewConfiguration()
+	cfg.Servers = emass.ServerConfigurations{{URL: srv.URL}}
+	cfg.HTTPClient = &http.Client{
+		Transport:     &http.Transport{},
+		CheckRedirect: emass.RefuseCrossHostRedirect,
+	}
+
+	_, _, err := emass.NewAPIClient(cfg).POAMAPI.GetSystemPoams(auth(t), system).Execute()
+	if !errors.Is(err, emass.ErrCrossHostRedirect) {
+		t.Errorf("error = %v, want one wrapping ErrCrossHostRedirect", err)
+	}
+	if len(second) != 0 {
+		t.Errorf("the second host was contacted: api-key=%q user-uid=%q",
+			second[0].header.Get("api-key"), second[0].header.Get("user-uid"))
+	}
+}
+
+// A request body whose array items were declared inline is typed. The generator
+// could not extract a model from those items, so it gave Go an untyped
+// []interface{} and gave the Python client an import of a model that does not
+// exist. Each is now a named component schema, as the allOf bodies are.
+func TestInlineArrayItemBodyIsTyped(t *testing.T) {
+	client, got := serve(t, http.StatusOK, "application/json", `{"meta":{"code":200},"data":[]}`)
+
+	// controlAcronym is required by the specification, so the generated
+	// constructor takes it as an argument rather than leaving it optional.
+	item := emass.NewCacRequestPostBodyItem("AC-3")
+	item.SetComments("approved")
+	_, _, err := client.CACAPI.AddSystemCac(auth(t), system).
+		CacRequestPostBodyItem([]emass.CacRequestPostBodyItem{*item}).Execute()
+	if err != nil {
+		t.Fatalf("the call failed: %v", err)
+	}
+
+	var sent []map[string]any
+	if err := json.Unmarshal((*got)[0].body, &sent); err != nil {
+		t.Fatalf("the body was not a JSON array: %v (%s)", err, (*got)[0].body)
+	}
+	if len(sent) != 1 || sent[0]["controlAcronym"] != "AC-3" || sent[0]["comments"] != "approved" {
+		t.Errorf("sent %s, want one item with controlAcronym AC-3 and comments approved", (*got)[0].body)
+	}
+}
