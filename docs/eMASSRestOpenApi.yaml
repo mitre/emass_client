@@ -4558,6 +4558,12 @@ components:
           example: MY.USERUUID.KEY
     ControlsRequestPutBodyItem:
       title: One item of ControlsRequestPutBody
+      required:
+        - acronym
+        - responsibleEntities
+        - controlDesignation
+        - estimatedCompletionDate
+        - implementationNarrative
       allOf:
         - $ref: '#/components/schemas/ControlsRequiredFields'
         - $ref: '#/components/schemas/ControlsConditionalFields'   
@@ -4566,18 +4572,11 @@ components:
     ControlsRequestPutBody:
       title: Controls Query Body
       type: array
-      required:
-        - acronym
-        - responsibleEntities
-        - controlDesignation
-        - estimatedCompletionDate
-        - implementationNarrative
-      additionalProperties: false
       items:
         $ref: '#/components/schemas/ControlsRequestPutBodyItem'
-    TestResultsRequestPostBody:
-      title: Test Results Query Body
-      type: array
+    TestResultsRequestPostBodyItem:
+      title: One item of TestResultsRequestPostBody
+      type: object
       required:
         - testedBy
         - testDate
@@ -4585,33 +4584,43 @@ components:
         - complianceStatus
         - assessmentProcedure
       additionalProperties: false
+      properties:
+        testedBy:
+          type: string
+          description: '[Required] Last Name, First Name. 100 Characters.'
+          x-faker: name.findName
+          example: Smith, Joe
+        testDate:
+          type: integer
+          format: int64
+          description: '[Required] Unix time format.'
+          example: 1638741660
+        description:
+          type: string
+          description: '[Required] Include description of test result. 4000 Characters.'
+          example: Test result description
+        complianceStatus:
+          type: string
+          description: '[Required] Test result compliance status'
+          example: Compliant
+        assessmentProcedure:
+          type: string
+          description: '[Required] The Security Control Assessment Procedure being
+            assessed.'
+          example: AC-1.1
+    TestResultsRequestPostBody:
+      title: Test Results Query Body
+      type: array
       items:
-        properties:
-          testedBy:
-            type: string
-            description: '[Required] Last Name, First Name. 100 Characters.'
-            x-faker: name.findName
-            example: Smith, Joe
-          testDate:
-            type: integer
-            format: int64
-            description: '[Required] Unix time format.'
-            example: 1638741660
-          description:
-            type: string
-            description: '[Required] Include description of test result. 4000 Characters.'
-            example: Test result description
-          complianceStatus:
-            type: string
-            description: '[Required] Test result compliance status'
-            example: Compliant
-          assessmentProcedure:
-            type: string
-            description: '[Required] The Security Control Assessment Procedure being
-              assessed.'
-            example: AC-1.1
+        $ref: '#/components/schemas/TestResultsRequestPostBodyItem'
     PoamRequestPostBodyItem:
       title: One item of PoamRequestPostBody
+      required:
+        - status
+        - vulnerabilityDescription
+        - sourceIdentifyingVulnerability
+        - pocOrganization
+        - resources
       allOf:
         - $ref: '#/components/schemas/PoamRequiredFields'
         - $ref: '#/components/schemas/PoamConditionalFields'
@@ -4620,17 +4629,18 @@ components:
     PoamRequestPostBody:
       title: Example request body to add POA&M(s) to a system (systemId)
       type: array
+      items:
+        $ref: '#/components/schemas/PoamRequestPostBodyItem'
+    PoamRequestPutBodyItem:
+      title: One item of PoamRequestPutBody
       required:
+        - poamId
+        - displayPoamId
         - status
         - vulnerabilityDescription
         - sourceIdentifyingVulnerability
         - pocOrganization
         - resources
-      additionalProperties: false
-      items:
-        $ref: '#/components/schemas/PoamRequestPostBodyItem'
-    PoamRequestPutBodyItem:
-      title: One item of PoamRequestPutBody
       allOf:
         - $ref: '#/components/schemas/PoamIds'
         - $ref: '#/components/schemas/PoamRequiredFields'
@@ -4640,117 +4650,125 @@ components:
     PoamRequestPutBody:
       title: Example request body to update POA&M(s) to a system (systemId)
       type: array
-      required:
-        - poamId
-        - displayPoamId
-        - status
-        - vulnerabilityDescription
-        - sourceIdentifyingVulnerability
-        - pocOrganization
-        - resources
-      additionalProperties: false
       items:
         $ref: '#/components/schemas/PoamRequestPutBodyItem'
-    MilestonesRequestPostBody:
-      title: Milestones POST Query Body
-      type: array
+    MilestonesRequestPostBodyItem:
+      title: One item of MilestonesRequestPostBody
+      type: object
       required:
         - description
         - scheduledCompletionDate
       additionalProperties: false
-      items:
-        properties:
-          description:
-            type: string
-            description: '[Required] Provide a description of the milestone.'
-            x-faker: random.words
-            example: Description text
-          scheduledCompletionDate:
-            type: integer
-            format: int64
-            description: '[Required] Unix date format.'
-            example: 1599644800
-    MilestonesRequestPutBody:
-      title: Milestones PUT Query Body
+      properties:
+        description:
+          type: string
+          description: '[Required] Provide a description of the milestone.'
+          x-faker: random.words
+          example: Description text
+        scheduledCompletionDate:
+          type: integer
+          format: int64
+          description: '[Required] Unix date format.'
+          example: 1599644800
+    MilestonesRequestPostBody:
+      title: Milestones POST Query Body
       type: array
+      items:
+        $ref: '#/components/schemas/MilestonesRequestPostBodyItem'
+    MilestonesRequestPutBodyItem:
+      title: One item of MilestonesRequestPutBody
+      type: object
       required:
         - milestoneId
         - description
         - scheduledCompletionDate
       additionalProperties: false
+      properties:
+        milestoneId:
+          type: integer
+          format: int64
+          description: '[Required] Unique milestone identifier.'
+          example: 19
+        description:
+          type: string
+          description: '[Required] Provide a description of the milestone.'
+          x-faker: random.words
+          example: Description text
+        scheduledCompletionDate:
+          type: integer
+          format: int64
+          description: '[Required] Unix date format.'
+          example: 1599644800 
+    MilestonesRequestPutBody:
+      title: Milestones PUT Query Body
+      type: array
       items:
-        properties:
-          milestoneId:
-            type: integer
-            format: int64
-            description: '[Required] Unique milestone identifier.'
-            example: 19
-          description:
-            type: string
-            description: '[Required] Provide a description of the milestone.'
-            x-faker: random.words
-            example: Description text
-          scheduledCompletionDate:
-            type: integer
-            format: int64
-            description: '[Required] Unix date format.'
-            example: 1599644800 
+        $ref: '#/components/schemas/MilestonesRequestPutBodyItem'
     ArtifactsRequestPutBodyItem:
       title: One item of ArtifactsRequestPutBody
+      required:
+        - filename
+        - isTemplate
+        - type
+        - category
       allOf:
         - $ref: '#/components/schemas/ArtifactsRequiredFields'
         - $ref: '#/components/schemas/ArtifactsOptionalFields'
     ArtifactsRequestPutBody:
       title: Artifacts PUT Query Body
       type: array
-      required:
-        - filename
-        - isTemplate
-        - type
-        - category
-      additionalProperties: false
       items:
         $ref: '#/components/schemas/ArtifactsRequestPutBodyItem'
-    CacRequestPostBody:
-      title: CAC POST Query Body
-      type: array
+    CacRequestPostBodyItem:
+      title: One item of CacRequestPostBody
+      type: object
       required:
         - controlAcronym
       additionalProperties: false
-      items:
-        properties:
-          controlAcronym:
-            type: string
-            description: '[Required] System acronym name.'
-            example: AC-3
-          comments:
-            type: string
-            description: '[Conditional] Control Approval Chain comments - 2000 Characters.'
-            example: Control Approval Chain comments text.
-    PacRequestPostBody:
-      title: PAC POST Query Body
+      properties:
+        controlAcronym:
+          type: string
+          description: '[Required] System acronym name.'
+          example: AC-3
+        comments:
+          type: string
+          description: '[Conditional] Control Approval Chain comments - 2000 Characters.'
+          example: Control Approval Chain comments text.
+    CacRequestPostBody:
+      title: CAC POST Query Body
       type: array
+      items:
+        $ref: '#/components/schemas/CacRequestPostBodyItem'
+    PacRequestPostBodyItem:
+      title: One item of PacRequestPostBody
+      type: object
       required:
         - workflow
         - name
         - comments
       additionalProperties: false
+      properties:
+        workflow:
+          type: string
+          description: '[Required] The PAC workflow'
+          example: Assess and Authorize
+        name:
+          type: string
+          description: '[Required] Package name. 100 Characters.'
+          example: Package name text
+        comments:
+          type: string
+          description: '[Required] Character Limit = 4,000.'
+          example: Comments text.
+    PacRequestPostBody:
+      title: PAC POST Query Body
+      type: array
       items:
-        properties:
-          workflow:
-            type: string
-            description: '[Required] The PAC workflow'
-            example: Assess and Authorize
-          name:
-            type: string
-            description: '[Required] Package name. 100 Characters.'
-            example: Package name text
-          comments:
-            type: string
-            description: '[Required] Character Limit = 4,000.'
-            example: Comments text.
+        $ref: '#/components/schemas/PacRequestPostBodyItem'
     HwBaselineRequestPostBodyItem:
       title: One item of HwBaselineRequestPostBody
+      required:
+        - assetName
       allOf:
         - $ref: '#/components/schemas/HwBaselineRequiredFields'
         - $ref: '#/components/schemas/HwBaselineConditionalFields'
@@ -4758,13 +4776,13 @@ components:
     HwBaselineRequestPostBody:
       title: Example request body to add Hardware Baseline items for a system (systemId)
       type: array
-      required:
-        - assetName
-      additionalProperties: false
       items:
         $ref: '#/components/schemas/HwBaselineRequestPostBodyItem'
     HwBaselineRequestPutBodyItem:
       title: One item of HwBaselineRequestPutBody
+      required:
+        - assetName
+        - hardwareId
       allOf:
         - $ref: '#/components/schemas/HwBaselineReadOnlyFields'
         - $ref: '#/components/schemas/HwBaselineRequiredFields'
@@ -4773,14 +4791,14 @@ components:
     HwBaselineRequestPutBody:
       title: Example request body for updating Hardware Baseline items for a system (systemId)
       type: array
-      required:
-        - assetName
-        - hardwareId
-      additionalProperties: false
       items:
         $ref: '#/components/schemas/HwBaselineRequestPutBodyItem'
     SwBaselineRequestPostBodyItem:
       title: One item of SwBaselineRequestPostBody
+      required:
+        - softwareVendor
+        - softwareName
+        - version
       allOf:
         - $ref: '#/components/schemas/SwBaselineRequiredFields'
         - $ref: '#/components/schemas/SwBaselineConditionalFields'
@@ -4788,15 +4806,15 @@ components:
     SwBaselineRequestPostBody:
       title: Example request body to add Software Baseline items for a system (systemId)
       type: array
-      required:
-        - softwareVendor
-        - softwareName
-        - version
-      additionalProperties: false
       items:
         $ref: '#/components/schemas/SwBaselineRequestPostBodyItem'
     SwBaselineRequestPutBodyItem:
       title: One item of SwBaselineRequestPutBody
+      required:
+        - softwareId
+        - softwareVendor
+        - softwareName
+        - version
       allOf:
         - $ref: '#/components/schemas/SwBaselineReadOnlyFields'
         - $ref: '#/components/schemas/SwBaselineRequiredFields'
@@ -4805,12 +4823,6 @@ components:
     SwBaselineRequestPutBody:
       title: Example request body for updating Software Baseline items for a system (systemId)
       type: array
-      required:
-        - softwareId
-        - softwareVendor
-        - softwareName
-        - version
-      additionalProperties: false
       items:
         $ref: '#/components/schemas/SwBaselineRequestPutBodyItem'
     StaticCodeRequestPostBody:
@@ -4835,244 +4847,255 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/StaticCodeApplicationPost'
-    CloudResourcesRequestPostBody:
-      title: Cloude Resource POST Request Body
-      type: array
+    CloudResourcesRequestPostBodyItem:
+      title: One item of CloudResourcesRequestPostBody
+      type: object
       required:
         - provider
         - resourceId
         - resourceName
         - resourceType
       additionalProperties: false
-      items:
-        properties:
-          # Required Fields
-          provider:
-            type: string
-            description: '[Required] Cloud service provider name'
-            example: azure
-          resourceId:
-            type: string
-            description: '[Required] Unique identifier/resource namespace for policy
-              compliance result'
-            example: /subscriptions/123456789/sample/resource/namespace/default
-          resourceName:
-            type: string
-            description: '[Required] Friendly name of Cloud resource'
-            example: Storage Resource
-          resourceType:
-            type: string
-            description: '[Required] Type of Cloud resource'
-            example: Microsoft.storage.table
-          # Optional Fields
-          initiatedBy:
-            type: string
-            description: '[Optional] Email of POC'
-            example: john.doe.ctr@mail.mil
-          cspAccountId:
-            type: string
-            description: '[Optional] System/owner''s CSP account ID/number'
-            example: '123456789'
-          cspRegion:
-            type: string
-            description: '[Optional] CSP region of system'
-            example: useast2
-          isBaseline:
-            type: boolean
-            description: '[Optional] True/false flag for providing results as baseline. If
-              true, all existing compliance results for the resourceId will be
-              replaced by results in the current call'
-            example: true
-          # Optional object 
-          tags:
+      properties:
+        # Required Fields
+        provider:
+          type: string
+          description: '[Required] Cloud service provider name'
+          example: azure
+        resourceId:
+          type: string
+          description: '[Required] Unique identifier/resource namespace for policy
+            compliance result'
+          example: /subscriptions/123456789/sample/resource/namespace/default
+        resourceName:
+          type: string
+          description: '[Required] Friendly name of Cloud resource'
+          example: Storage Resource
+        resourceType:
+          type: string
+          description: '[Required] Type of Cloud resource'
+          example: Microsoft.storage.table
+        # Optional Fields
+        initiatedBy:
+          type: string
+          description: '[Optional] Email of POC'
+          example: john.doe.ctr@mail.mil
+        cspAccountId:
+          type: string
+          description: '[Optional] System/owner''s CSP account ID/number'
+          example: '123456789'
+        cspRegion:
+          type: string
+          description: '[Optional] CSP region of system'
+          example: useast2
+        isBaseline:
+          type: boolean
+          description: '[Optional] True/false flag for providing results as baseline. If
+            true, all existing compliance results for the resourceId will be
+            replaced by results in the current call'
+          example: true
+        # Optional object 
+        tags:
+          type: object
+          description: '[Optional] Informational tags associated to results for other
+            metadata'
+          properties:
+            test:
+              type: string
+              example: testtag
+        # Required object array with required and optional Fields
+        complianceResults:
+          type: array
+          items:
             type: object
-            description: '[Optional] Informational tags associated to results for other
-              metadata'
-            properties:
-              test:
-                type: string
-                example: testtag
-          # Required object array with required and optional Fields
-          complianceResults:
-            type: array
             required:
               - cspPolicyDefinitionId
               - policyDefinitionTitle
               - isCompliant
-            items:
-              properties:
-                # Required Fields
-                cspPolicyDefinitionId:
-                  type: string
-                  description: '[Required] Unique identifier/compliance namespace for
-                    CSP/Resource''s policy definition/compliance check'
-                  example: /providers/sample/policy/namespace/au11_policy
-                policyDefinitionTitle:
-                  type: string
-                  description: '[Required] Friendly policy/compliance check title. Recommend short
-                    title'
-                  example: AU-11 - Audit Record Retention
-                isCompliant:
-                  type: boolean
-                  description: '[Required] Compliance status of the policy for the identified
-                    cloud resource'
-                  example: false
-                # Optional Fields
-                complianceCheckTimestamp:
-                  type: integer
-                  format: int64
-                  description: '[Optional] Unix date format'
-                  example: 1644003780
-                control:
-                  type: string
-                  description: '[Optional] Comma separated correlation to Security Control (e.g.
-                    exact NIST Control acronym)'
-                  example: AU-11
-                assessmentProcedure:
-                  type: string
-                  description: '[Optional] Comma separated correlation to Assessment Procedure
-                    (i.e. CCI number for DoD Control Set)'
-                  example: 000167,000168
-                complianceReason:
-                  type: string
-                  description: '[Optional] Reason/comments for compliance result'
-                  example: retention period not configured
-                policyDeploymentName:
-                  type: string
-                  description: '[Optional] Name of policy deployment'
-                  example: testDeployment
-                policyDeploymentVersion:
-                  type: string
-                  description: '[Optional] Version of policy deployment'
-                  example: 1.0.0
-                severity:
-                  type: string
-                  description: '[Optional] Severity value'
-                  example: High
-                  enum:
-                    - Low
-                    - Medium
-                    - High
-                    - Critical
-    ContainerScanRequestPostBody:
-      title: Containers POST Request Body
+            properties:
+              # Required Fields
+              cspPolicyDefinitionId:
+                type: string
+                description: '[Required] Unique identifier/compliance namespace for
+                  CSP/Resource''s policy definition/compliance check'
+                example: /providers/sample/policy/namespace/au11_policy
+              policyDefinitionTitle:
+                type: string
+                description: '[Required] Friendly policy/compliance check title. Recommend short
+                  title'
+                example: AU-11 - Audit Record Retention
+              isCompliant:
+                type: boolean
+                description: '[Required] Compliance status of the policy for the identified
+                  cloud resource'
+                example: false
+              # Optional Fields
+              complianceCheckTimestamp:
+                type: integer
+                format: int64
+                description: '[Optional] Unix date format'
+                example: 1644003780
+              control:
+                type: string
+                description: '[Optional] Comma separated correlation to Security Control (e.g.
+                  exact NIST Control acronym)'
+                example: AU-11
+              assessmentProcedure:
+                type: string
+                description: '[Optional] Comma separated correlation to Assessment Procedure
+                  (i.e. CCI number for DoD Control Set)'
+                example: 000167,000168
+              complianceReason:
+                type: string
+                description: '[Optional] Reason/comments for compliance result'
+                example: retention period not configured
+              policyDeploymentName:
+                type: string
+                description: '[Optional] Name of policy deployment'
+                example: testDeployment
+              policyDeploymentVersion:
+                type: string
+                description: '[Optional] Version of policy deployment'
+                example: 1.0.0
+              severity:
+                type: string
+                description: '[Optional] Severity value'
+                example: High
+                enum:
+                  - Low
+                  - Medium
+                  - High
+                  - Critical
+    CloudResourcesRequestPostBody:
+      title: Cloude Resource POST Request Body
       type: array
+      items:
+        $ref: '#/components/schemas/CloudResourcesRequestPostBodyItem'
+    ContainerScanRequestPostBodyItem:
+      title: One item of ContainerScanRequestPostBody
+      type: object
       required:
         - containerId
         - containerName
         - time
       additionalProperties: false
-      items:
-        properties:
-          # Required Fields
-          containerId:
-            type: string
-            description: '[Required] Unique identifier of the container'
-            example: 157ac21c-49b4-4faf-a4ac-bfefd869ba3b
-          containerName:
-            type: string
-            description: '[Required] Friendly name of the container'
-            example: command-control
-          time:
-            type: integer
-            format: int64
-            description: '[Required] Datetime of scan/result. Unix date format'
-            example: 1648217219
-          # Optional Fields
-          podName:
-            type: string
-            description: '[Optional] Name of pod (e.g. Kubernetes pod)'
-            example: command-control-955596ffc
-          podIp:
-            type: string
-            description: '[Optional] IP address of pod'
-            example: 1.1.1.101
-          namespace:
-            type: string
-            description: '[Optional] Namespace of container in container orchestration (e.g.
-              Kubernetes namespace)'
-            example: command-control
-          # Optional Object
-          tags:
+      properties:
+        # Required Fields
+        containerId:
+          type: string
+          description: '[Required] Unique identifier of the container'
+          example: 157ac21c-49b4-4faf-a4ac-bfefd869ba3b
+        containerName:
+          type: string
+          description: '[Required] Friendly name of the container'
+          example: command-control
+        time:
+          type: integer
+          format: int64
+          description: '[Required] Datetime of scan/result. Unix date format'
+          example: 1648217219
+        # Optional Fields
+        podName:
+          type: string
+          description: '[Optional] Name of pod (e.g. Kubernetes pod)'
+          example: command-control-955596ffc
+        podIp:
+          type: string
+          description: '[Optional] IP address of pod'
+          example: 1.1.1.101
+        namespace:
+          type: string
+          description: '[Optional] Namespace of container in container orchestration (e.g.
+            Kubernetes namespace)'
+          example: command-control
+        # Optional Object
+        tags:
+          type: object
+          description: '[Optional] Informational tags associated to results for other
+            metadata'
+          properties:
+            test:
+              type: string
+              example: testtag
+        # Required object array with required and optional Fields                
+        benchmarks:
+          type: array
+          items:
             type: object
-            description: '[Optional] Informational tags associated to results for other
-              metadata'
-            properties:
-              test:
-                type: string
-                example: testtag
-          # Required object array with required and optional Fields                
-          benchmarks:
-            type: array
             required:
               - benchmark
-            items:
-              properties:
-                # Required Fields
-                benchmark:
-                  type: string
-                  description: '[Required] Identifier of the benchmark/grouping of compliance
-                    results. (e.g. for STIG results, provide the benchmark id
-                    for the STIG technology)'
-                  example: RHEL_8_STIG
-                # Optional Fields
-                isBaseline:
-                  type: boolean
-                  description: '[Optional] True/false flag for providing results as baseline. If
-                    true, all existing compliance results for the provided
-                    benchmark within the container will be replaced by results
-                    in the current call'
-                  example: false
-                version:
-                  type: integer
-                  format: int64
-                  nullable: true
-                  description: '[Optional] The benchmark version.'
-                  x-faker: random.number
-                  example: 2
-                release:
-                  type: integer
-                  format: int64
-                  nullable: true
-                  description: '[Optional] The benchmark release.'
-                  x-faker: random.number
-                  example: 4
-                # Required object array with required and optional Fields
-                results:
-                  type: array
+            properties:
+              # Required Fields
+              benchmark:
+                type: string
+                description: '[Required] Identifier of the benchmark/grouping of compliance
+                  results. (e.g. for STIG results, provide the benchmark id
+                  for the STIG technology)'
+                example: RHEL_8_STIG
+              # Optional Fields
+              isBaseline:
+                type: boolean
+                description: '[Optional] True/false flag for providing results as baseline. If
+                  true, all existing compliance results for the provided
+                  benchmark within the container will be replaced by results
+                  in the current call'
+                example: false
+              version:
+                type: integer
+                format: int64
+                nullable: true
+                description: '[Optional] The benchmark version.'
+                x-faker: random.number
+                example: 2
+              release:
+                type: integer
+                format: int64
+                nullable: true
+                description: '[Optional] The benchmark release.'
+                x-faker: random.number
+                example: 4
+              # Required object array with required and optional Fields
+              results:
+                type: array
+                items:
+                  type: object
                   required:
                     - ruleId
                     - status
                     - lastSeen
-                  items:
-                    properties:
-                      # Required Fields
-                      ruleId:
-                        type: string
-                        description: '[Required] Identifier for the compliance result, vulnerability,
-                          etc. the result is for'
-                        example: SV-230221r743913_rule
-                      status:
-                        type: string
-                        description: '[Required] Benchmark result status'
-                        example: Pass
-                        enum:
-                          - Pass
-                          - Fail
-                          - Other
-                          - Not Reviewed
-                          - Not Checked
-                          - Not Applicable
-                      lastSeen:
-                        type: integer
-                        format: int64
-                        description: Date last seen, Unix date format
-                        example: 1648217219
-                      # Optional Fields
-                      message:
-                        type: string
-                        description: '[Optional] Comments for the result'
-                        example: test message
+                  properties:
+                    # Required Fields
+                    ruleId:
+                      type: string
+                      description: '[Required] Identifier for the compliance result, vulnerability,
+                        etc. the result is for'
+                      example: SV-230221r743913_rule
+                    status:
+                      type: string
+                      description: '[Required] Benchmark result status'
+                      example: Pass
+                      enum:
+                        - Pass
+                        - Fail
+                        - Other
+                        - Not Reviewed
+                        - Not Checked
+                        - Not Applicable
+                    lastSeen:
+                      type: integer
+                      format: int64
+                      description: Date last seen, Unix date format
+                      example: 1648217219
+                    # Optional Fields
+                    message:
+                      type: string
+                      description: '[Optional] Comments for the result'
+                      example: test message
+    ContainerScanRequestPostBody:
+      title: Containers POST Request Body
+      type: array
+      items:
+        $ref: '#/components/schemas/ContainerScanRequestPostBodyItem'
 
     #----------------------------------------------------------------------------
     # Request Body supporting fields for (POSTs & PUTs)
@@ -8227,7 +8250,6 @@ components:
         stages:
           type: array
           nullable: true
-          additionalProperties: false
           items:
             $ref: '#/components/schemas/Stage'
     Stage:
@@ -8255,7 +8277,6 @@ components:
         transitions:
           type: array
           nullable: true
-          additionalProperties: false
           items:
             $ref: '#/components/schemas/DefinitionTransitions'
     DefinitionTransitions:
@@ -8280,7 +8301,6 @@ components:
         roles:
           type: array
           nullable: true
-          additionalProperties: false
           items:
             example: PM/ISO, System Admin, eMASS System Admin, ISSE, ISSM, IO
             x-faker:
