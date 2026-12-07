@@ -75,6 +75,55 @@ The Go client differs from the other three in two ways worth knowing:
 
 ### Generate an eMASS Client
 
+#### Regenerating the clients in this repository
+The four clients are generated with the [OpenAPI Generator CLI npm wrapper](https://github.com/OpenAPITools/openapi-generator-cli), configured in `openapitools.json` at the repository root. That file is the one place that sets the generator version and, for each client, the generator name, configuration file, template directory and output directory. `generate-clients.yml` runs the same command.
+
+Requirements are Node.js 22 or later and a Java runtime. The wrapper downloads the pinned generator jar the first time it runs; Docker is not needed.
+
+```script
+npm ci                 # once: installs the pinned wrapper
+npm run generate       # all four clients
+npm run generate:go    # one client: ruby, typescript, python or go
+```
+
+Each client is written to a directory at the repository root, which is ignored by git:
+
+| Client | Key in `openapitools.json` | Generator | Written to | Lives in |
+|---|---|---|---|---|
+| Ruby | `ruby` | `ruby` | `ruby-client` | `src/ruby_client` |
+| TypeScript | `typescript` | `typescript-axios` | `typescript-axios-client` | `src/typescript_client` |
+| Python | `python` | `python` | `python-client` | `src/python_client` |
+| Go | `go` | `go` | `go-client` | `src/go_client` |
+
+Move the result into place as `generate-clients.yml` does, for example for Go:
+
+```script
+rm -R src/go_client && mv go-client src/go_client
+```
+
+For Go, finish as CI does — the generator emits unformatted code, and writes require blocks the client does not use:
+
+```script
+cd src/go_client && gofmt -w . && go mod tidy && go build ./... && go vet ./...
+cd ../../test/go_consumer && go test ./... -count=1
+```
+
+Two things to keep in mind when editing `openapitools.json`. The generator name is not always the directory name: TypeScript generates with `typescript-axios` but keeps its config and templates under `typescript`. And `templateDir` is never optional — leaving it out silently drops this repository's template overrides.
+
+Go has three overrides, each carrying a comment at the top of the file stating what it changes and why:
+
+| Template | What it changes |
+|---|---|
+| `api.mustache` | An optional query parameter the caller did not set is not sent; a failed read of a file being uploaded is returned instead of discarded. |
+| `configuration.mustache` | The default HTTP client refuses a redirect to another host, rather than carrying `api-key` and `user-uid` there. The policy is exported as `RefuseCrossHostRedirect` so a caller that supplies its own HTTP client can keep it. |
+| `README.mustache` | One authorization example carrying both required headers, in place of the stock one-per-scheme examples; plus instance, client-certificate and behaviour notes. |
+
+An override is a maintenance commitment: when the pinned generator version moves, re-extract the stock template with `openapi-generator author template -g go` and reapply each change, then check the diff against stock is still only what the header describes.
+
+The Go entry also sets `"globalProperty": "apiTests=false"`. Without it the generator writes 104 test stubs that only call `t.Skip`, and a `testify` dependency used by nothing else; with it the published module needs no dependencies at all.
+
+To move to a different generator version, change `generator-cli.version` in `openapitools.json`. It is the only place the version is set.
+
 #### Using Java executables
 Follow these steps to generate an eMASS client for additional supported language provided by the [OpenAPI Generator](https://github.com/OpenAPITools/openapi-generator) CLI:
 - Step 1
@@ -126,10 +175,7 @@ Follow these steps to generate an eMASS client for additional supported language
   
 - Step 4
   
-  To automate the generation process use this [CI action](https://github.com/openapi-generators/openapitools-generator-action):
-  ```
-  openapi-generators/openapitools-generator-action@v1
-  ```
+  To automate the generation process in CI, see `.github/workflows/generate-clients.yml`, which runs the command described in [Regenerating the clients in this repository](#regenerating-the-clients-in-this-repository).
 
 #### Using Docker 
 An OpenAPI Generator CLI Docker Image solution is available and documented here as a [Public Pre-built Docker image](https://github.com/OpenAPITools/openapi-generator#16---docker).
@@ -147,67 +193,16 @@ Available options are:
     ```
       (where 12.34.56.78 is your server IP address)
 
-To generate a client this way, run the following from the repository root, filling in the row for the language you want:
-
-```script
-docker run --rm -v "$PWD:/local" openapitools/openapi-generator-cli:v7.27.0 \
-  generate -i /local/docs/eMASSRestOpenApi.yaml \
-           -g <generator> \
-           -c /local/<config> \
-           -t /local/<templates> \
-           -o /local/<output>
-```
-
-| Language | `<generator>` | `<config>` | `<templates>` | `<output>` |
-|---|---|---|---|---|
-| Ruby | `ruby` | `src/openapi/templates/ruby/ruby-generator-config.json` | `src/openapi/templates/ruby` | `ruby-client` |
-| TypeScript | `typescript-axios` | `src/openapi/templates/typescript/typescript-generator-config.json` | `src/openapi/templates/typescript` | `typescript-axios-client` |
-| Python | `python` | `src/openapi/templates/python/python-generator-config.json` | `src/openapi/templates/python/mustache` | `python-client` |
-| Go | `go` | `src/openapi/templates/go/go-generator-config.json` | `src/openapi/templates/go` | `go-client` |
-
-Two things the table exists to prevent. The generator name is not always the directory name: TypeScript generates with `typescript-axios` but keeps its config and templates under `typescript`. And `-t` is never optional — leaving it out silently drops this repository's template overrides.
-
-Go has three, each carrying a comment at the top of the file stating what it changes and why:
-
-| Template | What it changes |
-|---|---|
-| `api.mustache` | An optional query parameter the caller did not set is not sent; a failed read of a file being uploaded is returned instead of discarded. |
-| `configuration.mustache` | The default HTTP client refuses a redirect to another host, rather than carrying `api-key` and `user-uid` there. |
-| `README.mustache` | One authorization example carrying both required headers, in place of the stock one-per-scheme examples; plus instance, client-certificate and behaviour notes. |
-
-An override is a maintenance commitment: when the pinned generator version moves, re-extract the stock template with `openapi-generator author template -g go` and reapply each change, then check the diff against stock is still only what the header describes.
-
-Go takes one extra argument, matching `generate-clients.yml`:
-
-```script
-           --global-property apiTests=false
-```
-
-Without it the generator writes 104 test stubs that only call `t.Skip`, and a `testify` dependency used by nothing else; with it the published module needs no dependencies at all.
-
-Then move the result into place as `generate-clients.yml` does, for example for Go:
-
-```script
-rm -R src/go_client && mv go-client src/go_client
-```
-
-For Go, finish as CI does — the generator emits unformatted code, and writes require blocks the client does not use:
-
-```script
-cd src/go_client && gofmt -w . && go mod tidy && go build ./... && go vet ./...
-cd ../../test/go_consumer && go test ./... -count=1
-```
-
-Pin the image tag so a local run is reproducible. `generate-clients.yml` pins the same tag on every generator step, so a client regenerated in CI matches one generated locally against that tag; if you change the tag here, change it there too.
+This repository's own clients are not generated with Docker; see [Regenerating the clients in this repository](#regenerating-the-clients-in-this-repository).
 
 
 ---
 
 NOTICE
 
-© 2020 The MITRE Corporation.
+©2026 The MITRE Corporation.
 
-Approved for Public Release; Distribution Unlimited. Case Number 18-3678.
+Approved for Public Release; Distribution Unlimited. Case Number 26-0705.
 NOTICE
 
 MITRE hereby grants express written permission to use, reproduce, distribute, modify, and otherwise leverage this software to the extent permitted by the licensed terms provided in the LICENSE.md file included with this project.
