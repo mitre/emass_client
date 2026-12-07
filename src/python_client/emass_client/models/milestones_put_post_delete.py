@@ -23,21 +23,23 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class MilestonesPutPostDelete(BaseModel):
     """
     MilestonesPutPostDelete
     """ # noqa: E501
-    system_id: Optional[StrictInt] = Field(default=None, description="The system identifier that the POAM was added.", alias="systemId")
-    poam_id: Optional[StrictInt] = Field(default=None, description="The newly created POAM identifier", alias="poamId")
-    milestone_id: Optional[StrictInt] = Field(default=None, description="The Milestone unique item identifier", alias="milestoneId")
-    external_uid: Optional[StrictStr] = Field(default=None, description="The unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.", alias="externalUid")
-    success: Optional[StrictBool] = Field(default=None, description="Indicates if operations result (success/fail)")
+    system_id: Optional[StrictInt] = Field(default=None, description="The system identifier that the POAM was added.", alias="systemId", json_schema_extra={"examples": [35]})
+    poam_id: Optional[StrictInt] = Field(default=None, description="The newly created POAM identifier", alias="poamId", json_schema_extra={"examples": [45]})
+    milestone_id: Optional[StrictInt] = Field(default=None, description="The Milestone unique item identifier", alias="milestoneId", json_schema_extra={"examples": [77]})
+    external_uid: Optional[StrictStr] = Field(default=None, description="The unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.", alias="externalUid", json_schema_extra={"examples": ["d6d98b88-c866-4496-9bd4-de7ba48d0f52"]})
+    success: Optional[StrictBool] = Field(default=None, description="Indicates if operations result (success/fail)", json_schema_extra={"examples": [True]})
     errors: Optional[Annotated[List[Any], Field(min_length=1, max_length=25)]] = None
     __properties: ClassVar[List[str]] = ["systemId", "poamId", "milestoneId", "externalUid", "success", "errors"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class MilestonesPutPostDelete(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

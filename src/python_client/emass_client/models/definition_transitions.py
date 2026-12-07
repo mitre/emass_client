@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DefinitionTransitions(BaseModel):
     """
     DefinitionTransitions
     """ # noqa: E501
-    end_stage: Optional[StrictStr] = Field(default=None, description="[Read-Only] The landing stage that is active after performing a transition.", alias="endStage")
-    description: Optional[StrictStr] = Field(default=None, description="[Read-Only] Description that matches the action dropdown that appears for PAC users.")
+    end_stage: Optional[StrictStr] = Field(default=None, description="[Read-Only] The landing stage that is active after performing a transition.", alias="endStage", json_schema_extra={"examples": ["Submit Categorization"]})
+    description: Optional[StrictStr] = Field(default=None, description="[Read-Only] Description that matches the action dropdown that appears for PAC users.", json_schema_extra={"examples": ["Initiate Workflow"]})
     roles: Optional[List[Any]] = None
     __properties: ClassVar[List[str]] = ["endStage", "description", "roles"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class DefinitionTransitions(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

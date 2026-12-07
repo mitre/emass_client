@@ -103,7 +103,7 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	controlsRequestPutBodyItem := []openapiclient.ControlsRequestPutBodyItem{*openapiclient.NewControlsRequestPutBodyItem()} // []ControlsRequestPutBodyItem | Example request body for updating an existing control for a given system.
+	controlsRequestPutBodyItem := []openapiclient.ControlsRequestPutBodyItem{*openapiclient.NewControlsRequestPutBodyItem("AC-3", "Unknown", "Common", int64(1799644800), "Test Imp. Narrative")} // []ControlsRequestPutBodyItem | Example request body for updating an existing control for a given system.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

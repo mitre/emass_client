@@ -22,27 +22,28 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PoamOptionalFields(BaseModel):
     """
     PoamOptionalFields
     """ # noqa: E501
-    external_uid: Optional[StrictStr] = Field(default=None, description="[Optional] Unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.", alias="externalUid")
-    control_acronym: Optional[StrictStr] = Field(default=None, description="[Optional] Control acronym associated with the POA&M Item. NIST SP 800-53 Revision 4 defined.", alias="controlAcronym")
-    assessment_procedure: Optional[StrictStr] = Field(default=None, description="[Optional] The Security Control Assessment Procedure being associated with the POA&M Item.", alias="assessmentProcedure")
-    security_checks: Optional[StrictStr] = Field(default=None, description="[Optional] Security Checks that are associated with the POA&M.", alias="securityChecks")
-    raw_severity: Optional[StrictStr] = Field(default=None, description="[Optional] Scan vulnerability ratting Values include the following options: (Very Low, Low, Moderate,High,Very High)", alias="rawSeverity")
-    relevance_of_threat: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="relevanceOfThreat")
-    likelihood: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)")
-    impact: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)")
-    impact_description: Optional[StrictStr] = Field(default=None, description="[Optional] Include description of Security Control's impact.", alias="impactDescription")
-    residual_risk_level: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="residualRiskLevel")
-    recommendations: Optional[StrictStr] = Field(default=None, description="[Optional] Include recommendations. Character Limit = 2,000.")
-    mitigations: Optional[StrictStr] = Field(default=None, description="[Optional] Include mitigation explanation. 2000 Characters.")
-    resulting_residual_risk_level_after_proposed_mitigations: Optional[StrictStr] = Field(default=None, description="[Optional] Indicate the risk level expected after any proposed mitigations are implemented. Proposed mitigations should be appropriately documented as POA&M milestones. Navy only.", alias="resultingResidualRiskLevelAfterProposedMitigations")
-    predisposing_conditions: Optional[StrictStr] = Field(default=None, description="[Optional] A predisposing condition is a condition existing within an organization, a mission or business process, enterprise architecture, information system/PIT, or environment of operation, which affects (i.e., increases or decreases) the likelihood that threat events, once initiated, result in adverse impacts. Navy only.", alias="predisposingConditions")
-    threat_description: Optional[StrictStr] = Field(default=None, description="[Optional] Describe the identified threat(s) and relevance to the information system. Navy only.", alias="threatDescription")
-    devices_affected: Optional[StrictStr] = Field(default=None, description="[Optional] List any affected devices by hostname. If all devices in the information system are affected, state 'system' or 'all'. Navy only", alias="devicesAffected")
+    external_uid: Optional[StrictStr] = Field(default=None, description="[Optional] Unique identifier external to the eMASS application for use with associating POA&Ms. 100 Characters.", alias="externalUid", json_schema_extra={"examples": ["d6d98b88-c866-4496-9bd4-de7ba48d0f52"]})
+    control_acronym: Optional[StrictStr] = Field(default=None, description="[Optional] Control acronym associated with the POA&M Item. NIST SP 800-53 Revision 4 defined.", alias="controlAcronym", json_schema_extra={"examples": ["AC-3"]})
+    assessment_procedure: Optional[StrictStr] = Field(default=None, description="[Optional] The Security Control Assessment Procedure being associated with the POA&M Item.", alias="assessmentProcedure", json_schema_extra={"examples": ["AC-1.4"]})
+    security_checks: Optional[StrictStr] = Field(default=None, description="[Optional] Security Checks that are associated with the POA&M.", alias="securityChecks", json_schema_extra={"examples": ["SV-25123r1_rule,2016-A-0279"]})
+    raw_severity: Optional[StrictStr] = Field(default=None, description="[Optional] Scan vulnerability ratting Values include the following options: (Very Low, Low, Moderate,High,Very High)", alias="rawSeverity", json_schema_extra={"examples": ["Moderate"]})
+    relevance_of_threat: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="relevanceOfThreat", json_schema_extra={"examples": ["Low"]})
+    likelihood: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", json_schema_extra={"examples": ["Low"]})
+    impact: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", json_schema_extra={"examples": ["Low"]})
+    impact_description: Optional[StrictStr] = Field(default=None, description="[Optional] Include description of Security Control's impact.", alias="impactDescription", json_schema_extra={"examples": ["Impact text"]})
+    residual_risk_level: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="residualRiskLevel", json_schema_extra={"examples": ["Low"]})
+    recommendations: Optional[StrictStr] = Field(default=None, description="[Optional] Include recommendations. Character Limit = 2,000.", json_schema_extra={"examples": ["Recommendations text"]})
+    mitigations: Optional[StrictStr] = Field(default=None, description="[Optional] Include mitigation explanation. 2000 Characters.", json_schema_extra={"examples": ["Mitigation text"]})
+    resulting_residual_risk_level_after_proposed_mitigations: Optional[StrictStr] = Field(default=None, description="[Optional] Indicate the risk level expected after any proposed mitigations are implemented. Proposed mitigations should be appropriately documented as POA&M milestones. Navy only.", alias="resultingResidualRiskLevelAfterProposedMitigations", json_schema_extra={"examples": ["Low"]})
+    predisposing_conditions: Optional[StrictStr] = Field(default=None, description="[Optional] A predisposing condition is a condition existing within an organization, a mission or business process, enterprise architecture, information system/PIT, or environment of operation, which affects (i.e., increases or decreases) the likelihood that threat events, once initiated, result in adverse impacts. Navy only.", alias="predisposingConditions", json_schema_extra={"examples": ["The predisposing condition justification"]})
+    threat_description: Optional[StrictStr] = Field(default=None, description="[Optional] Describe the identified threat(s) and relevance to the information system. Navy only.", alias="threatDescription", json_schema_extra={"examples": ["The identified threat(s) description"]})
+    devices_affected: Optional[StrictStr] = Field(default=None, description="[Optional] List any affected devices by hostname. If all devices in the information system are affected, state 'system' or 'all'. Navy only", alias="devicesAffected", json_schema_extra={"examples": ["system"]})
     __properties: ClassVar[List[str]] = ["externalUid", "controlAcronym", "assessmentProcedure", "securityChecks", "rawSeverity", "relevanceOfThreat", "likelihood", "impact", "impactDescription", "residualRiskLevel", "recommendations", "mitigations", "resultingResidualRiskLevelAfterProposedMitigations", "predisposingConditions", "threatDescription", "devicesAffected"]
 
     @field_validator('resulting_residual_risk_level_after_proposed_mitigations')
@@ -56,7 +57,8 @@ class PoamOptionalFields(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -68,8 +70,7 @@ class PoamOptionalFields(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

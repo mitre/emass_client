@@ -12,7 +12,9 @@ Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
 package emass_client
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the SwBaselineRequestPostBodyItem type satisfies the MappedNullable interface at compile time
@@ -21,11 +23,11 @@ var _ MappedNullable = &SwBaselineRequestPostBodyItem{}
 // SwBaselineRequestPostBodyItem struct for SwBaselineRequestPostBodyItem
 type SwBaselineRequestPostBodyItem struct {
 	// [Required] Vendor of the software asset.
-	SoftwareVendor *string `json:"softwareVendor,omitempty"`
+	SoftwareVendor string `json:"softwareVendor"`
 	// [Required] Name of the software asset.
-	SoftwareName *string `json:"softwareName,omitempty"`
+	SoftwareName string `json:"softwareName"`
 	// [Required] Version of the software asset.
-	Version *string `json:"version,omitempty"`
+	Version string `json:"version"`
 	// [Conditional] Approval date of the software asset. If Approval Status is set to \"Unapproved\" or \"In Progress\", Approval Date will be set to null.
 	ApprovalDate NullableInt64 `json:"approvalDate,omitempty"`
 	// [Optional] Type of the software asset.
@@ -94,12 +96,17 @@ type SwBaselineRequestPostBodyItem struct {
 	ApprovedWaiver NullableBool `json:"approvedWaiver,omitempty"`
 }
 
+type _SwBaselineRequestPostBodyItem SwBaselineRequestPostBodyItem
+
 // NewSwBaselineRequestPostBodyItem instantiates a new SwBaselineRequestPostBodyItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSwBaselineRequestPostBodyItem() *SwBaselineRequestPostBodyItem {
+func NewSwBaselineRequestPostBodyItem(softwareVendor string, softwareName string, version string) *SwBaselineRequestPostBodyItem {
 	this := SwBaselineRequestPostBodyItem{}
+	this.SoftwareVendor = softwareVendor
+	this.SoftwareName = softwareName
+	this.Version = version
 	return &this
 }
 
@@ -111,100 +118,76 @@ func NewSwBaselineRequestPostBodyItemWithDefaults() *SwBaselineRequestPostBodyIt
 	return &this
 }
 
-// GetSoftwareVendor returns the SoftwareVendor field value if set, zero value otherwise.
+// GetSoftwareVendor returns the SoftwareVendor field value
 func (o *SwBaselineRequestPostBodyItem) GetSoftwareVendor() string {
-	if o == nil || IsNil(o.SoftwareVendor) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.SoftwareVendor
+
+	return o.SoftwareVendor
 }
 
-// GetSoftwareVendorOk returns a tuple with the SoftwareVendor field value if set, nil otherwise
+// GetSoftwareVendorOk returns a tuple with the SoftwareVendor field value
 // and a boolean to check if the value has been set.
 func (o *SwBaselineRequestPostBodyItem) GetSoftwareVendorOk() (*string, bool) {
-	if o == nil || IsNil(o.SoftwareVendor) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SoftwareVendor, true
+	return &o.SoftwareVendor, true
 }
 
-// HasSoftwareVendor returns a boolean if a field has been set.
-func (o *SwBaselineRequestPostBodyItem) HasSoftwareVendor() bool {
-	if o != nil && !IsNil(o.SoftwareVendor) {
-		return true
-	}
-
-	return false
-}
-
-// SetSoftwareVendor gets a reference to the given string and assigns it to the SoftwareVendor field.
+// SetSoftwareVendor sets field value
 func (o *SwBaselineRequestPostBodyItem) SetSoftwareVendor(v string) {
-	o.SoftwareVendor = &v
+	o.SoftwareVendor = v
 }
 
-// GetSoftwareName returns the SoftwareName field value if set, zero value otherwise.
+// GetSoftwareName returns the SoftwareName field value
 func (o *SwBaselineRequestPostBodyItem) GetSoftwareName() string {
-	if o == nil || IsNil(o.SoftwareName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.SoftwareName
+
+	return o.SoftwareName
 }
 
-// GetSoftwareNameOk returns a tuple with the SoftwareName field value if set, nil otherwise
+// GetSoftwareNameOk returns a tuple with the SoftwareName field value
 // and a boolean to check if the value has been set.
 func (o *SwBaselineRequestPostBodyItem) GetSoftwareNameOk() (*string, bool) {
-	if o == nil || IsNil(o.SoftwareName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SoftwareName, true
+	return &o.SoftwareName, true
 }
 
-// HasSoftwareName returns a boolean if a field has been set.
-func (o *SwBaselineRequestPostBodyItem) HasSoftwareName() bool {
-	if o != nil && !IsNil(o.SoftwareName) {
-		return true
-	}
-
-	return false
-}
-
-// SetSoftwareName gets a reference to the given string and assigns it to the SoftwareName field.
+// SetSoftwareName sets field value
 func (o *SwBaselineRequestPostBodyItem) SetSoftwareName(v string) {
-	o.SoftwareName = &v
+	o.SoftwareName = v
 }
 
-// GetVersion returns the Version field value if set, zero value otherwise.
+// GetVersion returns the Version field value
 func (o *SwBaselineRequestPostBodyItem) GetVersion() string {
-	if o == nil || IsNil(o.Version) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Version
+
+	return o.Version
 }
 
-// GetVersionOk returns a tuple with the Version field value if set, nil otherwise
+// GetVersionOk returns a tuple with the Version field value
 // and a boolean to check if the value has been set.
 func (o *SwBaselineRequestPostBodyItem) GetVersionOk() (*string, bool) {
-	if o == nil || IsNil(o.Version) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Version, true
+	return &o.Version, true
 }
 
-// HasVersion returns a boolean if a field has been set.
-func (o *SwBaselineRequestPostBodyItem) HasVersion() bool {
-	if o != nil && !IsNil(o.Version) {
-		return true
-	}
-
-	return false
-}
-
-// SetVersion gets a reference to the given string and assigns it to the Version field.
+// SetVersion sets field value
 func (o *SwBaselineRequestPostBodyItem) SetVersion(v string) {
-	o.Version = &v
+	o.Version = v
 }
 
 // GetApprovalDate returns the ApprovalDate field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1636,15 +1619,9 @@ func (o SwBaselineRequestPostBodyItem) MarshalJSON() ([]byte, error) {
 
 func (o SwBaselineRequestPostBodyItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.SoftwareVendor) {
-		toSerialize["softwareVendor"] = o.SoftwareVendor
-	}
-	if !IsNil(o.SoftwareName) {
-		toSerialize["softwareName"] = o.SoftwareName
-	}
-	if !IsNil(o.Version) {
-		toSerialize["version"] = o.Version
-	}
+	toSerialize["softwareVendor"] = o.SoftwareVendor
+	toSerialize["softwareName"] = o.SoftwareName
+	toSerialize["version"] = o.Version
 	if o.ApprovalDate.IsSet() {
 		toSerialize["approvalDate"] = o.ApprovalDate.Get()
 	}
@@ -1745,6 +1722,45 @@ func (o SwBaselineRequestPostBodyItem) ToMap() (map[string]interface{}, error) {
 		toSerialize["approvedWaiver"] = o.ApprovedWaiver.Get()
 	}
 	return toSerialize, nil
+}
+
+func (o *SwBaselineRequestPostBodyItem) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"softwareVendor",
+		"softwareName",
+		"version",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varSwBaselineRequestPostBodyItem := _SwBaselineRequestPostBodyItem{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varSwBaselineRequestPostBodyItem)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SwBaselineRequestPostBodyItem(varSwBaselineRequestPostBodyItem)
+
+	return err
 }
 
 type NullableSwBaselineRequestPostBodyItem struct {

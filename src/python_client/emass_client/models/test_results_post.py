@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TestResultsPost(BaseModel):
     """
     TestResultsPost
     """ # noqa: E501
-    cci: Optional[StrictStr] = Field(default=None, description="CCI associated with test result.")
-    success: Optional[StrictBool] = Field(default=None, description="Indicates if operations result (success/fail)")
-    system_id: Optional[StrictInt] = Field(default=None, description="The system identifier for the system being updated.", alias="systemId")
+    cci: Optional[StrictStr] = Field(default=None, description="CCI associated with test result.", json_schema_extra={"examples": ["000001,000002"]})
+    success: Optional[StrictBool] = Field(default=None, description="Indicates if operations result (success/fail)", json_schema_extra={"examples": [True]})
+    system_id: Optional[StrictInt] = Field(default=None, description="The system identifier for the system being updated.", alias="systemId", json_schema_extra={"examples": [35]})
     errors: Optional[Annotated[List[Any], Field(min_length=1, max_length=25)]] = None
     __properties: ClassVar[List[str]] = ["cci", "success", "systemId", "errors"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class TestResultsPost(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

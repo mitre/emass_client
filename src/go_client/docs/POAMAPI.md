@@ -34,7 +34,7 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	poamRequestPostBodyItem := []openapiclient.PoamRequestPostBodyItem{*openapiclient.NewPoamRequestPostBodyItem()} // []PoamRequestPostBodyItem | Example request body to add POA&M(s) to a system (systemId)
+	poamRequestPostBodyItem := []openapiclient.PoamRequestPostBodyItem{*openapiclient.NewPoamRequestPostBodyItem("Completed", "Description text", "Source Indentifying Vulnerability text", "Army", "Resource text")} // []PoamRequestPostBodyItem | Example request body to add POA&M(s) to a system (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -333,7 +333,7 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	poamRequestPutBodyItem := []openapiclient.PoamRequestPutBodyItem{*openapiclient.NewPoamRequestPutBodyItem()} // []PoamRequestPutBodyItem | Example request body for updating a POA&M for a system (systemId)
+	poamRequestPutBodyItem := []openapiclient.PoamRequestPutBodyItem{*openapiclient.NewPoamRequestPutBodyItem(int64(45), int64(100000010), "Completed", "Description text", "Source Indentifying Vulnerability text", "Army", "Resource text")} // []PoamRequestPutBodyItem | Example request body for updating a POA&M for a system (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

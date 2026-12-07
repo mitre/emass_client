@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from emass_client.models.roles import Roles
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RoleCategory(BaseModel):
     """
     RoleCategory
     """ # noqa: E501
-    system_id: Optional[StrictInt] = Field(default=None, description="[Read-only] Unique system record identifier.", alias="systemId")
-    system_name: Optional[StrictStr] = Field(default=None, description="[Read-only] Name of the system record.", alias="systemName")
-    system_acronym: Optional[StrictStr] = Field(default=None, description="[Read-only] Acronym of the system record.", alias="systemAcronym")
+    system_id: Optional[StrictInt] = Field(default=None, description="[Read-only] Unique system record identifier.", alias="systemId", json_schema_extra={"examples": [35]})
+    system_name: Optional[StrictStr] = Field(default=None, description="[Read-only] Name of the system record.", alias="systemName", json_schema_extra={"examples": ["eMASS API Example System"]})
+    system_acronym: Optional[StrictStr] = Field(default=None, description="[Read-only] Acronym of the system record.", alias="systemAcronym", json_schema_extra={"examples": ["S-XYZ"]})
     roles: Optional[List[Roles]] = None
     __properties: ClassVar[List[str]] = ["systemId", "systemName", "systemAcronym", "roles"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class RoleCategory(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class RoleCategory(BaseModel):
         _items = []
         if self.roles:
             for _item_roles in self.roles:
-                if _item_roles:
-                    _items.append(_item_roles.to_dict())
+                _items.append(_item_roles.to_dict() if _item_roles is not None else None)
             _dict['roles'] = _items
         # set to None if system_name (nullable) is None
         # and model_fields_set contains the field

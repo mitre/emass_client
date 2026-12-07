@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Acronym** | Pointer to **string** | [Required] Acronym of the system record. | [optional] 
-**ResponsibleEntities** | Pointer to **string** | [Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000. | [optional] 
-**ControlDesignation** | Pointer to **string** | [Required] Control designations | [optional] 
-**EstimatedCompletionDate** | Pointer to **int64** | [Required] Field is required for Implementation Plan. Unix time format. | [optional] 
-**ImplementationNarrative** | Pointer to **string** | [Required] Includes security control comments. Character Limit 2,000. | [optional] 
+**Acronym** | **string** | [Required] Acronym of the system record. | 
+**ResponsibleEntities** | **string** | [Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000. | 
+**ControlDesignation** | **string** | [Required] Control designations | 
+**EstimatedCompletionDate** | **int64** | [Required] Field is required for Implementation Plan. Unix time format. | 
+**ImplementationNarrative** | **string** | [Required] Includes security control comments. Character Limit 2,000. | 
 **CommonControlProvider** | Pointer to **NullableString** | [Conditional] Indicate the type of Common Control Provider for an Inherited Security Control. | [optional] 
 **NaJustification** | Pointer to **NullableString** | [Conditional] Provide justification for Security Controls deemed Not Applicable to the system. | [optional] 
 **SlcmCriticality** | Pointer to **NullableString** | [Conditional] Criticality of Security Control regarding SLCM. Character Limit &#x3D; 2,000. | [optional] 
@@ -42,7 +42,7 @@ Name | Type | Description | Notes
 
 ### NewControlsRequestPutBodyItem
 
-`func NewControlsRequestPutBodyItem() *ControlsRequestPutBodyItem`
+`func NewControlsRequestPutBodyItem(acronym string, responsibleEntities string, controlDesignation string, estimatedCompletionDate int64, implementationNarrative string, ) *ControlsRequestPutBodyItem`
 
 NewControlsRequestPutBodyItem instantiates a new ControlsRequestPutBodyItem object
 This constructor will assign default values to properties that have it defined,
@@ -76,11 +76,6 @@ and a boolean to check if the value has been set.
 
 SetAcronym sets Acronym field to given value.
 
-### HasAcronym
-
-`func (o *ControlsRequestPutBodyItem) HasAcronym() bool`
-
-HasAcronym returns a boolean if a field has been set.
 
 ### GetResponsibleEntities
 
@@ -101,11 +96,6 @@ and a boolean to check if the value has been set.
 
 SetResponsibleEntities sets ResponsibleEntities field to given value.
 
-### HasResponsibleEntities
-
-`func (o *ControlsRequestPutBodyItem) HasResponsibleEntities() bool`
-
-HasResponsibleEntities returns a boolean if a field has been set.
 
 ### GetControlDesignation
 
@@ -126,11 +116,6 @@ and a boolean to check if the value has been set.
 
 SetControlDesignation sets ControlDesignation field to given value.
 
-### HasControlDesignation
-
-`func (o *ControlsRequestPutBodyItem) HasControlDesignation() bool`
-
-HasControlDesignation returns a boolean if a field has been set.
 
 ### GetEstimatedCompletionDate
 
@@ -151,11 +136,6 @@ and a boolean to check if the value has been set.
 
 SetEstimatedCompletionDate sets EstimatedCompletionDate field to given value.
 
-### HasEstimatedCompletionDate
-
-`func (o *ControlsRequestPutBodyItem) HasEstimatedCompletionDate() bool`
-
-HasEstimatedCompletionDate returns a boolean if a field has been set.
 
 ### GetImplementationNarrative
 
@@ -176,11 +156,6 @@ and a boolean to check if the value has been set.
 
 SetImplementationNarrative sets ImplementationNarrative field to given value.
 
-### HasImplementationNarrative
-
-`func (o *ControlsRequestPutBodyItem) HasImplementationNarrative() bool`
-
-HasImplementationNarrative returns a boolean if a field has been set.
 
 ### GetCommonControlProvider
 

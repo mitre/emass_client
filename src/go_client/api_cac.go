@@ -23,15 +23,15 @@ import (
 type CACAPIService service
 
 type ApiAddSystemCacRequest struct {
-	ctx         context.Context
-	ApiService  *CACAPIService
-	systemId    int64
-	requestBody *[]interface{}
+	ctx                    context.Context
+	ApiService             *CACAPIService
+	systemId               int64
+	cacRequestPostBodyItem *[]CacRequestPostBodyItem
 }
 
 // Example request body for adding control(s) to second role of CAC
-func (r ApiAddSystemCacRequest) RequestBody(requestBody []interface{}) ApiAddSystemCacRequest {
-	r.requestBody = &requestBody
+func (r ApiAddSystemCacRequest) CacRequestPostBodyItem(cacRequestPostBodyItem []CacRequestPostBodyItem) ApiAddSystemCacRequest {
+	r.cacRequestPostBodyItem = &cacRequestPostBodyItem
 	return r
 }
 
@@ -87,8 +87,8 @@ func (a *CACAPIService) AddSystemCacExecute(r ApiAddSystemCacRequest) (*CacRespo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.cacRequestPostBodyItem == nil {
+		return localVarReturnValue, nil, reportError("cacRequestPostBodyItem is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -109,7 +109,7 @@ func (a *CACAPIService) AddSystemCacExecute(r ApiAddSystemCacRequest) (*CacRespo
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.cacRequestPostBodyItem
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

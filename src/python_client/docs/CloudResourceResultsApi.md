@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **add_cloud_resources_by_system_id**
-> CloudResourcesResponsePost add_cloud_resources_by_system_id(system_id, request_body)
+> CloudResourcesResponsePost add_cloud_resources_by_system_id(system_id, cloud_resources_request_post_body_item)
 
 Add one or many cloud resources and their scan results
 
@@ -52,8 +52,8 @@ Add cloud resources and their scan results in the assets module for a system `sy
 
 ```python
 import emass_client
+from emass_client.models.cloud_resources_request_post_body_item import CloudResourcesRequestPostBodyItem
 from emass_client.models.cloud_resources_response_post import CloudResourcesResponsePost
-from emass_client.models.object import object
 from emass_client.rest import ApiException
 from pprint import pprint
 
@@ -91,11 +91,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.CloudResourceResultsApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    request_body = None # List[object] | Example request body for adding cloud resources and their scan results
+    cloud_resources_request_post_body_item = [emass_client.CloudResourcesRequestPostBodyItem()] # List[CloudResourcesRequestPostBodyItem] | Example request body for adding cloud resources and their scan results
 
     try:
         # Add one or many cloud resources and their scan results
-        api_response = api_instance.add_cloud_resources_by_system_id(system_id, request_body)
+        api_response = api_instance.add_cloud_resources_by_system_id(system_id, cloud_resources_request_post_body_item)
         print("The response of CloudResourceResultsApi->add_cloud_resources_by_system_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -110,7 +110,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **request_body** | [**List[object]**](object.md)| Example request body for adding cloud resources and their scan results | 
+ **cloud_resources_request_post_body_item** | [**List[CloudResourcesRequestPostBodyItem]**](CloudResourcesRequestPostBodyItem.md)| Example request body for adding cloud resources and their scan results | 
 
 ### Return type
 

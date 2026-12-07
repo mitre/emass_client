@@ -22,33 +22,35 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PoamConditionalFields(BaseModel):
     """
     PoamConditionalFields
     """ # noqa: E501
-    poc_first_name: Optional[StrictStr] = Field(default=None, description="[Conditional] First name of POC. 100 Characters.", alias="pocFirstName")
-    poc_last_name: Optional[StrictStr] = Field(default=None, description="[Conditional] Last name of POC. 100 Characters.", alias="pocLastName")
-    poc_email: Optional[StrictStr] = Field(default=None, description="[Conditional] Email address of POC. 100 Characters.", alias="pocEmail")
-    poc_phone_number: Optional[StrictStr] = Field(default=None, description="[Conditional] Phone number of POC (area code) ***-**** format. 100 Characters.", alias="pocPhoneNumber")
-    severity: Optional[StrictStr] = Field(default=None, description="[Conditional] Required for approved items. Values include the following options: (Very Low, Low, Moderate,High,Very High)")
-    scheduled_completion_date: Optional[StrictInt] = Field(default=None, description="[Conditional] Required for ongoing and completed POA&M items. Unix time format.", alias="scheduledCompletionDate")
-    completion_date: Optional[StrictInt] = Field(default=None, description="[Conditional] Field is required for completed POA&M items. Unix time format.", alias="completionDate")
-    comments: Optional[StrictStr] = Field(default=None, description="[Conditional] Field is required for completed and risk accepted POA&M items. 2000 Characters")
-    personnel_resources_funded_base_hours: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="[Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. ", alias="personnelResourcesFundedBaseHours")
-    personnel_resources_cost_code: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. ", alias="personnelResourcesCostCode")
-    personnel_resources_unfunded_base_hours: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="[Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. ", alias="personnelResourcesUnfundedBaseHours")
-    personnel_resources_nonfunding_obstacle: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. ", alias="personnelResourcesNonfundingObstacle")
-    personnel_resources_nonfunding_obstacle_other_reason: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if the value \"Other\" is populated for the field Personnel Resources: Non-Funding Obstacle. VA only.", alias="personnelResourcesNonfundingObstacleOtherReason")
+    poc_first_name: Optional[StrictStr] = Field(default=None, description="[Conditional] First name of POC. 100 Characters.", alias="pocFirstName", json_schema_extra={"examples": ["John"]})
+    poc_last_name: Optional[StrictStr] = Field(default=None, description="[Conditional] Last name of POC. 100 Characters.", alias="pocLastName", json_schema_extra={"examples": ["Smith"]})
+    poc_email: Optional[StrictStr] = Field(default=None, description="[Conditional] Email address of POC. 100 Characters.", alias="pocEmail", json_schema_extra={"examples": ["smith@ah.com"]})
+    poc_phone_number: Optional[StrictStr] = Field(default=None, description="[Conditional] Phone number of POC (area code) ***-**** format. 100 Characters.", alias="pocPhoneNumber", json_schema_extra={"examples": ["555-555-5555"]})
+    severity: Optional[StrictStr] = Field(default=None, description="[Conditional] Required for approved items. Values include the following options: (Very Low, Low, Moderate,High,Very High)", json_schema_extra={"examples": ["Low"]})
+    scheduled_completion_date: Optional[StrictInt] = Field(default=None, description="[Conditional] Required for ongoing and completed POA&M items. Unix time format.", alias="scheduledCompletionDate", json_schema_extra={"examples": [1799644800]})
+    completion_date: Optional[StrictInt] = Field(default=None, description="[Conditional] Field is required for completed POA&M items. Unix time format.", alias="completionDate", json_schema_extra={"examples": [1745916276]})
+    comments: Optional[StrictStr] = Field(default=None, description="[Conditional] Field is required for completed and risk accepted POA&M items. 2000 Characters", json_schema_extra={"examples": ["Comments text."]})
+    personnel_resources_funded_base_hours: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="[Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. ", alias="personnelResourcesFundedBaseHours", json_schema_extra={"examples": [100]})
+    personnel_resources_cost_code: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if Personnel Resources: Funded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. ", alias="personnelResourcesCostCode", json_schema_extra={"examples": ["123456"]})
+    personnel_resources_unfunded_base_hours: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="[Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. ", alias="personnelResourcesUnfundedBaseHours", json_schema_extra={"examples": [100]})
+    personnel_resources_nonfunding_obstacle: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if Personnel Resources: Unfunded Base Hours is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. ", alias="personnelResourcesNonfundingObstacle", json_schema_extra={"examples": ["Not an system of interest"]})
+    personnel_resources_nonfunding_obstacle_other_reason: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if the value \"Other\" is populated for the field Personnel Resources: Non-Funding Obstacle. VA only.", alias="personnelResourcesNonfundingObstacleOtherReason", json_schema_extra={"examples": ["Not an system of interest"]})
     non_personnel_resources_funded_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="[Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. ", alias="nonPersonnelResourcesFundedAmount")
     non_personnel_resources_cost_code: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if Non-Personnel Resources: Funded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. ", alias="nonPersonnelResourcesCostCode")
     non_personnel_resources_unfunded_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="[Conditional] At least one of the following is required and must be completed for each POA&M Item:   Personnel Resources-> Funded Base Hours   Personnel Resources-> Unfunded Base Hours   Non-Personnel Resources-> Funded Amount   Non-Personnel Resources-> Unfunded Amount Displays numbers to the second decimal point (e.g., 100.00). VA only. ", alias="nonPersonnelResourcesUnfundedAmount")
-    non_personnel_resources_nonfunding_obstacle: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. ", alias="nonPersonnelResourcesNonfundingObstacle")
-    non_personnel_resources_nonfunding_obstacle_other_reason: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if the value \"Other\" is populated for the field Non-Personnel Resources: Non-Funding Obstacle. VA only.", alias="nonPersonnelResourcesNonfundingObstacleOtherReason")
+    non_personnel_resources_nonfunding_obstacle: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if Non-Personnel Resources: Unfunded Amount is populated. Only accepts values present in the field's lookup table (modifiable by eMASS System Admins). VA only. ", alias="nonPersonnelResourcesNonfundingObstacle", json_schema_extra={"examples": ["Not an system of interest"]})
+    non_personnel_resources_nonfunding_obstacle_other_reason: Optional[StrictStr] = Field(default=None, description="[Conditional] Required if the value \"Other\" is populated for the field Non-Personnel Resources: Non-Funding Obstacle. VA only.", alias="nonPersonnelResourcesNonfundingObstacleOtherReason", json_schema_extra={"examples": ["Not an system of interest"]})
     __properties: ClassVar[List[str]] = ["pocFirstName", "pocLastName", "pocEmail", "pocPhoneNumber", "severity", "scheduledCompletionDate", "completionDate", "comments", "personnelResourcesFundedBaseHours", "personnelResourcesCostCode", "personnelResourcesUnfundedBaseHours", "personnelResourcesNonfundingObstacle", "personnelResourcesNonfundingObstacleOtherReason", "nonPersonnelResourcesFundedAmount", "nonPersonnelResourcesCostCode", "nonPersonnelResourcesUnfundedAmount", "nonPersonnelResourcesNonfundingObstacle", "nonPersonnelResourcesNonfundingObstacleOtherReason"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +62,7 @@ class PoamConditionalFields(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

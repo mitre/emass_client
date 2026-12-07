@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 
 # **add_milestone_by_system_id_and_poam_id**
-> MilestoneResponsePost add_milestone_by_system_id_and_poam_id(system_id, poam_id, request_body)
+> MilestoneResponsePost add_milestone_by_system_id_and_poam_id(system_id, poam_id, milestones_request_post_body_item)
 
 Add milestones to one or many POA&M items in a system
 
@@ -31,7 +31,7 @@ Adds a milestone for given `systemId` and `poamId` path parameters
 ```python
 import emass_client
 from emass_client.models.milestone_response_post import MilestoneResponsePost
-from emass_client.models.object import object
+from emass_client.models.milestones_request_post_body_item import MilestonesRequestPostBodyItem
 from emass_client.rest import ApiException
 from pprint import pprint
 
@@ -70,11 +70,11 @@ with emass_client.ApiClient(configuration) as api_client:
     api_instance = emass_client.MilestonesApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
     poam_id = 45 # int | **POA&M Id**: The unique POA&M record identifier.
-    request_body = None # List[object] | Example request body for adding milestones to an existing System (systemId) POA&M (poamId)
+    milestones_request_post_body_item = [emass_client.MilestonesRequestPostBodyItem()] # List[MilestonesRequestPostBodyItem] | Example request body for adding milestones to an existing System (systemId) POA&M (poamId)
 
     try:
         # Add milestones to one or many POA&M items in a system
-        api_response = api_instance.add_milestone_by_system_id_and_poam_id(system_id, poam_id, request_body)
+        api_response = api_instance.add_milestone_by_system_id_and_poam_id(system_id, poam_id, milestones_request_post_body_item)
         print("The response of MilestonesApi->add_milestone_by_system_id_and_poam_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -90,7 +90,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
  **poam_id** | **int**| **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
- **request_body** | [**List[object]**](object.md)| Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId) | 
+ **milestones_request_post_body_item** | [**List[MilestonesRequestPostBodyItem]**](MilestonesRequestPostBodyItem.md)| Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId) | 
 
 ### Return type
 
@@ -438,7 +438,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_milestone_by_system_id_and_poam_id**
-> MilestoneResponsePut update_milestone_by_system_id_and_poam_id(system_id, poam_id, request_body)
+> MilestoneResponsePut update_milestone_by_system_id_and_poam_id(system_id, poam_id, milestones_request_put_body_item)
 
 Update one or many POA&M items in a system
 
@@ -458,7 +458,7 @@ Updates a milestone for given `systemId` and `poamId` path parameters
 ```python
 import emass_client
 from emass_client.models.milestone_response_put import MilestoneResponsePut
-from emass_client.models.object import object
+from emass_client.models.milestones_request_put_body_item import MilestonesRequestPutBodyItem
 from emass_client.rest import ApiException
 from pprint import pprint
 
@@ -497,11 +497,11 @@ with emass_client.ApiClient(configuration) as api_client:
     api_instance = emass_client.MilestonesApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
     poam_id = 45 # int | **POA&M Id**: The unique POA&M record identifier.
-    request_body = None # List[object] | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)
+    milestones_request_put_body_item = [emass_client.MilestonesRequestPutBodyItem()] # List[MilestonesRequestPutBodyItem] | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)
 
     try:
         # Update one or many POA&M items in a system
-        api_response = api_instance.update_milestone_by_system_id_and_poam_id(system_id, poam_id, request_body)
+        api_response = api_instance.update_milestone_by_system_id_and_poam_id(system_id, poam_id, milestones_request_put_body_item)
         print("The response of MilestonesApi->update_milestone_by_system_id_and_poam_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -517,7 +517,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
  **poam_id** | **int**| **POA&amp;M Id**: The unique POA&amp;M record identifier. | 
- **request_body** | [**List[object]**](object.md)| Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId) | 
+ **milestones_request_put_body_item** | [**List[MilestonesRequestPutBodyItem]**](MilestonesRequestPutBodyItem.md)| Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId) | 
 
 ### Return type
 

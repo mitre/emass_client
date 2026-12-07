@@ -39,7 +39,7 @@ class TestCloudResourcesDelete(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.cloud_resources___return_query_from_the_server_for_the_post/delete_calls.Cloud Resources - return query from the server for the POST/DELETE calls(
+                    emass_client.models.cloud_resources_return_query_from_the_server_for_the_postdelete_calls.CloudResourcesReturnQueryFromTheServerForThePOSTDELETECalls(
                         resource_id = '/subscriptions/123456789/sample/resource/namespace/default', 
                         success = True, 
                         system_id = 35, 

@@ -1,5 +1,4 @@
 .gitignore
-.openapi-generator-ignore
 .travis.yml
 README.md
 api/openapi.yaml
@@ -77,6 +76,7 @@ docs/CACAPI.md
 docs/CMMCAssessmentDashboardsAPI.md
 docs/CMMCAssessmentsAPI.md
 docs/CacGet.md
+docs/CacRequestPostBodyItem.md
 docs/CacResponseGet.md
 docs/CacResponsePost.md
 docs/CacResponsePostDataInner.md
@@ -84,12 +84,18 @@ docs/CloudResourceResultsAPI.md
 docs/CloudResourcesDelete.md
 docs/CloudResourcesDeleteBodyInner.md
 docs/CloudResourcesPostDelete.md
+docs/CloudResourcesRequestPostBodyItem.md
+docs/CloudResourcesRequestPostBodyItemComplianceResultsInner.md
+docs/CloudResourcesRequestPostBodyItemTags.md
 docs/CloudResourcesResponsePost.md
 docs/CmmcGet.md
 docs/CmmcResponseGet.md
 docs/CoastGuardSystemFISMAMetricsDashboardAPI.md
 docs/ConnectivityCcsd.md
 docs/ContainerResourcesDeleteBodyInner.md
+docs/ContainerScanRequestPostBodyItem.md
+docs/ContainerScanRequestPostBodyItemBenchmarksInner.md
+docs/ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner.md
 docs/ContainerScanResultsAPI.md
 docs/ContainersResourcesPostDelete.md
 docs/ContainersResponseDelete.md
@@ -146,6 +152,8 @@ docs/MilestonesFields.md
 docs/MilestonesGet.md
 docs/MilestonesPutPostDelete.md
 docs/MilestonesRequestDeleteBodyInner.md
+docs/MilestonesRequestPostBodyItem.md
+docs/MilestonesRequestPutBodyItem.md
 docs/MilestonesRequiredPost.md
 docs/MilestonesRequiredPostMilestonesInner.md
 docs/MilestonesRequiredPut.md
@@ -156,6 +164,7 @@ docs/PACAPI.md
 docs/POAMAPI.md
 docs/PacGet.md
 docs/PacPost.md
+docs/PacRequestPostBodyItem.md
 docs/PacResponseGet.md
 docs/PacResponsePost.md
 docs/Pagination.md
@@ -239,6 +248,7 @@ docs/TestData.md
 docs/TestResultsAPI.md
 docs/TestResultsGet.md
 docs/TestResultsPost.md
+docs/TestResultsRequestPostBodyItem.md
 docs/TestResultsResponseGet.md
 docs/TestResultsResponsePost.md
 docs/Unauthorized.md
@@ -275,17 +285,24 @@ model_artifacts_response_put_post_data_inner.go
 model_bad_request.go
 model_bad_request_meta.go
 model_cac_get.go
+model_cac_request_post_body_item.go
 model_cac_response_get.go
 model_cac_response_post.go
 model_cac_response_post_data_inner.go
 model_cloud_resources_delete.go
 model_cloud_resources_delete_body_inner.go
 model_cloud_resources_post_delete.go
+model_cloud_resources_request_post_body_item.go
+model_cloud_resources_request_post_body_item_compliance_results_inner.go
+model_cloud_resources_request_post_body_item_tags.go
 model_cloud_resources_response_post.go
 model_cmmc_get.go
 model_cmmc_response_get.go
 model_connectivity_ccsd.go
 model_container_resources_delete_body_inner.go
+model_container_scan_request_post_body_item.go
+model_container_scan_request_post_body_item_benchmarks_inner.go
+model_container_scan_request_post_body_item_benchmarks_inner_results_inner.go
 model_containers_resources_post_delete.go
 model_containers_response_delete.go
 model_containers_response_post.go
@@ -337,6 +354,8 @@ model_milestones_fields.go
 model_milestones_get.go
 model_milestones_put_post_delete.go
 model_milestones_request_delete_body_inner.go
+model_milestones_request_post_body_item.go
+model_milestones_request_put_body_item.go
 model_milestones_required_post.go
 model_milestones_required_post_milestones_inner.go
 model_milestones_required_put.go
@@ -344,6 +363,7 @@ model_milestones_required_put_milestones_inner.go
 model_not_found.go
 model_pac_get.go
 model_pac_post.go
+model_pac_request_post_body_item.go
 model_pac_response_get.go
 model_pac_response_post.go
 model_pagination.go
@@ -397,6 +417,7 @@ model_test_.go
 model_test_data.go
 model_test_results_get.go
 model_test_results_post.go
+model_test_results_request_post_body_item.go
 model_test_results_response_get.go
 model_test_results_response_post.go
 model_unauthorized.go

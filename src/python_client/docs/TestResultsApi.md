@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **add_test_results_by_system_id**
-> TestResultsResponsePost add_test_results_by_system_id(system_id, request_body)
+> TestResultsResponsePost add_test_results_by_system_id(system_id, test_results_request_post_body_item)
 
 Add one or many test results in a system
 
@@ -30,8 +30,8 @@ Adds test results for given `systemId`
 
 ```python
 import emass_client
+from emass_client.models.test_results_request_post_body_item import TestResultsRequestPostBodyItem
 from emass_client.models.test_results_response_post import TestResultsResponsePost
-from emass_client.models.object import object
 from emass_client.rest import ApiException
 from pprint import pprint
 
@@ -69,11 +69,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.TestResultsApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    request_body = None # List[object] | Example request body to add test results to a system (systemId)
+    test_results_request_post_body_item = [emass_client.TestResultsRequestPostBodyItem()] # List[TestResultsRequestPostBodyItem] | Example request body to add test results to a system (systemId)
 
     try:
         # Add one or many test results in a system
-        api_response = api_instance.add_test_results_by_system_id(system_id, request_body)
+        api_response = api_instance.add_test_results_by_system_id(system_id, test_results_request_post_body_item)
         print("The response of TestResultsApi->add_test_results_by_system_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -88,7 +88,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **request_body** | [**List[object]**](object.md)| Example request body to add test results to a system (systemId) | 
+ **test_results_request_post_body_item** | [**List[TestResultsRequestPostBodyItem]**](TestResultsRequestPostBodyItem.md)| Example request body to add test results to a system (systemId) | 
 
 ### Return type
 

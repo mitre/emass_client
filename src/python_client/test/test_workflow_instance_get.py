@@ -48,7 +48,7 @@ class TestWorkflowInstanceGet(unittest.TestCase):
                 version = 11,
                 current_stage = 'Echelon II',
                 transitions = [
-                    emass_client.models.workflow_instances_transition.Workflow Instances Transition(
+                    emass_client.models.workflow_instances_transition.WorkflowInstancesTransition(
                         comments = 'Approved the categorization', 
                         created_by = 'john.doe.ctr@mail.mil', 
                         created_date = 1636124623, 

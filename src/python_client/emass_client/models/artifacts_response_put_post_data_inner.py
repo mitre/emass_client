@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ArtifactsResponsePutPostDataInner(BaseModel):
     """
     ArtifactsResponsePutPostDataInner
     """ # noqa: E501
-    filename: Optional[StrictStr] = Field(default=None, description="[Required] File name should match exactly one file within the provided zip file. 1000 Characters.")
-    success: Optional[StrictBool] = None
-    system_id: Optional[StrictInt] = Field(default=None, alias="systemId")
+    filename: Optional[StrictStr] = Field(default=None, description="[Required] File name should match exactly one file within the provided zip file. 1000 Characters.", json_schema_extra={"examples": ["AutorizationGuidance.pdf"]})
+    success: Optional[StrictBool] = Field(default=None, json_schema_extra={"examples": [True]})
+    system_id: Optional[StrictInt] = Field(default=None, alias="systemId", json_schema_extra={"examples": [35]})
     errors: Optional[Annotated[List[Any], Field(min_length=1, max_length=25)]] = None
     __properties: ClassVar[List[str]] = ["filename", "success", "systemId", "errors"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class ArtifactsResponsePutPostDataInner(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

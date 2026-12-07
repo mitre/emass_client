@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Status** | Pointer to **string** | [Required] The POA&amp;M status | [optional] 
-**VulnerabilityDescription** | Pointer to **string** | [Required] Provide a description of the POA&amp;M Item. 2000 Characters. | [optional] 
-**SourceIdentifyingVulnerability** | Pointer to **string** | [Required] Include Source Identifying Vulnerability text. 2000 Characters. | [optional] 
-**PocOrganization** | Pointer to **string** | [Required] Organization/Office represented. 100 Characters. | [optional] 
-**Resources** | Pointer to **string** | [Required] List of resources used. 250 Characters. | [optional] 
+**Status** | **string** | [Required] The POA&amp;M status | 
+**VulnerabilityDescription** | **string** | [Required] Provide a description of the POA&amp;M Item. 2000 Characters. | 
+**SourceIdentifyingVulnerability** | **string** | [Required] Include Source Identifying Vulnerability text. 2000 Characters. | 
+**PocOrganization** | **string** | [Required] Organization/Office represented. 100 Characters. | 
+**Resources** | **string** | [Required] List of resources used. 250 Characters. | 
 **IdentifiedInCFOAuditOrOtherReview** | Pointer to **bool** | [Required] If not specified, this field will be set to false because it does not accept a null value. VA only | [optional] 
 **PocFirstName** | Pointer to **string** | [Conditional] First name of POC. 100 Characters. | [optional] 
 **PocLastName** | Pointer to **string** | [Conditional] Last name of POC. 100 Characters. | [optional] 
@@ -50,7 +50,7 @@ Name | Type | Description | Notes
 
 ### NewPoamRequestPostBodyItem
 
-`func NewPoamRequestPostBodyItem() *PoamRequestPostBodyItem`
+`func NewPoamRequestPostBodyItem(status string, vulnerabilityDescription string, sourceIdentifyingVulnerability string, pocOrganization string, resources string, ) *PoamRequestPostBodyItem`
 
 NewPoamRequestPostBodyItem instantiates a new PoamRequestPostBodyItem object
 This constructor will assign default values to properties that have it defined,
@@ -84,11 +84,6 @@ and a boolean to check if the value has been set.
 
 SetStatus sets Status field to given value.
 
-### HasStatus
-
-`func (o *PoamRequestPostBodyItem) HasStatus() bool`
-
-HasStatus returns a boolean if a field has been set.
 
 ### GetVulnerabilityDescription
 
@@ -109,11 +104,6 @@ and a boolean to check if the value has been set.
 
 SetVulnerabilityDescription sets VulnerabilityDescription field to given value.
 
-### HasVulnerabilityDescription
-
-`func (o *PoamRequestPostBodyItem) HasVulnerabilityDescription() bool`
-
-HasVulnerabilityDescription returns a boolean if a field has been set.
 
 ### GetSourceIdentifyingVulnerability
 
@@ -134,11 +124,6 @@ and a boolean to check if the value has been set.
 
 SetSourceIdentifyingVulnerability sets SourceIdentifyingVulnerability field to given value.
 
-### HasSourceIdentifyingVulnerability
-
-`func (o *PoamRequestPostBodyItem) HasSourceIdentifyingVulnerability() bool`
-
-HasSourceIdentifyingVulnerability returns a boolean if a field has been set.
 
 ### GetPocOrganization
 
@@ -159,11 +144,6 @@ and a boolean to check if the value has been set.
 
 SetPocOrganization sets PocOrganization field to given value.
 
-### HasPocOrganization
-
-`func (o *PoamRequestPostBodyItem) HasPocOrganization() bool`
-
-HasPocOrganization returns a boolean if a field has been set.
 
 ### GetResources
 
@@ -184,11 +164,6 @@ and a boolean to check if the value has been set.
 
 SetResources sets Resources field to given value.
 
-### HasResources
-
-`func (o *PoamRequestPostBodyItem) HasResources() bool`
-
-HasResources returns a boolean if a field has been set.
 
 ### GetIdentifiedInCFOAuditOrOtherReview
 

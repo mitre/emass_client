@@ -36,7 +36,7 @@ class TestUnauthorized(unittest.TestCase):
         model = Unauthorized()
         if include_optional:
             return Unauthorized(
-                meta = emass_client.models.unauthorized_meta.Unauthorized_meta(
+                meta = emass_client.models.unauthorized_meta.UnauthorizedMeta(
                     code = 401, 
                     error_message = 'Request has failed to provide suitable authentication from the client', )
             )

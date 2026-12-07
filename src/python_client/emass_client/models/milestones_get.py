@@ -22,19 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_v
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class MilestonesGet(BaseModel):
     """
     MilestonesGet
     """ # noqa: E501
-    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId")
-    milestone_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique item identifier.", alias="milestoneId")
-    poam_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique item identifier.", alias="poamId")
-    description: Optional[StrictStr] = Field(default=None, description="[Required] Include milestone description.")
-    scheduled_completion_date: Optional[StrictInt] = Field(default=None, description="[Required] Required for ongoing and completed POA&M items. Unix time format.", alias="scheduledCompletionDate")
-    review_status: Optional[StrictStr] = Field(default=None, description="[Read-Only] Values include the following options: (Not Approved,Under Review,Approved).", alias="reviewStatus")
-    created_by: Optional[StrictStr] = Field(default=None, description="[Read-Only] Last, first name of the user that created the milestone.", alias="createdBy")
-    created_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Timestamp representing when the milestone was entered into the database.", alias="createdDate")
+    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId", json_schema_extra={"examples": [830]})
+    milestone_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique item identifier.", alias="milestoneId", json_schema_extra={"examples": [19]})
+    poam_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique item identifier.", alias="poamId", json_schema_extra={"examples": [45]})
+    description: Optional[StrictStr] = Field(default=None, description="[Required] Include milestone description.", json_schema_extra={"examples": ["Description text"]})
+    scheduled_completion_date: Optional[StrictInt] = Field(default=None, description="[Required] Required for ongoing and completed POA&M items. Unix time format.", alias="scheduledCompletionDate", json_schema_extra={"examples": [1715312304]})
+    review_status: Optional[StrictStr] = Field(default=None, description="[Read-Only] Values include the following options: (Not Approved,Under Review,Approved).", alias="reviewStatus", json_schema_extra={"examples": ["Under Review"]})
+    created_by: Optional[StrictStr] = Field(default=None, description="[Read-Only] Last, first name of the user that created the milestone.", alias="createdBy", json_schema_extra={"examples": ["Smith, John"]})
+    created_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Timestamp representing when the milestone was entered into the database.", alias="createdDate", json_schema_extra={"examples": [1715312304]})
     __properties: ClassVar[List[str]] = ["systemId", "milestoneId", "poamId", "description", "scheduledCompletionDate", "reviewStatus", "createdBy", "createdDate"]
 
     @field_validator('review_status')
@@ -48,7 +49,8 @@ class MilestonesGet(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +62,7 @@ class MilestonesGet(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -12,7 +12,9 @@ Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
 package emass_client
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the ControlsRequestPutBodyItem type satisfies the MappedNullable interface at compile time
@@ -21,15 +23,15 @@ var _ MappedNullable = &ControlsRequestPutBodyItem{}
 // ControlsRequestPutBodyItem struct for ControlsRequestPutBodyItem
 type ControlsRequestPutBodyItem struct {
 	// [Required] Acronym of the system record.
-	Acronym *string `json:"acronym,omitempty"`
+	Acronym string `json:"acronym"`
 	// [Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000.
-	ResponsibleEntities *string `json:"responsibleEntities,omitempty"`
+	ResponsibleEntities string `json:"responsibleEntities"`
 	// [Required] Control designations
-	ControlDesignation *string `json:"controlDesignation,omitempty"`
+	ControlDesignation string `json:"controlDesignation"`
 	// [Required] Field is required for Implementation Plan. Unix time format.
-	EstimatedCompletionDate *int64 `json:"estimatedCompletionDate,omitempty"`
+	EstimatedCompletionDate int64 `json:"estimatedCompletionDate"`
 	// [Required] Includes security control comments. Character Limit 2,000.
-	ImplementationNarrative *string `json:"implementationNarrative,omitempty"`
+	ImplementationNarrative string `json:"implementationNarrative"`
 	// [Conditional] Indicate the type of Common Control Provider for an Inherited Security Control.
 	CommonControlProvider NullableString `json:"commonControlProvider,omitempty"`
 	// [Conditional] Provide justification for Security Controls deemed Not Applicable to the system.
@@ -88,12 +90,19 @@ type ControlsRequestPutBodyItem struct {
 	ComplianceStatus NullableString `json:"complianceStatus,omitempty"`
 }
 
+type _ControlsRequestPutBodyItem ControlsRequestPutBodyItem
+
 // NewControlsRequestPutBodyItem instantiates a new ControlsRequestPutBodyItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewControlsRequestPutBodyItem() *ControlsRequestPutBodyItem {
+func NewControlsRequestPutBodyItem(acronym string, responsibleEntities string, controlDesignation string, estimatedCompletionDate int64, implementationNarrative string) *ControlsRequestPutBodyItem {
 	this := ControlsRequestPutBodyItem{}
+	this.Acronym = acronym
+	this.ResponsibleEntities = responsibleEntities
+	this.ControlDesignation = controlDesignation
+	this.EstimatedCompletionDate = estimatedCompletionDate
+	this.ImplementationNarrative = implementationNarrative
 	return &this
 }
 
@@ -105,164 +114,124 @@ func NewControlsRequestPutBodyItemWithDefaults() *ControlsRequestPutBodyItem {
 	return &this
 }
 
-// GetAcronym returns the Acronym field value if set, zero value otherwise.
+// GetAcronym returns the Acronym field value
 func (o *ControlsRequestPutBodyItem) GetAcronym() string {
-	if o == nil || IsNil(o.Acronym) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Acronym
+
+	return o.Acronym
 }
 
-// GetAcronymOk returns a tuple with the Acronym field value if set, nil otherwise
+// GetAcronymOk returns a tuple with the Acronym field value
 // and a boolean to check if the value has been set.
 func (o *ControlsRequestPutBodyItem) GetAcronymOk() (*string, bool) {
-	if o == nil || IsNil(o.Acronym) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Acronym, true
+	return &o.Acronym, true
 }
 
-// HasAcronym returns a boolean if a field has been set.
-func (o *ControlsRequestPutBodyItem) HasAcronym() bool {
-	if o != nil && !IsNil(o.Acronym) {
-		return true
-	}
-
-	return false
-}
-
-// SetAcronym gets a reference to the given string and assigns it to the Acronym field.
+// SetAcronym sets field value
 func (o *ControlsRequestPutBodyItem) SetAcronym(v string) {
-	o.Acronym = &v
+	o.Acronym = v
 }
 
-// GetResponsibleEntities returns the ResponsibleEntities field value if set, zero value otherwise.
+// GetResponsibleEntities returns the ResponsibleEntities field value
 func (o *ControlsRequestPutBodyItem) GetResponsibleEntities() string {
-	if o == nil || IsNil(o.ResponsibleEntities) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ResponsibleEntities
+
+	return o.ResponsibleEntities
 }
 
-// GetResponsibleEntitiesOk returns a tuple with the ResponsibleEntities field value if set, nil otherwise
+// GetResponsibleEntitiesOk returns a tuple with the ResponsibleEntities field value
 // and a boolean to check if the value has been set.
 func (o *ControlsRequestPutBodyItem) GetResponsibleEntitiesOk() (*string, bool) {
-	if o == nil || IsNil(o.ResponsibleEntities) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ResponsibleEntities, true
+	return &o.ResponsibleEntities, true
 }
 
-// HasResponsibleEntities returns a boolean if a field has been set.
-func (o *ControlsRequestPutBodyItem) HasResponsibleEntities() bool {
-	if o != nil && !IsNil(o.ResponsibleEntities) {
-		return true
-	}
-
-	return false
-}
-
-// SetResponsibleEntities gets a reference to the given string and assigns it to the ResponsibleEntities field.
+// SetResponsibleEntities sets field value
 func (o *ControlsRequestPutBodyItem) SetResponsibleEntities(v string) {
-	o.ResponsibleEntities = &v
+	o.ResponsibleEntities = v
 }
 
-// GetControlDesignation returns the ControlDesignation field value if set, zero value otherwise.
+// GetControlDesignation returns the ControlDesignation field value
 func (o *ControlsRequestPutBodyItem) GetControlDesignation() string {
-	if o == nil || IsNil(o.ControlDesignation) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ControlDesignation
+
+	return o.ControlDesignation
 }
 
-// GetControlDesignationOk returns a tuple with the ControlDesignation field value if set, nil otherwise
+// GetControlDesignationOk returns a tuple with the ControlDesignation field value
 // and a boolean to check if the value has been set.
 func (o *ControlsRequestPutBodyItem) GetControlDesignationOk() (*string, bool) {
-	if o == nil || IsNil(o.ControlDesignation) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ControlDesignation, true
+	return &o.ControlDesignation, true
 }
 
-// HasControlDesignation returns a boolean if a field has been set.
-func (o *ControlsRequestPutBodyItem) HasControlDesignation() bool {
-	if o != nil && !IsNil(o.ControlDesignation) {
-		return true
-	}
-
-	return false
-}
-
-// SetControlDesignation gets a reference to the given string and assigns it to the ControlDesignation field.
+// SetControlDesignation sets field value
 func (o *ControlsRequestPutBodyItem) SetControlDesignation(v string) {
-	o.ControlDesignation = &v
+	o.ControlDesignation = v
 }
 
-// GetEstimatedCompletionDate returns the EstimatedCompletionDate field value if set, zero value otherwise.
+// GetEstimatedCompletionDate returns the EstimatedCompletionDate field value
 func (o *ControlsRequestPutBodyItem) GetEstimatedCompletionDate() int64 {
-	if o == nil || IsNil(o.EstimatedCompletionDate) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.EstimatedCompletionDate
+
+	return o.EstimatedCompletionDate
 }
 
-// GetEstimatedCompletionDateOk returns a tuple with the EstimatedCompletionDate field value if set, nil otherwise
+// GetEstimatedCompletionDateOk returns a tuple with the EstimatedCompletionDate field value
 // and a boolean to check if the value has been set.
 func (o *ControlsRequestPutBodyItem) GetEstimatedCompletionDateOk() (*int64, bool) {
-	if o == nil || IsNil(o.EstimatedCompletionDate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.EstimatedCompletionDate, true
+	return &o.EstimatedCompletionDate, true
 }
 
-// HasEstimatedCompletionDate returns a boolean if a field has been set.
-func (o *ControlsRequestPutBodyItem) HasEstimatedCompletionDate() bool {
-	if o != nil && !IsNil(o.EstimatedCompletionDate) {
-		return true
-	}
-
-	return false
-}
-
-// SetEstimatedCompletionDate gets a reference to the given int64 and assigns it to the EstimatedCompletionDate field.
+// SetEstimatedCompletionDate sets field value
 func (o *ControlsRequestPutBodyItem) SetEstimatedCompletionDate(v int64) {
-	o.EstimatedCompletionDate = &v
+	o.EstimatedCompletionDate = v
 }
 
-// GetImplementationNarrative returns the ImplementationNarrative field value if set, zero value otherwise.
+// GetImplementationNarrative returns the ImplementationNarrative field value
 func (o *ControlsRequestPutBodyItem) GetImplementationNarrative() string {
-	if o == nil || IsNil(o.ImplementationNarrative) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ImplementationNarrative
+
+	return o.ImplementationNarrative
 }
 
-// GetImplementationNarrativeOk returns a tuple with the ImplementationNarrative field value if set, nil otherwise
+// GetImplementationNarrativeOk returns a tuple with the ImplementationNarrative field value
 // and a boolean to check if the value has been set.
 func (o *ControlsRequestPutBodyItem) GetImplementationNarrativeOk() (*string, bool) {
-	if o == nil || IsNil(o.ImplementationNarrative) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ImplementationNarrative, true
+	return &o.ImplementationNarrative, true
 }
 
-// HasImplementationNarrative returns a boolean if a field has been set.
-func (o *ControlsRequestPutBodyItem) HasImplementationNarrative() bool {
-	if o != nil && !IsNil(o.ImplementationNarrative) {
-		return true
-	}
-
-	return false
-}
-
-// SetImplementationNarrative gets a reference to the given string and assigns it to the ImplementationNarrative field.
+// SetImplementationNarrative sets field value
 func (o *ControlsRequestPutBodyItem) SetImplementationNarrative(v string) {
-	o.ImplementationNarrative = &v
+	o.ImplementationNarrative = v
 }
 
 // GetCommonControlProvider returns the CommonControlProvider field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1479,21 +1448,11 @@ func (o ControlsRequestPutBodyItem) MarshalJSON() ([]byte, error) {
 
 func (o ControlsRequestPutBodyItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Acronym) {
-		toSerialize["acronym"] = o.Acronym
-	}
-	if !IsNil(o.ResponsibleEntities) {
-		toSerialize["responsibleEntities"] = o.ResponsibleEntities
-	}
-	if !IsNil(o.ControlDesignation) {
-		toSerialize["controlDesignation"] = o.ControlDesignation
-	}
-	if !IsNil(o.EstimatedCompletionDate) {
-		toSerialize["estimatedCompletionDate"] = o.EstimatedCompletionDate
-	}
-	if !IsNil(o.ImplementationNarrative) {
-		toSerialize["implementationNarrative"] = o.ImplementationNarrative
-	}
+	toSerialize["acronym"] = o.Acronym
+	toSerialize["responsibleEntities"] = o.ResponsibleEntities
+	toSerialize["controlDesignation"] = o.ControlDesignation
+	toSerialize["estimatedCompletionDate"] = o.EstimatedCompletionDate
+	toSerialize["implementationNarrative"] = o.ImplementationNarrative
 	if o.CommonControlProvider.IsSet() {
 		toSerialize["commonControlProvider"] = o.CommonControlProvider.Get()
 	}
@@ -1579,6 +1538,47 @@ func (o ControlsRequestPutBodyItem) ToMap() (map[string]interface{}, error) {
 		toSerialize["complianceStatus"] = o.ComplianceStatus.Get()
 	}
 	return toSerialize, nil
+}
+
+func (o *ControlsRequestPutBodyItem) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"acronym",
+		"responsibleEntities",
+		"controlDesignation",
+		"estimatedCompletionDate",
+		"implementationNarrative",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varControlsRequestPutBodyItem := _ControlsRequestPutBodyItem{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varControlsRequestPutBodyItem)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ControlsRequestPutBodyItem(varControlsRequestPutBodyItem)
+
+	return err
 }
 
 type NullableControlsRequestPutBodyItem struct {

@@ -23,15 +23,15 @@ import (
 type PACAPIService service
 
 type ApiAddSystemPacRequest struct {
-	ctx         context.Context
-	ApiService  *PACAPIService
-	systemId    int64
-	requestBody *[]interface{}
+	ctx                    context.Context
+	ApiService             *PACAPIService
+	systemId               int64
+	pacRequestPostBodyItem *[]PacRequestPostBodyItem
 }
 
 // Example request body for adding system package to PAC for review
-func (r ApiAddSystemPacRequest) RequestBody(requestBody []interface{}) ApiAddSystemPacRequest {
-	r.requestBody = &requestBody
+func (r ApiAddSystemPacRequest) PacRequestPostBodyItem(pacRequestPostBodyItem []PacRequestPostBodyItem) ApiAddSystemPacRequest {
+	r.pacRequestPostBodyItem = &pacRequestPostBodyItem
 	return r
 }
 
@@ -83,8 +83,8 @@ func (a *PACAPIService) AddSystemPacExecute(r ApiAddSystemPacRequest) (*PacRespo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.pacRequestPostBodyItem == nil {
+		return localVarReturnValue, nil, reportError("pacRequestPostBodyItem is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -105,7 +105,7 @@ func (a *PACAPIService) AddSystemPacExecute(r ApiAddSystemPacRequest) (*PacRespo
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.pacRequestPostBodyItem
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

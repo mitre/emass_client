@@ -39,7 +39,7 @@ class TestDeviceScanResultsResponsePost(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.device_scan_results_response_post_data_inner.DeviceScanResultsResponsePost_data_inner(
+                    emass_client.models.device_scan_results_response_post_data_inner.DeviceScanResultsResponsePostDataInner(
                         filename = 'MySystemEntityScan.ckl', 
                         assets_imported = 1, 
                         success = True, 

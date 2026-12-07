@@ -22,45 +22,46 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ControlsResponseGetDataInner(BaseModel):
     """
     ControlsResponseGetDataInner
     """ # noqa: E501
-    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId")
-    acronym: Optional[StrictStr] = Field(default=None, description="[Required] Acronym of the system record.")
-    responsible_entities: Optional[StrictStr] = Field(default=None, description="[Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000.", alias="responsibleEntities")
-    control_designation: Optional[StrictStr] = Field(default=None, description="[Required] Control designations", alias="controlDesignation")
-    estimated_completion_date: Optional[StrictInt] = Field(default=None, description="[Required] Field is required for Implementation Plan. Unix time format.", alias="estimatedCompletionDate")
-    implementation_narrative: Optional[StrictStr] = Field(default=None, description="[Required] Includes security control comments. Character Limit 2,000.", alias="implementationNarrative")
-    common_control_provider: Optional[StrictStr] = Field(default=None, description="[Conditional] Indicate the type of Common Control Provider for an Inherited Security Control.", alias="commonControlProvider")
-    na_justification: Optional[StrictStr] = Field(default=None, description="[Conditional] Provide justification for Security Controls deemed Not Applicable to the system.", alias="naJustification")
-    slcm_criticality: Optional[StrictStr] = Field(default=None, description="[Conditional] Criticality of Security Control regarding SLCM. Character Limit = 2,000.", alias="slcmCriticality")
-    slcm_frequency: Optional[StrictStr] = Field(default=None, description="[Conditional] SLCM frequency", alias="slcmFrequency")
-    slcm_method: Optional[StrictStr] = Field(default=None, description="[Conditional] SLCM method utilized", alias="slcmMethod")
-    slcm_reporting: Optional[StrictStr] = Field(default=None, description="[Conditional] Method for reporting Security Control for SLCM. Character Limit = 2,000.", alias="slcmReporting")
-    slcm_tracking: Optional[StrictStr] = Field(default=None, description="[Conditional] How Non-Compliant Security Controls will be tracked for SLCM. Character Limit = 2,000.", alias="slcmTracking")
-    slcm_comments: Optional[StrictStr] = Field(default=None, description="[Conditional] Additional comments for Security Control regarding SLCM. Character Limit = 4,000.", alias="slcmComments")
-    implementation_status: Optional[StrictStr] = Field(default=None, description="[Optional] Implementation Status of the Security Control for the information system.", alias="implementationStatus")
-    severity: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)")
-    vulnerabilty_summary: Optional[StrictStr] = Field(default=None, description="[Optional] Include vulnerability summary. Character Limit = 2,000.", alias="vulnerabiltySummary")
-    recommendations: Optional[StrictStr] = Field(default=None, description="[Optional] Include recommendations. Character Limit = 2,000.")
-    relevance_of_threat: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="relevanceOfThreat")
-    likelihood: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)")
-    impact: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)")
-    impact_description: Optional[StrictStr] = Field(default=None, description="[Optional] Include description of Security Control's impact.", alias="impactDescription")
-    residual_risk_level: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="residualRiskLevel")
-    test_method: Optional[StrictStr] = Field(default=None, description="[Optional] Identifies the assessment method / combination that will determine if the security requirements are implemented correctly.", alias="testMethod")
-    mitigations: Optional[StrictStr] = Field(default=None, description="[Optional] Identify any mitigations in place for the Non-Compliant Security Control's vulnerabilities. Character Limit = 2,000.")
-    application_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Character Limit = 2,000. Navy only.", alias="applicationLayer")
-    database_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.", alias="databaseLayer")
-    operating_system_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.", alias="operatingSystemLayer")
-    name: Optional[StrictStr] = Field(default=None, description="[Read-only] Name of the system record.")
-    ccis: Optional[StrictStr] = Field(default=None, description="[Read-only] Comma separated list of CCIs associated with the control.")
-    is_inherited: Optional[StrictBool] = Field(default=None, description="[Read-only] Indicates whether a control is inherited.", alias="isInherited")
-    modified_by_overlays: Optional[StrictStr] = Field(default=None, description="[Read-only] List of overlays that affect the control.", alias="modifiedByOverlays")
-    included_status: Optional[StrictStr] = Field(default=None, description="[Read-only] Indicates the manner by which a control was included in the system's categorization.", alias="includedStatus")
-    compliance_status: Optional[StrictStr] = Field(default=None, description="[Read-only] Compliance of the control.", alias="complianceStatus")
+    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId", json_schema_extra={"examples": [83]})
+    acronym: Optional[StrictStr] = Field(default=None, description="[Required] Acronym of the system record.", json_schema_extra={"examples": ["AC-3"]})
+    responsible_entities: Optional[StrictStr] = Field(default=None, description="[Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000.", alias="responsibleEntities", json_schema_extra={"examples": ["Unknown"]})
+    control_designation: Optional[StrictStr] = Field(default=None, description="[Required] Control designations", alias="controlDesignation", json_schema_extra={"examples": ["Common"]})
+    estimated_completion_date: Optional[StrictInt] = Field(default=None, description="[Required] Field is required for Implementation Plan. Unix time format.", alias="estimatedCompletionDate", json_schema_extra={"examples": [1799644800]})
+    implementation_narrative: Optional[StrictStr] = Field(default=None, description="[Required] Includes security control comments. Character Limit 2,000.", alias="implementationNarrative", json_schema_extra={"examples": ["Test Imp. Narrative"]})
+    common_control_provider: Optional[StrictStr] = Field(default=None, description="[Conditional] Indicate the type of Common Control Provider for an Inherited Security Control.", alias="commonControlProvider", json_schema_extra={"examples": ["DoD"]})
+    na_justification: Optional[StrictStr] = Field(default=None, description="[Conditional] Provide justification for Security Controls deemed Not Applicable to the system.", alias="naJustification", json_schema_extra={"examples": ["System EOL within 120 days"]})
+    slcm_criticality: Optional[StrictStr] = Field(default=None, description="[Conditional] Criticality of Security Control regarding SLCM. Character Limit = 2,000.", alias="slcmCriticality", json_schema_extra={"examples": ["Test Criticality"]})
+    slcm_frequency: Optional[StrictStr] = Field(default=None, description="[Conditional] SLCM frequency", alias="slcmFrequency", json_schema_extra={"examples": ["Annually"]})
+    slcm_method: Optional[StrictStr] = Field(default=None, description="[Conditional] SLCM method utilized", alias="slcmMethod", json_schema_extra={"examples": ["Automated"]})
+    slcm_reporting: Optional[StrictStr] = Field(default=None, description="[Conditional] Method for reporting Security Control for SLCM. Character Limit = 2,000.", alias="slcmReporting", json_schema_extra={"examples": ["Test Reporting"]})
+    slcm_tracking: Optional[StrictStr] = Field(default=None, description="[Conditional] How Non-Compliant Security Controls will be tracked for SLCM. Character Limit = 2,000.", alias="slcmTracking", json_schema_extra={"examples": ["Test Tracking"]})
+    slcm_comments: Optional[StrictStr] = Field(default=None, description="[Conditional] Additional comments for Security Control regarding SLCM. Character Limit = 4,000.", alias="slcmComments", json_schema_extra={"examples": ["Test SLCM Comments"]})
+    implementation_status: Optional[StrictStr] = Field(default=None, description="[Optional] Implementation Status of the Security Control for the information system.", alias="implementationStatus", json_schema_extra={"examples": ["Planned"]})
+    severity: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", json_schema_extra={"examples": ["Low"]})
+    vulnerabilty_summary: Optional[StrictStr] = Field(default=None, description="[Optional] Include vulnerability summary. Character Limit = 2,000.", alias="vulnerabiltySummary", json_schema_extra={"examples": ["Test Vulnerability Summary"]})
+    recommendations: Optional[StrictStr] = Field(default=None, description="[Optional] Include recommendations. Character Limit = 2,000.", json_schema_extra={"examples": ["Test Recommendations"]})
+    relevance_of_threat: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="relevanceOfThreat", json_schema_extra={"examples": ["Low"]})
+    likelihood: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", json_schema_extra={"examples": ["Low"]})
+    impact: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", json_schema_extra={"examples": ["Low"]})
+    impact_description: Optional[StrictStr] = Field(default=None, description="[Optional] Include description of Security Control's impact.", alias="impactDescription", json_schema_extra={"examples": ["Impact text"]})
+    residual_risk_level: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="residualRiskLevel", json_schema_extra={"examples": ["Low"]})
+    test_method: Optional[StrictStr] = Field(default=None, description="[Optional] Identifies the assessment method / combination that will determine if the security requirements are implemented correctly.", alias="testMethod", json_schema_extra={"examples": ["Test"]})
+    mitigations: Optional[StrictStr] = Field(default=None, description="[Optional] Identify any mitigations in place for the Non-Compliant Security Control's vulnerabilities. Character Limit = 2,000.", json_schema_extra={"examples": ["Test Mitigations"]})
+    application_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Character Limit = 2,000. Navy only.", alias="applicationLayer", json_schema_extra={"examples": ["Cloud Computing"]})
+    database_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.", alias="databaseLayer", json_schema_extra={"examples": ["Time Sharing Computing"]})
+    operating_system_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.", alias="operatingSystemLayer", json_schema_extra={"examples": ["Client Server Computing"]})
+    name: Optional[StrictStr] = Field(default=None, description="[Read-only] Name of the system record.", json_schema_extra={"examples": ["System XYZ"]})
+    ccis: Optional[StrictStr] = Field(default=None, description="[Read-only] Comma separated list of CCIs associated with the control.", json_schema_extra={"examples": ["000001,000002"]})
+    is_inherited: Optional[StrictBool] = Field(default=None, description="[Read-only] Indicates whether a control is inherited.", alias="isInherited", json_schema_extra={"examples": [True]})
+    modified_by_overlays: Optional[StrictStr] = Field(default=None, description="[Read-only] List of overlays that affect the control.", alias="modifiedByOverlays", json_schema_extra={"examples": ["Requirements"]})
+    included_status: Optional[StrictStr] = Field(default=None, description="[Read-only] Indicates the manner by which a control was included in the system's categorization.", alias="includedStatus", json_schema_extra={"examples": ["Manually"]})
+    compliance_status: Optional[StrictStr] = Field(default=None, description="[Read-only] Compliance of the control.", alias="complianceStatus", json_schema_extra={"examples": ["Status"]})
     __properties: ClassVar[List[str]] = ["systemId", "acronym", "responsibleEntities", "controlDesignation", "estimatedCompletionDate", "implementationNarrative", "commonControlProvider", "naJustification", "slcmCriticality", "slcmFrequency", "slcmMethod", "slcmReporting", "slcmTracking", "slcmComments", "implementationStatus", "severity", "vulnerabiltySummary", "recommendations", "relevanceOfThreat", "likelihood", "impact", "impactDescription", "residualRiskLevel", "testMethod", "mitigations", "applicationLayer", "databaseLayer", "operatingSystemLayer", "name", "ccis", "isInherited", "modifiedByOverlays", "includedStatus", "complianceStatus"]
 
     @field_validator('control_designation')
@@ -174,7 +175,8 @@ class ControlsResponseGetDataInner(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -186,8 +188,7 @@ class ControlsResponseGetDataInner(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

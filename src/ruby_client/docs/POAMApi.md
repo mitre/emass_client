@@ -13,7 +13,7 @@ All URIs are relative to *http://localhost:4010*
 
 ## add_poam_by_system_id
 
-> <PoamResponsePostPutDelete> add_poam_by_system_id(system_id, poam_required_fields)
+> <PoamResponsePostPutDelete> add_poam_by_system_id(system_id, poam_request_post_body_item)
 
 Add one or many POA&M items in a system
 
@@ -44,11 +44,11 @@ end
 
 api_instance = EmassClient::POAMApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-poam_required_fields = [EmassClient::PoamRequiredFields.new] # Array<PoamRequiredFields> | Example request body to add POA&M(s) to a system (systemId)
+poam_request_post_body_item = [EmassClient::PoamRequestPostBodyItem.new({status: 'Ongoing', vulnerability_description: 'Description text', source_identifying_vulnerability: 'Source Indentifying Vulnerability text', poc_organization: 'Army', resources: 'Resource text'})] # Array<PoamRequestPostBodyItem> | Example request body to add POA&M(s) to a system (systemId)
 
 begin
   # Add one or many POA&M items in a system
-  result = api_instance.add_poam_by_system_id(system_id, poam_required_fields)
+  result = api_instance.add_poam_by_system_id(system_id, poam_request_post_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling POAMApi->add_poam_by_system_id: #{e}"
@@ -59,12 +59,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<PoamResponsePostPutDelete>, Integer, Hash)> add_poam_by_system_id_with_http_info(system_id, poam_required_fields)
+> <Array(<PoamResponsePostPutDelete>, Integer, Hash)> add_poam_by_system_id_with_http_info(system_id, poam_request_post_body_item)
 
 ```ruby
 begin
   # Add one or many POA&M items in a system
-  data, status_code, headers = api_instance.add_poam_by_system_id_with_http_info(system_id, poam_required_fields)
+  data, status_code, headers = api_instance.add_poam_by_system_id_with_http_info(system_id, poam_request_post_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <PoamResponsePostPutDelete>
@@ -78,7 +78,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **poam_required_fields** | [**Array&lt;PoamRequiredFields&gt;**](PoamRequiredFields.md) | Example request body to add POA&amp;M(s) to a system (systemId) |  |
+| **poam_request_post_body_item** | [**Array&lt;PoamRequestPostBodyItem&gt;**](PoamRequestPostBodyItem.md) | Example request body to add POA&amp;M(s) to a system (systemId) |  |
 
 ### Return type
 
@@ -357,7 +357,7 @@ end
 
 ## update_poam_by_system_id
 
-> <PoamResponsePostPutDelete> update_poam_by_system_id(system_id, poam_ids)
+> <PoamResponsePostPutDelete> update_poam_by_system_id(system_id, poam_request_put_body_item)
 
 Update one or many POA&M items in a system
 
@@ -388,11 +388,11 @@ end
 
 api_instance = EmassClient::POAMApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-poam_ids = [EmassClient::PoamIds.new] # Array<PoamIds> | Example request body for updating a POA&M for a system (systemId)
+poam_request_put_body_item = [EmassClient::PoamRequestPutBodyItem.new({poam_id: 45, display_poam_id: 100000010, status: 'Ongoing', vulnerability_description: 'Description text', source_identifying_vulnerability: 'Source Indentifying Vulnerability text', poc_organization: 'Army', resources: 'Resource text'})] # Array<PoamRequestPutBodyItem> | Example request body for updating a POA&M for a system (systemId)
 
 begin
   # Update one or many POA&M items in a system
-  result = api_instance.update_poam_by_system_id(system_id, poam_ids)
+  result = api_instance.update_poam_by_system_id(system_id, poam_request_put_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling POAMApi->update_poam_by_system_id: #{e}"
@@ -403,12 +403,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<PoamResponsePostPutDelete>, Integer, Hash)> update_poam_by_system_id_with_http_info(system_id, poam_ids)
+> <Array(<PoamResponsePostPutDelete>, Integer, Hash)> update_poam_by_system_id_with_http_info(system_id, poam_request_put_body_item)
 
 ```ruby
 begin
   # Update one or many POA&M items in a system
-  data, status_code, headers = api_instance.update_poam_by_system_id_with_http_info(system_id, poam_ids)
+  data, status_code, headers = api_instance.update_poam_by_system_id_with_http_info(system_id, poam_request_put_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <PoamResponsePostPutDelete>
@@ -422,7 +422,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **poam_ids** | [**Array&lt;PoamIds&gt;**](PoamIds.md) | Example request body for updating a POA&amp;M for a system (systemId) |  |
+| **poam_request_put_body_item** | [**Array&lt;PoamRequestPutBodyItem&gt;**](PoamRequestPutBodyItem.md) | Example request body for updating a POA&amp;M for a system (systemId) |  |
 
 ### Return type
 

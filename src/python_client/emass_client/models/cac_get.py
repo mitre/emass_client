@@ -23,22 +23,24 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CacGet(BaseModel):
     """
     CacGet
     """ # noqa: E501
-    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId")
-    control_acronym: Optional[StrictStr] = Field(default=None, description="[Required] System acronym name.", alias="controlAcronym")
-    compliance_status: Optional[StrictStr] = Field(default=None, description="[Read-only] Compliance status of the control.", alias="complianceStatus")
-    current_stage_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] Role in current stage.", alias="currentStageName")
-    current_stage: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = Field(default=None, description="[Read-Only] Current step in the Control Approval Chain.", alias="currentStage")
-    total_stages: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = Field(default=None, description="[Read-Only] Total number of steps in Control Approval Chain.", alias="totalStages")
-    comments: Optional[StrictStr] = Field(default=None, description="[Conditional] Control Approval Chain comments - 2000 Characters.")
+    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId", json_schema_extra={"examples": [35]})
+    control_acronym: Optional[StrictStr] = Field(default=None, description="[Required] System acronym name.", alias="controlAcronym", json_schema_extra={"examples": ["AC-3"]})
+    compliance_status: Optional[StrictStr] = Field(default=None, description="[Read-only] Compliance status of the control.", alias="complianceStatus", json_schema_extra={"examples": ["Compliant"]})
+    current_stage_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] Role in current stage.", alias="currentStageName", json_schema_extra={"examples": ["SCA-V"]})
+    current_stage: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = Field(default=None, description="[Read-Only] Current step in the Control Approval Chain.", alias="currentStage", json_schema_extra={"examples": [2]})
+    total_stages: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = Field(default=None, description="[Read-Only] Total number of steps in Control Approval Chain.", alias="totalStages", json_schema_extra={"examples": [2]})
+    comments: Optional[StrictStr] = Field(default=None, description="[Conditional] Control Approval Chain comments - 2000 Characters.", json_schema_extra={"examples": ["Control Approval Chain comments text."]})
     __properties: ClassVar[List[str]] = ["systemId", "controlAcronym", "complianceStatus", "currentStageName", "currentStage", "totalStages", "comments"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class CacGet(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Enterprise Mission Assurance Support Service (eMASS)
 
@@ -12,15 +10,17 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBool, StrictBytes, StrictInt, StrictStr
-from typing import Any, List, Optional, Tuple, Union
+from typing import List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from emass_client.models.artifacts_request_delete_body_inner import ArtifactsRequestDeleteBodyInner
+from emass_client.models.artifacts_request_put_body_item import ArtifactsRequestPutBodyItem
 from emass_client.models.artifacts_response_del import ArtifactsResponseDel
 from emass_client.models.artifacts_response_get import ArtifactsResponseGet
 from emass_client.models.artifacts_response_put_post import ArtifactsResponsePutPost
@@ -72,7 +72,7 @@ class ArtifactsApi:
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
         :param filename: The file to upload. Must be a .zip file if isBulk is set to true, otherwise any acceptable artifact file. Max 30MB per artifact. (required)
-        :type filename: bytearray
+        :type filename: bytes
         :param is_bulk: **Is Bulk**: If no value is specified, the default is false, and an individual artifact file is expected. When set to true, a .zip file is expected which can contain multiple artifact files. 
         :type is_bulk: bool
         :param is_template: Is the artifact a template?  Indicates whether an artifact is a template
@@ -167,7 +167,7 @@ class ArtifactsApi:
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
         :param filename: The file to upload. Must be a .zip file if isBulk is set to true, otherwise any acceptable artifact file. Max 30MB per artifact. (required)
-        :type filename: bytearray
+        :type filename: bytes
         :param is_bulk: **Is Bulk**: If no value is specified, the default is false, and an individual artifact file is expected. When set to true, a .zip file is expected which can contain multiple artifact files. 
         :type is_bulk: bool
         :param is_template: Is the artifact a template?  Indicates whether an artifact is a template
@@ -262,7 +262,7 @@ class ArtifactsApi:
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
         :param filename: The file to upload. Must be a .zip file if isBulk is set to true, otherwise any acceptable artifact file. Max 30MB per artifact. (required)
-        :type filename: bytearray
+        :type filename: bytes
         :param is_bulk: **Is Bulk**: If no value is specified, the default is false, and an individual artifact file is expected. When set to true, a .zip file is expected which can contain multiple artifact files. 
         :type is_bulk: bool
         :param is_template: Is the artifact a template?  Indicates whether an artifact is a template
@@ -345,7 +345,7 @@ class ArtifactsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -374,7 +374,7 @@ class ArtifactsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -383,7 +383,7 @@ class ArtifactsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -393,7 +393,7 @@ class ArtifactsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -662,7 +662,7 @@ class ArtifactsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -681,7 +681,7 @@ class ArtifactsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -690,7 +690,7 @@ class ArtifactsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -700,7 +700,7 @@ class ArtifactsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1026,7 +1026,7 @@ class ArtifactsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1063,7 +1063,7 @@ class ArtifactsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1100,7 +1100,7 @@ class ArtifactsApi:
     def update_artifact_by_system_id(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        artifacts_required_fields: Annotated[List[Any], Field(description="See `information` above for additional instructions")],
+        artifacts_request_put_body_item: Annotated[List[ArtifactsRequestPutBodyItem], Field(description="See `information` above for additional instructions")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1120,8 +1120,8 @@ class ArtifactsApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param artifacts_required_fields: See `information` above for additional instructions (required)
-        :type artifacts_required_fields: List[ArtifactsRequiredFields]
+        :param artifacts_request_put_body_item: See `information` above for additional instructions (required)
+        :type artifacts_request_put_body_item: List[ArtifactsRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1146,7 +1146,7 @@ class ArtifactsApi:
 
         _param = self._update_artifact_by_system_id_serialize(
             system_id=system_id,
-            artifacts_required_fields=artifacts_required_fields,
+            artifacts_request_put_body_item=artifacts_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1176,7 +1176,7 @@ class ArtifactsApi:
     def update_artifact_by_system_id_with_http_info(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        artifacts_required_fields: Annotated[List[Any], Field(description="See `information` above for additional instructions")],
+        artifacts_request_put_body_item: Annotated[List[ArtifactsRequestPutBodyItem], Field(description="See `information` above for additional instructions")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1196,8 +1196,8 @@ class ArtifactsApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param artifacts_required_fields: See `information` above for additional instructions (required)
-        :type artifacts_required_fields: List[ArtifactsRequiredFields]
+        :param artifacts_request_put_body_item: See `information` above for additional instructions (required)
+        :type artifacts_request_put_body_item: List[ArtifactsRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1222,7 +1222,7 @@ class ArtifactsApi:
 
         _param = self._update_artifact_by_system_id_serialize(
             system_id=system_id,
-            artifacts_required_fields=artifacts_required_fields,
+            artifacts_request_put_body_item=artifacts_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1252,7 +1252,7 @@ class ArtifactsApi:
     def update_artifact_by_system_id_without_preload_content(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        artifacts_required_fields: Annotated[List[Any], Field(description="See `information` above for additional instructions")],
+        artifacts_request_put_body_item: Annotated[List[ArtifactsRequestPutBodyItem], Field(description="See `information` above for additional instructions")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1272,8 +1272,8 @@ class ArtifactsApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param artifacts_required_fields: See `information` above for additional instructions (required)
-        :type artifacts_required_fields: List[ArtifactsRequiredFields]
+        :param artifacts_request_put_body_item: See `information` above for additional instructions (required)
+        :type artifacts_request_put_body_item: List[ArtifactsRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1298,7 +1298,7 @@ class ArtifactsApi:
 
         _param = self._update_artifact_by_system_id_serialize(
             system_id=system_id,
-            artifacts_required_fields=artifacts_required_fields,
+            artifacts_request_put_body_item=artifacts_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1323,7 +1323,7 @@ class ArtifactsApi:
     def _update_artifact_by_system_id_serialize(
         self,
         system_id,
-        artifacts_required_fields,
+        artifacts_request_put_body_item,
         _request_auth,
         _content_type,
         _headers,
@@ -1333,12 +1333,12 @@ class ArtifactsApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'ArtifactsRequiredFields': '',
+            'ArtifactsRequestPutBodyItem': '',
         }
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1352,12 +1352,12 @@ class ArtifactsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if artifacts_required_fields is not None:
-            _body_params = artifacts_required_fields
+        if artifacts_request_put_body_item is not None:
+            _body_params = artifacts_request_put_body_item
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1366,7 +1366,7 @@ class ArtifactsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1376,7 +1376,7 @@ class ArtifactsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

@@ -36,7 +36,7 @@ class TestBadRequest(unittest.TestCase):
         model = BadRequest()
         if include_optional:
             return BadRequest(
-                meta = emass_client.models.bad_request_meta.Bad_Request_meta(
+                meta = emass_client.models.bad_request_meta.BadRequestMeta(
                     code = 400, 
                     error_message = 'Request could not be understood by the server due to incorrect syntax or an unexpected format', )
             )

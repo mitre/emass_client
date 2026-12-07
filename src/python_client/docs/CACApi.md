@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **add_system_cac**
-> CacResponsePost add_system_cac(system_id, request_body)
+> CacResponsePost add_system_cac(system_id, cac_request_post_body_item)
 
 Submit control to second role of CAC
 
@@ -32,8 +32,8 @@ returned.
 
 ```python
 import emass_client
+from emass_client.models.cac_request_post_body_item import CacRequestPostBodyItem
 from emass_client.models.cac_response_post import CacResponsePost
-from emass_client.models.object import object
 from emass_client.rest import ApiException
 from pprint import pprint
 
@@ -71,11 +71,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.CACApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    request_body = None # List[object] | Example request body for adding control(s) to second role of CAC
+    cac_request_post_body_item = [emass_client.CacRequestPostBodyItem()] # List[CacRequestPostBodyItem] | Example request body for adding control(s) to second role of CAC
 
     try:
         # Submit control to second role of CAC
-        api_response = api_instance.add_system_cac(system_id, request_body)
+        api_response = api_instance.add_system_cac(system_id, cac_request_post_body_item)
         print("The response of CACApi->add_system_cac:\n")
         pprint(api_response)
     except Exception as e:
@@ -90,7 +90,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **request_body** | [**List[object]**](object.md)| Example request body for adding control(s) to second role of CAC | 
+ **cac_request_post_body_item** | [**List[CacRequestPostBodyItem]**](CacRequestPostBodyItem.md)| Example request body for adding control(s) to second role of CAC | 
 
 ### Return type
 

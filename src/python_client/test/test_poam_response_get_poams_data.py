@@ -88,7 +88,7 @@ class TestPoamResponseGetPoamsData(unittest.TestCase):
                 non_personnel_resources_nonfunding_obstacle = 'Not an system of interest',
                 non_personnel_resources_nonfunding_obstacle_other_reason = 'Not an system of interest',
                 milestones = [
-                    emass_client.models.milestones___return_query_from_the_server_for_the_get_call.Milestones - return query from the server for the GET call(
+                    emass_client.models.milestones_return_query_from_the_server_for_the_get_call.MilestonesReturnQueryFromTheServerForTheGETCall(
                         system_id = 830, 
                         milestone_id = 19, 
                         poam_id = 45, 

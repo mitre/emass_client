@@ -265,7 +265,7 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	artifactsRequestPutBodyItem := []openapiclient.ArtifactsRequestPutBodyItem{*openapiclient.NewArtifactsRequestPutBodyItem()} // []ArtifactsRequestPutBodyItem | See `information` above for additional instructions
+	artifactsRequestPutBodyItem := []openapiclient.ArtifactsRequestPutBodyItem{*openapiclient.NewArtifactsRequestPutBodyItem("AutorizationGuidance.pdf", false, "Policy", "Change Request")} // []ArtifactsRequestPutBodyItem | See `information` above for additional instructions
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

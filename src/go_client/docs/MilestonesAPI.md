@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## AddMilestoneBySystemIdAndPoamId
 
-> MilestoneResponsePost AddMilestoneBySystemIdAndPoamId(ctx, systemId, poamId).RequestBody(requestBody).Execute()
+> MilestoneResponsePost AddMilestoneBySystemIdAndPoamId(ctx, systemId, poamId).MilestonesRequestPostBodyItem(milestonesRequestPostBodyItem).Execute()
 
 Add milestones to one or many POA&M items in a system
 
@@ -35,11 +35,11 @@ import (
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	poamId := int64(45) // int64 | **POA&M Id**: The unique POA&M record identifier.
-	requestBody := []interface{}{interface{}(123)} // []interface{} | Example request body for adding milestones to an existing System (systemId) POA&M (poamId)
+	milestonesRequestPostBodyItem := []openapiclient.MilestonesRequestPostBodyItem{*openapiclient.NewMilestonesRequestPostBodyItem("Description text", int64(1599644800))} // []MilestonesRequestPostBodyItem | Example request body for adding milestones to an existing System (systemId) POA&M (poamId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MilestonesAPI.AddMilestoneBySystemIdAndPoamId(context.Background(), systemId, poamId).RequestBody(requestBody).Execute()
+	resp, r, err := apiClient.MilestonesAPI.AddMilestoneBySystemIdAndPoamId(context.Background(), systemId, poamId).MilestonesRequestPostBodyItem(milestonesRequestPostBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MilestonesAPI.AddMilestoneBySystemIdAndPoamId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -67,7 +67,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **requestBody** | **[]interface{}** | Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId) | 
+ **milestonesRequestPostBodyItem** | [**[]MilestonesRequestPostBodyItem**](MilestonesRequestPostBodyItem.md) | Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId) | 
 
 ### Return type
 
@@ -317,7 +317,7 @@ Name | Type | Description  | Notes
 
 ## UpdateMilestoneBySystemIdAndPoamId
 
-> MilestoneResponsePut UpdateMilestoneBySystemIdAndPoamId(ctx, systemId, poamId).RequestBody(requestBody).Execute()
+> MilestoneResponsePut UpdateMilestoneBySystemIdAndPoamId(ctx, systemId, poamId).MilestonesRequestPutBodyItem(milestonesRequestPutBodyItem).Execute()
 
 Update one or many POA&M items in a system
 
@@ -338,11 +338,11 @@ import (
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	poamId := int64(45) // int64 | **POA&M Id**: The unique POA&M record identifier.
-	requestBody := []interface{}{interface{}(123)} // []interface{} | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)
+	milestonesRequestPutBodyItem := []openapiclient.MilestonesRequestPutBodyItem{*openapiclient.NewMilestonesRequestPutBodyItem(int64(19), "Description text", int64(1599644800))} // []MilestonesRequestPutBodyItem | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MilestonesAPI.UpdateMilestoneBySystemIdAndPoamId(context.Background(), systemId, poamId).RequestBody(requestBody).Execute()
+	resp, r, err := apiClient.MilestonesAPI.UpdateMilestoneBySystemIdAndPoamId(context.Background(), systemId, poamId).MilestonesRequestPutBodyItem(milestonesRequestPutBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MilestonesAPI.UpdateMilestoneBySystemIdAndPoamId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -370,7 +370,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **requestBody** | **[]interface{}** | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId) | 
+ **milestonesRequestPutBodyItem** | [**[]MilestonesRequestPutBodyItem**](MilestonesRequestPutBodyItem.md) | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId) | 
 
 ### Return type
 

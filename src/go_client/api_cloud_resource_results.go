@@ -23,15 +23,15 @@ import (
 type CloudResourceResultsAPIService service
 
 type ApiAddCloudResourcesBySystemIdRequest struct {
-	ctx         context.Context
-	ApiService  *CloudResourceResultsAPIService
-	systemId    int64
-	requestBody *[]interface{}
+	ctx                               context.Context
+	ApiService                        *CloudResourceResultsAPIService
+	systemId                          int64
+	cloudResourcesRequestPostBodyItem *[]CloudResourcesRequestPostBodyItem
 }
 
 // Example request body for adding cloud resources and their scan results
-func (r ApiAddCloudResourcesBySystemIdRequest) RequestBody(requestBody []interface{}) ApiAddCloudResourcesBySystemIdRequest {
-	r.requestBody = &requestBody
+func (r ApiAddCloudResourcesBySystemIdRequest) CloudResourcesRequestPostBodyItem(cloudResourcesRequestPostBodyItem []CloudResourcesRequestPostBodyItem) ApiAddCloudResourcesBySystemIdRequest {
+	r.cloudResourcesRequestPostBodyItem = &cloudResourcesRequestPostBodyItem
 	return r
 }
 
@@ -109,8 +109,8 @@ func (a *CloudResourceResultsAPIService) AddCloudResourcesBySystemIdExecute(r Ap
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.cloudResourcesRequestPostBodyItem == nil {
+		return localVarReturnValue, nil, reportError("cloudResourcesRequestPostBodyItem is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -131,7 +131,7 @@ func (a *CloudResourceResultsAPIService) AddCloudResourcesBySystemIdExecute(r Ap
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.cloudResourcesRequestPostBodyItem
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

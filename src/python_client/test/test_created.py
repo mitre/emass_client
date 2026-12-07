@@ -36,7 +36,7 @@ class TestCreated(unittest.TestCase):
         model = Created()
         if include_optional:
             return Created(
-                meta = emass_client.models.created_meta.Created_meta(
+                meta = emass_client.models.created_meta.CreatedMeta(
                     code = 201, 
                     message = 'Request was fulfilled and resulted in on or more new resources being successfully created on the server.', )
             )

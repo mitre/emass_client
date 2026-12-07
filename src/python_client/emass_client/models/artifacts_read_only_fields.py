@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ArtifactsReadOnlyFields(BaseModel):
     """
     ArtifactsReadOnlyFields
     """ # noqa: E501
-    is_inherited: Optional[StrictBool] = Field(default=None, description="[Read-only] Indicates whether an artifact is inherited.", alias="isInherited")
-    ccis: Optional[StrictStr] = Field(default=None, description="[Read-Only] CCI mapping for Assessment Procedures associated with the artifact.")
-    mime_content_type: Optional[StrictStr] = Field(default=None, description="[Read-Only] Standard MIME content type derived from file extension.", alias="mimeContentType")
-    file_size: Optional[StrictStr] = Field(default=None, description="[Read-Only] File size of attached artifact.", alias="fileSize")
+    is_inherited: Optional[StrictBool] = Field(default=None, description="[Read-only] Indicates whether an artifact is inherited.", alias="isInherited", json_schema_extra={"examples": [True]})
+    ccis: Optional[StrictStr] = Field(default=None, description="[Read-Only] CCI mapping for Assessment Procedures associated with the artifact.", json_schema_extra={"examples": ["000001,000002"]})
+    mime_content_type: Optional[StrictStr] = Field(default=None, description="[Read-Only] Standard MIME content type derived from file extension.", alias="mimeContentType", json_schema_extra={"examples": ["application/zip"]})
+    file_size: Optional[StrictStr] = Field(default=None, description="[Read-Only] File size of attached artifact.", alias="fileSize", json_schema_extra={"examples": ["4MB"]})
     __properties: ClassVar[List[str]] = ["isInherited", "ccis", "mimeContentType", "fileSize"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ArtifactsReadOnlyFields(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

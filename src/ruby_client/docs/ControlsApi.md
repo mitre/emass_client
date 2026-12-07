@@ -95,7 +95,7 @@ end
 
 ## update_control_by_system_id
 
-> <ControlsResponsePut> update_control_by_system_id(system_id, controls_required_fields)
+> <ControlsResponsePut> update_control_by_system_id(system_id, controls_request_put_body_item)
 
 Update control information in a system for one or many controls
 
@@ -126,11 +126,11 @@ end
 
 api_instance = EmassClient::ControlsApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-controls_required_fields = [EmassClient::ControlsRequiredFields.new] # Array<ControlsRequiredFields> | Example request body for updating an existing control for a given system.
+controls_request_put_body_item = [EmassClient::ControlsRequestPutBodyItem.new({acronym: 'AC-3', responsible_entities: 'Unknown', control_designation: 'Common', estimated_completion_date: 1799644800, implementation_narrative: 'Test Imp. Narrative'})] # Array<ControlsRequestPutBodyItem> | Example request body for updating an existing control for a given system.
 
 begin
   # Update control information in a system for one or many controls
-  result = api_instance.update_control_by_system_id(system_id, controls_required_fields)
+  result = api_instance.update_control_by_system_id(system_id, controls_request_put_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling ControlsApi->update_control_by_system_id: #{e}"
@@ -141,12 +141,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ControlsResponsePut>, Integer, Hash)> update_control_by_system_id_with_http_info(system_id, controls_required_fields)
+> <Array(<ControlsResponsePut>, Integer, Hash)> update_control_by_system_id_with_http_info(system_id, controls_request_put_body_item)
 
 ```ruby
 begin
   # Update control information in a system for one or many controls
-  data, status_code, headers = api_instance.update_control_by_system_id_with_http_info(system_id, controls_required_fields)
+  data, status_code, headers = api_instance.update_control_by_system_id_with_http_info(system_id, controls_request_put_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ControlsResponsePut>
@@ -160,7 +160,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **controls_required_fields** | [**Array&lt;ControlsRequiredFields&gt;**](ControlsRequiredFields.md) | Example request body for updating an existing control for a given system. |  |
+| **controls_request_put_body_item** | [**Array&lt;ControlsRequestPutBodyItem&gt;**](ControlsRequestPutBodyItem.md) | Example request body for updating an existing control for a given system. |  |
 
 ### Return type
 

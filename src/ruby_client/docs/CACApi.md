@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost:4010*
 
 ## add_system_cac
 
-> <CacResponsePost> add_system_cac(system_id, request_body)
+> <CacResponsePost> add_system_cac(system_id, cac_request_post_body_item)
 
 Submit control to second role of CAC
 
@@ -41,11 +41,11 @@ end
 
 api_instance = EmassClient::CACApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-request_body = [3.56] # Array<Object> | Example request body for adding control(s) to second role of CAC
+cac_request_post_body_item = [EmassClient::CacRequestPostBodyItem.new({control_acronym: 'AC-3'})] # Array<CacRequestPostBodyItem> | Example request body for adding control(s) to second role of CAC
 
 begin
   # Submit control to second role of CAC
-  result = api_instance.add_system_cac(system_id, request_body)
+  result = api_instance.add_system_cac(system_id, cac_request_post_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling CACApi->add_system_cac: #{e}"
@@ -56,12 +56,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CacResponsePost>, Integer, Hash)> add_system_cac_with_http_info(system_id, request_body)
+> <Array(<CacResponsePost>, Integer, Hash)> add_system_cac_with_http_info(system_id, cac_request_post_body_item)
 
 ```ruby
 begin
   # Submit control to second role of CAC
-  data, status_code, headers = api_instance.add_system_cac_with_http_info(system_id, request_body)
+  data, status_code, headers = api_instance.add_system_cac_with_http_info(system_id, cac_request_post_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CacResponsePost>
@@ -75,7 +75,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **request_body** | [**Array&lt;Object&gt;**](Object.md) | Example request body for adding control(s) to second role of CAC |  |
+| **cac_request_post_body_item** | [**Array&lt;CacRequestPostBodyItem&gt;**](CacRequestPostBodyItem.md) | Example request body for adding control(s) to second role of CAC |  |
 
 ### Return type
 
