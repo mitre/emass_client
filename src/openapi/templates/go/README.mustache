@@ -250,7 +250,9 @@ client := {{packageName}}.NewAPIClient(cfg)
 ## Client certificates
 
 eMASS instances generally require mutual TLS. There is no configuration field for
-it; supply your own HTTP client, which replaces this client's default:
+it; supply your own HTTP client, which replaces this client's default. The
+default carries the redirect guard described below, so set `CheckRedirect` on
+your client to keep it:
 
 ```go
 cert, err := tls.LoadX509KeyPair(certPath, keyPath)
@@ -264,6 +266,7 @@ cfg.HTTPClient = &http.Client{
 			MinVersion:   tls.VersionTLS12,
 		},
 	},
+	CheckRedirect: {{packageName}}.RefuseCrossHostRedirect,
 }
 ```
 
@@ -273,8 +276,9 @@ cfg.HTTPClient = &http.Client{
   redirected request, so following a redirect to another host would hand it
   `api-key` and `user-uid`. The default client refuses that and returns an error
   wrapping `ErrCrossHostRedirect`; same-host redirects are followed. Setting
-  `cfg.HTTPClient` replaces this default, so a caller that wants the stock
-  behaviour can have it.
+  `cfg.HTTPClient` replaces this default and the guard with it: a client you
+  supply follows redirects to any host unless its `CheckRedirect` is set to
+  `{{packageName}}.RefuseCrossHostRedirect`, as in the example above.
 - **`cfg.Debug = true` logs the credentials.** It dumps whole requests and
   responses through the standard logger, both keys included. Do not leave it on
   where the log is kept.
