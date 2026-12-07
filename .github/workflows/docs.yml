@@ -1,8 +1,9 @@
 # Builds the documentation site on every pull request and push to main, and
 # publishes it to GitHub Pages only from main.
 #------------------------------------------------------------------------------
-# The site is the README, the developer and getting-started guides, the
-# specification, the ReDoc API reference built from it, and the Swagger viewer.
+# The site is the README, the notice and license, the developer and
+# getting-started guides, the specification, the ReDoc API reference built from
+# it, and the Swagger viewer.
 #
 # This follows the workflow GitHub documents for publishing Pages from Actions:
 # a build job that uploads the site as an artifact, and a deploy job that
@@ -59,7 +60,7 @@ jobs:
       - name: Assemble the site 🔧
         run: |
           mkdir -p _pages/docs
-          cp README.md _config.yml _pages/
+          cp README.md NOTICE.md LICENSE.md _config.yml _pages/
           cp -R images _pages/images
           cp -R docs/redoc _pages/docs/redoc
           cp -R docs/renderer _pages/docs/renderer
