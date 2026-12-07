@@ -22,6 +22,10 @@ name: Generate OpenAPI Clients
 on:
   push:
     branches: [ main ]
+  # A manual run regenerates regardless of what the last commit touched. It is
+  # the way to retry after a failed run, or after a change to a template or to
+  # openapitools.json, neither of which the check below detects.
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -42,53 +46,43 @@ jobs:
       - name: Check for changes in eMASSRestOpenApi.yaml 🔧
         id: check-changes
         run: |
-          if git diff --name-only HEAD^ HEAD | grep -q "docs/eMASSRestOpenApi.yaml"; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || git diff --name-only HEAD^ HEAD | grep -q "docs/eMASSRestOpenApi.yaml"; then
             echo "modified=true" >> $GITHUB_OUTPUT
           else
             echo "modified=false" >> $GITHUB_OUTPUT
           fi
 
-      # Generate clients only if the file was modified
-      - name: Generate Ruby Client 🏭
-        uses: openapi-generators/openapitools-generator-action@v1
-        with:
-          generator: ruby
-          generator-tag: v7.27.0
-          config-file: src/openapi/templates/ruby/ruby-generator-config.json
-          template-dir: src/openapi/templates/ruby
-          openapi-file: docs/eMASSRestOpenApi.yaml
+      # Generate clients only if the file was modified. The generator version and
+      # each client's generator, config file, template directory and output
+      # directory are set in openapitools.json; `npm run generate` reads them, and
+      # is the same command a developer runs locally.
+      - name: Set up Node 🔧
         if: steps.check-changes.outputs.modified == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
 
-      - name: Generate Typescript Client 🏭
-        uses: openapi-generators/openapitools-generator-action@v1
-        with:
-          generator: typescript-axios
-          generator-tag: v7.27.0
-          config-file: src/openapi/templates/typescript/typescript-generator-config.json
-          template-dir: src/openapi/templates/typescript
-          openapi-file: docs/eMASSRestOpenApi.yaml
+      - name: Set up Java 🔧
         if: steps.check-changes.outputs.modified == 'true'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
 
-      - name: Generate Python Client 🏭
-        uses: openapi-generators/openapitools-generator-action@v1
-        with:
-          generator: python
-          generator-tag: v7.27.0
-          config-file: src/openapi/templates/python/python-generator-config.json
-          template-dir: src/openapi/templates/python/mustache
-          openapi-file: docs/eMASSRestOpenApi.yaml
+      # The generator reports a schema it cannot model as an ERROR and carries
+      # on, which is how an untyped Go request body and a Python client that
+      # could not be imported were once committed. Treat any ERROR as a failure.
+      - name: Generate the clients 🏭
         if: steps.check-changes.outputs.modified == 'true'
-
-      - name: Generate Go Client 🏭
-        uses: openapi-generators/openapitools-generator-action@v1
-        with:
-          generator: go
-          generator-tag: v7.27.0
-          config-file: src/openapi/templates/go/go-generator-config.json
-          template-dir: src/openapi/templates/go
-          openapi-file: docs/eMASSRestOpenApi.yaml
-          command-args: --global-property apiTests=false
-        if: steps.check-changes.outputs.modified == 'true'
+        run: |
+          npm ci
+          set -o pipefail
+          npm run generate 2>&1 | tee generate.log
+          if grep -q ' ERROR ' generate.log; then
+            echo "The generator reported errors; see the log above."
+            exit 1
+          fi
 
       # Move each generated client into place. Split out of the publish step so
       # the Go client can be verified where it will live, before anything is
