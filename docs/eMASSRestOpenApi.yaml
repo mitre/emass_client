@@ -4277,7 +4277,6 @@ components:
         reciprocityAcceptanc
       schema:
         type: string
-        default: regular
     ditprId:
       name: ditprId
       in: query
@@ -4312,7 +4311,6 @@ components:
         comma delimited values).'
       schema:
         type: string
-        default: PM-6
     includeDitprMetrics:
       name: includeDitprMetrics
       in: query
@@ -4345,7 +4343,6 @@ components:
       schema:
         type: boolean
         x-faker: random.boolean
-        default: true
     filename:
       name: filename
       in: query
