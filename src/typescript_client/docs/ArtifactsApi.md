@@ -163,7 +163,7 @@ let filename: string; //**File Name**: The file name (to include file-extension)
 let controlAcronyms: string; //**Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional) (default to undefined)
 let assessmentProcedures: string; //**Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). (optional) (default to undefined)
 let ccis: string; //**CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). (optional) (default to undefined)
-let systemOnly: boolean; //**Systems Only**: Indicates that only system(s) information is retrieved. (optional) (default to true)
+let systemOnly: boolean; //**Systems Only**: Indicates that only system(s) information is retrieved. (optional) (default to false)
 
 const { status, data } = await apiInstance.getSystemArtifacts(
     systemId,
@@ -184,7 +184,7 @@ const { status, data } = await apiInstance.getSystemArtifacts(
 | **controlAcronyms** | [**string**] | **Control Acronym**: Filter query by given system acronym (single value or comma separated). | (optional) defaults to undefined|
 | **assessmentProcedures** | [**string**] | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | (optional) defaults to undefined|
 | **ccis** | [**string**] | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | (optional) defaults to undefined|
-| **systemOnly** | [**boolean**] | **Systems Only**: Indicates that only system(s) information is retrieved. | (optional) defaults to true|
+| **systemOnly** | [**boolean**] | **Systems Only**: Indicates that only system(s) information is retrieved. | (optional) defaults to false|
 
 
 ### Return type

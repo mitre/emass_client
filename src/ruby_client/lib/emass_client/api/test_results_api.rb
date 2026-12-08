@@ -100,7 +100,7 @@ module EmassClient
     # @option opts [String] :control_acronyms **Control Acronym**: Filter query by given system acronym (single value or comma separated).
     # @option opts [String] :assessment_procedures **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated).
     # @option opts [String] :ccis **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated).
-    # @option opts [Boolean] :latest_only **Latest Results Only**: Indicates that only the latest test resultes are retrieved. (default to true)
+    # @option opts [Boolean] :latest_only **Latest Results Only**: Indicates that only the latest test resultes are retrieved.
     # @return [TestResultsResponseGet]
     def get_system_test_results(system_id, opts = {})
       data, _status_code, _headers = get_system_test_results_with_http_info(system_id, opts)
@@ -114,7 +114,7 @@ module EmassClient
     # @option opts [String] :control_acronyms **Control Acronym**: Filter query by given system acronym (single value or comma separated).
     # @option opts [String] :assessment_procedures **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated).
     # @option opts [String] :ccis **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated).
-    # @option opts [Boolean] :latest_only **Latest Results Only**: Indicates that only the latest test resultes are retrieved. (default to true)
+    # @option opts [Boolean] :latest_only **Latest Results Only**: Indicates that only the latest test resultes are retrieved.
     # @return [Array<(TestResultsResponseGet, Integer, Hash)>] TestResultsResponseGet data, response status code and response headers
     def get_system_test_results_with_http_info(system_id, opts = {})
       if @api_client.config.debugging

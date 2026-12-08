@@ -24,7 +24,7 @@ module EmassClient
     # @param system_id [Integer] **System Id**: The unique system record identifier.
     # @param filename [String] **File Name**: The file name (to include file-extension).
     # @param [Hash] opts the optional parameters
-    # @option opts [Boolean] :compress **Compress File**: Determines if returned file is compressed. (default to true)
+    # @option opts [Boolean] :compress **Compress File**: Determines if returned file is compressed.
     # @return [File]
     def get_system_artifacts_export(system_id, filename, opts = {})
       data, _status_code, _headers = get_system_artifacts_export_with_http_info(system_id, filename, opts)
@@ -36,7 +36,7 @@ module EmassClient
     # @param system_id [Integer] **System Id**: The unique system record identifier.
     # @param filename [String] **File Name**: The file name (to include file-extension).
     # @param [Hash] opts the optional parameters
-    # @option opts [Boolean] :compress **Compress File**: Determines if returned file is compressed. (default to true)
+    # @option opts [Boolean] :compress **Compress File**: Determines if returned file is compressed.
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def get_system_artifacts_export_with_http_info(system_id, filename, opts = {})
       if @api_client.config.debugging

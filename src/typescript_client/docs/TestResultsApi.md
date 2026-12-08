@@ -89,7 +89,7 @@ let systemId: number; //**System Id**: The unique system record identifier. (def
 let controlAcronyms: string; //**Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional) (default to undefined)
 let assessmentProcedures: string; //**Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). (optional) (default to undefined)
 let ccis: string; //**CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). (optional) (default to undefined)
-let latestOnly: boolean; //**Latest Results Only**: Indicates that only the latest test resultes are retrieved. (optional) (default to true)
+let latestOnly: boolean; //**Latest Results Only**: Indicates that only the latest test resultes are retrieved. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getSystemTestResults(
     systemId,
@@ -108,7 +108,7 @@ const { status, data } = await apiInstance.getSystemTestResults(
 | **controlAcronyms** | [**string**] | **Control Acronym**: Filter query by given system acronym (single value or comma separated). | (optional) defaults to undefined|
 | **assessmentProcedures** | [**string**] | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | (optional) defaults to undefined|
 | **ccis** | [**string**] | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | (optional) defaults to undefined|
-| **latestOnly** | [**boolean**] | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. | (optional) defaults to true|
+| **latestOnly** | [**boolean**] | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. | (optional) defaults to undefined|
 
 
 ### Return type

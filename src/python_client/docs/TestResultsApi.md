@@ -175,7 +175,7 @@ with emass_client.ApiClient(configuration) as api_client:
     control_acronyms = 'control_acronyms_example' # str | **Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional)
     assessment_procedures = 'assessment_procedures_example' # str | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). (optional)
     ccis = 'ccis_example' # str | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). (optional)
-    latest_only = True # bool | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. (optional) (default to True)
+    latest_only = True # bool | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. (optional)
 
     try:
         # Get one or many test results in a system
@@ -197,7 +197,7 @@ Name | Type | Description  | Notes
  **control_acronyms** | **str**| **Control Acronym**: Filter query by given system acronym (single value or comma separated). | [optional] 
  **assessment_procedures** | **str**| **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | [optional] 
  **ccis** | **str**| **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | [optional] 
- **latest_only** | **bool**| **Latest Results Only**: Indicates that only the latest test resultes are retrieved. | [optional] [default to True]
+ **latest_only** | **bool**| **Latest Results Only**: Indicates that only the latest test resultes are retrieved. | [optional] 
 
 ### Return type
 

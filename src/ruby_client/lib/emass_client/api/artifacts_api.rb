@@ -188,7 +188,7 @@ module EmassClient
     # @option opts [String] :control_acronyms **Control Acronym**: Filter query by given system acronym (single value or comma separated).
     # @option opts [String] :assessment_procedures **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated).
     # @option opts [String] :ccis **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated).
-    # @option opts [Boolean] :system_only **Systems Only**: Indicates that only system(s) information is retrieved. (default to true)
+    # @option opts [Boolean] :system_only **Systems Only**: Indicates that only system(s) information is retrieved. (default to false)
     # @return [ArtifactsResponseGet]
     def get_system_artifacts(system_id, opts = {})
       data, _status_code, _headers = get_system_artifacts_with_http_info(system_id, opts)
@@ -203,7 +203,7 @@ module EmassClient
     # @option opts [String] :control_acronyms **Control Acronym**: Filter query by given system acronym (single value or comma separated).
     # @option opts [String] :assessment_procedures **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated).
     # @option opts [String] :ccis **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated).
-    # @option opts [Boolean] :system_only **Systems Only**: Indicates that only system(s) information is retrieved. (default to true)
+    # @option opts [Boolean] :system_only **Systems Only**: Indicates that only system(s) information is retrieved. (default to false)
     # @return [Array<(ArtifactsResponseGet, Integer, Hash)>] ArtifactsResponseGet data, response status code and response headers
     def get_system_artifacts_with_http_info(system_id, opts = {})
       if @api_client.config.debugging

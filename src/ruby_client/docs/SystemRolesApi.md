@@ -119,7 +119,7 @@ end
 
 api_instance = EmassClient::SystemRolesApi.new
 role_category = 'CAC' # String | **Role Category**: The system role category been queried
-role = 'role_example' # String | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA.
+role = 'IAO' # String | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA.
 opts = {
   policy: 'diacap' # String | **System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems.
 }
@@ -155,8 +155,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **role_category** | **String** | **Role Category**: The system role category been queried | [default to &#39;PAC&#39;] |
-| **role** | **String** | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. | [default to &#39;IAO&#39;] |
+| **role_category** | **String** | **Role Category**: The system role category been queried |  |
+| **role** | **String** | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. |  |
 | **policy** | **String** | **System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems. | [optional][default to &#39;rmf&#39;] |
 
 ### Return type

@@ -166,7 +166,7 @@ end
 | **control_acronyms** | **String** | **Control Acronym**: Filter query by given system acronym (single value or comma separated). | [optional] |
 | **assessment_procedures** | **String** | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | [optional] |
 | **ccis** | **String** | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | [optional] |
-| **latest_only** | **Boolean** | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. | [optional][default to true] |
+| **latest_only** | **Boolean** | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. | [optional] |
 
 ### Return type
 

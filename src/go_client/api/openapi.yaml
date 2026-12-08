@@ -542,11 +542,11 @@ paths:
         name: roleCategory
         required: true
         schema:
-          default: PAC
           enum:
           - CAC
           - PAC
           - Other
+          example: PAC
           type: string
         style: simple
       - description: "**Role**: Accepts single value from options available at base\
@@ -556,7 +556,7 @@ paths:
         name: role
         required: true
         schema:
-          default: IAO
+          example: IAO
           type: string
         style: form
       - description: |-
@@ -850,7 +850,6 @@ paths:
         name: latestOnly
         required: false
         schema:
-          default: true
           type: boolean
           x-faker: random.boolean
         style: form
@@ -1125,7 +1124,7 @@ paths:
         name: systemOnly
         required: false
         schema:
-          default: true
+          default: false
           type: boolean
           x-faker: random.boolean
         style: form
@@ -2069,7 +2068,7 @@ paths:
         name: systemOnly
         required: false
         schema:
-          default: true
+          default: false
           type: boolean
           x-faker: random.boolean
         style: form
@@ -2385,7 +2384,6 @@ paths:
         name: compress
         required: false
         schema:
-          default: true
           type: boolean
           x-faker: random.boolean
         style: form
@@ -3425,7 +3423,6 @@ paths:
         name: scanType
         required: true
         schema:
-          default: disaStigViewerCklCklb
           enum:
           - acasAsrArf
           - acasNessus
@@ -3433,6 +3430,7 @@ paths:
           - disaStigViewerCmrs
           - policyAuditor
           - scapComplianceChecker
+          example: disaStigViewerCklCklb
           type: string
         style: form
       - description: |
@@ -3995,7 +3993,7 @@ paths:
         name: includeInactive
         required: false
         schema:
-          default: true
+          default: false
           type: boolean
           x-faker: random.boolean
         style: form
@@ -9919,11 +9917,11 @@ components:
       name: roleCategory
       required: true
       schema:
-        default: PAC
         enum:
         - CAC
         - PAC
         - Other
+        example: PAC
         type: string
       style: simple
     systemId:
@@ -9982,7 +9980,7 @@ components:
       name: role
       required: true
       schema:
-        default: IAO
+        example: IAO
         type: string
       style: form
     exportfilename:
@@ -10023,7 +10021,6 @@ components:
       name: scanType
       required: true
       schema:
-        default: disaStigViewerCklCklb
         enum:
         - acasAsrArf
         - acasNessus
@@ -10031,6 +10028,7 @@ components:
         - disaStigViewerCmrs
         - policyAuditor
         - scapComplianceChecker
+        example: disaStigViewerCklCklb
         type: string
       style: form
     includePackage:
@@ -10164,7 +10162,6 @@ components:
       name: compress
       required: false
       schema:
-        default: true
         type: boolean
         x-faker: random.boolean
       style: form
@@ -10236,7 +10233,6 @@ components:
       name: latestOnly
       required: false
       schema:
-        default: true
         type: boolean
         x-faker: random.boolean
       style: form
@@ -10268,7 +10264,7 @@ components:
       name: systemOnly
       required: false
       schema:
-        default: true
+        default: false
         type: boolean
         x-faker: random.boolean
       style: form
@@ -10299,7 +10295,7 @@ components:
       name: includeInactive
       required: false
       schema:
-        default: true
+        default: false
         type: boolean
         x-faker: random.boolean
       style: form

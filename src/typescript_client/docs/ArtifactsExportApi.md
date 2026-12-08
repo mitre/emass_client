@@ -24,7 +24,7 @@ const apiInstance = new ArtifactsExportApi(configuration);
 
 let systemId: number; //**System Id**: The unique system record identifier. (default to undefined)
 let filename: string; //**File Name**: The file name (to include file-extension). (default to undefined)
-let compress: boolean; //**Compress File**: Determines if returned file is compressed. (optional) (default to true)
+let compress: boolean; //**Compress File**: Determines if returned file is compressed. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getSystemArtifactsExport(
     systemId,
@@ -39,7 +39,7 @@ const { status, data } = await apiInstance.getSystemArtifactsExport(
 |------------- | ------------- | ------------- | -------------|
 | **systemId** | [**number**] | **System Id**: The unique system record identifier. | defaults to undefined|
 | **filename** | [**string**] | **File Name**: The file name (to include file-extension). | defaults to undefined|
-| **compress** | [**boolean**] | **Compress File**: Determines if returned file is compressed. | (optional) defaults to true|
+| **compress** | [**boolean**] | **Compress File**: Determines if returned file is compressed. | (optional) defaults to undefined|
 
 
 ### Return type

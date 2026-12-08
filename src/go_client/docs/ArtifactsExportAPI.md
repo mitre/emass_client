@@ -31,7 +31,7 @@ import (
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
 	filename := "ArtifactsExporFile.pdf" // string | **File Name**: The file name (to include file-extension).
-	compress := true // bool | **Compress File**: Determines if returned file is compressed. (optional) (default to true)
+	compress := true // bool | **Compress File**: Determines if returned file is compressed. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -62,7 +62,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **filename** | **string** | **File Name**: The file name (to include file-extension). | 
- **compress** | **bool** | **Compress File**: Determines if returned file is compressed. | [default to true]
+ **compress** | **bool** | **Compress File**: Determines if returned file is compressed. | 
 
 ### Return type
 
