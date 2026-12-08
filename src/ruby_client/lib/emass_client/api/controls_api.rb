@@ -23,7 +23,7 @@ module EmassClient
     # Returns system control information for matching `systemId` path parameter
     # @param system_id [Integer] **System Id**: The unique system record identifier.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :acronyms **Acronym**: The system acronym(s) being queried (single value or comma delimited values). (default to 'PM-6')
+    # @option opts [String] :acronyms **Acronym**: The system acronym(s) being queried (single value or comma delimited values).
     # @return [ControlsResponseGet]
     def get_system_controls(system_id, opts = {})
       data, _status_code, _headers = get_system_controls_with_http_info(system_id, opts)
@@ -34,7 +34,7 @@ module EmassClient
     # Returns system control information for matching &#x60;systemId&#x60; path parameter
     # @param system_id [Integer] **System Id**: The unique system record identifier.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :acronyms **Acronym**: The system acronym(s) being queried (single value or comma delimited values). (default to 'PM-6')
+    # @option opts [String] :acronyms **Acronym**: The system acronym(s) being queried (single value or comma delimited values).
     # @return [Array<(ControlsResponseGet, Integer, Hash)>] ControlsResponseGet data, response status code and response headers
     def get_system_controls_with_http_info(system_id, opts = {})
       if @api_client.config.debugging

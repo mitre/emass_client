@@ -31,7 +31,7 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	acronyms := "acronyms_example" // string | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). (optional) (default to "PM-6")
+	acronyms := "acronyms_example" // string | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -61,7 +61,7 @@ Other parameters are passed through a pointer to a apiGetSystemControlsRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **acronyms** | **string** | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). | [default to &quot;PM-6&quot;]
+ **acronyms** | **string** | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). | 
 
 ### Return type
 
