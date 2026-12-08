@@ -1,11 +1,20 @@
 // Tests for the diagram rules in scripts/diagrams.mjs. Run with `npm test`.
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
-import { findSources, imagePathFor, sourcesChangedWithoutImage, sourcesMissingImage } from './diagrams.mjs';
+import {
+  findSources,
+  imagePathFor,
+  renderDiagram,
+  sourcesChangedWithoutImage,
+  sourcesMissingImage,
+} from './diagrams.mjs';
+
+const d2Installed = spawnSync('d2', ['--version']).status === 0;
 
 function repoWith(files) {
   const root = mkdtempSync(join(tmpdir(), 'diagrams-'));
@@ -55,4 +64,13 @@ test('a changed source that still renders the same needs no new image', () => {
 
 test('a change that touches no diagram source reports nothing', () => {
   assert.deepEqual(sourcesChangedWithoutImage(['README.md', 'images/a.svg']), []);
+});
+
+// D2 writes its output readable by the owner only. A site build that copies the
+// image as another user then cannot read it, which failed the Pages upload.
+test('a rendered image is readable by everyone', { skip: !d2Installed && 'd2 is not installed' }, () => {
+  const root = repoWith(['images/a.d2']);
+  writeFileSync(join(root, 'images/a.d2'), 'x -> y\n');
+  renderDiagram(root, 'images/a.d2', 'images/a.svg');
+  assert.equal(statSync(join(root, 'images/a.svg')).mode & 0o777, 0o644);
 });
