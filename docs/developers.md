@@ -58,6 +58,23 @@ curl -X GET "http://localhost:4010/api/systems?policy=rmf" -H  "accept: applicat
 ```
 **Note:** The API expects an api-key and user-uid in the request headers for all endpoint calls. For interacting with the mock server, simply use any arbitrary value for these keys.
 
+## Diagrams
+The diagrams in the README are written in [D2](https://d2lang.com/). Each has a text source next to its rendered image in `images/`:
+
+| Diagram | Source | Rendered image |
+|---|---|---|
+| Repository architecture | `images/emass_client_architecture.d2` | `images/emass_client_architecture.svg` |
+| Client applications | `images/emass_client_applications.d2` | `images/emass_client_applications.svg` |
+
+To change a diagram, edit the `.d2` file, render it, and commit both files:
+
+```script
+d2 images/emass_client_architecture.d2 images/emass_client_architecture.svg
+d2 images/emass_client_applications.d2 images/emass_client_applications.svg
+```
+
+`images/emass_data_access_card.jpg` is a screenshot of the eMASS interface, not a diagram, and has no source file.
+
 ## Building an eMASS Client SDK
 The API clients are generated utilizing the [OpenAPI Generator](https://github.com/OpenAPITools/openapi-generator) CLI.
 
