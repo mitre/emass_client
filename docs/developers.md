@@ -66,12 +66,15 @@ The diagrams in the README are written in [D2](https://d2lang.com/). Each has a 
 | Repository architecture | `images/emass_client_architecture.d2` | `images/emass_client_architecture.svg` |
 | Client applications | `images/emass_client_applications.d2` | `images/emass_client_applications.svg` |
 
-To change a diagram, edit the `.d2` file, render it, and commit both files:
+To change a diagram, edit the `.d2` file, render it, and commit both files. To add one, create a new `.d2` file in `images/`; nothing else needs to change.
 
 ```script
-d2 images/emass_client_architecture.d2 images/emass_client_architecture.svg
-d2 images/emass_client_applications.d2 images/emass_client_applications.svg
+npm run diagrams
 ```
+
+That renders every `.d2` source to an `.svg` of the same name beside it. It requires the [`d2`](https://d2lang.com/tour/install) command.
+
+`docs.yml` checks the diagrams on every pull request: each source must have an image, each must render, and a source whose change alters the drawing must have had its image re-rendered. The same checks run locally with `npm run diagrams:check`. When the site is published the diagrams are rendered again from their sources.
 
 `images/emass_data_access_card.jpg` is a screenshot of the eMASS interface, not a diagram, and has no source file.
 
