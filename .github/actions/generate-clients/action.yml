@@ -48,9 +48,11 @@ runs:
         rm -R src/typescript_client && mv typescript-axios-client src/typescript_client
         rm -R src/python_client && mv python-client src/python_client
         rm -R src/go_client && mv go-client src/go_client
-        # The Go module is consumed straight from this directory, so it carries
-        # the project's license and notice, copied unchanged.
-        cp LICENSE.md NOTICE.md src/go_client/
+        # Every client is distributed on its own, from its own directory, so
+        # each carries the project's license and notice, copied unchanged.
+        for client in ruby_client typescript_client python_client go_client; do
+          cp LICENSE.md NOTICE.md "src/$client/"
+        done
 
     - name: Set up Go 🔧
       uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
