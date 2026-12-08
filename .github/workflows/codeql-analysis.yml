@@ -35,19 +35,22 @@ jobs:
     - name: Checkout code from the repository
       uses: actions/checkout@v5
 
-    # Initializes the CodeQL tools for scanning.
-    - name: Initialize CodeQL
-      uses: github/codeql-action/init@v4
-      with:
-        languages: ${{ matrix.language }}
-        build-mode: ${{ matrix.build-mode }}
-
+    # Go must be installed before CodeQL is initialized. CodeQL puts a tracing
+    # wrapper for `go` first on the PATH; installing Go afterwards puts the real
+    # binary ahead of it, the build is not traced, and CodeQL sees no Go code.
     - name: Set up Go
       if: matrix.build-mode == 'manual'
       uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
       with:
         go-version: stable
         cache-dependency-path: src/go_client/go.sum
+
+    # Initializes the CodeQL tools for scanning.
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v4
+      with:
+        languages: ${{ matrix.language }}
+        build-mode: ${{ matrix.build-mode }}
 
     # CodeQL analyses the Go code this step compiles.
     - name: Build the Go client
