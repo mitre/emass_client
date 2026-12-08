@@ -23,7 +23,7 @@ const configuration = new Configuration();
 const apiInstance = new DeviceScanResultsApi(configuration);
 
 let systemId: number; //**System Id**: The unique system record identifier. (default to undefined)
-let scanType: 'acasAsrArf' | 'acasNessus' | 'disaStigViewerCklCklb' | 'disaStigViewerCmrs' | 'policyAuditor' | 'scapComplianceChecker'; //**Scan Type**: The file scan type to upload (default to 'disaStigViewerCklCklb')
+let scanType: 'acasAsrArf' | 'acasNessus' | 'disaStigViewerCklCklb' | 'disaStigViewerCmrs' | 'policyAuditor' | 'scapComplianceChecker'; //**Scan Type**: The file scan type to upload (default to undefined)
 let filename: File; //The file to upload. Can be a single file or a .zip file. (default to undefined)
 let isBaseline: boolean; //**Is Baseline**: Indicates that the imported file represents a baseline scan that includes all findings and results. Importing as a baseline scan, which assumes a common set of scan policies are used when conducting a scan, will replace a device\'s findings for a specific Benchmark. Applicable to ASR/ARF scans only.  (optional) (default to false)
 
@@ -40,7 +40,7 @@ const { status, data } = await apiInstance.addScanResultsBySystemId(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **systemId** | [**number**] | **System Id**: The unique system record identifier. | defaults to undefined|
-| **scanType** | [**&#39;acasAsrArf&#39; | &#39;acasNessus&#39; | &#39;disaStigViewerCklCklb&#39; | &#39;disaStigViewerCmrs&#39; | &#39;policyAuditor&#39; | &#39;scapComplianceChecker&#39;**]**Array<&#39;acasAsrArf&#39; &#124; &#39;acasNessus&#39; &#124; &#39;disaStigViewerCklCklb&#39; &#124; &#39;disaStigViewerCmrs&#39; &#124; &#39;policyAuditor&#39; &#124; &#39;scapComplianceChecker&#39; &#124; &#39;11184809&#39;>** | **Scan Type**: The file scan type to upload | defaults to 'disaStigViewerCklCklb'|
+| **scanType** | [**&#39;acasAsrArf&#39; | &#39;acasNessus&#39; | &#39;disaStigViewerCklCklb&#39; | &#39;disaStigViewerCmrs&#39; | &#39;policyAuditor&#39; | &#39;scapComplianceChecker&#39;**]**Array<&#39;acasAsrArf&#39; &#124; &#39;acasNessus&#39; &#124; &#39;disaStigViewerCklCklb&#39; &#124; &#39;disaStigViewerCmrs&#39; &#124; &#39;policyAuditor&#39; &#124; &#39;scapComplianceChecker&#39; &#124; &#39;11184809&#39;>** | **Scan Type**: The file scan type to upload | defaults to undefined|
 | **filename** | [**File**] | The file to upload. Can be a single file or a .zip file. | defaults to undefined|
 | **isBaseline** | [**boolean**] | **Is Baseline**: Indicates that the imported file represents a baseline scan that includes all findings and results. Importing as a baseline scan, which assumes a common set of scan policies are used when conducting a scan, will replace a device\&#39;s findings for a specific Benchmark. Applicable to ASR/ARF scans only.  | (optional) defaults to false|
 

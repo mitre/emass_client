@@ -324,7 +324,7 @@ with emass_client.ApiClient(configuration) as api_client:
     control_acronyms = 'control_acronyms_example' # str | **Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional)
     assessment_procedures = 'assessment_procedures_example' # str | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). (optional)
     ccis = 'ccis_example' # str | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). (optional)
-    system_only = True # bool | **Systems Only**: Indicates that only system(s) information is retrieved. (optional) (default to True)
+    system_only = False # bool | **Systems Only**: Indicates that only system(s) information is retrieved. (optional) (default to False)
 
     try:
         # Get one or many artifacts in a system
@@ -347,7 +347,7 @@ Name | Type | Description  | Notes
  **control_acronyms** | **str**| **Control Acronym**: Filter query by given system acronym (single value or comma separated). | [optional] 
  **assessment_procedures** | **str**| **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | [optional] 
  **ccis** | **str**| **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | [optional] 
- **system_only** | **bool**| **Systems Only**: Indicates that only system(s) information is retrieved. | [optional] [default to True]
+ **system_only** | **bool**| **Systems Only**: Indicates that only system(s) information is retrieved. | [optional] [default to False]
 
 ### Return type
 

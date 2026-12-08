@@ -106,7 +106,7 @@ func main() {
 	controlAcronyms := "controlAcronyms_example" // string | **Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional)
 	assessmentProcedures := "assessmentProcedures_example" // string | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). (optional)
 	ccis := "ccis_example" // string | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). (optional)
-	latestOnly := true // bool | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. (optional) (default to true)
+	latestOnly := true // bool | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -139,7 +139,7 @@ Name | Type | Description  | Notes
  **controlAcronyms** | **string** | **Control Acronym**: Filter query by given system acronym (single value or comma separated). | 
  **assessmentProcedures** | **string** | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | 
  **ccis** | **string** | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | 
- **latestOnly** | **bool** | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. | [default to true]
+ **latestOnly** | **bool** | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. | 
 
 ### Return type
 

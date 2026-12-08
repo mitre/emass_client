@@ -29,7 +29,7 @@ import (
 )
 
 func main() {
-	includeInactive := true // bool | **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. (optional) (default to true)
+	includeInactive := true // bool | **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. (optional) (default to false)
 	registrationType := "registrationType_example" // string | **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -55,7 +55,7 @@ Other parameters are passed through a pointer to a apiGetWorkflowDefinitionsRequ
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **includeInactive** | **bool** | **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. | [default to true]
+ **includeInactive** | **bool** | **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. | [default to false]
  **registrationType** | **string** | **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  | 
 
 ### Return type

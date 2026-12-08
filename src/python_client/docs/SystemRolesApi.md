@@ -156,8 +156,8 @@ configuration.api_key['userId'] = os.environ["API_KEY"]
 with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.SystemRolesApi(api_client)
-    role_category = 'PAC' # str | **Role Category**: The system role category been queried (default to 'PAC')
-    role = 'IAO' # str | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. (default to 'IAO')
+    role_category = 'PAC' # str | **Role Category**: The system role category been queried
+    role = 'IAO' # str | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA.
     policy = 'rmf' # str | **System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems. (optional) (default to 'rmf')
 
     try:
@@ -176,8 +176,8 @@ with emass_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **role_category** | **str**| **Role Category**: The system role category been queried | [default to &#39;PAC&#39;]
- **role** | **str**| **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. | [default to &#39;IAO&#39;]
+ **role_category** | **str**| **Role Category**: The system role category been queried | 
+ **role** | **str**| **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. | 
  **policy** | **str**| **System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems. | [optional] [default to &#39;rmf&#39;]
 
 ### Return type

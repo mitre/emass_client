@@ -22,7 +22,7 @@ module EmassClient
     # Get workflow definitions in a site
     # View all workflow schemas available on the eMASS instance filtered by status `includeInactive` and registration type `registrationType`.
     # @param [Hash] opts the optional parameters
-    # @option opts [Boolean] :include_inactive **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. (default to true)
+    # @option opts [Boolean] :include_inactive **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. (default to false)
     # @option opts [String] :registration_type **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc 
     # @return [WorkflowDefinitionResponseGet]
     def get_workflow_definitions(opts = {})
@@ -33,7 +33,7 @@ module EmassClient
     # Get workflow definitions in a site
     # View all workflow schemas available on the eMASS instance filtered by status &#x60;includeInactive&#x60; and registration type &#x60;registrationType&#x60;.
     # @param [Hash] opts the optional parameters
-    # @option opts [Boolean] :include_inactive **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. (default to true)
+    # @option opts [Boolean] :include_inactive **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. (default to false)
     # @option opts [String] :registration_type **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc 
     # @return [Array<(WorkflowDefinitionResponseGet, Integer, Hash)>] WorkflowDefinitionResponseGet data, response status code and response headers
     def get_workflow_definitions_with_http_info(opts = {})
