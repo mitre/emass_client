@@ -99,7 +99,7 @@ rm -R src/go_client && mv go-client src/go_client
 cp LICENSE.md NOTICE.md src/go_client/
 ```
 
-The second command gives the Go module the project's license and notice, unchanged. A Go module is consumed straight from its directory, and only files inside that directory are part of it.
+The second command gives the client the project's license and notice, unchanged. Do the same for each client you regenerate: every client is packaged and distributed from its own directory, so the files have to be inside it.
 
 For Go, finish as CI does — the generator emits unformatted code, and writes require blocks the client does not use:
 
