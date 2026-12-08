@@ -19,7 +19,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: ['ruby', 'javascript', 'typescript']
+        include:
+          - language: ruby
+            build-mode: none
+          - language: javascript
+            build-mode: none
+          - language: typescript
+            build-mode: none
+          # Go is compiled, and its module lives in a subdirectory, so it is
+          # built explicitly below instead of relying on autobuild to find it.
+          - language: go
+            build-mode: manual
 
     steps:
     - name: Checkout code from the repository
@@ -30,6 +40,21 @@ jobs:
       uses: github/codeql-action/init@v4
       with:
         languages: ${{ matrix.language }}
+        build-mode: ${{ matrix.build-mode }}
+
+    - name: Set up Go
+      if: matrix.build-mode == 'manual'
+      uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+      with:
+        go-version: stable
+        cache-dependency-path: src/go_client/go.sum
+
+    # CodeQL analyses the Go code this step compiles.
+    - name: Build the Go client
+      if: matrix.build-mode == 'manual'
+      run: |
+        cd src/go_client
+        go build ./...
 
     # Perform CodeQL Analysis
     - name: Perform CodeQL Analysis
