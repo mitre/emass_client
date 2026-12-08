@@ -78,13 +78,13 @@ For detailed information on generating eMASS clients for additional programming 
 ## Repository Architecture
 The process provided by this repository is depicted by the architecture diagram below. In a nutshell, it hosts the eMASS API specification, documentation, interactive visualization tools, and generates clients for the following languages: `ruby`, `typescript`, `python`, and `go`. 
 <div align="center">
-  <img src="images/emass_client_architecture.jpg" alt="Repository Architecture" title="Repository Architecture">
+  <img src="images/emass_client_architecture.svg" alt="Repository Architecture" title="Repository Architecture">
 </div>
 
 ### Client Application
 The ``emass_client`` executable packages can be included in other projects, or used to build CLI tools that require access to an eMASS instance, as demonstrated by the diagram below.
 <div align="center">
-  <img src="images/emass_client_applications.jpg" alt="Client Architecture" title="Client Architecture">
+  <img src="images/emass_client_applications.svg" alt="Client Architecture" title="Client Architecture">
 </div>
 
 ## NOTICE
