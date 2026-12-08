@@ -1,33 +1,28 @@
 # Developers Instructions
 
-The documentation provided in this repository describes the eMASS REST API structure. It is an OpenAPI (v3.0.3) specification compliant describing and visualizing the eMASS RESTful API web services (endpoints).
+The documentation provided in this repository describes the eMASS REST API structure. It is an OpenAPI (v3.0.3) compliant specification, `docs/eMASSRestOpenApi.yaml`, describing the eMASS RESTful API web services (endpoints).
 
-The API is documented in YAML and can be viewed utilizing Swagger Editor or Visual Studio Code (VSC) with swagger and yaml extensions.
+The API is documented in YAML and can be viewed with Swagger Editor or Visual Studio Code (VSC) with Swagger and YAML extensions.
+
+The commands on this page are run from the repository root.
 
 ## Visualizing 
 ### Viewing the API via Swagger
 
-There are online tool options for viewing and editing OpenAPI compliant RESTfull APIs like the eMASS API documentations. Some of these tools are Swagger Editor or SwaggerHub. 
+There are online tools for viewing and editing OpenAPI compliant RESTful APIs such as the eMASS API, for example Swagger Editor and SwaggerHub.
 
 
 ***Note***: We recommend utilizing the instruction provided here for viewing or editing the eMASS API.
 
 ### Generate the API documentation (html)
-The generated eMASS API documentation is available in the [eMASS API Specification](https://mitre.github.io/emass_client/docs/redoc/) page
+The generated eMASS API documentation is published on the [eMASS API Specification](https://mitre.github.io/emass_client/docs/redoc/) page. The `docs.yml` workflow builds it from the specification with `redoc-cli` each time the site is published, so the published page follows the specification on `main`.
 
-To generate the API documentation, viewable on a dependency-free (and nice looking) HTML use the `redoc-cli` command line tool.
-
-
-Install the tool via `npm`:
+To build the same page locally, for example to preview a change to the specification:
 ```bash
-npm install -g redoc-cli
-```
-To generate the HTML document, use the following command:
-```bash
-redoc-cli bundle -o ./output/eMASS.html eMASSRestOpenApi.yaml
+npx redoc-cli bundle docs/eMASSRestOpenApi.yaml -o output/eMASS.html
 ```
 
-The command above places the generated HTML file (eMASS.html) in a subfolder called output. The command assumes that the eMASSRestApi.yaml is in the current working directory. The generated file can be viewed in any web browser.
+The command writes a single dependency-free HTML file, `output/eMASS.html`, which can be opened in any web browser.
 
 ## Development Environment
 ### Setting up Visual Studio Code (VSC)
@@ -45,19 +40,19 @@ npm install -g @stoplight/prism-cli
 
 Run the prism server on the localhost, use the -p parameter to set the port (using 4010)
 ``` node
-prism mock -p 4010 eMASSRestOpenApi.yaml
+prism mock -p 4010 docs/eMASSRestOpenApi.yaml
 ```
 
 To invoke the mock server interactive use the -d parameter (provides fake responses using x-faker)
 ``` node
-prism mock -d -p 4010 eMASSRestOpenAPI.yaml
+prism mock -d -p 4010 docs/eMASSRestOpenApi.yaml
 ```
 **Note:**
-* The Prism starting commands above assumes that the current path contains the eMASSRestAPI.yaml file
+* The Prism commands above are run from the repository root
 * If using VSC, Prism restarts automatically when the yaml file is modified and saved
-* Use `npx` instead of `npm` to install packages locally, but still be able to run them as if they were global
+* Use `npx` to run these tools without installing them globally, for example `npx @stoplight/prism-cli mock -p 4010 docs/eMASSRestOpenApi.yaml`
 
-Now you can access the mock API endpoints utilizing either CURL or the Swagger Editor. The following curl command invokes the systems endpoint with a path parameter of policy=rmf:
+Now you can access the mock API endpoints utilizing either CURL or the Swagger Editor. The following curl command invokes the systems endpoint with a query parameter of policy=rmf:
 ``` node
 curl -X GET "http://localhost:4010/api/systems?policy=rmf" -H  "accept: application/json" -H  "api-key: f32516cc-57d3-43f5-9e16-8f86780a4cce" -H  "user-uid: 1647389405"
 ```
@@ -66,7 +61,7 @@ curl -X GET "http://localhost:4010/api/systems?policy=rmf" -H  "accept: applicat
 ## Building an eMASS Client SDK
 The API clients are generated utilizing the [OpenAPI Generator](https://github.com/OpenAPITools/openapi-generator) CLI.
 
-**Note:** Currently there are four (4) client SDKs (ruby, typscript-axios, python, and go) that are automatically generated utilizing GitHub action implemented within this repository. They are generated when a push to the main branch occurs and the API specification file has been modified.
+**Note:** Currently there are four (4) client SDKs (ruby, typescript-axios, python, and go) generated in this repository. They are regenerated with `npm run generate` and committed together with the specification change that produced them; a GitHub Actions check on each pull request confirms the committed clients match the generator output.
 
 The Go client differs from the other three in two ways worth knowing:
 
@@ -145,7 +140,7 @@ Follow these steps to generate an eMASS client for additional supported language
   
   To generate the client use the following command ([more details](https://github.com/OpenAPITools/openapi-generator#3---usage)):
   ```script
-  java -jar openapi-generator-cli generate -i eMASSRestOpenApi.yaml -g [language] -t templates\directory -c templates\config.json -o output\directory
+  java -jar openapi-generator-cli generate -i docs/eMASSRestOpenApi.yaml -g [language] -t templates\directory -c templates\config.json -o output\directory
   ```
   Where:
   
