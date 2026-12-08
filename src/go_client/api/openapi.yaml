@@ -328,7 +328,6 @@ paths:
         name: registrationType
         required: false
         schema:
-          default: regular
           type: string
         style: form
       - description: "**DoD Cyber Hygiene Scorecard**: Used to filter results to only\
@@ -338,7 +337,6 @@ paths:
         name: reportsForScorecard
         required: false
         schema:
-          default: true
           type: boolean
           x-faker: random.boolean
         style: form
@@ -652,7 +650,6 @@ paths:
         name: acronyms
         required: false
         schema:
-          default: PM-6
           type: string
         style: form
       responses:
@@ -4013,7 +4010,6 @@ paths:
         name: registrationType
         required: false
         schema:
-          default: regular
           type: string
         style: form
       responses:
@@ -10062,7 +10058,6 @@ components:
       name: registrationType
       required: false
       schema:
-        default: regular
         type: string
       style: form
     ditprId:
@@ -10109,7 +10104,6 @@ components:
       name: acronyms
       required: false
       schema:
-        default: PM-6
         type: string
       style: form
     includeDitprMetrics:
@@ -10150,7 +10144,6 @@ components:
       name: reportsForScorecard
       required: false
       schema:
-        default: true
         type: boolean
         x-faker: random.boolean
       style: form

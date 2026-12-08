@@ -77,7 +77,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **acronyms** | **String** | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). | [optional][default to &#39;PM-6&#39;] |
+| **acronyms** | **String** | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). | [optional] |
 
 ### Return type
 

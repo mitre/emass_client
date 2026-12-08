@@ -24,7 +24,7 @@ const configuration = new Configuration();
 const apiInstance = new ControlsApi(configuration);
 
 let systemId: number; //**System Id**: The unique system record identifier. (default to undefined)
-let acronyms: string; //**Acronym**: The system acronym(s) being queried (single value or comma delimited values). (optional) (default to 'PM-6')
+let acronyms: string; //**Acronym**: The system acronym(s) being queried (single value or comma delimited values). (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getSystemControls(
     systemId,
@@ -37,7 +37,7 @@ const { status, data } = await apiInstance.getSystemControls(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **systemId** | [**number**] | **System Id**: The unique system record identifier. | defaults to undefined|
-| **acronyms** | [**string**] | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). | (optional) defaults to 'PM-6'|
+| **acronyms** | [**string**] | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). | (optional) defaults to undefined|
 
 
 ### Return type

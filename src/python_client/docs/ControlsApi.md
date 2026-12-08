@@ -61,7 +61,7 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.ControlsApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    acronyms = 'PM-6' # str | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). (optional) (default to 'PM-6')
+    acronyms = 'acronyms_example' # str | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). (optional)
 
     try:
         # Get control information in a system for one or many controls
@@ -80,7 +80,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **acronyms** | **str**| **Acronym**: The system acronym(s) being queried (single value or comma delimited values). | [optional] [default to &#39;PM-6&#39;]
+ **acronyms** | **str**| **Acronym**: The system acronym(s) being queried (single value or comma delimited values). | [optional] 
 
 ### Return type
 

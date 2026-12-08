@@ -89,8 +89,8 @@ let ditprId: string; //**DITPR ID**: Filter query by DoD Information Technology 
 let includeDecommissioned: boolean; //**Include Decommissioned Systems**: Indicates if decommissioned systems are retrieved. If no value is specified, the default returns true to include decommissioned systems. (optional) (default to true)
 let includeDitprMetrics: boolean; //**Include DITPR**: Indicates if DITPR metrics are retrieved. This query string parameter cannot be used in conjunction with the following parameters:   - ditprId   - coamsId  If no value is specified, the default returns false to not include DITPR Metrics. (optional) (default to false)
 let policy: 'diacap' | 'rmf' | 'reporting'; //**System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems. (optional) (default to 'rmf')
-let registrationType: string; //**Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  (optional) (default to 'regular')
-let reportsForScorecard: boolean; //**DoD Cyber Hygiene Scorecard**: Used to filter results to only return systems that report to the DoD Cyber Hygiene Scorecard. (optional) (default to true)
+let registrationType: string; //**Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  (optional) (default to undefined)
+let reportsForScorecard: boolean; //**DoD Cyber Hygiene Scorecard**: Used to filter results to only return systems that report to the DoD Cyber Hygiene Scorecard. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getSystems(
     coamsId,
@@ -112,8 +112,8 @@ const { status, data } = await apiInstance.getSystems(
 | **includeDecommissioned** | [**boolean**] | **Include Decommissioned Systems**: Indicates if decommissioned systems are retrieved. If no value is specified, the default returns true to include decommissioned systems. | (optional) defaults to true|
 | **includeDitprMetrics** | [**boolean**] | **Include DITPR**: Indicates if DITPR metrics are retrieved. This query string parameter cannot be used in conjunction with the following parameters:   - ditprId   - coamsId  If no value is specified, the default returns false to not include DITPR Metrics. | (optional) defaults to false|
 | **policy** | [**&#39;diacap&#39; | &#39;rmf&#39; | &#39;reporting&#39;**]**Array<&#39;diacap&#39; &#124; &#39;rmf&#39; &#124; &#39;reporting&#39; &#124; &#39;11184809&#39;>** | **System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems. | (optional) defaults to 'rmf'|
-| **registrationType** | [**string**] | **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  | (optional) defaults to 'regular'|
-| **reportsForScorecard** | [**boolean**] | **DoD Cyber Hygiene Scorecard**: Used to filter results to only return systems that report to the DoD Cyber Hygiene Scorecard. | (optional) defaults to true|
+| **registrationType** | [**string**] | **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  | (optional) defaults to undefined|
+| **reportsForScorecard** | [**boolean**] | **DoD Cyber Hygiene Scorecard**: Used to filter results to only return systems that report to the DoD Cyber Hygiene Scorecard. | (optional) defaults to undefined|
 
 
 ### Return type
