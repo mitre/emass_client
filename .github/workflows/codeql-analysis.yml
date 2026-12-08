@@ -26,6 +26,8 @@ jobs:
             build-mode: none
           - language: typescript
             build-mode: none
+          - language: python
+            build-mode: none
           # Go is compiled, and its module lives in a subdirectory, so it is
           # built explicitly below instead of relying on autobuild to find it.
           - language: go
