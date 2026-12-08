@@ -12,7 +12,7 @@
 // Requires the `d2` command: https://d2lang.com/
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +59,15 @@ export function sourcesChangedWithoutImage(changedFiles, outputChanged = () => t
 
 function d2(args, root) {
   execFileSync('d2', args, { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
+}
+
+/**
+ * Render one source to one image. D2 writes its output readable by the owner
+ * only; an image is a published file, so it is made readable by everyone.
+ */
+export function renderDiagram(root, source, output) {
+  d2([source, output], root);
+  chmodSync(join(root, output), 0o644);
 }
 
 function git(args, root) {
@@ -122,7 +131,7 @@ function main(argv) {
   const sources = findSources(root);
   if (!argv.includes('--check')) {
     for (const source of sources) {
-      d2([source, imagePathFor(source)], root);
+      renderDiagram(root, source, imagePathFor(source));
       console.log(`rendered ${source} -> ${imagePathFor(source)}`);
     }
     return 0;
