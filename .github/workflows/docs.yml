@@ -44,6 +44,34 @@ jobs:
         with:
           # Nothing here pushes; keep GITHUB_TOKEN out of the workspace git config.
           persist-credentials: false
+          # Full history, so the diagram check can compare with the base commit.
+          fetch-depth: 0
+
+      - name: Set up Node 🔧
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # The diagrams are D2 sources rendered to SVG. The D2 version is not
+      # pinned: the checks below do not depend on which version rendered an image.
+      - name: Set up D2 🔧
+        uses: d2lang/setup-d2@225acc6be5fbc727f47706f3743327cf17745c7a # v1.0.0
+
+      - name: Test the repository tooling 🧪
+        run: npm test
+
+      # Every source must have an image beside it and must render. On a pull
+      # request, a source whose change alters the drawing must have had its image
+      # re-rendered.
+      - name: Check the diagrams
+        env:
+          DIAGRAMS_BASE: ${{ github.event.pull_request.base.sha }}
+        run: npm run diagrams:check
+
+      # Render the diagrams from their sources, so the published site always
+      # shows the current ones.
+      - name: Render the diagrams 🏭
+        run: npm run diagrams
 
       # Build the API reference from the specification, so the published page
       # cannot fall behind it.
