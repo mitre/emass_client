@@ -130,11 +130,12 @@ cd ../../test/go_consumer && go test ./... -count=1
 
 Two things to keep in mind when editing `openapitools.json`. The generator name is not always the directory name: TypeScript generates with `typescript-axios` but keeps its config and templates under `typescript`. And `templateDir` is never optional — leaving it out silently drops this repository's template overrides.
 
-Go has three overrides, each carrying a comment at the top of the file stating what it changes and why:
+Go has four overrides, each carrying a comment at the top of the file stating what it changes and why:
 
 | Template | What it changes |
 |---|---|
 | `api.mustache` | An optional query parameter the caller did not set is not sent; a failed read of a file being uploaded is returned instead of discarded. |
+| `client.mustache` | With `Debug` set, the logged copy of a request shows `REDACTED` in place of the `api-key` and `user-uid` values (and of `Authorization`, `Proxy-Authorization` and `Cookie`). The request sent is unchanged. |
 | `configuration.mustache` | The default HTTP client refuses a redirect to another host, rather than carrying `api-key` and `user-uid` there. The policy is exported as `RefuseCrossHostRedirect` so a caller that supplies its own HTTP client can keep it. |
 | `README.mustache` | One authorization example carrying both required headers, in place of the stock one-per-scheme examples; plus instance, client-certificate and behaviour notes. |
 
