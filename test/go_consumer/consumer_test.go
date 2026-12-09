@@ -4,13 +4,16 @@
 package consumer_test
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"io"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
 
 	emass "github.com/mitre/emass_client/src/go_client/v3"
@@ -331,5 +334,49 @@ func TestInlineArrayItemBodyIsTyped(t *testing.T) {
 	}
 	if len(sent) != 1 || sent[0]["controlAcronym"] != "AC-3" || sent[0]["comments"] != "approved" {
 		t.Errorf("sent %s, want one item with controlAcronym AC-3 and comments approved", (*got)[0].body)
+	}
+}
+
+// Debug logging dumps each request. The dump must not carry the two keys, and
+// taking it must not change what is sent.
+func TestDebugLogDoesNotCarryTheCredentials(t *testing.T) {
+	client, got := serve(t, http.StatusOK, "application/json", `{"meta":{"code":200},"data":[]}`)
+	client.GetConfig().Debug = true
+
+	var logged bytes.Buffer
+	previous := log.Writer()
+	log.SetOutput(&logged)
+	t.Cleanup(func() { log.SetOutput(previous) })
+
+	item := emass.NewCacRequestPostBodyItem("AC-3")
+	_, _, err := client.CACAPI.AddSystemCac(auth(t), system).
+		CacRequestPostBodyItem([]emass.CacRequestPostBodyItem{*item}).Execute()
+	if err != nil {
+		t.Fatalf("the call failed: %v", err)
+	}
+
+	dump := logged.String()
+	if !strings.Contains(dump, "POST /api/systems/123/approval/cac") {
+		t.Fatalf("the request was not logged: %q", dump)
+	}
+	for name, secret := range map[string]string{"api-key": apiKey, "user-uid": userUID} {
+		if strings.Contains(dump, secret) {
+			t.Errorf("the debug log contains the %s value", name)
+		}
+		if !strings.Contains(dump, name+": REDACTED") {
+			t.Errorf("the debug log does not show %s as redacted: %q", name, dump)
+		}
+	}
+	if !strings.Contains(dump, `"controlAcronym":"AC-3"`) {
+		t.Errorf("the debug log lost the request body: %q", dump)
+	}
+
+	sent := (*got)[0]
+	if sent.header.Get("api-key") != apiKey || sent.header.Get("user-uid") != userUID {
+		t.Errorf("the server received api-key %q and user-uid %q, want the real values",
+			sent.header.Get("api-key"), sent.header.Get("user-uid"))
+	}
+	if !strings.Contains(string(sent.body), `"controlAcronym":"AC-3"`) {
+		t.Errorf("the server received body %q, want the CAC item", sent.body)
 	}
 }

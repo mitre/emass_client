@@ -450,9 +450,10 @@ cfg.HTTPClient = &http.Client{
   `cfg.HTTPClient` replaces this default and the guard with it: a client you
   supply follows redirects to any host unless its `CheckRedirect` is set to
   `emass_client.RefuseCrossHostRedirect`, as in the example above.
-- **`cfg.Debug = true` logs the credentials.** It dumps whole requests and
-  responses through the standard logger, both keys included. Do not leave it on
-  where the log is kept.
+- **`cfg.Debug = true` logs whole requests and responses** through the standard
+  logger. The values of the two keys are replaced with `REDACTED`; request and
+  response bodies are logged as they are. Do not leave it on where the log is
+  kept.
 - **The artifacts export sends `Accept: application/json`** even though it returns
   `application/octet-stream`. The header is built from every response the
   specification declares for the operation, and its error responses are JSON;
