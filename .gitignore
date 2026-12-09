@@ -108,3 +108,6 @@ typings/
 /typescript-axios-client/
 /python-client/
 /go-client/
+
+# ReDoc API reference: built by the docs workflow on each publish
+/docs/redoc/
