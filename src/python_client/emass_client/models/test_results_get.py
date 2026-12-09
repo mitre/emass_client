@@ -22,21 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TestResultsGet(BaseModel):
     """
     TestResultsGet
     """ # noqa: E501
-    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS identifier. Will need to provide correct number", alias="systemId")
-    control: Optional[StrictStr] = Field(default=None, description="[Read-Only] Control acronym associated with the test result. NIST SP 800-53 Revision 4 defined.")
-    cci: Optional[StrictStr] = Field(default=None, description="[Required] CCI associated with test result.")
-    assessment_procedure: Optional[StrictStr] = Field(default=None, description="[Required] The Security Control Assessment Procedure being assessed.", alias="assessmentProcedure")
-    is_inherited: Optional[StrictBool] = Field(default=None, description="[Read-only] Indicates whether a test result is inherited.", alias="isInherited")
-    tested_by: Optional[StrictStr] = Field(default=None, description="[Required] Last Name, First Name. 100 Characters.", alias="testedBy")
-    test_date: Optional[StrictInt] = Field(default=None, description="[Required] Unix time format.", alias="testDate")
-    description: Optional[StrictStr] = Field(default=None, description="[Required] Include description of test result. 4000 Characters.")
-    type: Optional[StrictStr] = Field(default=None, description="[Read-Only] Indicates the location in the Control Approval Chain when the test result is submitted.")
-    compliance_status: Optional[StrictStr] = Field(default=None, description="[Required] Test result compliance status", alias="complianceStatus")
+    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS identifier. Will need to provide correct number", alias="systemId", json_schema_extra={"examples": [35]})
+    control: Optional[StrictStr] = Field(default=None, description="[Read-Only] Control acronym associated with the test result. NIST SP 800-53 Revision 4 defined.", json_schema_extra={"examples": ["AC-3"]})
+    cci: Optional[StrictStr] = Field(default=None, description="[Required] CCI associated with test result.", json_schema_extra={"examples": ["000002"]})
+    assessment_procedure: Optional[StrictStr] = Field(default=None, description="[Required] The Security Control Assessment Procedure being assessed.", alias="assessmentProcedure", json_schema_extra={"examples": ["AC-1.1"]})
+    is_inherited: Optional[StrictBool] = Field(default=None, description="[Read-only] Indicates whether a test result is inherited.", alias="isInherited", json_schema_extra={"examples": [True]})
+    tested_by: Optional[StrictStr] = Field(default=None, description="[Required] Last Name, First Name. 100 Characters.", alias="testedBy", json_schema_extra={"examples": ["Smith, Joe"]})
+    test_date: Optional[StrictInt] = Field(default=None, description="[Required] Unix time format.", alias="testDate", json_schema_extra={"examples": [1638741770]})
+    description: Optional[StrictStr] = Field(default=None, description="[Required] Include description of test result. 4000 Characters.", json_schema_extra={"examples": ["Test result description"]})
+    type: Optional[StrictStr] = Field(default=None, description="[Read-Only] Indicates the location in the Control Approval Chain when the test result is submitted.", json_schema_extra={"examples": ["Self-Assessment"]})
+    compliance_status: Optional[StrictStr] = Field(default=None, description="[Required] Test result compliance status", alias="complianceStatus", json_schema_extra={"examples": ["Compliant"]})
     __properties: ClassVar[List[str]] = ["systemId", "control", "cci", "assessmentProcedure", "isInherited", "testedBy", "testDate", "description", "type", "complianceStatus"]
 
     @field_validator('compliance_status')
@@ -50,7 +51,8 @@ class TestResultsGet(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -62,8 +64,7 @@ class TestResultsGet(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

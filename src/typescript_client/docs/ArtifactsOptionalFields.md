@@ -1,0 +1,34 @@
+# ArtifactsOptionalFields
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**name** | **string** | [Optional] Artifact name. Character Limit &#x3D; 100. | [optional] [default to undefined]
+**description** | **string** | [Optional] Artifact description. 10,000 Characters. | [optional] [default to undefined]
+**referencePageNumber** | **string** | [Optional] Artifact reference page number. 50 Characters. | [optional] [default to undefined]
+**assessmentProcedures** | **string** | [Optional] The Security Control Assessment Procedure being associated with the artifact. | [optional] [default to undefined]
+**controls** | **string** | [Optional] Control acronym associated with the artifact. NIST SP 800-53 Revision 4 defined. | [optional] [default to undefined]
+**expirationDate** | **number** | [Optional] Date Artifact expires and requires review. In Unix Date format. | [optional] [default to undefined]
+**lastReviewedDate** | **number** | [Optional] Date Artifact was last reviewed. Unix time format. | [optional] [default to undefined]
+**signedDate** | **number** | [Optional] Date artifact was signed. Unix time format. | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { ArtifactsOptionalFields } from '@mitre/emass_client';
+
+const instance: ArtifactsOptionalFields = {
+    name,
+    description,
+    referencePageNumber,
+    assessmentProcedures,
+    controls,
+    expirationDate,
+    lastReviewedDate,
+    signedDate,
+};
+```
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

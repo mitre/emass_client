@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost:4010*
 
 ## add_system_pac
 
-> <PacResponsePost> add_system_pac(system_id, request_body)
+> <PacResponsePost> add_system_pac(system_id, pac_request_post_body_item)
 
 Initiate system workflow for review
 
@@ -41,11 +41,11 @@ end
 
 api_instance = EmassClient::PACApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-request_body = [3.56] # Array<Object> | Example request body for adding system package to PAC for review
+pac_request_post_body_item = [EmassClient::PacRequestPostBodyItem.new({workflow: 'Assess and Authorize', name: 'Package name text', comments: 'Comments text.'})] # Array<PacRequestPostBodyItem> | Example request body for adding system package to PAC for review
 
 begin
   # Initiate system workflow for review
-  result = api_instance.add_system_pac(system_id, request_body)
+  result = api_instance.add_system_pac(system_id, pac_request_post_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling PACApi->add_system_pac: #{e}"
@@ -56,12 +56,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<PacResponsePost>, Integer, Hash)> add_system_pac_with_http_info(system_id, request_body)
+> <Array(<PacResponsePost>, Integer, Hash)> add_system_pac_with_http_info(system_id, pac_request_post_body_item)
 
 ```ruby
 begin
   # Initiate system workflow for review
-  data, status_code, headers = api_instance.add_system_pac_with_http_info(system_id, request_body)
+  data, status_code, headers = api_instance.add_system_pac_with_http_info(system_id, pac_request_post_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <PacResponsePost>
@@ -75,7 +75,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **request_body** | [**Array&lt;Object&gt;**](Object.md) | Example request body for adding system package to PAC for review |  |
+| **pac_request_post_body_item** | [**Array&lt;PacRequestPostBodyItem&gt;**](PacRequestPostBodyItem.md) | Example request body for adding system package to PAC for review |  |
 
 ### Return type
 

@@ -209,7 +209,7 @@ class TestSystems(unittest.TestCase):
                 workstations = 10,
                 servers = 5,
                 connectivity_ccsd = [
-                    emass_client.models.system_ccsd_connectivity.System CCSD Connectivity(
+                    emass_client.models.system_ccsd_connectivity.SystemCCSDConnectivity(
                         ccsd_number = 'CCSD-579', 
                         connectivity = 'Not Yet Authorized', )
                     ]

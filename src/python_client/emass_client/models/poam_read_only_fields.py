@@ -22,19 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PoamReadOnlyFields(BaseModel):
     """
     PoamReadOnlyFields
     """ # noqa: E501
-    condition_id: Optional[StrictStr] = Field(default=None, description="[Read-Only] Unique identifier of the authorization term/condition linked to the POA&M Item.", alias="conditionId")
-    is_inherited: Optional[StrictBool] = Field(default=None, description="[Read-only] Indicates whether a test result is inherited.", alias="isInherited")
-    cci: Optional[StrictStr] = Field(default=None, description="[Read-Only] CCI associated with POA&M Item.")
-    review_status: Optional[StrictStr] = Field(default=None, description="[Read-Only] Values include the following options: (Not Approved,Under Review,Approved)", alias="reviewStatus")
-    created_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Timestamp representing when the POA&M Item was entered into the database.", alias="createdDate")
-    extension_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Value returned for a POA&M Item with review status \"Approved\" and has a milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date. ", alias="extensionDate")
-    pending_extension_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Value returned for a POA&M Item with a review status of \"Approved\" and an unapproved milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date. ", alias="pendingExtensionDate")
-    artifacts: Optional[StrictStr] = Field(default=None, description="[Read-Only] Lists the filenames of any artifact files attached to the POA&M Item. Multiple values are separated by “; ”.")
+    condition_id: Optional[StrictStr] = Field(default=None, description="[Read-Only] Unique identifier of the authorization term/condition linked to the POA&M Item.", alias="conditionId", json_schema_extra={"examples": ["TC-10100292"]})
+    is_inherited: Optional[StrictBool] = Field(default=None, description="[Read-only] Indicates whether a test result is inherited.", alias="isInherited", json_schema_extra={"examples": [True]})
+    cci: Optional[StrictStr] = Field(default=None, description="[Read-Only] CCI associated with POA&M Item.", json_schema_extra={"examples": ["000001,000002"]})
+    review_status: Optional[StrictStr] = Field(default=None, description="[Read-Only] Values include the following options: (Not Approved,Under Review,Approved)", alias="reviewStatus", json_schema_extra={"examples": ["Under Review"]})
+    created_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Timestamp representing when the POA&M Item was entered into the database.", alias="createdDate", json_schema_extra={"examples": [1715312304]})
+    extension_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Value returned for a POA&M Item with review status \"Approved\" and has a milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date. ", alias="extensionDate", json_schema_extra={"examples": [1715312304]})
+    pending_extension_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Value returned for a POA&M Item with a review status of \"Approved\" and an unapproved milestone with a scheduled completion date that extends beyond the POA&M Item's scheduled completion date. ", alias="pendingExtensionDate", json_schema_extra={"examples": [1715312304]})
+    artifacts: Optional[StrictStr] = Field(default=None, description="[Read-Only] Lists the filenames of any artifact files attached to the POA&M Item. Multiple values are separated by “; ”.", json_schema_extra={"examples": ["Test1.docx; Test2.xlsx"]})
     __properties: ClassVar[List[str]] = ["conditionId", "isInherited", "cci", "reviewStatus", "createdDate", "extensionDate", "pendingExtensionDate", "artifacts"]
 
     @field_validator('review_status')
@@ -48,7 +49,8 @@ class PoamReadOnlyFields(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +62,7 @@ class PoamReadOnlyFields(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

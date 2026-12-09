@@ -1,0 +1,128 @@
+# Repository architecture diagram.
+#
+# This file is the source. Render it after any change, from the repository root:
+#
+#   npm run diagrams
+#
+# The README shows the rendered SVG; commit both files together.
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme: 0
+    pad: 24
+  }
+}
+
+direction: right
+
+classes: {
+  note: {
+    style: {
+      font-size: 14
+      border-radius: 8
+    }
+  }
+}
+
+repo: emass_client {
+  style: {
+    fill: "#FFFFFF"
+    stroke: "#1F2D3D"
+    stroke-dash: 4
+    border-radius: 16
+    font-size: 20
+    bold: true
+  }
+
+  spec: "eMASS REST API specification\ndocs/eMASSRestOpenApi.yaml" {
+    class: note
+    style: {
+      fill: "#E8F1FB"
+      stroke: "#2B6CB0"
+    }
+  }
+
+  docs: "eMASS API documentation\nReDoc reference · Swagger viewer" {
+    class: note
+    style: {
+      fill: "#EEF7EE"
+      stroke: "#2F855A"
+    }
+  }
+
+  templates: "Per-client configuration and mustache templates\nsrc/openapi/templates/" {
+    style: {
+      fill: "#FAF8FE"
+      stroke: "#6B46C1"
+      border-radius: 8
+      font-size: 14
+    }
+    grid-columns: 4
+    grid-gap: 12
+
+    ruby
+    typescript
+    python
+    go
+
+    *.style.fill: "#F4F1FB"
+    *.style.stroke: "#6B46C1"
+    *.style.border-radius: 8
+    *.style.font-size: 14
+  }
+
+  generator: "OpenAPI Generator\nnpm run generate\nversion pinned in openapitools.json" {
+    shape: oval
+    style: {
+      fill: "#FFF5E6"
+      stroke: "#C05621"
+      font-size: 14
+    }
+  }
+
+  packages: Client packages {
+    style: {
+      fill: "#FFFFFF"
+      stroke: "#1F2D3D"
+      border-radius: 8
+      font-size: 16
+    }
+    grid-columns: 1
+    grid-gap: 12
+
+    ruby: "Ruby\nemass_client on RubyGems" {
+      class: note
+      style: {
+        fill: "#FDECEC"
+        stroke: "#C53030"
+      }
+    }
+    typescript: "TypeScript\n@mitre/emass_client on npm" {
+      class: note
+      style: {
+        fill: "#EEF7EE"
+        stroke: "#2F855A"
+      }
+    }
+    python: "Python\nemass-client-api on PyPI" {
+      class: note
+      style: {
+        fill: "#FFFBE6"
+        stroke: "#B7791F"
+      }
+    }
+    go: "Go\nmodule, released by git tag" {
+      class: note
+      style: {
+        fill: "#E6F7FB"
+        stroke: "#0987A0"
+      }
+    }
+  }
+
+  spec -> generator
+  spec -> docs
+  templates -> generator
+  generator -> packages
+}

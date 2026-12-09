@@ -39,7 +39,7 @@ class TestPacResponsePost(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.pac___return_query_from_the_server_for_the_post_call.PAC - return query from the server for the POST call(
+                    emass_client.models.pac_return_query_from_the_server_for_the_post_call.PACReturnQueryFromTheServerForThePOSTCall(
                         workflow = 'Assess and Authorize', 
                         success = True, 
                         system_id = 35, 

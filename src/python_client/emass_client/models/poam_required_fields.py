@@ -22,17 +22,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PoamRequiredFields(BaseModel):
     """
     PoamRequiredFields
     """ # noqa: E501
-    status: Optional[StrictStr] = Field(default=None, description="[Required] The POA&M status")
-    vulnerability_description: Optional[StrictStr] = Field(default=None, description="[Required] Provide a description of the POA&M Item. 2000 Characters.", alias="vulnerabilityDescription")
-    source_identifying_vulnerability: Optional[StrictStr] = Field(default=None, description="[Required] Include Source Identifying Vulnerability text. 2000 Characters.", alias="sourceIdentifyingVulnerability")
-    poc_organization: Optional[StrictStr] = Field(default=None, description="[Required] Organization/Office represented. 100 Characters.", alias="pocOrganization")
-    resources: Optional[StrictStr] = Field(default=None, description="[Required] List of resources used. 250 Characters.")
-    identified_in_cfo_audit_or_other_review: Optional[StrictBool] = Field(default=None, description="[Required] If not specified, this field will be set to false because it does not accept a null value. VA only", alias="identifiedInCFOAuditOrOtherReview")
+    status: Optional[StrictStr] = Field(default=None, description="[Required] The POA&M status", json_schema_extra={"examples": ["Completed"]})
+    vulnerability_description: Optional[StrictStr] = Field(default=None, description="[Required] Provide a description of the POA&M Item. 2000 Characters.", alias="vulnerabilityDescription", json_schema_extra={"examples": ["Description text"]})
+    source_identifying_vulnerability: Optional[StrictStr] = Field(default=None, description="[Required] Include Source Identifying Vulnerability text. 2000 Characters.", alias="sourceIdentifyingVulnerability", json_schema_extra={"examples": ["Source Indentifying Vulnerability text"]})
+    poc_organization: Optional[StrictStr] = Field(default=None, description="[Required] Organization/Office represented. 100 Characters.", alias="pocOrganization", json_schema_extra={"examples": ["Army"]})
+    resources: Optional[StrictStr] = Field(default=None, description="[Required] List of resources used. 250 Characters.", json_schema_extra={"examples": ["Resource text"]})
+    identified_in_cfo_audit_or_other_review: Optional[StrictBool] = Field(default=None, description="[Required] If not specified, this field will be set to false because it does not accept a null value. VA only", alias="identifiedInCFOAuditOrOtherReview", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["status", "vulnerabilityDescription", "sourceIdentifyingVulnerability", "pocOrganization", "resources", "identifiedInCFOAuditOrOtherReview"]
 
     @field_validator('status')
@@ -46,7 +47,8 @@ class PoamRequiredFields(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +60,7 @@ class PoamRequiredFields(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

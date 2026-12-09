@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ControlsPut(BaseModel):
     """
     ControlsPut
     """ # noqa: E501
-    acronym: Optional[StrictStr] = Field(default=None, description="Acronym of the system record.")
-    success: Optional[StrictBool] = Field(default=None, description="Indicates if operations result (success/fail)")
-    system_id: Optional[StrictInt] = Field(default=None, description="The system identifier for the system being updated.", alias="systemId")
+    acronym: Optional[StrictStr] = Field(default=None, description="Acronym of the system record.", json_schema_extra={"examples": ["AC-34"]})
+    success: Optional[StrictBool] = Field(default=None, description="Indicates if operations result (success/fail)", json_schema_extra={"examples": [True]})
+    system_id: Optional[StrictInt] = Field(default=None, description="The system identifier for the system being updated.", alias="systemId", json_schema_extra={"examples": [33]})
     errors: Optional[Annotated[List[Any], Field(min_length=1, max_length=25)]] = None
     __properties: ClassVar[List[str]] = ["acronym", "success", "systemId", "errors"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class ControlsPut(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

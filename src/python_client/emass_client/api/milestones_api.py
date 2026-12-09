@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Enterprise Mission Assurance Support Service (eMASS)
 
@@ -11,6 +9,7 @@
 
     Do not edit the class manually.
 """  # noqa: E501
+
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -26,7 +25,8 @@ from emass_client.models.milestone_response_get_milestone import MilestoneRespon
 from emass_client.models.milestone_response_post import MilestoneResponsePost
 from emass_client.models.milestone_response_put import MilestoneResponsePut
 from emass_client.models.milestones_request_delete_body_inner import MilestonesRequestDeleteBodyInner
-from emass_client.models.object import object
+from emass_client.models.milestones_request_post_body_item import MilestonesRequestPostBodyItem
+from emass_client.models.milestones_request_put_body_item import MilestonesRequestPutBodyItem
 
 from emass_client.api_client import ApiClient, RequestSerialized
 from emass_client.api_response import ApiResponse
@@ -51,7 +51,7 @@ class MilestonesApi:
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
         poam_id: Annotated[StrictInt, Field(description="**POA&M Id**: The unique POA&M record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for adding milestones to an existing System (systemId) POA&M (poamId)")],
+        milestones_request_post_body_item: Annotated[List[MilestonesRequestPostBodyItem], Field(description="Example request body for adding milestones to an existing System (systemId) POA&M (poamId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -73,8 +73,8 @@ class MilestonesApi:
         :type system_id: int
         :param poam_id: **POA&M Id**: The unique POA&M record identifier. (required)
         :type poam_id: int
-        :param request_body: Example request body for adding milestones to an existing System (systemId) POA&M (poamId) (required)
-        :type request_body: List[object]
+        :param milestones_request_post_body_item: Example request body for adding milestones to an existing System (systemId) POA&M (poamId) (required)
+        :type milestones_request_post_body_item: List[MilestonesRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -100,7 +100,7 @@ class MilestonesApi:
         _param = self._add_milestone_by_system_id_and_poam_id_serialize(
             system_id=system_id,
             poam_id=poam_id,
-            request_body=request_body,
+            milestones_request_post_body_item=milestones_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -134,7 +134,7 @@ class MilestonesApi:
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
         poam_id: Annotated[StrictInt, Field(description="**POA&M Id**: The unique POA&M record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for adding milestones to an existing System (systemId) POA&M (poamId)")],
+        milestones_request_post_body_item: Annotated[List[MilestonesRequestPostBodyItem], Field(description="Example request body for adding milestones to an existing System (systemId) POA&M (poamId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -156,8 +156,8 @@ class MilestonesApi:
         :type system_id: int
         :param poam_id: **POA&M Id**: The unique POA&M record identifier. (required)
         :type poam_id: int
-        :param request_body: Example request body for adding milestones to an existing System (systemId) POA&M (poamId) (required)
-        :type request_body: List[object]
+        :param milestones_request_post_body_item: Example request body for adding milestones to an existing System (systemId) POA&M (poamId) (required)
+        :type milestones_request_post_body_item: List[MilestonesRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -183,7 +183,7 @@ class MilestonesApi:
         _param = self._add_milestone_by_system_id_and_poam_id_serialize(
             system_id=system_id,
             poam_id=poam_id,
-            request_body=request_body,
+            milestones_request_post_body_item=milestones_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -217,7 +217,7 @@ class MilestonesApi:
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
         poam_id: Annotated[StrictInt, Field(description="**POA&M Id**: The unique POA&M record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for adding milestones to an existing System (systemId) POA&M (poamId)")],
+        milestones_request_post_body_item: Annotated[List[MilestonesRequestPostBodyItem], Field(description="Example request body for adding milestones to an existing System (systemId) POA&M (poamId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -239,8 +239,8 @@ class MilestonesApi:
         :type system_id: int
         :param poam_id: **POA&M Id**: The unique POA&M record identifier. (required)
         :type poam_id: int
-        :param request_body: Example request body for adding milestones to an existing System (systemId) POA&M (poamId) (required)
-        :type request_body: List[object]
+        :param milestones_request_post_body_item: Example request body for adding milestones to an existing System (systemId) POA&M (poamId) (required)
+        :type milestones_request_post_body_item: List[MilestonesRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -266,7 +266,7 @@ class MilestonesApi:
         _param = self._add_milestone_by_system_id_and_poam_id_serialize(
             system_id=system_id,
             poam_id=poam_id,
-            request_body=request_body,
+            milestones_request_post_body_item=milestones_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -295,7 +295,7 @@ class MilestonesApi:
         self,
         system_id,
         poam_id,
-        request_body,
+        milestones_request_post_body_item,
         _request_auth,
         _content_type,
         _headers,
@@ -305,12 +305,12 @@ class MilestonesApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'request_body': '',
+            'MilestonesRequestPostBodyItem': '',
         }
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -326,12 +326,12 @@ class MilestonesApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if request_body is not None:
-            _body_params = request_body
+        if milestones_request_post_body_item is not None:
+            _body_params = milestones_request_post_body_item
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -340,7 +340,7 @@ class MilestonesApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -350,7 +350,7 @@ class MilestonesApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -632,7 +632,7 @@ class MilestonesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -653,7 +653,7 @@ class MilestonesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -662,7 +662,7 @@ class MilestonesApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -672,7 +672,7 @@ class MilestonesApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -972,7 +972,7 @@ class MilestonesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -999,7 +999,7 @@ class MilestonesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1292,7 +1292,7 @@ class MilestonesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1313,7 +1313,7 @@ class MilestonesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1351,7 +1351,7 @@ class MilestonesApi:
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
         poam_id: Annotated[StrictInt, Field(description="**POA&M Id**: The unique POA&M record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)")],
+        milestones_request_put_body_item: Annotated[List[MilestonesRequestPutBodyItem], Field(description="Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1373,8 +1373,8 @@ class MilestonesApi:
         :type system_id: int
         :param poam_id: **POA&M Id**: The unique POA&M record identifier. (required)
         :type poam_id: int
-        :param request_body: Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId) (required)
-        :type request_body: List[object]
+        :param milestones_request_put_body_item: Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId) (required)
+        :type milestones_request_put_body_item: List[MilestonesRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1400,7 +1400,7 @@ class MilestonesApi:
         _param = self._update_milestone_by_system_id_and_poam_id_serialize(
             system_id=system_id,
             poam_id=poam_id,
-            request_body=request_body,
+            milestones_request_put_body_item=milestones_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1431,7 +1431,7 @@ class MilestonesApi:
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
         poam_id: Annotated[StrictInt, Field(description="**POA&M Id**: The unique POA&M record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)")],
+        milestones_request_put_body_item: Annotated[List[MilestonesRequestPutBodyItem], Field(description="Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1453,8 +1453,8 @@ class MilestonesApi:
         :type system_id: int
         :param poam_id: **POA&M Id**: The unique POA&M record identifier. (required)
         :type poam_id: int
-        :param request_body: Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId) (required)
-        :type request_body: List[object]
+        :param milestones_request_put_body_item: Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId) (required)
+        :type milestones_request_put_body_item: List[MilestonesRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1480,7 +1480,7 @@ class MilestonesApi:
         _param = self._update_milestone_by_system_id_and_poam_id_serialize(
             system_id=system_id,
             poam_id=poam_id,
-            request_body=request_body,
+            milestones_request_put_body_item=milestones_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1511,7 +1511,7 @@ class MilestonesApi:
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
         poam_id: Annotated[StrictInt, Field(description="**POA&M Id**: The unique POA&M record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)")],
+        milestones_request_put_body_item: Annotated[List[MilestonesRequestPutBodyItem], Field(description="Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1533,8 +1533,8 @@ class MilestonesApi:
         :type system_id: int
         :param poam_id: **POA&M Id**: The unique POA&M record identifier. (required)
         :type poam_id: int
-        :param request_body: Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId) (required)
-        :type request_body: List[object]
+        :param milestones_request_put_body_item: Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId) (required)
+        :type milestones_request_put_body_item: List[MilestonesRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1560,7 +1560,7 @@ class MilestonesApi:
         _param = self._update_milestone_by_system_id_and_poam_id_serialize(
             system_id=system_id,
             poam_id=poam_id,
-            request_body=request_body,
+            milestones_request_put_body_item=milestones_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1586,7 +1586,7 @@ class MilestonesApi:
         self,
         system_id,
         poam_id,
-        request_body,
+        milestones_request_put_body_item,
         _request_auth,
         _content_type,
         _headers,
@@ -1596,12 +1596,12 @@ class MilestonesApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'request_body': '',
+            'MilestonesRequestPutBodyItem': '',
         }
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1617,12 +1617,12 @@ class MilestonesApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if request_body is not None:
-            _body_params = request_body
+        if milestones_request_put_body_item is not None:
+            _body_params = milestones_request_put_body_item
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1631,7 +1631,7 @@ class MilestonesApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1641,7 +1641,7 @@ class MilestonesApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

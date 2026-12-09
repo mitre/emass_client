@@ -42,10 +42,10 @@ class TestWorkflowDefinitionGet(unittest.TestCase):
                 description = 'The workflow description',
                 is_active = False,
                 stages = [
-                    emass_client.models.workflow_definition_stage.Workflow Definition Stage(
+                    emass_client.models.workflow_definition_stage.WorkflowDefinitionStage(
                         name = 'Not Started', 
                         transitions = [
-                            emass_client.models.workflow_definition_transition.Workflow Definition Transition(
+                            emass_client.models.workflow_definition_transition.WorkflowDefinitionTransition(
                                 end_stage = 'Submit Categorization', 
                                 description = 'Initiate Workflow', 
                                 roles = [

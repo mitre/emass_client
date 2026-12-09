@@ -39,7 +39,7 @@ class TestSwBaselineResponseDelete(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.sw_baseline_response_delete_data_inner.SwBaselineResponseDelete_data_inner(
+                    emass_client.models.sw_baseline_response_delete_data_inner.SwBaselineResponseDeleteDataInner(
                         system_id = 85, 
                         software_id = '171fc7d0-6957-4f54-bd51-3b7cbc6c39d5', 
                         success = True, 

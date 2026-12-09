@@ -39,7 +39,7 @@ class TestSwBaselineResponsePostPut(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.sw_baseline_response_post_put_data_inner.SwBaselineResponsePostPut_data_inner(
+                    emass_client.models.sw_baseline_response_post_put_data_inner.SwBaselineResponsePostPutDataInner(
                         system_id = 85, 
                         software_id = '0bcaba59-a4f4-4918-a267-aedee3ea750d', 
                         success = True, 

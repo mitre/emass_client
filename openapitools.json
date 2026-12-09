@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/@openapitools/openapi-generator-cli/config.schema.json",
+  "spaces": 2,
+  "generator-cli": {
+    "version": "7.27.0",
+    "generators": {
+      "ruby": {
+        "generatorName": "ruby",
+        "glob": "docs/eMASSRestOpenApi.yaml",
+        "output": "#{cwd}/ruby-client",
+        "config": "src/openapi/templates/ruby/ruby-generator-config.json",
+        "templateDir": "src/openapi/templates/ruby"
+      },
+      "typescript": {
+        "generatorName": "typescript-axios",
+        "glob": "docs/eMASSRestOpenApi.yaml",
+        "output": "#{cwd}/typescript-axios-client",
+        "config": "src/openapi/templates/typescript/typescript-generator-config.json",
+        "templateDir": "src/openapi/templates/typescript"
+      },
+      "python": {
+        "generatorName": "python",
+        "glob": "docs/eMASSRestOpenApi.yaml",
+        "output": "#{cwd}/python-client",
+        "config": "src/openapi/templates/python/python-generator-config.json",
+        "templateDir": "src/openapi/templates/python/mustache"
+      },
+      "go": {
+        "generatorName": "go",
+        "glob": "docs/eMASSRestOpenApi.yaml",
+        "output": "#{cwd}/go-client",
+        "config": "src/openapi/templates/go/go-generator-config.json",
+        "templateDir": "src/openapi/templates/go",
+        "globalProperty": "apiTests=false"
+      }
+    }
+  }
+}

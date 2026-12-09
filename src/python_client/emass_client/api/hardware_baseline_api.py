@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Enterprise Mission Assurance Support Service (eMASS)
 
@@ -12,15 +10,18 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictInt
-from typing import Any, List, Optional
+from typing import List, Optional
 from typing_extensions import Annotated
 from emass_client.models.hw_baseline_request_delete_body_inner import HwBaselineRequestDeleteBodyInner
+from emass_client.models.hw_baseline_request_post_body_item import HwBaselineRequestPostBodyItem
+from emass_client.models.hw_baseline_request_put_body_item import HwBaselineRequestPutBodyItem
 from emass_client.models.hw_baseline_response_delete import HwBaselineResponseDelete
 from emass_client.models.hw_baseline_response_get import HwBaselineResponseGet
 from emass_client.models.hw_baseline_response_post_put import HwBaselineResponsePostPut
@@ -47,7 +48,7 @@ class HardwareBaselineApi:
     def add_hw_baseline_assets(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        hw_baseline_required_fields: Annotated[List[Any], Field(description="Example request body for adding hardware baseline assets to an existing System (systemId)")],
+        hw_baseline_request_post_body_item: Annotated[List[HwBaselineRequestPostBodyItem], Field(description="Example request body for adding hardware baseline assets to an existing System (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -67,8 +68,8 @@ class HardwareBaselineApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param hw_baseline_required_fields: Example request body for adding hardware baseline assets to an existing System (systemId) (required)
-        :type hw_baseline_required_fields: List[HwBaselineRequiredFields]
+        :param hw_baseline_request_post_body_item: Example request body for adding hardware baseline assets to an existing System (systemId) (required)
+        :type hw_baseline_request_post_body_item: List[HwBaselineRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -93,7 +94,7 @@ class HardwareBaselineApi:
 
         _param = self._add_hw_baseline_assets_serialize(
             system_id=system_id,
-            hw_baseline_required_fields=hw_baseline_required_fields,
+            hw_baseline_request_post_body_item=hw_baseline_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -126,7 +127,7 @@ class HardwareBaselineApi:
     def add_hw_baseline_assets_with_http_info(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        hw_baseline_required_fields: Annotated[List[Any], Field(description="Example request body for adding hardware baseline assets to an existing System (systemId)")],
+        hw_baseline_request_post_body_item: Annotated[List[HwBaselineRequestPostBodyItem], Field(description="Example request body for adding hardware baseline assets to an existing System (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -146,8 +147,8 @@ class HardwareBaselineApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param hw_baseline_required_fields: Example request body for adding hardware baseline assets to an existing System (systemId) (required)
-        :type hw_baseline_required_fields: List[HwBaselineRequiredFields]
+        :param hw_baseline_request_post_body_item: Example request body for adding hardware baseline assets to an existing System (systemId) (required)
+        :type hw_baseline_request_post_body_item: List[HwBaselineRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -172,7 +173,7 @@ class HardwareBaselineApi:
 
         _param = self._add_hw_baseline_assets_serialize(
             system_id=system_id,
-            hw_baseline_required_fields=hw_baseline_required_fields,
+            hw_baseline_request_post_body_item=hw_baseline_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -205,7 +206,7 @@ class HardwareBaselineApi:
     def add_hw_baseline_assets_without_preload_content(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        hw_baseline_required_fields: Annotated[List[Any], Field(description="Example request body for adding hardware baseline assets to an existing System (systemId)")],
+        hw_baseline_request_post_body_item: Annotated[List[HwBaselineRequestPostBodyItem], Field(description="Example request body for adding hardware baseline assets to an existing System (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -225,8 +226,8 @@ class HardwareBaselineApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param hw_baseline_required_fields: Example request body for adding hardware baseline assets to an existing System (systemId) (required)
-        :type hw_baseline_required_fields: List[HwBaselineRequiredFields]
+        :param hw_baseline_request_post_body_item: Example request body for adding hardware baseline assets to an existing System (systemId) (required)
+        :type hw_baseline_request_post_body_item: List[HwBaselineRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -251,7 +252,7 @@ class HardwareBaselineApi:
 
         _param = self._add_hw_baseline_assets_serialize(
             system_id=system_id,
-            hw_baseline_required_fields=hw_baseline_required_fields,
+            hw_baseline_request_post_body_item=hw_baseline_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -279,7 +280,7 @@ class HardwareBaselineApi:
     def _add_hw_baseline_assets_serialize(
         self,
         system_id,
-        hw_baseline_required_fields,
+        hw_baseline_request_post_body_item,
         _request_auth,
         _content_type,
         _headers,
@@ -289,12 +290,12 @@ class HardwareBaselineApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'HwBaselineRequiredFields': '',
+            'HwBaselineRequestPostBodyItem': '',
         }
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -308,12 +309,12 @@ class HardwareBaselineApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if hw_baseline_required_fields is not None:
-            _body_params = hw_baseline_required_fields
+        if hw_baseline_request_post_body_item is not None:
+            _body_params = hw_baseline_request_post_body_item
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -322,7 +323,7 @@ class HardwareBaselineApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -332,7 +333,7 @@ class HardwareBaselineApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -601,7 +602,7 @@ class HardwareBaselineApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -620,7 +621,7 @@ class HardwareBaselineApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -629,7 +630,7 @@ class HardwareBaselineApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -639,7 +640,7 @@ class HardwareBaselineApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -926,7 +927,7 @@ class HardwareBaselineApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -951,7 +952,7 @@ class HardwareBaselineApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -988,7 +989,7 @@ class HardwareBaselineApi:
     def update_hw_baseline_assets(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        hw_baseline_read_only_fields: Annotated[List[Any], Field(description="Example request body for updating hardware baseline assets to an existing System (systemId)")],
+        hw_baseline_request_put_body_item: Annotated[List[HwBaselineRequestPutBodyItem], Field(description="Example request body for updating hardware baseline assets to an existing System (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1008,8 +1009,8 @@ class HardwareBaselineApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param hw_baseline_read_only_fields: Example request body for updating hardware baseline assets to an existing System (systemId) (required)
-        :type hw_baseline_read_only_fields: List[HwBaselineReadOnlyFields]
+        :param hw_baseline_request_put_body_item: Example request body for updating hardware baseline assets to an existing System (systemId) (required)
+        :type hw_baseline_request_put_body_item: List[HwBaselineRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1034,7 +1035,7 @@ class HardwareBaselineApi:
 
         _param = self._update_hw_baseline_assets_serialize(
             system_id=system_id,
-            hw_baseline_read_only_fields=hw_baseline_read_only_fields,
+            hw_baseline_request_put_body_item=hw_baseline_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1064,7 +1065,7 @@ class HardwareBaselineApi:
     def update_hw_baseline_assets_with_http_info(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        hw_baseline_read_only_fields: Annotated[List[Any], Field(description="Example request body for updating hardware baseline assets to an existing System (systemId)")],
+        hw_baseline_request_put_body_item: Annotated[List[HwBaselineRequestPutBodyItem], Field(description="Example request body for updating hardware baseline assets to an existing System (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1084,8 +1085,8 @@ class HardwareBaselineApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param hw_baseline_read_only_fields: Example request body for updating hardware baseline assets to an existing System (systemId) (required)
-        :type hw_baseline_read_only_fields: List[HwBaselineReadOnlyFields]
+        :param hw_baseline_request_put_body_item: Example request body for updating hardware baseline assets to an existing System (systemId) (required)
+        :type hw_baseline_request_put_body_item: List[HwBaselineRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1110,7 +1111,7 @@ class HardwareBaselineApi:
 
         _param = self._update_hw_baseline_assets_serialize(
             system_id=system_id,
-            hw_baseline_read_only_fields=hw_baseline_read_only_fields,
+            hw_baseline_request_put_body_item=hw_baseline_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1140,7 +1141,7 @@ class HardwareBaselineApi:
     def update_hw_baseline_assets_without_preload_content(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        hw_baseline_read_only_fields: Annotated[List[Any], Field(description="Example request body for updating hardware baseline assets to an existing System (systemId)")],
+        hw_baseline_request_put_body_item: Annotated[List[HwBaselineRequestPutBodyItem], Field(description="Example request body for updating hardware baseline assets to an existing System (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1160,8 +1161,8 @@ class HardwareBaselineApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param hw_baseline_read_only_fields: Example request body for updating hardware baseline assets to an existing System (systemId) (required)
-        :type hw_baseline_read_only_fields: List[HwBaselineReadOnlyFields]
+        :param hw_baseline_request_put_body_item: Example request body for updating hardware baseline assets to an existing System (systemId) (required)
+        :type hw_baseline_request_put_body_item: List[HwBaselineRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1186,7 +1187,7 @@ class HardwareBaselineApi:
 
         _param = self._update_hw_baseline_assets_serialize(
             system_id=system_id,
-            hw_baseline_read_only_fields=hw_baseline_read_only_fields,
+            hw_baseline_request_put_body_item=hw_baseline_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1211,7 +1212,7 @@ class HardwareBaselineApi:
     def _update_hw_baseline_assets_serialize(
         self,
         system_id,
-        hw_baseline_read_only_fields,
+        hw_baseline_request_put_body_item,
         _request_auth,
         _content_type,
         _headers,
@@ -1221,12 +1222,12 @@ class HardwareBaselineApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'HwBaselineReadOnlyFields': '',
+            'HwBaselineRequestPutBodyItem': '',
         }
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1240,12 +1241,12 @@ class HardwareBaselineApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if hw_baseline_read_only_fields is not None:
-            _body_params = hw_baseline_read_only_fields
+        if hw_baseline_request_put_body_item is not None:
+            _body_params = hw_baseline_request_put_body_item
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1254,7 +1255,7 @@ class HardwareBaselineApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1264,7 +1265,7 @@ class HardwareBaselineApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

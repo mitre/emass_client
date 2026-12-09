@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## AddCloudResourcesBySystemId
 
-> CloudResourcesResponsePost AddCloudResourcesBySystemId(ctx, systemId).RequestBody(requestBody).Execute()
+> CloudResourcesResponsePost AddCloudResourcesBySystemId(ctx, systemId).CloudResourcesRequestPostBodyItem(cloudResourcesRequestPostBodyItem).Execute()
 
 Add one or many cloud resources and their scan results
 
@@ -31,11 +31,11 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	requestBody := []interface{}{interface{}(123)} // []interface{} | Example request body for adding cloud resources and their scan results
+	cloudResourcesRequestPostBodyItem := []openapiclient.CloudResourcesRequestPostBodyItem{*openapiclient.NewCloudResourcesRequestPostBodyItem("azure", "/subscriptions/123456789/sample/resource/namespace/default", "Storage Resource", "Microsoft.storage.table")} // []CloudResourcesRequestPostBodyItem | Example request body for adding cloud resources and their scan results
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CloudResourceResultsAPI.AddCloudResourcesBySystemId(context.Background(), systemId).RequestBody(requestBody).Execute()
+	resp, r, err := apiClient.CloudResourceResultsAPI.AddCloudResourcesBySystemId(context.Background(), systemId).CloudResourcesRequestPostBodyItem(cloudResourcesRequestPostBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `CloudResourceResultsAPI.AddCloudResourcesBySystemId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -61,7 +61,7 @@ Other parameters are passed through a pointer to a apiAddCloudResourcesBySystemI
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **requestBody** | **[]interface{}** | Example request body for adding cloud resources and their scan results | 
+ **cloudResourcesRequestPostBodyItem** | [**[]CloudResourcesRequestPostBodyItem**](CloudResourcesRequestPostBodyItem.md) | Example request body for adding cloud resources and their scan results | 
 
 ### Return type
 

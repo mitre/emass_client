@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 
 # **add_poam_by_system_id**
-> PoamResponsePostPutDelete add_poam_by_system_id(system_id, poam_required_fields)
+> PoamResponsePostPutDelete add_poam_by_system_id(system_id, poam_request_post_body_item)
 
 Add one or many POA&M items in a system
 
@@ -90,6 +90,7 @@ The following rules apply to the Review Status `status` field value:
 
 ```python
 import emass_client
+from emass_client.models.poam_request_post_body_item import PoamRequestPostBodyItem
 from emass_client.models.poam_response_post_put_delete import PoamResponsePostPutDelete
 from emass_client.rest import ApiException
 from pprint import pprint
@@ -128,11 +129,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.POAMApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    poam_required_fields = [emass_client.PoamRequiredFields()] # List[PoamRequiredFields] | Example request body to add POA&M(s) to a system (systemId)
+    poam_request_post_body_item = [emass_client.PoamRequestPostBodyItem()] # List[PoamRequestPostBodyItem] | Example request body to add POA&M(s) to a system (systemId)
 
     try:
         # Add one or many POA&M items in a system
-        api_response = api_instance.add_poam_by_system_id(system_id, poam_required_fields)
+        api_response = api_instance.add_poam_by_system_id(system_id, poam_request_post_body_item)
         print("The response of POAMApi->add_poam_by_system_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -147,7 +148,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **poam_required_fields** | [**List[PoamRequiredFields]**](PoamRequiredFields.md)| Example request body to add POA&amp;M(s) to a system (systemId) | 
+ **poam_request_post_body_item** | [**List[PoamRequestPostBodyItem]**](PoamRequestPostBodyItem.md)| Example request body to add POA&amp;M(s) to a system (systemId) | 
 
 ### Return type
 
@@ -337,7 +338,7 @@ with emass_client.ApiClient(configuration) as api_client:
     control_acronyms = 'control_acronyms_example' # str | **Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional)
     assessment_procedures = 'assessment_procedures_example' # str | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). (optional)
     ccis = 'ccis_example' # str | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). (optional)
-    system_only = True # bool | **Systems Only**: Indicates that only system(s) information is retrieved. (optional) (default to True)
+    system_only = False # bool | **Systems Only**: Indicates that only system(s) information is retrieved. (optional) (default to False)
 
     try:
         # Get one or many POA&M items in a system
@@ -361,7 +362,7 @@ Name | Type | Description  | Notes
  **control_acronyms** | **str**| **Control Acronym**: Filter query by given system acronym (single value or comma separated). | [optional] 
  **assessment_procedures** | **str**| **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | [optional] 
  **ccis** | **str**| **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | [optional] 
- **system_only** | **bool**| **Systems Only**: Indicates that only system(s) information is retrieved. | [optional] [default to True]
+ **system_only** | **bool**| **Systems Only**: Indicates that only system(s) information is retrieved. | [optional] [default to False]
 
 ### Return type
 
@@ -494,7 +495,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_poam_by_system_id**
-> PoamResponsePostPutDelete update_poam_by_system_id(system_id, poam_ids)
+> PoamResponsePostPutDelete update_poam_by_system_id(system_id, poam_request_put_body_item)
 
 Update one or many POA&M items in a system
 
@@ -545,6 +546,7 @@ Update a POA&M for given `systemId`<br>
 
 ```python
 import emass_client
+from emass_client.models.poam_request_put_body_item import PoamRequestPutBodyItem
 from emass_client.models.poam_response_post_put_delete import PoamResponsePostPutDelete
 from emass_client.rest import ApiException
 from pprint import pprint
@@ -583,11 +585,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.POAMApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    poam_ids = [emass_client.PoamIds()] # List[PoamIds] | Example request body for updating a POA&M for a system (systemId)
+    poam_request_put_body_item = [emass_client.PoamRequestPutBodyItem()] # List[PoamRequestPutBodyItem] | Example request body for updating a POA&M for a system (systemId)
 
     try:
         # Update one or many POA&M items in a system
-        api_response = api_instance.update_poam_by_system_id(system_id, poam_ids)
+        api_response = api_instance.update_poam_by_system_id(system_id, poam_request_put_body_item)
         print("The response of POAMApi->update_poam_by_system_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -602,7 +604,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **poam_ids** | [**List[PoamIds]**](PoamIds.md)| Example request body for updating a POA&amp;M for a system (systemId) | 
+ **poam_request_put_body_item** | [**List[PoamRequestPutBodyItem]**](PoamRequestPutBodyItem.md)| Example request body for updating a POA&amp;M for a system (systemId) | 
 
 ### Return type
 

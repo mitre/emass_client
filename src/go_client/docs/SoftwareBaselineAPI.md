@@ -33,7 +33,7 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	swBaselineRequestPostBodyItem := []openapiclient.SwBaselineRequestPostBodyItem{*openapiclient.NewSwBaselineRequestPostBodyItem()} // []SwBaselineRequestPostBodyItem | Example request body for adding software baseline assets to an existing System (systemId)
+	swBaselineRequestPostBodyItem := []openapiclient.SwBaselineRequestPostBodyItem{*openapiclient.NewSwBaselineRequestPostBodyItem("Test Vendor", "Test Software Name 11", "1.0")} // []SwBaselineRequestPostBodyItem | Example request body for adding software baseline assets to an existing System (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -251,7 +251,7 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	swBaselineRequestPutBodyItem := []openapiclient.SwBaselineRequestPutBodyItem{*openapiclient.NewSwBaselineRequestPutBodyItem()} // []SwBaselineRequestPutBodyItem | Example request body for updating software baseline assets to an existing System (systemId)
+	swBaselineRequestPutBodyItem := []openapiclient.SwBaselineRequestPutBodyItem{*openapiclient.NewSwBaselineRequestPutBodyItem("171fc7d0-6957-4f54-bd51-3b7cbc6c39d5", "Test Vendor", "Test Software Name 11", "1.0")} // []SwBaselineRequestPutBodyItem | Example request body for updating software baseline assets to an existing System (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

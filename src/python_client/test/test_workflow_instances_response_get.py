@@ -39,7 +39,7 @@ class TestWorkflowInstancesResponseGet(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.workflow_instances___return_query_for_the_get_workflow_instances_in_a_site.Workflow Instances - return query for the GET workflow instances in a site(
+                    emass_client.models.workflow_instances_return_query_for_the_get_workflow_instances_in_a_site.WorkflowInstancesReturnQueryForTheGETWorkflowInstancesInASite(
                         workflow_uid = '6f810301-5b3b-4f89-81e7-587fef9142a9', 
                         system_id = 35, 
                         system_name = 'Test system 1', 
@@ -52,7 +52,7 @@ class TestWorkflowInstancesResponseGet(unittest.TestCase):
                         version = 11, 
                         current_stage = 'Echelon II', 
                         transitions = [
-                            emass_client.models.workflow_instances_transition.Workflow Instances Transition(
+                            emass_client.models.workflow_instances_transition.WorkflowInstancesTransition(
                                 comments = 'Approved the categorization', 
                                 created_by = 'john.doe.ctr@mail.mil', 
                                 created_date = 1636124623, 
@@ -61,7 +61,7 @@ class TestWorkflowInstancesResponseGet(unittest.TestCase):
                                 start_stage = 'Not Started', )
                             ], )
                     ],
-                pagination = emass_client.models.workflow_instances_response_get_pagination.WorkflowInstancesResponseGet_pagination(
+                pagination = emass_client.models.workflow_instances_response_get_pagination.WorkflowInstancesResponseGetPagination(
                     total_count = 12, 
                     total_pages = 2, 
                     prev_page_url = 'https://my.endpoint.url.org/previousPage', 

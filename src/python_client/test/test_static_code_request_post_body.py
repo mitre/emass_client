@@ -36,11 +36,11 @@ class TestStaticCodeRequestPostBody(unittest.TestCase):
         model = StaticCodeRequestPostBody()
         if include_optional:
             return StaticCodeRequestPostBody(
-                application = emass_client.models.static_code_request_post_body_application.StaticCodeRequestPostBody_application(
+                application = emass_client.models.static_code_request_post_body_application.StaticCodeRequestPostBodyApplication(
                     application_name = 'Artemis', 
                     version = 'Version 5.0', ),
                 application_findings = [
-                    emass_client.models.static_code_application_post_object".Static Code Application POST object"(
+                    emass_client.models.static_code_application_post_object.StaticCodeApplicationPOSTObject(
                         raw_severity = 'Moderate', 
                         code_check_name = 'Hidden Field', 
                         count = 14, 

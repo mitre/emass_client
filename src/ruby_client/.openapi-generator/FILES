@@ -15,6 +15,7 @@ docs/ArtifactsIds.md
 docs/ArtifactsOptionalFields.md
 docs/ArtifactsReadOnlyFields.md
 docs/ArtifactsRequestDeleteBodyInner.md
+docs/ArtifactsRequestPutBodyItem.md
 docs/ArtifactsRequiredFields.md
 docs/ArtifactsResponseDel.md
 docs/ArtifactsResponseDelDataInner.md
@@ -28,6 +29,7 @@ docs/CACApi.md
 docs/CMMCAssessmentDashboardsApi.md
 docs/CMMCAssessmentsApi.md
 docs/CacGet.md
+docs/CacRequestPostBodyItem.md
 docs/CacResponseGet.md
 docs/CacResponsePost.md
 docs/CacResponsePostDataInner.md
@@ -35,12 +37,18 @@ docs/CloudResourceResultsApi.md
 docs/CloudResourcesDelete.md
 docs/CloudResourcesDeleteBodyInner.md
 docs/CloudResourcesPostDelete.md
+docs/CloudResourcesRequestPostBodyItem.md
+docs/CloudResourcesRequestPostBodyItemComplianceResultsInner.md
+docs/CloudResourcesRequestPostBodyItemTags.md
 docs/CloudResourcesResponsePost.md
 docs/CmmcGet.md
 docs/CmmcResponseGet.md
 docs/CoastGuardSystemFISMAMetricsDashboardApi.md
 docs/ConnectivityCcsd.md
 docs/ContainerResourcesDeleteBodyInner.md
+docs/ContainerScanRequestPostBodyItem.md
+docs/ContainerScanRequestPostBodyItemBenchmarksInner.md
+docs/ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner.md
 docs/ContainerScanResultsApi.md
 docs/ContainersResourcesPostDelete.md
 docs/ContainersResponseDelete.md
@@ -51,6 +59,7 @@ docs/ControlsIds.md
 docs/ControlsOptionalFields.md
 docs/ControlsPut.md
 docs/ControlsReadOnlyFields.md
+docs/ControlsRequestPutBodyItem.md
 docs/ControlsRequiredFields.md
 docs/ControlsResponseGet.md
 docs/ControlsResponseGetDataInner.md
@@ -70,6 +79,8 @@ docs/HwBaselineIds.md
 docs/HwBaselineOptionalFields.md
 docs/HwBaselineReadOnlyFields.md
 docs/HwBaselineRequestDeleteBodyInner.md
+docs/HwBaselineRequestPostBodyItem.md
+docs/HwBaselineRequestPutBodyItem.md
 docs/HwBaselineRequiredFields.md
 docs/HwBaselineResponseDelete.md
 docs/HwBaselineResponseDeleteDataInner.md
@@ -94,6 +105,8 @@ docs/MilestonesFields.md
 docs/MilestonesGet.md
 docs/MilestonesPutPostDelete.md
 docs/MilestonesRequestDeleteBodyInner.md
+docs/MilestonesRequestPostBodyItem.md
+docs/MilestonesRequestPutBodyItem.md
 docs/MilestonesRequiredPost.md
 docs/MilestonesRequiredPostMilestonesInner.md
 docs/MilestonesRequiredPut.md
@@ -104,6 +117,7 @@ docs/PACApi.md
 docs/POAMApi.md
 docs/PacGet.md
 docs/PacPost.md
+docs/PacRequestPostBodyItem.md
 docs/PacResponseGet.md
 docs/PacResponsePost.md
 docs/Pagination.md
@@ -113,6 +127,8 @@ docs/PoamOptionalFields.md
 docs/PoamPostPutDel.md
 docs/PoamReadOnlyFields.md
 docs/PoamRequestDeleteBodyInner.md
+docs/PoamRequestPostBodyItem.md
+docs/PoamRequestPutBodyItem.md
 docs/PoamRequiredFields.md
 docs/PoamResponseGetPoams.md
 docs/PoamResponseGetPoamsData.md
@@ -139,6 +155,8 @@ docs/SwBaselineIds.md
 docs/SwBaselineOptionalFields.md
 docs/SwBaselineReadOnlyFields.md
 docs/SwBaselineRequestDeleteBodyInner.md
+docs/SwBaselineRequestPostBodyItem.md
+docs/SwBaselineRequestPutBodyItem.md
 docs/SwBaselineRequiredFields.md
 docs/SwBaselineResponseDelete.md
 docs/SwBaselineResponseDeleteDataInner.md
@@ -183,6 +201,7 @@ docs/TestData.md
 docs/TestResultsApi.md
 docs/TestResultsGet.md
 docs/TestResultsPost.md
+docs/TestResultsRequestPostBodyItem.md
 docs/TestResultsResponseGet.md
 docs/TestResultsResponsePost.md
 docs/Unauthorized.md
@@ -254,6 +273,7 @@ lib/emass_client/api/workflow_definitions_api.rb
 lib/emass_client/api/workflow_instances_api.rb
 lib/emass_client/api_client.rb
 lib/emass_client/api_error.rb
+lib/emass_client/api_model_base.rb
 lib/emass_client/configuration.rb
 lib/emass_client/models/api_rule_failed.rb
 lib/emass_client/models/api_rule_failed_meta.rb
@@ -261,6 +281,7 @@ lib/emass_client/models/artifacts_ids.rb
 lib/emass_client/models/artifacts_optional_fields.rb
 lib/emass_client/models/artifacts_read_only_fields.rb
 lib/emass_client/models/artifacts_request_delete_body_inner.rb
+lib/emass_client/models/artifacts_request_put_body_item.rb
 lib/emass_client/models/artifacts_required_fields.rb
 lib/emass_client/models/artifacts_response_del.rb
 lib/emass_client/models/artifacts_response_del_data_inner.rb
@@ -271,17 +292,24 @@ lib/emass_client/models/artifacts_response_put_post_data_inner.rb
 lib/emass_client/models/bad_request.rb
 lib/emass_client/models/bad_request_meta.rb
 lib/emass_client/models/cac_get.rb
+lib/emass_client/models/cac_request_post_body_item.rb
 lib/emass_client/models/cac_response_get.rb
 lib/emass_client/models/cac_response_post.rb
 lib/emass_client/models/cac_response_post_data_inner.rb
 lib/emass_client/models/cloud_resources_delete.rb
 lib/emass_client/models/cloud_resources_delete_body_inner.rb
 lib/emass_client/models/cloud_resources_post_delete.rb
+lib/emass_client/models/cloud_resources_request_post_body_item.rb
+lib/emass_client/models/cloud_resources_request_post_body_item_compliance_results_inner.rb
+lib/emass_client/models/cloud_resources_request_post_body_item_tags.rb
 lib/emass_client/models/cloud_resources_response_post.rb
 lib/emass_client/models/cmmc_get.rb
 lib/emass_client/models/cmmc_response_get.rb
 lib/emass_client/models/connectivity_ccsd.rb
 lib/emass_client/models/container_resources_delete_body_inner.rb
+lib/emass_client/models/container_scan_request_post_body_item.rb
+lib/emass_client/models/container_scan_request_post_body_item_benchmarks_inner.rb
+lib/emass_client/models/container_scan_request_post_body_item_benchmarks_inner_results_inner.rb
 lib/emass_client/models/containers_resources_post_delete.rb
 lib/emass_client/models/containers_response_delete.rb
 lib/emass_client/models/containers_response_post.rb
@@ -290,6 +318,7 @@ lib/emass_client/models/controls_ids.rb
 lib/emass_client/models/controls_optional_fields.rb
 lib/emass_client/models/controls_put.rb
 lib/emass_client/models/controls_read_only_fields.rb
+lib/emass_client/models/controls_request_put_body_item.rb
 lib/emass_client/models/controls_required_fields.rb
 lib/emass_client/models/controls_response_get.rb
 lib/emass_client/models/controls_response_get_data_inner.rb
@@ -307,6 +336,8 @@ lib/emass_client/models/hw_baseline_ids.rb
 lib/emass_client/models/hw_baseline_optional_fields.rb
 lib/emass_client/models/hw_baseline_read_only_fields.rb
 lib/emass_client/models/hw_baseline_request_delete_body_inner.rb
+lib/emass_client/models/hw_baseline_request_post_body_item.rb
+lib/emass_client/models/hw_baseline_request_put_body_item.rb
 lib/emass_client/models/hw_baseline_required_fields.rb
 lib/emass_client/models/hw_baseline_response_delete.rb
 lib/emass_client/models/hw_baseline_response_delete_data_inner.rb
@@ -330,6 +361,8 @@ lib/emass_client/models/milestones_fields.rb
 lib/emass_client/models/milestones_get.rb
 lib/emass_client/models/milestones_put_post_delete.rb
 lib/emass_client/models/milestones_request_delete_body_inner.rb
+lib/emass_client/models/milestones_request_post_body_item.rb
+lib/emass_client/models/milestones_request_put_body_item.rb
 lib/emass_client/models/milestones_required_post.rb
 lib/emass_client/models/milestones_required_post_milestones_inner.rb
 lib/emass_client/models/milestones_required_put.rb
@@ -337,6 +370,7 @@ lib/emass_client/models/milestones_required_put_milestones_inner.rb
 lib/emass_client/models/not_found.rb
 lib/emass_client/models/pac_get.rb
 lib/emass_client/models/pac_post.rb
+lib/emass_client/models/pac_request_post_body_item.rb
 lib/emass_client/models/pac_response_get.rb
 lib/emass_client/models/pac_response_post.rb
 lib/emass_client/models/pagination.rb
@@ -346,6 +380,8 @@ lib/emass_client/models/poam_optional_fields.rb
 lib/emass_client/models/poam_post_put_del.rb
 lib/emass_client/models/poam_read_only_fields.rb
 lib/emass_client/models/poam_request_delete_body_inner.rb
+lib/emass_client/models/poam_request_post_body_item.rb
+lib/emass_client/models/poam_request_put_body_item.rb
 lib/emass_client/models/poam_required_fields.rb
 lib/emass_client/models/poam_response_get_poams.rb
 lib/emass_client/models/poam_response_get_poams_data.rb
@@ -369,6 +405,8 @@ lib/emass_client/models/sw_baseline_ids.rb
 lib/emass_client/models/sw_baseline_optional_fields.rb
 lib/emass_client/models/sw_baseline_read_only_fields.rb
 lib/emass_client/models/sw_baseline_request_delete_body_inner.rb
+lib/emass_client/models/sw_baseline_request_post_body_item.rb
+lib/emass_client/models/sw_baseline_request_put_body_item.rb
 lib/emass_client/models/sw_baseline_required_fields.rb
 lib/emass_client/models/sw_baseline_response_delete.rb
 lib/emass_client/models/sw_baseline_response_delete_data_inner.rb
@@ -386,6 +424,7 @@ lib/emass_client/models/test.rb
 lib/emass_client/models/test_data.rb
 lib/emass_client/models/test_results_get.rb
 lib/emass_client/models/test_results_post.rb
+lib/emass_client/models/test_results_request_post_body_item.rb
 lib/emass_client/models/test_results_response_get.rb
 lib/emass_client/models/test_results_response_post.rb
 lib/emass_client/models/unauthorized.rb
@@ -454,6 +493,7 @@ spec/models/artifacts_ids_spec.rb
 spec/models/artifacts_optional_fields_spec.rb
 spec/models/artifacts_read_only_fields_spec.rb
 spec/models/artifacts_request_delete_body_inner_spec.rb
+spec/models/artifacts_request_put_body_item_spec.rb
 spec/models/artifacts_required_fields_spec.rb
 spec/models/artifacts_response_del_data_inner_spec.rb
 spec/models/artifacts_response_del_spec.rb
@@ -464,17 +504,24 @@ spec/models/artifacts_response_put_post_spec.rb
 spec/models/bad_request_meta_spec.rb
 spec/models/bad_request_spec.rb
 spec/models/cac_get_spec.rb
+spec/models/cac_request_post_body_item_spec.rb
 spec/models/cac_response_get_spec.rb
 spec/models/cac_response_post_data_inner_spec.rb
 spec/models/cac_response_post_spec.rb
 spec/models/cloud_resources_delete_body_inner_spec.rb
 spec/models/cloud_resources_delete_spec.rb
 spec/models/cloud_resources_post_delete_spec.rb
+spec/models/cloud_resources_request_post_body_item_compliance_results_inner_spec.rb
+spec/models/cloud_resources_request_post_body_item_spec.rb
+spec/models/cloud_resources_request_post_body_item_tags_spec.rb
 spec/models/cloud_resources_response_post_spec.rb
 spec/models/cmmc_get_spec.rb
 spec/models/cmmc_response_get_spec.rb
 spec/models/connectivity_ccsd_spec.rb
 spec/models/container_resources_delete_body_inner_spec.rb
+spec/models/container_scan_request_post_body_item_benchmarks_inner_results_inner_spec.rb
+spec/models/container_scan_request_post_body_item_benchmarks_inner_spec.rb
+spec/models/container_scan_request_post_body_item_spec.rb
 spec/models/containers_resources_post_delete_spec.rb
 spec/models/containers_response_delete_spec.rb
 spec/models/containers_response_post_spec.rb
@@ -483,6 +530,7 @@ spec/models/controls_ids_spec.rb
 spec/models/controls_optional_fields_spec.rb
 spec/models/controls_put_spec.rb
 spec/models/controls_read_only_fields_spec.rb
+spec/models/controls_request_put_body_item_spec.rb
 spec/models/controls_required_fields_spec.rb
 spec/models/controls_response_get_data_inner_spec.rb
 spec/models/controls_response_get_spec.rb
@@ -500,6 +548,8 @@ spec/models/hw_baseline_ids_spec.rb
 spec/models/hw_baseline_optional_fields_spec.rb
 spec/models/hw_baseline_read_only_fields_spec.rb
 spec/models/hw_baseline_request_delete_body_inner_spec.rb
+spec/models/hw_baseline_request_post_body_item_spec.rb
+spec/models/hw_baseline_request_put_body_item_spec.rb
 spec/models/hw_baseline_required_fields_spec.rb
 spec/models/hw_baseline_response_delete_data_inner_spec.rb
 spec/models/hw_baseline_response_delete_spec.rb
@@ -523,6 +573,8 @@ spec/models/milestones_fields_spec.rb
 spec/models/milestones_get_spec.rb
 spec/models/milestones_put_post_delete_spec.rb
 spec/models/milestones_request_delete_body_inner_spec.rb
+spec/models/milestones_request_post_body_item_spec.rb
+spec/models/milestones_request_put_body_item_spec.rb
 spec/models/milestones_required_post_milestones_inner_spec.rb
 spec/models/milestones_required_post_spec.rb
 spec/models/milestones_required_put_milestones_inner_spec.rb
@@ -530,6 +582,7 @@ spec/models/milestones_required_put_spec.rb
 spec/models/not_found_spec.rb
 spec/models/pac_get_spec.rb
 spec/models/pac_post_spec.rb
+spec/models/pac_request_post_body_item_spec.rb
 spec/models/pac_response_get_spec.rb
 spec/models/pac_response_post_spec.rb
 spec/models/pagination_spec.rb
@@ -539,6 +592,8 @@ spec/models/poam_optional_fields_spec.rb
 spec/models/poam_post_put_del_spec.rb
 spec/models/poam_read_only_fields_spec.rb
 spec/models/poam_request_delete_body_inner_spec.rb
+spec/models/poam_request_post_body_item_spec.rb
+spec/models/poam_request_put_body_item_spec.rb
 spec/models/poam_required_fields_spec.rb
 spec/models/poam_response_get_poams_data_spec.rb
 spec/models/poam_response_get_poams_spec.rb
@@ -562,6 +617,8 @@ spec/models/sw_baseline_ids_spec.rb
 spec/models/sw_baseline_optional_fields_spec.rb
 spec/models/sw_baseline_read_only_fields_spec.rb
 spec/models/sw_baseline_request_delete_body_inner_spec.rb
+spec/models/sw_baseline_request_post_body_item_spec.rb
+spec/models/sw_baseline_request_put_body_item_spec.rb
 spec/models/sw_baseline_required_fields_spec.rb
 spec/models/sw_baseline_response_delete_data_inner_spec.rb
 spec/models/sw_baseline_response_delete_spec.rb
@@ -578,6 +635,7 @@ spec/models/systems_spec.rb
 spec/models/test_data_spec.rb
 spec/models/test_results_get_spec.rb
 spec/models/test_results_post_spec.rb
+spec/models/test_results_request_post_body_item_spec.rb
 spec/models/test_results_response_get_spec.rb
 spec/models/test_results_response_post_spec.rb
 spec/models/test_spec.rb

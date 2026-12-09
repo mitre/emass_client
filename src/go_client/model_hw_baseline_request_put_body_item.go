@@ -12,7 +12,9 @@ Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
 package emass_client
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the HwBaselineRequestPutBodyItem type satisfies the MappedNullable interface at compile time
@@ -21,9 +23,9 @@ var _ MappedNullable = &HwBaselineRequestPutBodyItem{}
 // HwBaselineRequestPutBodyItem struct for HwBaselineRequestPutBodyItem
 type HwBaselineRequestPutBodyItem struct {
 	// [Read-Only] GUID identifying the specific hardware asset. Required for a PUT call.
-	HardwareId NullableString `json:"hardwareId,omitempty"`
+	HardwareId NullableString `json:"hardwareId"`
 	// [Required] Name of the hardware asset.
-	AssetName *string `json:"assetName,omitempty"`
+	AssetName string `json:"assetName"`
 	// [Optional] Type of the hardware asset.
 	ComponentType NullableString `json:"componentType,omitempty"`
 	// [Optional] Nickname of the hardware asset.
@@ -58,12 +60,16 @@ type HwBaselineRequestPutBodyItem struct {
 	PublicFacingUrls NullableString `json:"publicFacingUrls,omitempty"`
 }
 
+type _HwBaselineRequestPutBodyItem HwBaselineRequestPutBodyItem
+
 // NewHwBaselineRequestPutBodyItem instantiates a new HwBaselineRequestPutBodyItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHwBaselineRequestPutBodyItem() *HwBaselineRequestPutBodyItem {
+func NewHwBaselineRequestPutBodyItem(hardwareId NullableString, assetName string) *HwBaselineRequestPutBodyItem {
 	this := HwBaselineRequestPutBodyItem{}
+	this.HardwareId = hardwareId
+	this.AssetName = assetName
 	return &this
 }
 
@@ -75,16 +81,18 @@ func NewHwBaselineRequestPutBodyItemWithDefaults() *HwBaselineRequestPutBodyItem
 	return &this
 }
 
-// GetHardwareId returns the HardwareId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetHardwareId returns the HardwareId field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *HwBaselineRequestPutBodyItem) GetHardwareId() string {
-	if o == nil || IsNil(o.HardwareId.Get()) {
+	if o == nil || o.HardwareId.Get() == nil {
 		var ret string
 		return ret
 	}
+
 	return *o.HardwareId.Get()
 }
 
-// GetHardwareIdOk returns a tuple with the HardwareId field value if set, nil otherwise
+// GetHardwareIdOk returns a tuple with the HardwareId field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *HwBaselineRequestPutBodyItem) GetHardwareIdOk() (*string, bool) {
@@ -94,60 +102,33 @@ func (o *HwBaselineRequestPutBodyItem) GetHardwareIdOk() (*string, bool) {
 	return o.HardwareId.Get(), o.HardwareId.IsSet()
 }
 
-// HasHardwareId returns a boolean if a field has been set.
-func (o *HwBaselineRequestPutBodyItem) HasHardwareId() bool {
-	if o != nil && o.HardwareId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHardwareId gets a reference to the given NullableString and assigns it to the HardwareId field.
+// SetHardwareId sets field value
 func (o *HwBaselineRequestPutBodyItem) SetHardwareId(v string) {
 	o.HardwareId.Set(&v)
 }
 
-// SetHardwareIdNil sets the value for HardwareId to be an explicit nil
-func (o *HwBaselineRequestPutBodyItem) SetHardwareIdNil() {
-	o.HardwareId.Set(nil)
-}
-
-// UnsetHardwareId ensures that no value is present for HardwareId, not even an explicit nil
-func (o *HwBaselineRequestPutBodyItem) UnsetHardwareId() {
-	o.HardwareId.Unset()
-}
-
-// GetAssetName returns the AssetName field value if set, zero value otherwise.
+// GetAssetName returns the AssetName field value
 func (o *HwBaselineRequestPutBodyItem) GetAssetName() string {
-	if o == nil || IsNil(o.AssetName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.AssetName
+
+	return o.AssetName
 }
 
-// GetAssetNameOk returns a tuple with the AssetName field value if set, nil otherwise
+// GetAssetNameOk returns a tuple with the AssetName field value
 // and a boolean to check if the value has been set.
 func (o *HwBaselineRequestPutBodyItem) GetAssetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.AssetName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AssetName, true
+	return &o.AssetName, true
 }
 
-// HasAssetName returns a boolean if a field has been set.
-func (o *HwBaselineRequestPutBodyItem) HasAssetName() bool {
-	if o != nil && !IsNil(o.AssetName) {
-		return true
-	}
-
-	return false
-}
-
-// SetAssetName gets a reference to the given string and assigns it to the AssetName field.
+// SetAssetName sets field value
 func (o *HwBaselineRequestPutBodyItem) SetAssetName(v string) {
-	o.AssetName = &v
+	o.AssetName = v
 }
 
 // GetComponentType returns the ComponentType field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -848,12 +829,8 @@ func (o HwBaselineRequestPutBodyItem) MarshalJSON() ([]byte, error) {
 
 func (o HwBaselineRequestPutBodyItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.HardwareId.IsSet() {
-		toSerialize["hardwareId"] = o.HardwareId.Get()
-	}
-	if !IsNil(o.AssetName) {
-		toSerialize["assetName"] = o.AssetName
-	}
+	toSerialize["hardwareId"] = o.HardwareId.Get()
+	toSerialize["assetName"] = o.AssetName
 	if o.ComponentType.IsSet() {
 		toSerialize["componentType"] = o.ComponentType.Get()
 	}
@@ -903,6 +880,44 @@ func (o HwBaselineRequestPutBodyItem) ToMap() (map[string]interface{}, error) {
 		toSerialize["publicFacingUrls"] = o.PublicFacingUrls.Get()
 	}
 	return toSerialize, nil
+}
+
+func (o *HwBaselineRequestPutBodyItem) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"hardwareId",
+		"assetName",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varHwBaselineRequestPutBodyItem := _HwBaselineRequestPutBodyItem{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varHwBaselineRequestPutBodyItem)
+
+	if err != nil {
+		return err
+	}
+
+	*o = HwBaselineRequestPutBodyItem(varHwBaselineRequestPutBodyItem)
+
+	return err
 }
 
 type NullableHwBaselineRequestPutBodyItem struct {

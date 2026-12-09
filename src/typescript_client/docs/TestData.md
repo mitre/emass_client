@@ -1,0 +1,20 @@
+# TestData
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**success** | **boolean** |  | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { TestData } from '@mitre/emass_client';
+
+const instance: TestData = {
+    success,
+};
+```
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

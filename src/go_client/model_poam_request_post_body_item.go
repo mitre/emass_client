@@ -12,7 +12,9 @@ Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
 package emass_client
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the PoamRequestPostBodyItem type satisfies the MappedNullable interface at compile time
@@ -21,15 +23,15 @@ var _ MappedNullable = &PoamRequestPostBodyItem{}
 // PoamRequestPostBodyItem struct for PoamRequestPostBodyItem
 type PoamRequestPostBodyItem struct {
 	// [Required] The POA&M status
-	Status *string `json:"status,omitempty"`
+	Status string `json:"status"`
 	// [Required] Provide a description of the POA&M Item. 2000 Characters.
-	VulnerabilityDescription *string `json:"vulnerabilityDescription,omitempty"`
+	VulnerabilityDescription string `json:"vulnerabilityDescription"`
 	// [Required] Include Source Identifying Vulnerability text. 2000 Characters.
-	SourceIdentifyingVulnerability *string `json:"sourceIdentifyingVulnerability,omitempty"`
+	SourceIdentifyingVulnerability string `json:"sourceIdentifyingVulnerability"`
 	// [Required] Organization/Office represented. 100 Characters.
-	PocOrganization *string `json:"pocOrganization,omitempty"`
+	PocOrganization string `json:"pocOrganization"`
 	// [Required] List of resources used. 250 Characters.
-	Resources *string `json:"resources,omitempty"`
+	Resources string `json:"resources"`
 	// [Required] If not specified, this field will be set to false because it does not accept a null value. VA only
 	IdentifiedInCFOAuditOrOtherReview *bool `json:"identifiedInCFOAuditOrOtherReview,omitempty"`
 	// [Conditional] First name of POC. 100 Characters.
@@ -103,12 +105,19 @@ type PoamRequestPostBodyItem struct {
 	Milestones      []MilestonesRequiredPostMilestonesInner `json:"milestones,omitempty"`
 }
 
+type _PoamRequestPostBodyItem PoamRequestPostBodyItem
+
 // NewPoamRequestPostBodyItem instantiates a new PoamRequestPostBodyItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPoamRequestPostBodyItem() *PoamRequestPostBodyItem {
+func NewPoamRequestPostBodyItem(status string, vulnerabilityDescription string, sourceIdentifyingVulnerability string, pocOrganization string, resources string) *PoamRequestPostBodyItem {
 	this := PoamRequestPostBodyItem{}
+	this.Status = status
+	this.VulnerabilityDescription = vulnerabilityDescription
+	this.SourceIdentifyingVulnerability = sourceIdentifyingVulnerability
+	this.PocOrganization = pocOrganization
+	this.Resources = resources
 	return &this
 }
 
@@ -120,164 +129,124 @@ func NewPoamRequestPostBodyItemWithDefaults() *PoamRequestPostBodyItem {
 	return &this
 }
 
-// GetStatus returns the Status field value if set, zero value otherwise.
+// GetStatus returns the Status field value
 func (o *PoamRequestPostBodyItem) GetStatus() string {
-	if o == nil || IsNil(o.Status) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Status
+
+	return o.Status
 }
 
-// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
 func (o *PoamRequestPostBodyItem) GetStatusOk() (*string, bool) {
-	if o == nil || IsNil(o.Status) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Status, true
+	return &o.Status, true
 }
 
-// HasStatus returns a boolean if a field has been set.
-func (o *PoamRequestPostBodyItem) HasStatus() bool {
-	if o != nil && !IsNil(o.Status) {
-		return true
-	}
-
-	return false
-}
-
-// SetStatus gets a reference to the given string and assigns it to the Status field.
+// SetStatus sets field value
 func (o *PoamRequestPostBodyItem) SetStatus(v string) {
-	o.Status = &v
+	o.Status = v
 }
 
-// GetVulnerabilityDescription returns the VulnerabilityDescription field value if set, zero value otherwise.
+// GetVulnerabilityDescription returns the VulnerabilityDescription field value
 func (o *PoamRequestPostBodyItem) GetVulnerabilityDescription() string {
-	if o == nil || IsNil(o.VulnerabilityDescription) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.VulnerabilityDescription
+
+	return o.VulnerabilityDescription
 }
 
-// GetVulnerabilityDescriptionOk returns a tuple with the VulnerabilityDescription field value if set, nil otherwise
+// GetVulnerabilityDescriptionOk returns a tuple with the VulnerabilityDescription field value
 // and a boolean to check if the value has been set.
 func (o *PoamRequestPostBodyItem) GetVulnerabilityDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.VulnerabilityDescription) {
+	if o == nil {
 		return nil, false
 	}
-	return o.VulnerabilityDescription, true
+	return &o.VulnerabilityDescription, true
 }
 
-// HasVulnerabilityDescription returns a boolean if a field has been set.
-func (o *PoamRequestPostBodyItem) HasVulnerabilityDescription() bool {
-	if o != nil && !IsNil(o.VulnerabilityDescription) {
-		return true
-	}
-
-	return false
-}
-
-// SetVulnerabilityDescription gets a reference to the given string and assigns it to the VulnerabilityDescription field.
+// SetVulnerabilityDescription sets field value
 func (o *PoamRequestPostBodyItem) SetVulnerabilityDescription(v string) {
-	o.VulnerabilityDescription = &v
+	o.VulnerabilityDescription = v
 }
 
-// GetSourceIdentifyingVulnerability returns the SourceIdentifyingVulnerability field value if set, zero value otherwise.
+// GetSourceIdentifyingVulnerability returns the SourceIdentifyingVulnerability field value
 func (o *PoamRequestPostBodyItem) GetSourceIdentifyingVulnerability() string {
-	if o == nil || IsNil(o.SourceIdentifyingVulnerability) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.SourceIdentifyingVulnerability
+
+	return o.SourceIdentifyingVulnerability
 }
 
-// GetSourceIdentifyingVulnerabilityOk returns a tuple with the SourceIdentifyingVulnerability field value if set, nil otherwise
+// GetSourceIdentifyingVulnerabilityOk returns a tuple with the SourceIdentifyingVulnerability field value
 // and a boolean to check if the value has been set.
 func (o *PoamRequestPostBodyItem) GetSourceIdentifyingVulnerabilityOk() (*string, bool) {
-	if o == nil || IsNil(o.SourceIdentifyingVulnerability) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SourceIdentifyingVulnerability, true
+	return &o.SourceIdentifyingVulnerability, true
 }
 
-// HasSourceIdentifyingVulnerability returns a boolean if a field has been set.
-func (o *PoamRequestPostBodyItem) HasSourceIdentifyingVulnerability() bool {
-	if o != nil && !IsNil(o.SourceIdentifyingVulnerability) {
-		return true
-	}
-
-	return false
-}
-
-// SetSourceIdentifyingVulnerability gets a reference to the given string and assigns it to the SourceIdentifyingVulnerability field.
+// SetSourceIdentifyingVulnerability sets field value
 func (o *PoamRequestPostBodyItem) SetSourceIdentifyingVulnerability(v string) {
-	o.SourceIdentifyingVulnerability = &v
+	o.SourceIdentifyingVulnerability = v
 }
 
-// GetPocOrganization returns the PocOrganization field value if set, zero value otherwise.
+// GetPocOrganization returns the PocOrganization field value
 func (o *PoamRequestPostBodyItem) GetPocOrganization() string {
-	if o == nil || IsNil(o.PocOrganization) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.PocOrganization
+
+	return o.PocOrganization
 }
 
-// GetPocOrganizationOk returns a tuple with the PocOrganization field value if set, nil otherwise
+// GetPocOrganizationOk returns a tuple with the PocOrganization field value
 // and a boolean to check if the value has been set.
 func (o *PoamRequestPostBodyItem) GetPocOrganizationOk() (*string, bool) {
-	if o == nil || IsNil(o.PocOrganization) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PocOrganization, true
+	return &o.PocOrganization, true
 }
 
-// HasPocOrganization returns a boolean if a field has been set.
-func (o *PoamRequestPostBodyItem) HasPocOrganization() bool {
-	if o != nil && !IsNil(o.PocOrganization) {
-		return true
-	}
-
-	return false
-}
-
-// SetPocOrganization gets a reference to the given string and assigns it to the PocOrganization field.
+// SetPocOrganization sets field value
 func (o *PoamRequestPostBodyItem) SetPocOrganization(v string) {
-	o.PocOrganization = &v
+	o.PocOrganization = v
 }
 
-// GetResources returns the Resources field value if set, zero value otherwise.
+// GetResources returns the Resources field value
 func (o *PoamRequestPostBodyItem) GetResources() string {
-	if o == nil || IsNil(o.Resources) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Resources
+
+	return o.Resources
 }
 
-// GetResourcesOk returns a tuple with the Resources field value if set, nil otherwise
+// GetResourcesOk returns a tuple with the Resources field value
 // and a boolean to check if the value has been set.
 func (o *PoamRequestPostBodyItem) GetResourcesOk() (*string, bool) {
-	if o == nil || IsNil(o.Resources) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Resources, true
+	return &o.Resources, true
 }
 
-// HasResources returns a boolean if a field has been set.
-func (o *PoamRequestPostBodyItem) HasResources() bool {
-	if o != nil && !IsNil(o.Resources) {
-		return true
-	}
-
-	return false
-}
-
-// SetResources gets a reference to the given string and assigns it to the Resources field.
+// SetResources sets field value
 func (o *PoamRequestPostBodyItem) SetResources(v string) {
-	o.Resources = &v
+	o.Resources = v
 }
 
 // GetIdentifiedInCFOAuditOrOtherReview returns the IdentifiedInCFOAuditOrOtherReview field value if set, zero value otherwise.
@@ -1607,21 +1576,11 @@ func (o PoamRequestPostBodyItem) MarshalJSON() ([]byte, error) {
 
 func (o PoamRequestPostBodyItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Status) {
-		toSerialize["status"] = o.Status
-	}
-	if !IsNil(o.VulnerabilityDescription) {
-		toSerialize["vulnerabilityDescription"] = o.VulnerabilityDescription
-	}
-	if !IsNil(o.SourceIdentifyingVulnerability) {
-		toSerialize["sourceIdentifyingVulnerability"] = o.SourceIdentifyingVulnerability
-	}
-	if !IsNil(o.PocOrganization) {
-		toSerialize["pocOrganization"] = o.PocOrganization
-	}
-	if !IsNil(o.Resources) {
-		toSerialize["resources"] = o.Resources
-	}
+	toSerialize["status"] = o.Status
+	toSerialize["vulnerabilityDescription"] = o.VulnerabilityDescription
+	toSerialize["sourceIdentifyingVulnerability"] = o.SourceIdentifyingVulnerability
+	toSerialize["pocOrganization"] = o.PocOrganization
+	toSerialize["resources"] = o.Resources
 	if !IsNil(o.IdentifiedInCFOAuditOrOtherReview) {
 		toSerialize["identifiedInCFOAuditOrOtherReview"] = o.IdentifiedInCFOAuditOrOtherReview
 	}
@@ -1731,6 +1690,47 @@ func (o PoamRequestPostBodyItem) ToMap() (map[string]interface{}, error) {
 		toSerialize["milestones"] = o.Milestones
 	}
 	return toSerialize, nil
+}
+
+func (o *PoamRequestPostBodyItem) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"status",
+		"vulnerabilityDescription",
+		"sourceIdentifyingVulnerability",
+		"pocOrganization",
+		"resources",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPoamRequestPostBodyItem := _PoamRequestPostBodyItem{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPoamRequestPostBodyItem)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PoamRequestPostBodyItem(varPoamRequestPostBodyItem)
+
+	return err
 }
 
 type NullablePoamRequestPostBodyItem struct {

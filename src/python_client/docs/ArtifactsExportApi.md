@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **get_system_artifacts_export**
-> bytearray get_system_artifacts_export(system_id, filename, compress=compress)
+> bytes get_system_artifacts_export(system_id, filename, compress=compress)
 
 Get the file of an artifact in a system
 
@@ -62,7 +62,7 @@ with emass_client.ApiClient(configuration) as api_client:
     api_instance = emass_client.ArtifactsExportApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
     filename = 'ArtifactsExporFile.pdf' # str | **File Name**: The file name (to include file-extension).
-    compress = True # bool | **Compress File**: Determines if returned file is compressed. (optional) (default to True)
+    compress = True # bool | **Compress File**: Determines if returned file is compressed. (optional)
 
     try:
         # Get the file of an artifact in a system
@@ -82,11 +82,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
  **filename** | **str**| **File Name**: The file name (to include file-extension). | 
- **compress** | **bool**| **Compress File**: Determines if returned file is compressed. | [optional] [default to True]
+ **compress** | **bool**| **Compress File**: Determines if returned file is compressed. | [optional] 
 
 ### Return type
 
-**bytearray**
+**bytes**
 
 ### Authorization
 

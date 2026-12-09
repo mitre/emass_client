@@ -1,148 +1,116 @@
-# Run on each push to main
+# Keeps the four generated clients (Ruby, TypeScript, Python and Go) in step
+# with the eMASS specification.
 #------------------------------------------------------------------------------
-# Workflow action used to generate the eMASS API clients via the OpenAPI action
-# The clients are only generated if the eMASS specification file 
-# (eMASSRestOpenApi.yaml) has been modified. 
+# On a pull request it regenerates the clients and fails if the result differs
+# from what the pull request commits. A change to the specification, a
+# template or openapitools.json therefore has to arrive with its regenerated
+# clients, and the reviewer sees the code that will ship.
 #
-# Clients generated are: Ruby, TypeScript, Python, and Go
-# Publish the newly generated eMASS client API packages to main
+# On a push to main it regenerates when the specification changed and commits
+# the result if anything differs. With the pull-request check in place nothing
+# should differ; this remains as a safeguard.
 #
-# Action is automatically triggered when: someone pushes to main
-# 
-# For testing using a specific PR use the pull_request branches and specify 
-# the PR name, example:
-# on:
-#   push:
-#     branches: [ main ]
-#   pull_request:
-#     branches: [ the-pr-name ]
+# Both paths run the same steps, in .github/actions/generate-clients.
+#
+# Actions are pinned to a full commit SHA rather than a tag, so a moved tag
+# cannot change what runs.
 # -----------------------------------------------------------------------------
 name: Generate OpenAPI Clients
 
 on:
   push:
     branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  # A manual run regenerates regardless of what the last commit touched. It is
+  # the way to retry after a failed run, or after a change to a template or to
+  # openapitools.json, neither of which the push check below detects.
+  workflow_dispatch:
 
-permissions:
-  contents: write
+# Granted per job, so a job added later inherits nothing.
+permissions: {}
 
 jobs:
-  generate-eMASS-clients:
+  verify:
+    name: Verify the committed clients are up to date
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    name: Generate OpenAPI Clients
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    # A newer push to the same pull request supersedes the older run.
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     steps:
-
-      # Checkout your code
       - name: Checkout 🛎️
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          # Nothing here pushes; keep GITHUB_TOKEN out of the workspace git config.
+          persist-credentials: false
+
+      - name: Regenerate the clients 🏭
+        uses: ./.github/actions/generate-clients
+
+      # The regenerated clients must be exactly what the pull request commits.
+      # If they are not, the clients are stale or were edited by hand.
+      - name: Compare with the committed clients
+        run: |
+          changed="$(git status --porcelain -- src/ruby_client src/typescript_client src/python_client src/go_client)"
+          if [ -n "$changed" ]; then
+            echo "The committed clients do not match the output of 'npm run generate'."
+            echo "Regenerate them as docs/developers.md describes and commit the result."
+            echo
+            echo "$changed" | head -50
+            echo
+            git --no-pager diff --stat -- src | tail -20
+            exit 1
+          fi
+          echo "The committed clients match the generator output."
+
+  generate-eMASS-clients:
+    name: Generate OpenAPI Clients
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 2  # Fetch the last two commits to compare changes.
 
-      # Check if eMASSRestOpenApi.yaml was modified
+      # Regenerate only if the specification changed, or on a manual run.
       - name: Check for changes in eMASSRestOpenApi.yaml 🔧
         id: check-changes
         run: |
-          if git diff --name-only HEAD^ HEAD | grep -q "docs/eMASSRestOpenApi.yaml"; then
-            echo "modified=true" >> $GITHUB_OUTPUT
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || git diff --name-only HEAD^ HEAD | grep -q "docs/eMASSRestOpenApi.yaml"; then
+            echo "modified=true" >> "$GITHUB_OUTPUT"
           else
-            echo "modified=false" >> $GITHUB_OUTPUT
+            echo "modified=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # Generate clients only if the file was modified
-      - name: Generate Ruby Client 🏭
-        uses: openapi-generators/openapitools-generator-action@v1
-        with:
-          generator: ruby
-          generator-tag: v7.27.0
-          config-file: src/openapi/templates/ruby/ruby-generator-config.json
-          template-dir: src/openapi/templates/ruby
-          openapi-file: docs/eMASSRestOpenApi.yaml
+      # A push made with GITHUB_TOKEN does not start other workflows, so no
+      # test workflow runs on a commit this job creates. The Go checks inside
+      # this step are the only ones such a commit gets before it reaches main.
+      - name: Regenerate the clients 🏭
         if: steps.check-changes.outputs.modified == 'true'
+        uses: ./.github/actions/generate-clients
 
-      - name: Generate Typescript Client 🏭
-        uses: openapi-generators/openapitools-generator-action@v1
-        with:
-          generator: typescript-axios
-          generator-tag: v7.27.0
-          config-file: src/openapi/templates/typescript/typescript-generator-config.json
-          template-dir: src/openapi/templates/typescript
-          openapi-file: docs/eMASSRestOpenApi.yaml
-        if: steps.check-changes.outputs.modified == 'true'
-
-      - name: Generate Python Client 🏭
-        uses: openapi-generators/openapitools-generator-action@v1
-        with:
-          generator: python
-          generator-tag: v7.27.0
-          config-file: src/openapi/templates/python/python-generator-config.json
-          template-dir: src/openapi/templates/python/mustache
-          openapi-file: docs/eMASSRestOpenApi.yaml
-        if: steps.check-changes.outputs.modified == 'true'
-
-      - name: Generate Go Client 🏭
-        uses: openapi-generators/openapitools-generator-action@v1
-        with:
-          generator: go
-          generator-tag: v7.27.0
-          config-file: src/openapi/templates/go/go-generator-config.json
-          template-dir: src/openapi/templates/go
-          openapi-file: docs/eMASSRestOpenApi.yaml
-          command-args: --global-property apiTests=false
-        if: steps.check-changes.outputs.modified == 'true'
-
-      # Move each generated client into place. Split out of the publish step so
-      # the Go client can be verified where it will live, before anything is
-      # committed: a failure here leaves main untouched.
-      - name: Stage the generated clients 🔧
-        if: steps.check-changes.outputs.modified == 'true'
-        run: |
-          rm -R src/ruby_client && mv ruby-client src/ruby_client
-          rm -R src/typescript_client && mv typescript-axios-client src/typescript_client
-          rm -R src/python_client && mv python-client src/python_client
-          rm -R src/go_client && mv go-client src/go_client
-
-      # A push made with GITHUB_TOKEN does not start other workflows, so Test Go
-      # Client never runs on the commit this job creates. Verifying here is the
-      # only check the regenerated client gets before it reaches main.
-      - name: Set up Go 🔧
-        if: steps.check-changes.outputs.modified == 'true'
-        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
-        with:
-          go-version: stable
-
-      # gofmt is run here because the generator's own file post-processing hook
-      # cannot: that runs inside the generator image, which carries no Go. The
-      # generator also writes require blocks the client does not use, so tidy
-      # keeps the published module free of dependencies a consumer would inherit.
-      - name: Format and verify the generated Go client 🔧
-        if: steps.check-changes.outputs.modified == 'true'
-        run: |
-          cd src/go_client
-          gofmt -w .
-          go mod tidy
-          go build ./...
-          go vet ./...
-
-      # The generated module carries no tests of its own. These drive the
-      # regenerated client over a local HTTP server, so a regeneration that
-      # changes behaviour fails before it is committed.
-      - name: Run the Go consumer tests 🧪
-        if: steps.check-changes.outputs.modified == 'true'
-        run: |
-          cd test/go_consumer
-          go test ./... -count=1
-
-      # Publish the newly generated eMASS client to the current repo
+      # Commit only when the regenerated clients differ from what is on main.
+      # A plain push is used so that, if main has moved meanwhile, the job fails
+      # instead of overwriting it.
       - name: Publish Generated Clients to GitHub 🚀
         if: steps.check-changes.outputs.modified == 'true'
-        env:
-          CI_COMMIT_MESSAGE: "CI Build Client Artifacts (eMASS Clients)"
-          CI_COMMIT_AUTHOR: "CI Pipeline"
-          CI_COMMIT_EMAIL: "$(git log -n 1 --pretty=format:%ae)"
         run: |
-          git config --global user.name "${{ env.CI_COMMIT_AUTHOR }}"
-          git config --global user.email "${{ env.CI_COMMIT_EMAIL }}"
           git add src/ruby_client src/typescript_client src/python_client src/go_client
-          git commit -m "${{ env.CI_COMMIT_MESSAGE }}"
-          git push -f
+          if git diff --cached --quiet; then
+            echo "The committed clients are already up to date; nothing to commit."
+            exit 0
+          fi
+          git config user.name "CI Pipeline"
+          git config user.email "$(git log -n 1 --pretty=format:%ae)"
+          git commit -m "CI Build Client Artifacts (eMASS Clients)"
+          git push
           echo "All done now."

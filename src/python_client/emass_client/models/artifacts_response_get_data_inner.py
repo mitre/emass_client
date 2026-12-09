@@ -22,32 +22,34 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ArtifactsResponseGetDataInner(BaseModel):
     """
     ArtifactsResponseGetDataInner
     """ # noqa: E501
-    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId")
-    filename: Optional[StrictStr] = Field(default=None, description="[Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. ")
-    is_template: Optional[StrictBool] = Field(default=None, description="[Required] Indicates whether an artifact template.", alias="isTemplate")
-    type: Optional[StrictStr] = Field(default=None, description="[Required] Artifact type options")
-    category: Optional[StrictStr] = Field(default=None, description="[Required] Artifact category options")
-    is_inherited: Optional[StrictBool] = Field(default=None, description="[Read-only] Indicates whether an artifact is inherited.", alias="isInherited")
-    ccis: Optional[StrictStr] = Field(default=None, description="[Read-Only] CCI mapping for Assessment Procedures associated with the artifact.")
-    mime_content_type: Optional[StrictStr] = Field(default=None, description="[Read-Only] Standard MIME content type derived from file extension.", alias="mimeContentType")
-    file_size: Optional[StrictStr] = Field(default=None, description="[Read-Only] File size of attached artifact.", alias="fileSize")
-    name: Optional[StrictStr] = Field(default=None, description="[Optional] Artifact name. Character Limit = 100.")
-    description: Optional[StrictStr] = Field(default=None, description="[Optional] Artifact description. 10,000 Characters.")
-    reference_page_number: Optional[StrictStr] = Field(default=None, description="[Optional] Artifact reference page number. 50 Characters.", alias="referencePageNumber")
-    assessment_procedures: Optional[StrictStr] = Field(default=None, description="[Optional] The Security Control Assessment Procedure being associated with the artifact.", alias="assessmentProcedures")
-    controls: Optional[StrictStr] = Field(default=None, description="[Optional] Control acronym associated with the artifact. NIST SP 800-53 Revision 4 defined.")
-    expiration_date: Optional[StrictInt] = Field(default=None, description="[Optional] Date Artifact expires and requires review. In Unix Date format.", alias="expirationDate")
-    last_reviewed_date: Optional[StrictInt] = Field(default=None, description="[Optional] Date Artifact was last reviewed. Unix time format.", alias="lastReviewedDate")
-    signed_date: Optional[StrictInt] = Field(default=None, description="[Optional] Date artifact was signed. Unix time format.", alias="signedDate")
+    system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId", json_schema_extra={"examples": [35]})
+    filename: Optional[StrictStr] = Field(default=None, description="[Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. ", json_schema_extra={"examples": ["AutorizationGuidance.pdf"]})
+    is_template: Optional[StrictBool] = Field(default=None, description="[Required] Indicates whether an artifact template.", alias="isTemplate", json_schema_extra={"examples": [False]})
+    type: Optional[StrictStr] = Field(default=None, description="[Required] Artifact type options", json_schema_extra={"examples": ["Policy"]})
+    category: Optional[StrictStr] = Field(default=None, description="[Required] Artifact category options", json_schema_extra={"examples": ["Change Request"]})
+    is_inherited: Optional[StrictBool] = Field(default=None, description="[Read-only] Indicates whether an artifact is inherited.", alias="isInherited", json_schema_extra={"examples": [True]})
+    ccis: Optional[StrictStr] = Field(default=None, description="[Read-Only] CCI mapping for Assessment Procedures associated with the artifact.", json_schema_extra={"examples": ["000001,000002"]})
+    mime_content_type: Optional[StrictStr] = Field(default=None, description="[Read-Only] Standard MIME content type derived from file extension.", alias="mimeContentType", json_schema_extra={"examples": ["application/zip"]})
+    file_size: Optional[StrictStr] = Field(default=None, description="[Read-Only] File size of attached artifact.", alias="fileSize", json_schema_extra={"examples": ["4MB"]})
+    name: Optional[StrictStr] = Field(default=None, description="[Optional] Artifact name. Character Limit = 100.", json_schema_extra={"examples": ["E-Authentication Assessment"]})
+    description: Optional[StrictStr] = Field(default=None, description="[Optional] Artifact description. 10,000 Characters.", json_schema_extra={"examples": ["Artifact description text"]})
+    reference_page_number: Optional[StrictStr] = Field(default=None, description="[Optional] Artifact reference page number. 50 Characters.", alias="referencePageNumber", json_schema_extra={"examples": ["Reference page number"]})
+    assessment_procedures: Optional[StrictStr] = Field(default=None, description="[Optional] The Security Control Assessment Procedure being associated with the artifact.", alias="assessmentProcedures", json_schema_extra={"examples": ["AC-1.1"]})
+    controls: Optional[StrictStr] = Field(default=None, description="[Optional] Control acronym associated with the artifact. NIST SP 800-53 Revision 4 defined.", json_schema_extra={"examples": ["AC-8,AC-2(4)"]})
+    expiration_date: Optional[StrictInt] = Field(default=None, description="[Optional] Date Artifact expires and requires review. In Unix Date format.", alias="expirationDate", json_schema_extra={"examples": [18089586892]})
+    last_reviewed_date: Optional[StrictInt] = Field(default=None, description="[Optional] Date Artifact was last reviewed. Unix time format.", alias="lastReviewedDate", json_schema_extra={"examples": [1757409188]})
+    signed_date: Optional[StrictInt] = Field(default=None, description="[Optional] Date artifact was signed. Unix time format.", alias="signedDate", json_schema_extra={"examples": [1767409188]})
     __properties: ClassVar[List[str]] = ["systemId", "filename", "isTemplate", "type", "category", "isInherited", "ccis", "mimeContentType", "fileSize", "name", "description", "referencePageNumber", "assessmentProcedures", "controls", "expirationDate", "lastReviewedDate", "signedDate"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,8 +61,7 @@ class ArtifactsResponseGetDataInner(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

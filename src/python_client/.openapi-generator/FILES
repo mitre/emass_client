@@ -12,6 +12,7 @@ docs/ArtifactsIds.md
 docs/ArtifactsOptionalFields.md
 docs/ArtifactsReadOnlyFields.md
 docs/ArtifactsRequestDeleteBodyInner.md
+docs/ArtifactsRequestPutBodyItem.md
 docs/ArtifactsRequiredFields.md
 docs/ArtifactsResponseDel.md
 docs/ArtifactsResponseDelDataInner.md
@@ -25,6 +26,7 @@ docs/CACApi.md
 docs/CMMCAssessmentDashboardsApi.md
 docs/CMMCAssessmentsApi.md
 docs/CacGet.md
+docs/CacRequestPostBodyItem.md
 docs/CacResponseGet.md
 docs/CacResponsePost.md
 docs/CacResponsePostDataInner.md
@@ -32,12 +34,18 @@ docs/CloudResourceResultsApi.md
 docs/CloudResourcesDelete.md
 docs/CloudResourcesDeleteBodyInner.md
 docs/CloudResourcesPostDelete.md
+docs/CloudResourcesRequestPostBodyItem.md
+docs/CloudResourcesRequestPostBodyItemComplianceResultsInner.md
+docs/CloudResourcesRequestPostBodyItemTags.md
 docs/CloudResourcesResponsePost.md
 docs/CmmcGet.md
 docs/CmmcResponseGet.md
 docs/CoastGuardSystemFISMAMetricsDashboardApi.md
 docs/ConnectivityCcsd.md
 docs/ContainerResourcesDeleteBodyInner.md
+docs/ContainerScanRequestPostBodyItem.md
+docs/ContainerScanRequestPostBodyItemBenchmarksInner.md
+docs/ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner.md
 docs/ContainerScanResultsApi.md
 docs/ContainersResourcesPostDelete.md
 docs/ContainersResponseDelete.md
@@ -48,6 +56,7 @@ docs/ControlsIds.md
 docs/ControlsOptionalFields.md
 docs/ControlsPut.md
 docs/ControlsReadOnlyFields.md
+docs/ControlsRequestPutBodyItem.md
 docs/ControlsRequiredFields.md
 docs/ControlsResponseGet.md
 docs/ControlsResponseGetDataInner.md
@@ -67,6 +76,8 @@ docs/HwBaselineIds.md
 docs/HwBaselineOptionalFields.md
 docs/HwBaselineReadOnlyFields.md
 docs/HwBaselineRequestDeleteBodyInner.md
+docs/HwBaselineRequestPostBodyItem.md
+docs/HwBaselineRequestPutBodyItem.md
 docs/HwBaselineRequiredFields.md
 docs/HwBaselineResponseDelete.md
 docs/HwBaselineResponseDeleteDataInner.md
@@ -91,6 +102,8 @@ docs/MilestonesFields.md
 docs/MilestonesGet.md
 docs/MilestonesPutPostDelete.md
 docs/MilestonesRequestDeleteBodyInner.md
+docs/MilestonesRequestPostBodyItem.md
+docs/MilestonesRequestPutBodyItem.md
 docs/MilestonesRequiredPost.md
 docs/MilestonesRequiredPostMilestonesInner.md
 docs/MilestonesRequiredPut.md
@@ -101,6 +114,7 @@ docs/PACApi.md
 docs/POAMApi.md
 docs/PacGet.md
 docs/PacPost.md
+docs/PacRequestPostBodyItem.md
 docs/PacResponseGet.md
 docs/PacResponsePost.md
 docs/Pagination.md
@@ -110,6 +124,8 @@ docs/PoamOptionalFields.md
 docs/PoamPostPutDel.md
 docs/PoamReadOnlyFields.md
 docs/PoamRequestDeleteBodyInner.md
+docs/PoamRequestPostBodyItem.md
+docs/PoamRequestPutBodyItem.md
 docs/PoamRequiredFields.md
 docs/PoamResponseGetPoams.md
 docs/PoamResponseGetPoamsData.md
@@ -136,6 +152,8 @@ docs/SwBaselineIds.md
 docs/SwBaselineOptionalFields.md
 docs/SwBaselineReadOnlyFields.md
 docs/SwBaselineRequestDeleteBodyInner.md
+docs/SwBaselineRequestPostBodyItem.md
+docs/SwBaselineRequestPutBodyItem.md
 docs/SwBaselineRequiredFields.md
 docs/SwBaselineResponseDelete.md
 docs/SwBaselineResponseDeleteDataInner.md
@@ -180,6 +198,7 @@ docs/TestData.md
 docs/TestResultsApi.md
 docs/TestResultsGet.md
 docs/TestResultsPost.md
+docs/TestResultsRequestPostBodyItem.md
 docs/TestResultsResponseGet.md
 docs/TestResultsResponsePost.md
 docs/Unauthorized.md
@@ -259,6 +278,7 @@ emass_client/models/artifacts_ids.py
 emass_client/models/artifacts_optional_fields.py
 emass_client/models/artifacts_read_only_fields.py
 emass_client/models/artifacts_request_delete_body_inner.py
+emass_client/models/artifacts_request_put_body_item.py
 emass_client/models/artifacts_required_fields.py
 emass_client/models/artifacts_response_del.py
 emass_client/models/artifacts_response_del_data_inner.py
@@ -269,17 +289,24 @@ emass_client/models/artifacts_response_put_post_data_inner.py
 emass_client/models/bad_request.py
 emass_client/models/bad_request_meta.py
 emass_client/models/cac_get.py
+emass_client/models/cac_request_post_body_item.py
 emass_client/models/cac_response_get.py
 emass_client/models/cac_response_post.py
 emass_client/models/cac_response_post_data_inner.py
 emass_client/models/cloud_resources_delete.py
 emass_client/models/cloud_resources_delete_body_inner.py
 emass_client/models/cloud_resources_post_delete.py
+emass_client/models/cloud_resources_request_post_body_item.py
+emass_client/models/cloud_resources_request_post_body_item_compliance_results_inner.py
+emass_client/models/cloud_resources_request_post_body_item_tags.py
 emass_client/models/cloud_resources_response_post.py
 emass_client/models/cmmc_get.py
 emass_client/models/cmmc_response_get.py
 emass_client/models/connectivity_ccsd.py
 emass_client/models/container_resources_delete_body_inner.py
+emass_client/models/container_scan_request_post_body_item.py
+emass_client/models/container_scan_request_post_body_item_benchmarks_inner.py
+emass_client/models/container_scan_request_post_body_item_benchmarks_inner_results_inner.py
 emass_client/models/containers_resources_post_delete.py
 emass_client/models/containers_response_delete.py
 emass_client/models/containers_response_post.py
@@ -288,6 +315,7 @@ emass_client/models/controls_ids.py
 emass_client/models/controls_optional_fields.py
 emass_client/models/controls_put.py
 emass_client/models/controls_read_only_fields.py
+emass_client/models/controls_request_put_body_item.py
 emass_client/models/controls_required_fields.py
 emass_client/models/controls_response_get.py
 emass_client/models/controls_response_get_data_inner.py
@@ -305,6 +333,8 @@ emass_client/models/hw_baseline_ids.py
 emass_client/models/hw_baseline_optional_fields.py
 emass_client/models/hw_baseline_read_only_fields.py
 emass_client/models/hw_baseline_request_delete_body_inner.py
+emass_client/models/hw_baseline_request_post_body_item.py
+emass_client/models/hw_baseline_request_put_body_item.py
 emass_client/models/hw_baseline_required_fields.py
 emass_client/models/hw_baseline_response_delete.py
 emass_client/models/hw_baseline_response_delete_data_inner.py
@@ -328,6 +358,8 @@ emass_client/models/milestones_fields.py
 emass_client/models/milestones_get.py
 emass_client/models/milestones_put_post_delete.py
 emass_client/models/milestones_request_delete_body_inner.py
+emass_client/models/milestones_request_post_body_item.py
+emass_client/models/milestones_request_put_body_item.py
 emass_client/models/milestones_required_post.py
 emass_client/models/milestones_required_post_milestones_inner.py
 emass_client/models/milestones_required_put.py
@@ -335,6 +367,7 @@ emass_client/models/milestones_required_put_milestones_inner.py
 emass_client/models/not_found.py
 emass_client/models/pac_get.py
 emass_client/models/pac_post.py
+emass_client/models/pac_request_post_body_item.py
 emass_client/models/pac_response_get.py
 emass_client/models/pac_response_post.py
 emass_client/models/pagination.py
@@ -344,6 +377,8 @@ emass_client/models/poam_optional_fields.py
 emass_client/models/poam_post_put_del.py
 emass_client/models/poam_read_only_fields.py
 emass_client/models/poam_request_delete_body_inner.py
+emass_client/models/poam_request_post_body_item.py
+emass_client/models/poam_request_put_body_item.py
 emass_client/models/poam_required_fields.py
 emass_client/models/poam_response_get_poams.py
 emass_client/models/poam_response_get_poams_data.py
@@ -367,6 +402,8 @@ emass_client/models/sw_baseline_ids.py
 emass_client/models/sw_baseline_optional_fields.py
 emass_client/models/sw_baseline_read_only_fields.py
 emass_client/models/sw_baseline_request_delete_body_inner.py
+emass_client/models/sw_baseline_request_post_body_item.py
+emass_client/models/sw_baseline_request_put_body_item.py
 emass_client/models/sw_baseline_required_fields.py
 emass_client/models/sw_baseline_response_delete.py
 emass_client/models/sw_baseline_response_delete_data_inner.py
@@ -384,6 +421,7 @@ emass_client/models/test.py
 emass_client/models/test_data.py
 emass_client/models/test_results_get.py
 emass_client/models/test_results_post.py
+emass_client/models/test_results_request_post_body_item.py
 emass_client/models/test_results_response_get.py
 emass_client/models/test_results_response_post.py
 emass_client/models/unauthorized.py
@@ -412,6 +450,7 @@ test/test_artifacts_ids.py
 test/test_artifacts_optional_fields.py
 test/test_artifacts_read_only_fields.py
 test/test_artifacts_request_delete_body_inner.py
+test/test_artifacts_request_put_body_item.py
 test/test_artifacts_required_fields.py
 test/test_artifacts_response_del.py
 test/test_artifacts_response_del_data_inner.py
@@ -423,6 +462,7 @@ test/test_bad_request.py
 test/test_bad_request_meta.py
 test/test_cac_api.py
 test/test_cac_get.py
+test/test_cac_request_post_body_item.py
 test/test_cac_response_get.py
 test/test_cac_response_post.py
 test/test_cac_response_post_data_inner.py
@@ -430,6 +470,9 @@ test/test_cloud_resource_results_api.py
 test/test_cloud_resources_delete.py
 test/test_cloud_resources_delete_body_inner.py
 test/test_cloud_resources_post_delete.py
+test/test_cloud_resources_request_post_body_item.py
+test/test_cloud_resources_request_post_body_item_compliance_results_inner.py
+test/test_cloud_resources_request_post_body_item_tags.py
 test/test_cloud_resources_response_post.py
 test/test_cmmc_assessment_dashboards_api.py
 test/test_cmmc_assessments_api.py
@@ -438,6 +481,9 @@ test/test_cmmc_response_get.py
 test/test_coast_guard_system_fisma_metrics_dashboard_api.py
 test/test_connectivity_ccsd.py
 test/test_container_resources_delete_body_inner.py
+test/test_container_scan_request_post_body_item.py
+test/test_container_scan_request_post_body_item_benchmarks_inner.py
+test/test_container_scan_request_post_body_item_benchmarks_inner_results_inner.py
 test/test_container_scan_results_api.py
 test/test_containers_resources_post_delete.py
 test/test_containers_response_delete.py
@@ -448,6 +494,7 @@ test/test_controls_ids.py
 test/test_controls_optional_fields.py
 test/test_controls_put.py
 test/test_controls_read_only_fields.py
+test/test_controls_request_put_body_item.py
 test/test_controls_required_fields.py
 test/test_controls_response_get.py
 test/test_controls_response_get_data_inner.py
@@ -467,6 +514,8 @@ test/test_hw_baseline_ids.py
 test/test_hw_baseline_optional_fields.py
 test/test_hw_baseline_read_only_fields.py
 test/test_hw_baseline_request_delete_body_inner.py
+test/test_hw_baseline_request_post_body_item.py
+test/test_hw_baseline_request_put_body_item.py
 test/test_hw_baseline_required_fields.py
 test/test_hw_baseline_response_delete.py
 test/test_hw_baseline_response_delete_data_inner.py
@@ -491,6 +540,8 @@ test/test_milestones_fields.py
 test/test_milestones_get.py
 test/test_milestones_put_post_delete.py
 test/test_milestones_request_delete_body_inner.py
+test/test_milestones_request_post_body_item.py
+test/test_milestones_request_put_body_item.py
 test/test_milestones_required_post.py
 test/test_milestones_required_post_milestones_inner.py
 test/test_milestones_required_put.py
@@ -500,6 +551,7 @@ test/test_organization_migration_status_dashboard_api.py
 test/test_pac_api.py
 test/test_pac_get.py
 test/test_pac_post.py
+test/test_pac_request_post_body_item.py
 test/test_pac_response_get.py
 test/test_pac_response_post.py
 test/test_pagination.py
@@ -510,6 +562,8 @@ test/test_poam_optional_fields.py
 test/test_poam_post_put_del.py
 test/test_poam_read_only_fields.py
 test/test_poam_request_delete_body_inner.py
+test/test_poam_request_post_body_item.py
+test/test_poam_request_put_body_item.py
 test/test_poam_required_fields.py
 test/test_poam_response_get_poams.py
 test/test_poam_response_get_poams_data.py
@@ -536,6 +590,8 @@ test/test_sw_baseline_ids.py
 test/test_sw_baseline_optional_fields.py
 test/test_sw_baseline_read_only_fields.py
 test/test_sw_baseline_request_delete_body_inner.py
+test/test_sw_baseline_request_post_body_item.py
+test/test_sw_baseline_request_put_body_item.py
 test/test_sw_baseline_required_fields.py
 test/test_sw_baseline_response_delete.py
 test/test_sw_baseline_response_delete_data_inner.py
@@ -580,6 +636,7 @@ test/test_test_data.py
 test/test_test_results_api.py
 test/test_test_results_get.py
 test/test_test_results_post.py
+test/test_test_results_request_post_body_item.py
 test/test_test_results_response_get.py
 test/test_test_results_response_post.py
 test/test_unauthorized.py

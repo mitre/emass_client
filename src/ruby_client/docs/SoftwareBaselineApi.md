@@ -12,7 +12,7 @@ All URIs are relative to *http://localhost:4010*
 
 ## add_sw_baseline_assets
 
-> <SwBaselineResponsePostPut> add_sw_baseline_assets(system_id, sw_baseline_required_fields)
+> <SwBaselineResponsePostPut> add_sw_baseline_assets(system_id, sw_baseline_request_post_body_item)
 
 Add one or many software assets in a system
 
@@ -43,11 +43,11 @@ end
 
 api_instance = EmassClient::SoftwareBaselineApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-sw_baseline_required_fields = [EmassClient::SwBaselineRequiredFields.new] # Array<SwBaselineRequiredFields> | Example request body for adding software baseline assets to an existing System (systemId)
+sw_baseline_request_post_body_item = [EmassClient::SwBaselineRequestPostBodyItem.new({software_vendor: 'Test Vendor', software_name: 'Test Software Name 11', version: '1.0'})] # Array<SwBaselineRequestPostBodyItem> | Example request body for adding software baseline assets to an existing System (systemId)
 
 begin
   # Add one or many software assets in a system
-  result = api_instance.add_sw_baseline_assets(system_id, sw_baseline_required_fields)
+  result = api_instance.add_sw_baseline_assets(system_id, sw_baseline_request_post_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling SoftwareBaselineApi->add_sw_baseline_assets: #{e}"
@@ -58,12 +58,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<SwBaselineResponsePostPut>, Integer, Hash)> add_sw_baseline_assets_with_http_info(system_id, sw_baseline_required_fields)
+> <Array(<SwBaselineResponsePostPut>, Integer, Hash)> add_sw_baseline_assets_with_http_info(system_id, sw_baseline_request_post_body_item)
 
 ```ruby
 begin
   # Add one or many software assets in a system
-  data, status_code, headers = api_instance.add_sw_baseline_assets_with_http_info(system_id, sw_baseline_required_fields)
+  data, status_code, headers = api_instance.add_sw_baseline_assets_with_http_info(system_id, sw_baseline_request_post_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <SwBaselineResponsePostPut>
@@ -77,7 +77,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **sw_baseline_required_fields** | [**Array&lt;SwBaselineRequiredFields&gt;**](SwBaselineRequiredFields.md) | Example request body for adding software baseline assets to an existing System (systemId) |  |
+| **sw_baseline_request_post_body_item** | [**Array&lt;SwBaselineRequestPostBodyItem&gt;**](SwBaselineRequestPostBodyItem.md) | Example request body for adding software baseline assets to an existing System (systemId) |  |
 
 ### Return type
 
@@ -265,7 +265,7 @@ end
 
 ## update_sw_baseline_assets
 
-> <SwBaselineResponsePostPut> update_sw_baseline_assets(system_id, sw_baseline_read_only_fields)
+> <SwBaselineResponsePostPut> update_sw_baseline_assets(system_id, sw_baseline_request_put_body_item)
 
 Update one or many software assets in a system
 
@@ -296,11 +296,11 @@ end
 
 api_instance = EmassClient::SoftwareBaselineApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-sw_baseline_read_only_fields = [EmassClient::SwBaselineReadOnlyFields.new] # Array<SwBaselineReadOnlyFields> | Example request body for updating software baseline assets to an existing System (systemId)
+sw_baseline_request_put_body_item = [EmassClient::SwBaselineRequestPutBodyItem.new({software_id: '171fc7d0-6957-4f54-bd51-3b7cbc6c39d5', software_vendor: 'Test Vendor', software_name: 'Test Software Name 11', version: '1.0'})] # Array<SwBaselineRequestPutBodyItem> | Example request body for updating software baseline assets to an existing System (systemId)
 
 begin
   # Update one or many software assets in a system
-  result = api_instance.update_sw_baseline_assets(system_id, sw_baseline_read_only_fields)
+  result = api_instance.update_sw_baseline_assets(system_id, sw_baseline_request_put_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling SoftwareBaselineApi->update_sw_baseline_assets: #{e}"
@@ -311,12 +311,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<SwBaselineResponsePostPut>, Integer, Hash)> update_sw_baseline_assets_with_http_info(system_id, sw_baseline_read_only_fields)
+> <Array(<SwBaselineResponsePostPut>, Integer, Hash)> update_sw_baseline_assets_with_http_info(system_id, sw_baseline_request_put_body_item)
 
 ```ruby
 begin
   # Update one or many software assets in a system
-  data, status_code, headers = api_instance.update_sw_baseline_assets_with_http_info(system_id, sw_baseline_read_only_fields)
+  data, status_code, headers = api_instance.update_sw_baseline_assets_with_http_info(system_id, sw_baseline_request_put_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <SwBaselineResponsePostPut>
@@ -330,7 +330,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **sw_baseline_read_only_fields** | [**Array&lt;SwBaselineReadOnlyFields&gt;**](SwBaselineReadOnlyFields.md) | Example request body for updating software baseline assets to an existing System (systemId) |  |
+| **sw_baseline_request_put_body_item** | [**Array&lt;SwBaselineRequestPutBodyItem&gt;**](SwBaselineRequestPutBodyItem.md) | Example request body for updating software baseline assets to an existing System (systemId) |  |
 
 ### Return type
 

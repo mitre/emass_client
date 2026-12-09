@@ -23,27 +23,29 @@ from typing import Any, ClassVar, Dict, List, Optional
 from emass_client.models.instance_transitions import InstanceTransitions
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class WorkflowInstanceGet(BaseModel):
     """
     WorkflowInstanceGet
     """ # noqa: E501
-    workflow_uid: Optional[StrictStr] = Field(default=None, description="[Read-Only] Unique workflow definition identifier.", alias="workflowUid")
-    system_id: Optional[StrictInt] = Field(default=None, description="[Read-only] Unique system record identifier.", alias="systemId")
-    system_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] The system name.", alias="systemName")
-    workflow_instance_id: Optional[StrictInt] = Field(default=None, description="[Read-Only] Unique workflow instance identifier.", alias="workflowInstanceId")
-    package_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] The package name.", alias="packageName")
-    created_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Date the workflow instance or the workflow transition was created.", alias="createdDate")
-    last_edited_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Date the workflow was last acted on.", alias="lastEditedDate")
-    last_edited_by: Optional[StrictStr] = Field(default=None, description="[Read-Only] User that last acted on the workflow.", alias="lastEditedBy")
-    workflow: Optional[StrictStr] = Field(default=None, description="[Read-Only] The workflow type.")
-    version: Optional[StrictInt] = Field(default=None, description="[Read-Only] Version of the workflow definition.")
-    current_stage: Optional[StrictStr] = Field(default=None, description="[Read-Only] Name of the current stage.", alias="currentStage")
+    workflow_uid: Optional[StrictStr] = Field(default=None, description="[Read-Only] Unique workflow definition identifier.", alias="workflowUid", json_schema_extra={"examples": ["6f810301-5b3b-4f89-81e7-587fef9142a9"]})
+    system_id: Optional[StrictInt] = Field(default=None, description="[Read-only] Unique system record identifier.", alias="systemId", json_schema_extra={"examples": [35]})
+    system_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] The system name.", alias="systemName", json_schema_extra={"examples": ["Test system 1"]})
+    workflow_instance_id: Optional[StrictInt] = Field(default=None, description="[Read-Only] Unique workflow instance identifier.", alias="workflowInstanceId", json_schema_extra={"examples": [35]})
+    package_name: Optional[StrictStr] = Field(default=None, description="[Read-Only] The package name.", alias="packageName", json_schema_extra={"examples": ["Test RMF Step 1 package"]})
+    created_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Date the workflow instance or the workflow transition was created.", alias="createdDate", json_schema_extra={"examples": [1636124623]})
+    last_edited_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Date the workflow was last acted on.", alias="lastEditedDate", json_schema_extra={"examples": [1631130837]})
+    last_edited_by: Optional[StrictStr] = Field(default=None, description="[Read-Only] User that last acted on the workflow.", alias="lastEditedBy", json_schema_extra={"examples": ["john.doe.ctr@mail.mil"]})
+    workflow: Optional[StrictStr] = Field(default=None, description="[Read-Only] The workflow type.", json_schema_extra={"examples": ["RMF Step 1: Security Category"]})
+    version: Optional[StrictInt] = Field(default=None, description="[Read-Only] Version of the workflow definition.", json_schema_extra={"examples": [11]})
+    current_stage: Optional[StrictStr] = Field(default=None, description="[Read-Only] Name of the current stage.", alias="currentStage", json_schema_extra={"examples": ["Echelon II"]})
     transitions: Optional[List[InstanceTransitions]] = None
     __properties: ClassVar[List[str]] = ["workflowUid", "systemId", "systemName", "workflowInstanceId", "packageName", "createdDate", "lastEditedDate", "lastEditedBy", "workflow", "version", "currentStage", "transitions"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class WorkflowInstanceGet(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -85,8 +86,7 @@ class WorkflowInstanceGet(BaseModel):
         _items = []
         if self.transitions:
             for _item_transitions in self.transitions:
-                if _item_transitions:
-                    _items.append(_item_transitions.to_dict())
+                _items.append(_item_transitions.to_dict() if _item_transitions is not None else None)
             _dict['transitions'] = _items
         # set to None if workflow_uid (nullable) is None
         # and model_fields_set contains the field

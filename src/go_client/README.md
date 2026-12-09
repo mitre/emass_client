@@ -207,17 +207,24 @@ Class | Method | HTTP request | Description
  - [BadRequest](docs/BadRequest.md)
  - [BadRequestMeta](docs/BadRequestMeta.md)
  - [CacGet](docs/CacGet.md)
+ - [CacRequestPostBodyItem](docs/CacRequestPostBodyItem.md)
  - [CacResponseGet](docs/CacResponseGet.md)
  - [CacResponsePost](docs/CacResponsePost.md)
  - [CacResponsePostDataInner](docs/CacResponsePostDataInner.md)
  - [CloudResourcesDelete](docs/CloudResourcesDelete.md)
  - [CloudResourcesDeleteBodyInner](docs/CloudResourcesDeleteBodyInner.md)
  - [CloudResourcesPostDelete](docs/CloudResourcesPostDelete.md)
+ - [CloudResourcesRequestPostBodyItem](docs/CloudResourcesRequestPostBodyItem.md)
+ - [CloudResourcesRequestPostBodyItemComplianceResultsInner](docs/CloudResourcesRequestPostBodyItemComplianceResultsInner.md)
+ - [CloudResourcesRequestPostBodyItemTags](docs/CloudResourcesRequestPostBodyItemTags.md)
  - [CloudResourcesResponsePost](docs/CloudResourcesResponsePost.md)
  - [CmmcGet](docs/CmmcGet.md)
  - [CmmcResponseGet](docs/CmmcResponseGet.md)
  - [ConnectivityCcsd](docs/ConnectivityCcsd.md)
  - [ContainerResourcesDeleteBodyInner](docs/ContainerResourcesDeleteBodyInner.md)
+ - [ContainerScanRequestPostBodyItem](docs/ContainerScanRequestPostBodyItem.md)
+ - [ContainerScanRequestPostBodyItemBenchmarksInner](docs/ContainerScanRequestPostBodyItemBenchmarksInner.md)
+ - [ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner](docs/ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner.md)
  - [ContainersResourcesPostDelete](docs/ContainersResourcesPostDelete.md)
  - [ContainersResponseDelete](docs/ContainersResponseDelete.md)
  - [ContainersResponsePost](docs/ContainersResponsePost.md)
@@ -269,6 +276,8 @@ Class | Method | HTTP request | Description
  - [MilestonesGet](docs/MilestonesGet.md)
  - [MilestonesPutPostDelete](docs/MilestonesPutPostDelete.md)
  - [MilestonesRequestDeleteBodyInner](docs/MilestonesRequestDeleteBodyInner.md)
+ - [MilestonesRequestPostBodyItem](docs/MilestonesRequestPostBodyItem.md)
+ - [MilestonesRequestPutBodyItem](docs/MilestonesRequestPutBodyItem.md)
  - [MilestonesRequiredPost](docs/MilestonesRequiredPost.md)
  - [MilestonesRequiredPostMilestonesInner](docs/MilestonesRequiredPostMilestonesInner.md)
  - [MilestonesRequiredPut](docs/MilestonesRequiredPut.md)
@@ -276,6 +285,7 @@ Class | Method | HTTP request | Description
  - [NotFound](docs/NotFound.md)
  - [PacGet](docs/PacGet.md)
  - [PacPost](docs/PacPost.md)
+ - [PacRequestPostBodyItem](docs/PacRequestPostBodyItem.md)
  - [PacResponseGet](docs/PacResponseGet.md)
  - [PacResponsePost](docs/PacResponsePost.md)
  - [Pagination](docs/Pagination.md)
@@ -329,6 +339,7 @@ Class | Method | HTTP request | Description
  - [TestData](docs/TestData.md)
  - [TestResultsGet](docs/TestResultsGet.md)
  - [TestResultsPost](docs/TestResultsPost.md)
+ - [TestResultsRequestPostBodyItem](docs/TestResultsRequestPostBodyItem.md)
  - [TestResultsResponseGet](docs/TestResultsResponseGet.md)
  - [TestResultsResponsePost](docs/TestResultsResponsePost.md)
  - [Unauthorized](docs/Unauthorized.md)
@@ -410,7 +421,9 @@ client := emass_client.NewAPIClient(cfg)
 ## Client certificates
 
 eMASS instances generally require mutual TLS. There is no configuration field for
-it; supply your own HTTP client, which replaces this client's default:
+it; supply your own HTTP client, which replaces this client's default. The
+default carries the redirect guard described below, so set `CheckRedirect` on
+your client to keep it:
 
 ```go
 cert, err := tls.LoadX509KeyPair(certPath, keyPath)
@@ -424,6 +437,7 @@ cfg.HTTPClient = &http.Client{
 			MinVersion:   tls.VersionTLS12,
 		},
 	},
+	CheckRedirect: emass_client.RefuseCrossHostRedirect,
 }
 ```
 
@@ -433,11 +447,13 @@ cfg.HTTPClient = &http.Client{
   redirected request, so following a redirect to another host would hand it
   `api-key` and `user-uid`. The default client refuses that and returns an error
   wrapping `ErrCrossHostRedirect`; same-host redirects are followed. Setting
-  `cfg.HTTPClient` replaces this default, so a caller that wants the stock
-  behaviour can have it.
-- **`cfg.Debug = true` logs the credentials.** It dumps whole requests and
-  responses through the standard logger, both keys included. Do not leave it on
-  where the log is kept.
+  `cfg.HTTPClient` replaces this default and the guard with it: a client you
+  supply follows redirects to any host unless its `CheckRedirect` is set to
+  `emass_client.RefuseCrossHostRedirect`, as in the example above.
+- **`cfg.Debug = true` logs whole requests and responses** through the standard
+  logger. The values of the two keys are replaced with `REDACTED`; request and
+  response bodies are logged as they are. Do not leave it on where the log is
+  kept.
 - **The artifacts export sends `Accept: application/json`** even though it returns
   `application/octet-stream`. The header is built from every response the
   specification declares for the operation, and its error responses are JSON;

@@ -23,21 +23,23 @@ from typing import Any, ClassVar, Dict, List, Optional
 from emass_client.models.stage import Stage
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class WorkflowDefinitionGet(BaseModel):
     """
     WorkflowDefinitionGet
     """ # noqa: E501
-    workflow_uid: Optional[StrictStr] = Field(default=None, description="[Read-Only] Unique workflow definition identifier.", alias="workflowUid")
-    workflow: Optional[StrictStr] = Field(default=None, description="[Read-Only] The workflow type.")
-    version: Optional[StrictStr] = Field(default=None, description="[Read-Only] Version of the workflow definition.")
-    description: Optional[StrictStr] = Field(default=None, description="[Read-Only] Description of the workflow or the stage transition.")
-    is_active: Optional[StrictBool] = Field(default=None, description="[Read-Only] Returns true if the workflow is available to the site.", alias="isActive")
+    workflow_uid: Optional[StrictStr] = Field(default=None, description="[Read-Only] Unique workflow definition identifier.", alias="workflowUid", json_schema_extra={"examples": ["6f810301-5b3b-4f89-81e7-587fef9142a9"]})
+    workflow: Optional[StrictStr] = Field(default=None, description="[Read-Only] The workflow type.", json_schema_extra={"examples": ["RMF Step 1: Security Category"]})
+    version: Optional[StrictStr] = Field(default=None, description="[Read-Only] Version of the workflow definition.", json_schema_extra={"examples": ["4"]})
+    description: Optional[StrictStr] = Field(default=None, description="[Read-Only] Description of the workflow or the stage transition.", json_schema_extra={"examples": ["The workflow description"]})
+    is_active: Optional[StrictBool] = Field(default=None, description="[Read-Only] Returns true if the workflow is available to the site.", alias="isActive", json_schema_extra={"examples": [False]})
     stages: Optional[List[Stage]] = None
     __properties: ClassVar[List[str]] = ["workflowUid", "workflow", "version", "description", "isActive", "stages"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class WorkflowDefinitionGet(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -79,8 +80,7 @@ class WorkflowDefinitionGet(BaseModel):
         _items = []
         if self.stages:
             for _item_stages in self.stages:
-                if _item_stages:
-                    _items.append(_item_stages.to_dict())
+                _items.append(_item_stages.to_dict() if _item_stages is not None else None)
             _dict['stages'] = _items
         # set to None if workflow_uid (nullable) is None
         # and model_fields_set contains the field

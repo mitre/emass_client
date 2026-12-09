@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from emass_client.models.definition_transitions import DefinitionTransitions
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Stage(BaseModel):
     """
     Stage
     """ # noqa: E501
-    name: Optional[StrictStr] = Field(default=None, description="[Read-Only] Name of the stage. For older workflows, this will match the user assigned to the stage.")
+    name: Optional[StrictStr] = Field(default=None, description="[Read-Only] Name of the stage. For older workflows, this will match the user assigned to the stage.", json_schema_extra={"examples": ["Not Started"]})
     transitions: Optional[List[DefinitionTransitions]] = None
     __properties: ClassVar[List[str]] = ["name", "transitions"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class Stage(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -75,8 +76,7 @@ class Stage(BaseModel):
         _items = []
         if self.transitions:
             for _item_transitions in self.transitions:
-                if _item_transitions:
-                    _items.append(_item_transitions.to_dict())
+                _items.append(_item_transitions.to_dict() if _item_transitions is not None else None)
             _dict['transitions'] = _items
         # set to None if name (nullable) is None
         # and model_fields_set contains the field

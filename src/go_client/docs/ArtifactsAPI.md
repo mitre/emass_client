@@ -189,7 +189,7 @@ func main() {
 	controlAcronyms := "controlAcronyms_example" // string | **Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional)
 	assessmentProcedures := "assessmentProcedures_example" // string | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). (optional)
 	ccis := "ccis_example" // string | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). (optional)
-	systemOnly := true // bool | **Systems Only**: Indicates that only system(s) information is retrieved. (optional) (default to true)
+	systemOnly := true // bool | **Systems Only**: Indicates that only system(s) information is retrieved. (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -223,7 +223,7 @@ Name | Type | Description  | Notes
  **controlAcronyms** | **string** | **Control Acronym**: Filter query by given system acronym (single value or comma separated). | 
  **assessmentProcedures** | **string** | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | 
  **ccis** | **string** | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | 
- **systemOnly** | **bool** | **Systems Only**: Indicates that only system(s) information is retrieved. | [default to true]
+ **systemOnly** | **bool** | **Systems Only**: Indicates that only system(s) information is retrieved. | [default to false]
 
 ### Return type
 
@@ -265,7 +265,7 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	artifactsRequestPutBodyItem := []openapiclient.ArtifactsRequestPutBodyItem{*openapiclient.NewArtifactsRequestPutBodyItem()} // []ArtifactsRequestPutBodyItem | See `information` above for additional instructions
+	artifactsRequestPutBodyItem := []openapiclient.ArtifactsRequestPutBodyItem{*openapiclient.NewArtifactsRequestPutBodyItem("AutorizationGuidance.pdf", false, "Policy", "Change Request")} // []ArtifactsRequestPutBodyItem | See `information` above for additional instructions
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

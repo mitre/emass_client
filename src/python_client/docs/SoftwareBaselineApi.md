@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **add_sw_baseline_assets**
-> SwBaselineResponsePostPut add_sw_baseline_assets(system_id, sw_baseline_required_fields)
+> SwBaselineResponsePostPut add_sw_baseline_assets(system_id, sw_baseline_request_post_body_item)
 
 Add one or many software assets in a system
 
@@ -30,6 +30,7 @@ Adds assets to the Software Baseline for given `systemId`
 
 ```python
 import emass_client
+from emass_client.models.sw_baseline_request_post_body_item import SwBaselineRequestPostBodyItem
 from emass_client.models.sw_baseline_response_post_put import SwBaselineResponsePostPut
 from emass_client.rest import ApiException
 from pprint import pprint
@@ -68,11 +69,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.SoftwareBaselineApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    sw_baseline_required_fields = [emass_client.SwBaselineRequiredFields()] # List[SwBaselineRequiredFields] | Example request body for adding software baseline assets to an existing System (systemId)
+    sw_baseline_request_post_body_item = [emass_client.SwBaselineRequestPostBodyItem()] # List[SwBaselineRequestPostBodyItem] | Example request body for adding software baseline assets to an existing System (systemId)
 
     try:
         # Add one or many software assets in a system
-        api_response = api_instance.add_sw_baseline_assets(system_id, sw_baseline_required_fields)
+        api_response = api_instance.add_sw_baseline_assets(system_id, sw_baseline_request_post_body_item)
         print("The response of SoftwareBaselineApi->add_sw_baseline_assets:\n")
         pprint(api_response)
     except Exception as e:
@@ -87,7 +88,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **sw_baseline_required_fields** | [**List[SwBaselineRequiredFields]**](SwBaselineRequiredFields.md)| Example request body for adding software baseline assets to an existing System (systemId) | 
+ **sw_baseline_request_post_body_item** | [**List[SwBaselineRequestPostBodyItem]**](SwBaselineRequestPostBodyItem.md)| Example request body for adding software baseline assets to an existing System (systemId) | 
 
 ### Return type
 
@@ -324,7 +325,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_sw_baseline_assets**
-> SwBaselineResponsePostPut update_sw_baseline_assets(system_id, sw_baseline_read_only_fields)
+> SwBaselineResponsePostPut update_sw_baseline_assets(system_id, sw_baseline_request_put_body_item)
 
 Update one or many software assets in a system
 
@@ -344,6 +345,7 @@ Updates assets in the Software Baseline for given `systemId`
 
 ```python
 import emass_client
+from emass_client.models.sw_baseline_request_put_body_item import SwBaselineRequestPutBodyItem
 from emass_client.models.sw_baseline_response_post_put import SwBaselineResponsePostPut
 from emass_client.rest import ApiException
 from pprint import pprint
@@ -382,11 +384,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.SoftwareBaselineApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    sw_baseline_read_only_fields = [emass_client.SwBaselineReadOnlyFields()] # List[SwBaselineReadOnlyFields] | Example request body for updating software baseline assets to an existing System (systemId)
+    sw_baseline_request_put_body_item = [emass_client.SwBaselineRequestPutBodyItem()] # List[SwBaselineRequestPutBodyItem] | Example request body for updating software baseline assets to an existing System (systemId)
 
     try:
         # Update one or many software assets in a system
-        api_response = api_instance.update_sw_baseline_assets(system_id, sw_baseline_read_only_fields)
+        api_response = api_instance.update_sw_baseline_assets(system_id, sw_baseline_request_put_body_item)
         print("The response of SoftwareBaselineApi->update_sw_baseline_assets:\n")
         pprint(api_response)
     except Exception as e:
@@ -401,7 +403,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **sw_baseline_read_only_fields** | [**List[SwBaselineReadOnlyFields]**](SwBaselineReadOnlyFields.md)| Example request body for updating software baseline assets to an existing System (systemId) | 
+ **sw_baseline_request_put_body_item** | [**List[SwBaselineRequestPutBodyItem]**](SwBaselineRequestPutBodyItem.md)| Example request body for updating software baseline assets to an existing System (systemId) | 
 
 ### Return type
 

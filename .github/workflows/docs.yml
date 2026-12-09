@@ -1,0 +1,135 @@
+# Builds the documentation site on every pull request and push to main, and
+# publishes it to GitHub Pages only from main.
+#------------------------------------------------------------------------------
+# The site is the README, the notice and license, the developer and
+# getting-started guides, the specification, the ReDoc API reference built from
+# it, and the Swagger viewer.
+#
+# This follows the workflow GitHub documents for publishing Pages from Actions:
+# a build job that uploads the site as an artifact, and a deploy job that
+# publishes that artifact. A pull request runs the build, so a broken
+# specification or page fails the check, and never runs the deploy.
+#
+# It requires the repository's Pages source to be "GitHub Actions"
+# (Settings > Pages > Build and deployment). It replaces gh-pages.yml and
+# generate_docs.yml, which pushed to a gh-pages branch that Pages did not serve.
+#
+# Actions are pinned to a full commit SHA rather than a tag, so a moved tag
+# cannot change what runs.
+#------------------------------------------------------------------------------
+name: Documentation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  # Allows publishing the current main without a new commit.
+  workflow_dispatch:
+
+# Granted per job, so a job added later inherits nothing.
+permissions: {}
+
+jobs:
+  build:
+    name: Build the documentation site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          # Nothing here pushes; keep GITHUB_TOKEN out of the workspace git config.
+          persist-credentials: false
+          # Full history, so the diagram check can compare with the base commit.
+          fetch-depth: 0
+
+      - name: Set up Node 🔧
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # The diagrams are D2 sources rendered to SVG. The D2 version is not
+      # pinned: the checks below do not depend on which version rendered an image.
+      - name: Set up D2 🔧
+        uses: d2lang/setup-d2@225acc6be5fbc727f47706f3743327cf17745c7a # v1.0.0
+
+      - name: Test the repository tooling 🧪
+        run: npm test
+
+      # Every source must have an image beside it and must render. On a pull
+      # request, a source whose change alters the drawing must have had its image
+      # re-rendered.
+      - name: Check the diagrams
+        env:
+          DIAGRAMS_BASE: ${{ github.event.pull_request.base.sha }}
+        run: npm run diagrams:check
+
+      # Render the diagrams from their sources, so the published site always
+      # shows the current ones.
+      - name: Render the diagrams 🏭
+        run: npm run diagrams
+
+      # Build the API reference from the specification, so the published page
+      # cannot fall behind it.
+      - name: Generate the ReDoc API reference 🏭
+        uses: seeebiii/redoc-cli-github-action@c9649b33918da5eb290b81cd03a943caea091540 # v10
+        with:
+          args: 'bundle docs/eMASSRestOpenApi.yaml -o docs/redoc/index.html'
+
+      - name: Check the ReDoc API reference was generated
+        run: |
+          test -s docs/redoc/index.html || { echo "docs/redoc/index.html was not generated."; exit 1; }
+
+      # Only these files are published; the rest of the repository is not.
+      - name: Assemble the site 🔧
+        run: |
+          mkdir -p _pages/docs
+          cp README.md NOTICE.md LICENSE.md _config.yml _pages/
+          cp -R images _pages/images
+          cp -R docs/redoc _pages/docs/redoc
+          cp -R docs/renderer _pages/docs/renderer
+          cp docs/developers.md docs/eMASSGettingStarted.md _pages/docs/
+          cp docs/eMASSRestOpenApi.yaml docs/eMASS_API_Documentation.pdf _pages/docs/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      # Renders the Markdown pages with the theme set in _config.yml, as the
+      # branch-based Pages build did.
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./_pages
+          destination: ./_site
+
+      - name: Upload the site artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./_site
+
+  deploy:
+    name: Publish to GitHub Pages
+    # Only main publishes. A pull request stops after the build.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    # One deployment at a time. A deployment already running is allowed to
+    # finish rather than being cancelled part-way.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages 🚀
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

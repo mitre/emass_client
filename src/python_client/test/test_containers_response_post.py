@@ -39,7 +39,7 @@ class TestContainersResponsePost(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.containers___return_query_from_the_server_for_the_post/delete_calls.Containers - return query from the server for the POST/DELETE calls(
+                    emass_client.models.containers_return_query_from_the_server_for_the_postdelete_calls.ContainersReturnQueryFromTheServerForThePOSTDELETECalls(
                         container_id = 'command-control', 
                         success = True, 
                         system_id = 35, 

@@ -39,7 +39,7 @@ class TestControlsResponsePut(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.controls___return_query_from_the_server_for_the_put_call.Controls - return query from the server for the PUT call(
+                    emass_client.models.controls_return_query_from_the_server_for_the_put_call.ControlsReturnQueryFromTheServerForThePUTCall(
                         acronym = 'AC-34', 
                         success = True, 
                         system_id = 33, 

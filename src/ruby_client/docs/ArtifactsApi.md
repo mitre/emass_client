@@ -263,7 +263,7 @@ end
 | **control_acronyms** | **String** | **Control Acronym**: Filter query by given system acronym (single value or comma separated). | [optional] |
 | **assessment_procedures** | **String** | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | [optional] |
 | **ccis** | **String** | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | [optional] |
-| **system_only** | **Boolean** | **Systems Only**: Indicates that only system(s) information is retrieved. | [optional][default to true] |
+| **system_only** | **Boolean** | **Systems Only**: Indicates that only system(s) information is retrieved. | [optional][default to false] |
 
 ### Return type
 
@@ -281,7 +281,7 @@ end
 
 ## update_artifact_by_system_id
 
-> <ArtifactsResponsePutPost> update_artifact_by_system_id(system_id, artifacts_required_fields)
+> <ArtifactsResponsePutPost> update_artifact_by_system_id(system_id, artifacts_request_put_body_item)
 
 Update one or many artifacts in a system
 
@@ -312,11 +312,11 @@ end
 
 api_instance = EmassClient::ArtifactsApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-artifacts_required_fields = [EmassClient::ArtifactsRequiredFields.new] # Array<ArtifactsRequiredFields> | See `information` above for additional instructions
+artifacts_request_put_body_item = [EmassClient::ArtifactsRequestPutBodyItem.new({filename: 'AutorizationGuidance.pdf', is_template: false, type: 'Policy', category: 'Change Request'})] # Array<ArtifactsRequestPutBodyItem> | See `information` above for additional instructions
 
 begin
   # Update one or many artifacts in a system
-  result = api_instance.update_artifact_by_system_id(system_id, artifacts_required_fields)
+  result = api_instance.update_artifact_by_system_id(system_id, artifacts_request_put_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling ArtifactsApi->update_artifact_by_system_id: #{e}"
@@ -327,12 +327,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ArtifactsResponsePutPost>, Integer, Hash)> update_artifact_by_system_id_with_http_info(system_id, artifacts_required_fields)
+> <Array(<ArtifactsResponsePutPost>, Integer, Hash)> update_artifact_by_system_id_with_http_info(system_id, artifacts_request_put_body_item)
 
 ```ruby
 begin
   # Update one or many artifacts in a system
-  data, status_code, headers = api_instance.update_artifact_by_system_id_with_http_info(system_id, artifacts_required_fields)
+  data, status_code, headers = api_instance.update_artifact_by_system_id_with_http_info(system_id, artifacts_request_put_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ArtifactsResponsePutPost>
@@ -346,7 +346,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **artifacts_required_fields** | [**Array&lt;ArtifactsRequiredFields&gt;**](ArtifactsRequiredFields.md) | See &#x60;information&#x60; above for additional instructions |  |
+| **artifacts_request_put_body_item** | [**Array&lt;ArtifactsRequestPutBodyItem&gt;**](ArtifactsRequestPutBodyItem.md) | See &#x60;information&#x60; above for additional instructions |  |
 
 ### Return type
 
