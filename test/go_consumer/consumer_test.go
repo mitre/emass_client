@@ -337,16 +337,24 @@ func TestInlineArrayItemBodyIsTyped(t *testing.T) {
 	}
 }
 
+// captureLog sends the standard logger, which the client's debug output uses,
+// to a buffer for the length of the test.
+func captureLog(t *testing.T) *bytes.Buffer {
+	t.Helper()
+	var logged bytes.Buffer
+	previous := log.Writer()
+	log.SetOutput(&logged)
+	t.Cleanup(func() { log.SetOutput(previous) })
+	return &logged
+}
+
 // Debug logging dumps each request. The dump must not carry the two keys, and
 // taking it must not change what is sent.
 func TestDebugLogDoesNotCarryTheCredentials(t *testing.T) {
 	client, got := serve(t, http.StatusOK, "application/json", `{"meta":{"code":200},"data":[]}`)
 	client.GetConfig().Debug = true
 
-	var logged bytes.Buffer
-	previous := log.Writer()
-	log.SetOutput(&logged)
-	t.Cleanup(func() { log.SetOutput(previous) })
+	logged := captureLog(t)
 
 	item := emass.NewCacRequestPostBodyItem("AC-3")
 	_, _, err := client.CACAPI.AddSystemCac(auth(t), system).
@@ -378,5 +386,48 @@ func TestDebugLogDoesNotCarryTheCredentials(t *testing.T) {
 	}
 	if !strings.Contains(string(sent.body), `"controlAcronym":"AC-3"`) {
 		t.Errorf("the server received body %q, want the CAC item", sent.body)
+	}
+}
+
+// A caller can add the standard credential headers through DefaultHeader, for
+// a proxy or a gateway in front of eMASS. Those values stay out of the debug
+// log as well, while a header that is not a credential is logged as it is.
+func TestDebugLogDoesNotCarryStandardCredentialHeaders(t *testing.T) {
+	client, got := serve(t, http.StatusOK, "application/json", `{"meta":{"code":200},"data":[]}`)
+	cfg := client.GetConfig()
+	cfg.Debug = true
+	secrets := map[string]string{
+		"Authorization":       "Bearer token-for-tests-only",
+		"Proxy-Authorization": "Basic proxy-for-tests-only",
+		"Cookie":              "session=cookie-for-tests-only",
+	}
+	for name, value := range secrets {
+		cfg.AddDefaultHeader(name, value)
+	}
+	cfg.AddDefaultHeader("X-Request-Source", "consumer-test")
+	logged := captureLog(t)
+
+	// A GET, so this also covers dumping a request that has no body.
+	if _, _, err := client.SystemsAPI.GetSystems(auth(t)).Execute(); err != nil {
+		t.Fatalf("the call failed: %v", err)
+	}
+
+	dump := logged.String()
+	if !strings.Contains(dump, "GET /api/systems") {
+		t.Fatalf("the request was not logged: %q", dump)
+	}
+	for name, value := range secrets {
+		if strings.Contains(dump, value) {
+			t.Errorf("the debug log contains the %s value", name)
+		}
+		if !strings.Contains(dump, name+": REDACTED") {
+			t.Errorf("the debug log does not show %s as redacted: %q", name, dump)
+		}
+		if h := (*got)[0].header.Get(name); h != value {
+			t.Errorf("the server received %s %q, want %q", name, h, value)
+		}
+	}
+	if !strings.Contains(dump, "X-Request-Source: consumer-test") {
+		t.Errorf("the debug log redacted a header that is not a credential: %q", dump)
 	}
 }
