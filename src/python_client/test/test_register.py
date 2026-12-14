@@ -38,7 +38,7 @@ class TestRegister(unittest.TestCase):
             return Register(
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
-                data = emass_client.models.register_data.Register_data(
+                data = emass_client.models.register_data.RegisterData(
                     apikey = 'f0126b6b-f232-45c9-a8de-01d5f003deda', )
             )
         else:

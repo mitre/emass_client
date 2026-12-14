@@ -12,6 +12,7 @@ docs/ArtifactsIds.md
 docs/ArtifactsOptionalFields.md
 docs/ArtifactsReadOnlyFields.md
 docs/ArtifactsRequestDeleteBodyInner.md
+docs/ArtifactsRequestPutBodyItem.md
 docs/ArtifactsRequiredFields.md
 docs/ArtifactsResponseDel.md
 docs/ArtifactsResponseDelDataInner.md
@@ -48,6 +49,7 @@ docs/ControlsIds.md
 docs/ControlsOptionalFields.md
 docs/ControlsPut.md
 docs/ControlsReadOnlyFields.md
+docs/ControlsRequestPutBodyItem.md
 docs/ControlsRequiredFields.md
 docs/ControlsResponseGet.md
 docs/ControlsResponseGetDataInner.md
@@ -67,6 +69,8 @@ docs/HwBaselineIds.md
 docs/HwBaselineOptionalFields.md
 docs/HwBaselineReadOnlyFields.md
 docs/HwBaselineRequestDeleteBodyInner.md
+docs/HwBaselineRequestPostBodyItem.md
+docs/HwBaselineRequestPutBodyItem.md
 docs/HwBaselineRequiredFields.md
 docs/HwBaselineResponseDelete.md
 docs/HwBaselineResponseDeleteDataInner.md
@@ -110,6 +114,8 @@ docs/PoamOptionalFields.md
 docs/PoamPostPutDel.md
 docs/PoamReadOnlyFields.md
 docs/PoamRequestDeleteBodyInner.md
+docs/PoamRequestPostBodyItem.md
+docs/PoamRequestPutBodyItem.md
 docs/PoamRequiredFields.md
 docs/PoamResponseGetPoams.md
 docs/PoamResponseGetPoamsData.md
@@ -136,6 +142,8 @@ docs/SwBaselineIds.md
 docs/SwBaselineOptionalFields.md
 docs/SwBaselineReadOnlyFields.md
 docs/SwBaselineRequestDeleteBodyInner.md
+docs/SwBaselineRequestPostBodyItem.md
+docs/SwBaselineRequestPutBodyItem.md
 docs/SwBaselineRequiredFields.md
 docs/SwBaselineResponseDelete.md
 docs/SwBaselineResponseDeleteDataInner.md
@@ -259,6 +267,7 @@ emass_client/models/artifacts_ids.py
 emass_client/models/artifacts_optional_fields.py
 emass_client/models/artifacts_read_only_fields.py
 emass_client/models/artifacts_request_delete_body_inner.py
+emass_client/models/artifacts_request_put_body_item.py
 emass_client/models/artifacts_required_fields.py
 emass_client/models/artifacts_response_del.py
 emass_client/models/artifacts_response_del_data_inner.py
@@ -288,6 +297,7 @@ emass_client/models/controls_ids.py
 emass_client/models/controls_optional_fields.py
 emass_client/models/controls_put.py
 emass_client/models/controls_read_only_fields.py
+emass_client/models/controls_request_put_body_item.py
 emass_client/models/controls_required_fields.py
 emass_client/models/controls_response_get.py
 emass_client/models/controls_response_get_data_inner.py
@@ -305,6 +315,8 @@ emass_client/models/hw_baseline_ids.py
 emass_client/models/hw_baseline_optional_fields.py
 emass_client/models/hw_baseline_read_only_fields.py
 emass_client/models/hw_baseline_request_delete_body_inner.py
+emass_client/models/hw_baseline_request_post_body_item.py
+emass_client/models/hw_baseline_request_put_body_item.py
 emass_client/models/hw_baseline_required_fields.py
 emass_client/models/hw_baseline_response_delete.py
 emass_client/models/hw_baseline_response_delete_data_inner.py
@@ -344,6 +356,8 @@ emass_client/models/poam_optional_fields.py
 emass_client/models/poam_post_put_del.py
 emass_client/models/poam_read_only_fields.py
 emass_client/models/poam_request_delete_body_inner.py
+emass_client/models/poam_request_post_body_item.py
+emass_client/models/poam_request_put_body_item.py
 emass_client/models/poam_required_fields.py
 emass_client/models/poam_response_get_poams.py
 emass_client/models/poam_response_get_poams_data.py
@@ -367,6 +381,8 @@ emass_client/models/sw_baseline_ids.py
 emass_client/models/sw_baseline_optional_fields.py
 emass_client/models/sw_baseline_read_only_fields.py
 emass_client/models/sw_baseline_request_delete_body_inner.py
+emass_client/models/sw_baseline_request_post_body_item.py
+emass_client/models/sw_baseline_request_put_body_item.py
 emass_client/models/sw_baseline_required_fields.py
 emass_client/models/sw_baseline_response_delete.py
 emass_client/models/sw_baseline_response_delete_data_inner.py
@@ -412,6 +428,7 @@ test/test_artifacts_ids.py
 test/test_artifacts_optional_fields.py
 test/test_artifacts_read_only_fields.py
 test/test_artifacts_request_delete_body_inner.py
+test/test_artifacts_request_put_body_item.py
 test/test_artifacts_required_fields.py
 test/test_artifacts_response_del.py
 test/test_artifacts_response_del_data_inner.py
@@ -448,6 +465,7 @@ test/test_controls_ids.py
 test/test_controls_optional_fields.py
 test/test_controls_put.py
 test/test_controls_read_only_fields.py
+test/test_controls_request_put_body_item.py
 test/test_controls_required_fields.py
 test/test_controls_response_get.py
 test/test_controls_response_get_data_inner.py
@@ -467,6 +485,8 @@ test/test_hw_baseline_ids.py
 test/test_hw_baseline_optional_fields.py
 test/test_hw_baseline_read_only_fields.py
 test/test_hw_baseline_request_delete_body_inner.py
+test/test_hw_baseline_request_post_body_item.py
+test/test_hw_baseline_request_put_body_item.py
 test/test_hw_baseline_required_fields.py
 test/test_hw_baseline_response_delete.py
 test/test_hw_baseline_response_delete_data_inner.py
@@ -510,6 +530,8 @@ test/test_poam_optional_fields.py
 test/test_poam_post_put_del.py
 test/test_poam_read_only_fields.py
 test/test_poam_request_delete_body_inner.py
+test/test_poam_request_post_body_item.py
+test/test_poam_request_put_body_item.py
 test/test_poam_required_fields.py
 test/test_poam_response_get_poams.py
 test/test_poam_response_get_poams_data.py
@@ -536,6 +558,8 @@ test/test_sw_baseline_ids.py
 test/test_sw_baseline_optional_fields.py
 test/test_sw_baseline_read_only_fields.py
 test/test_sw_baseline_request_delete_body_inner.py
+test/test_sw_baseline_request_post_body_item.py
+test/test_sw_baseline_request_put_body_item.py
 test/test_sw_baseline_required_fields.py
 test/test_sw_baseline_response_delete.py
 test/test_sw_baseline_response_delete_data_inner.py

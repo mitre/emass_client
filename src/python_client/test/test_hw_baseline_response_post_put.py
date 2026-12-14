@@ -39,7 +39,7 @@ class TestHwBaselineResponsePostPut(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.hw_baseline_response_post_put_data_inner.HwBaselineResponsePostPut_data_inner(
+                    emass_client.models.hw_baseline_response_post_put_data_inner.HwBaselineResponsePostPutDataInner(
                         system_id = 75, 
                         hardware_id = '0bcaba59-a4f4-4918-a267-aedee3ea750d', 
                         success = True, 

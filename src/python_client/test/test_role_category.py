@@ -40,11 +40,11 @@ class TestRoleCategory(unittest.TestCase):
                 system_name = 'eMASS API Example System',
                 system_acronym = 'S-XYZ',
                 roles = [
-                    emass_client.models.system_role.System Role(
+                    emass_client.models.system_role.SystemRole(
                         role_category = 'PAC', 
                         role = 'AO', 
                         users = [
-                            emass_client.models.system_role_users.System role users(
+                            emass_client.models.system_role_users.SystemRoleUsers(
                                 first_name = 'John', 
                                 last_name = 'Smith', 
                                 email = 'John.Smith@hb.com', )

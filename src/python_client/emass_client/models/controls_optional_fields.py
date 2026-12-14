@@ -22,25 +22,26 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ControlsOptionalFields(BaseModel):
     """
     ControlsOptionalFields
     """ # noqa: E501
-    implementation_status: Optional[StrictStr] = Field(default=None, description="[Optional] Implementation Status of the Security Control for the information system.", alias="implementationStatus")
-    severity: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)")
-    vulnerabilty_summary: Optional[StrictStr] = Field(default=None, description="[Optional] Include vulnerability summary. Character Limit = 2,000.", alias="vulnerabiltySummary")
-    recommendations: Optional[StrictStr] = Field(default=None, description="[Optional] Include recommendations. Character Limit = 2,000.")
-    relevance_of_threat: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="relevanceOfThreat")
-    likelihood: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)")
-    impact: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)")
-    impact_description: Optional[StrictStr] = Field(default=None, description="[Optional] Include description of Security Control's impact.", alias="impactDescription")
-    residual_risk_level: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="residualRiskLevel")
-    test_method: Optional[StrictStr] = Field(default=None, description="[Optional] Identifies the assessment method / combination that will determine if the security requirements are implemented correctly.", alias="testMethod")
-    mitigations: Optional[StrictStr] = Field(default=None, description="[Optional] Identify any mitigations in place for the Non-Compliant Security Control's vulnerabilities. Character Limit = 2,000.")
-    application_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Character Limit = 2,000. Navy only.", alias="applicationLayer")
-    database_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.", alias="databaseLayer")
-    operating_system_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.", alias="operatingSystemLayer")
+    implementation_status: Optional[StrictStr] = Field(default=None, description="[Optional] Implementation Status of the Security Control for the information system.", alias="implementationStatus", json_schema_extra={"examples": ["Planned"]})
+    severity: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", json_schema_extra={"examples": ["Low"]})
+    vulnerabilty_summary: Optional[StrictStr] = Field(default=None, description="[Optional] Include vulnerability summary. Character Limit = 2,000.", alias="vulnerabiltySummary", json_schema_extra={"examples": ["Test Vulnerability Summary"]})
+    recommendations: Optional[StrictStr] = Field(default=None, description="[Optional] Include recommendations. Character Limit = 2,000.", json_schema_extra={"examples": ["Test Recommendations"]})
+    relevance_of_threat: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="relevanceOfThreat", json_schema_extra={"examples": ["Low"]})
+    likelihood: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", json_schema_extra={"examples": ["Low"]})
+    impact: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", json_schema_extra={"examples": ["Low"]})
+    impact_description: Optional[StrictStr] = Field(default=None, description="[Optional] Include description of Security Control's impact.", alias="impactDescription", json_schema_extra={"examples": ["Impact text"]})
+    residual_risk_level: Optional[StrictStr] = Field(default=None, description="[Optional] Values include the following options (Very Low, Low, Moderate,High,Very High)", alias="residualRiskLevel", json_schema_extra={"examples": ["Low"]})
+    test_method: Optional[StrictStr] = Field(default=None, description="[Optional] Identifies the assessment method / combination that will determine if the security requirements are implemented correctly.", alias="testMethod", json_schema_extra={"examples": ["Test"]})
+    mitigations: Optional[StrictStr] = Field(default=None, description="[Optional] Identify any mitigations in place for the Non-Compliant Security Control's vulnerabilities. Character Limit = 2,000.", json_schema_extra={"examples": ["Test Mitigations"]})
+    application_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Character Limit = 2,000. Navy only.", alias="applicationLayer", json_schema_extra={"examples": ["Cloud Computing"]})
+    database_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.", alias="databaseLayer", json_schema_extra={"examples": ["Time Sharing Computing"]})
+    operating_system_layer: Optional[StrictStr] = Field(default=None, description="[Optional] If the Financial Management (Navy) overlay is applied to the system, this field appears and can be populated. Navy only.", alias="operatingSystemLayer", json_schema_extra={"examples": ["Client Server Computing"]})
     __properties: ClassVar[List[str]] = ["implementationStatus", "severity", "vulnerabiltySummary", "recommendations", "relevanceOfThreat", "likelihood", "impact", "impactDescription", "residualRiskLevel", "testMethod", "mitigations", "applicationLayer", "databaseLayer", "operatingSystemLayer"]
 
     @field_validator('implementation_status')
@@ -114,7 +115,8 @@ class ControlsOptionalFields(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -126,8 +128,7 @@ class ControlsOptionalFields(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

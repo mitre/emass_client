@@ -22,17 +22,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class StaticCodeApplicationPost(BaseModel):
     """
     StaticCodeApplicationPost
     """ # noqa: E501
-    raw_severity: Optional[StrictStr] = Field(default=None, description="[Optional] Scan vulnerability ratting", alias="rawSeverity")
-    code_check_name: Optional[StrictStr] = Field(default=None, description="[Required] Name of the software vulnerability or weakness.", alias="codeCheckName")
-    count: Optional[StrictInt] = Field(default=None, description="[Required] Number of instances observed for a specified finding.")
-    scan_date: Optional[StrictInt] = Field(default=None, description="[Required] The date of the scan. Unix date format.", alias="scanDate")
-    cwe_id: Optional[StrictStr] = Field(default=None, description="[Required] The Common Weakness Enumerator (CWE) identifier.", alias="cweId")
-    clear_findings: Optional[StrictBool] = Field(default=None, description="[Optional] When used by itself, can clear out all application findings for a single application/version pairing.", alias="clearFindings")
+    raw_severity: Optional[StrictStr] = Field(default=None, description="[Optional] Scan vulnerability ratting", alias="rawSeverity", json_schema_extra={"examples": ["Moderate"]})
+    code_check_name: Optional[StrictStr] = Field(default=None, description="[Required] Name of the software vulnerability or weakness.", alias="codeCheckName", json_schema_extra={"examples": ["Hidden Field"]})
+    count: Optional[StrictInt] = Field(default=None, description="[Required] Number of instances observed for a specified finding.", json_schema_extra={"examples": [14]})
+    scan_date: Optional[StrictInt] = Field(default=None, description="[Required] The date of the scan. Unix date format.", alias="scanDate", json_schema_extra={"examples": [1625070000]})
+    cwe_id: Optional[StrictStr] = Field(default=None, description="[Required] The Common Weakness Enumerator (CWE) identifier.", alias="cweId", json_schema_extra={"examples": ["155"]})
+    clear_findings: Optional[StrictBool] = Field(default=None, description="[Optional] When used by itself, can clear out all application findings for a single application/version pairing.", alias="clearFindings", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["rawSeverity", "codeCheckName", "count", "scanDate", "cweId", "clearFindings"]
 
     @field_validator('raw_severity')
@@ -46,7 +47,8 @@ class StaticCodeApplicationPost(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +60,7 @@ class StaticCodeApplicationPost(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

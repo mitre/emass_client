@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **get_system_artifacts_export**
-> bytearray get_system_artifacts_export(system_id, filename, compress=compress)
+> bytes get_system_artifacts_export(system_id, filename, compress=compress)
 
 Get the file of an artifact in a system
 
@@ -86,7 +86,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**bytearray**
+**bytes**
 
 ### Authorization
 

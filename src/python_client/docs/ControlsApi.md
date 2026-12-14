@@ -111,7 +111,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_control_by_system_id**
-> ControlsResponsePut update_control_by_system_id(system_id, controls_required_fields)
+> ControlsResponsePut update_control_by_system_id(system_id, controls_request_put_body_item)
 
 Update control information in a system for one or many controls
 
@@ -157,6 +157,7 @@ The following **optional fields** (plus the **Request Body Required Fields**) ar
 
 ```python
 import emass_client
+from emass_client.models.controls_request_put_body_item import ControlsRequestPutBodyItem
 from emass_client.models.controls_response_put import ControlsResponsePut
 from emass_client.rest import ApiException
 from pprint import pprint
@@ -195,11 +196,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.ControlsApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    controls_required_fields = [emass_client.ControlsRequiredFields()] # List[ControlsRequiredFields] | Example request body for updating an existing control for a given system.
+    controls_request_put_body_item = [emass_client.ControlsRequestPutBodyItem()] # List[ControlsRequestPutBodyItem] | Example request body for updating an existing control for a given system.
 
     try:
         # Update control information in a system for one or many controls
-        api_response = api_instance.update_control_by_system_id(system_id, controls_required_fields)
+        api_response = api_instance.update_control_by_system_id(system_id, controls_request_put_body_item)
         print("The response of ControlsApi->update_control_by_system_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -214,7 +215,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **controls_required_fields** | [**List[ControlsRequiredFields]**](ControlsRequiredFields.md)| Example request body for updating an existing control for a given system. | 
+ **controls_request_put_body_item** | [**List[ControlsRequestPutBodyItem]**](ControlsRequestPutBodyItem.md)| Example request body for updating an existing control for a given system. | 
 
 ### Return type
 

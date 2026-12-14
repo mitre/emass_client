@@ -22,21 +22,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class InstanceTransitions(BaseModel):
     """
     InstanceTransitions
     """ # noqa: E501
-    comments: Optional[StrictStr] = Field(default=None, description="[Read-Only] Comments entered by the user when performing the transition.")
-    created_by: Optional[StrictStr] = Field(default=None, description="[Read-Only] User that performed the workflow transition.", alias="createdBy")
-    created_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Date the workflow instance or the workflow transition was created.", alias="createdDate")
-    description: Optional[StrictStr] = Field(default=None, description="[Read-Only] Description of the stage transition. This matches the action dropdown that appears for PAC users.")
-    end_stage: Optional[StrictStr] = Field(default=None, description="[Read-Only] The landing stage that is active after performing a transition.", alias="endStage")
-    start_stage: Optional[StrictStr] = Field(default=None, description="[Read-Only] The beginning stage that is active before performing a transition.", alias="startStage")
+    comments: Optional[StrictStr] = Field(default=None, description="[Read-Only] Comments entered by the user when performing the transition.", json_schema_extra={"examples": ["Approved the categorization"]})
+    created_by: Optional[StrictStr] = Field(default=None, description="[Read-Only] User that performed the workflow transition.", alias="createdBy", json_schema_extra={"examples": ["john.doe.ctr@mail.mil"]})
+    created_date: Optional[StrictInt] = Field(default=None, description="[Read-Only] Date the workflow instance or the workflow transition was created.", alias="createdDate", json_schema_extra={"examples": [1636124623]})
+    description: Optional[StrictStr] = Field(default=None, description="[Read-Only] Description of the stage transition. This matches the action dropdown that appears for PAC users.", json_schema_extra={"examples": ["Submit New Package"]})
+    end_stage: Optional[StrictStr] = Field(default=None, description="[Read-Only] The landing stage that is active after performing a transition.", alias="endStage", json_schema_extra={"examples": ["Submit Categorization"]})
+    start_stage: Optional[StrictStr] = Field(default=None, description="[Read-Only] The beginning stage that is active before performing a transition.", alias="startStage", json_schema_extra={"examples": ["Not Started"]})
     __properties: ClassVar[List[str]] = ["comments", "createdBy", "createdDate", "description", "endStage", "startStage"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class InstanceTransitions(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

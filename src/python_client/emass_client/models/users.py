@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Users(BaseModel):
     """
     Users
     """ # noqa: E501
-    first_name: Optional[StrictStr] = Field(default=None, alias="firstName")
-    last_name: Optional[StrictStr] = Field(default=None, alias="lastName")
-    email: Optional[StrictStr] = None
+    first_name: Optional[StrictStr] = Field(default=None, alias="firstName", json_schema_extra={"examples": ["John"]})
+    last_name: Optional[StrictStr] = Field(default=None, alias="lastName", json_schema_extra={"examples": ["Smith"]})
+    email: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["John.Smith@hb.com"]})
     __properties: ClassVar[List[str]] = ["firstName", "lastName", "email"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class Users(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

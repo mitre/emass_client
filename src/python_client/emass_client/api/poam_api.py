@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Enterprise Mission Assurance Support Service (eMASS)
 
@@ -12,15 +10,18 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBool, StrictInt, StrictStr
-from typing import Any, List, Optional
+from typing import List, Optional
 from typing_extensions import Annotated
 from emass_client.models.poam_request_delete_body_inner import PoamRequestDeleteBodyInner
+from emass_client.models.poam_request_post_body_item import PoamRequestPostBodyItem
+from emass_client.models.poam_request_put_body_item import PoamRequestPutBodyItem
 from emass_client.models.poam_response_get_poams import PoamResponseGetPoams
 from emass_client.models.poam_response_get_systems import PoamResponseGetSystems
 from emass_client.models.poam_response_post_put_delete import PoamResponsePostPutDelete
@@ -47,7 +48,7 @@ class POAMApi:
     def add_poam_by_system_id(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        poam_required_fields: Annotated[List[Any], Field(description="Example request body to add POA&M(s) to a system (systemId)")],
+        poam_request_post_body_item: Annotated[List[PoamRequestPostBodyItem], Field(description="Example request body to add POA&M(s) to a system (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -67,8 +68,8 @@ class POAMApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param poam_required_fields: Example request body to add POA&M(s) to a system (systemId) (required)
-        :type poam_required_fields: List[PoamRequiredFields]
+        :param poam_request_post_body_item: Example request body to add POA&M(s) to a system (systemId) (required)
+        :type poam_request_post_body_item: List[PoamRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -93,7 +94,7 @@ class POAMApi:
 
         _param = self._add_poam_by_system_id_serialize(
             system_id=system_id,
-            poam_required_fields=poam_required_fields,
+            poam_request_post_body_item=poam_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -126,7 +127,7 @@ class POAMApi:
     def add_poam_by_system_id_with_http_info(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        poam_required_fields: Annotated[List[Any], Field(description="Example request body to add POA&M(s) to a system (systemId)")],
+        poam_request_post_body_item: Annotated[List[PoamRequestPostBodyItem], Field(description="Example request body to add POA&M(s) to a system (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -146,8 +147,8 @@ class POAMApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param poam_required_fields: Example request body to add POA&M(s) to a system (systemId) (required)
-        :type poam_required_fields: List[PoamRequiredFields]
+        :param poam_request_post_body_item: Example request body to add POA&M(s) to a system (systemId) (required)
+        :type poam_request_post_body_item: List[PoamRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -172,7 +173,7 @@ class POAMApi:
 
         _param = self._add_poam_by_system_id_serialize(
             system_id=system_id,
-            poam_required_fields=poam_required_fields,
+            poam_request_post_body_item=poam_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -205,7 +206,7 @@ class POAMApi:
     def add_poam_by_system_id_without_preload_content(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        poam_required_fields: Annotated[List[Any], Field(description="Example request body to add POA&M(s) to a system (systemId)")],
+        poam_request_post_body_item: Annotated[List[PoamRequestPostBodyItem], Field(description="Example request body to add POA&M(s) to a system (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -225,8 +226,8 @@ class POAMApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param poam_required_fields: Example request body to add POA&M(s) to a system (systemId) (required)
-        :type poam_required_fields: List[PoamRequiredFields]
+        :param poam_request_post_body_item: Example request body to add POA&M(s) to a system (systemId) (required)
+        :type poam_request_post_body_item: List[PoamRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -251,7 +252,7 @@ class POAMApi:
 
         _param = self._add_poam_by_system_id_serialize(
             system_id=system_id,
-            poam_required_fields=poam_required_fields,
+            poam_request_post_body_item=poam_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -279,7 +280,7 @@ class POAMApi:
     def _add_poam_by_system_id_serialize(
         self,
         system_id,
-        poam_required_fields,
+        poam_request_post_body_item,
         _request_auth,
         _content_type,
         _headers,
@@ -289,12 +290,12 @@ class POAMApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'PoamRequiredFields': '',
+            'PoamRequestPostBodyItem': '',
         }
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -308,12 +309,12 @@ class POAMApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if poam_required_fields is not None:
-            _body_params = poam_required_fields
+        if poam_request_post_body_item is not None:
+            _body_params = poam_request_post_body_item
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -322,7 +323,7 @@ class POAMApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -332,7 +333,7 @@ class POAMApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -601,7 +602,7 @@ class POAMApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -620,7 +621,7 @@ class POAMApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -629,7 +630,7 @@ class POAMApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -639,7 +640,7 @@ class POAMApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -978,7 +979,7 @@ class POAMApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1019,7 +1020,7 @@ class POAMApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1299,7 +1300,7 @@ class POAMApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1318,7 +1319,7 @@ class POAMApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1355,7 +1356,7 @@ class POAMApi:
     def update_poam_by_system_id(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        poam_ids: Annotated[List[Any], Field(description="Example request body for updating a POA&M for a system (systemId)")],
+        poam_request_put_body_item: Annotated[List[PoamRequestPutBodyItem], Field(description="Example request body for updating a POA&M for a system (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1375,8 +1376,8 @@ class POAMApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param poam_ids: Example request body for updating a POA&M for a system (systemId) (required)
-        :type poam_ids: List[PoamIds]
+        :param poam_request_put_body_item: Example request body for updating a POA&M for a system (systemId) (required)
+        :type poam_request_put_body_item: List[PoamRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1401,7 +1402,7 @@ class POAMApi:
 
         _param = self._update_poam_by_system_id_serialize(
             system_id=system_id,
-            poam_ids=poam_ids,
+            poam_request_put_body_item=poam_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1431,7 +1432,7 @@ class POAMApi:
     def update_poam_by_system_id_with_http_info(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        poam_ids: Annotated[List[Any], Field(description="Example request body for updating a POA&M for a system (systemId)")],
+        poam_request_put_body_item: Annotated[List[PoamRequestPutBodyItem], Field(description="Example request body for updating a POA&M for a system (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1451,8 +1452,8 @@ class POAMApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param poam_ids: Example request body for updating a POA&M for a system (systemId) (required)
-        :type poam_ids: List[PoamIds]
+        :param poam_request_put_body_item: Example request body for updating a POA&M for a system (systemId) (required)
+        :type poam_request_put_body_item: List[PoamRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1477,7 +1478,7 @@ class POAMApi:
 
         _param = self._update_poam_by_system_id_serialize(
             system_id=system_id,
-            poam_ids=poam_ids,
+            poam_request_put_body_item=poam_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1507,7 +1508,7 @@ class POAMApi:
     def update_poam_by_system_id_without_preload_content(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        poam_ids: Annotated[List[Any], Field(description="Example request body for updating a POA&M for a system (systemId)")],
+        poam_request_put_body_item: Annotated[List[PoamRequestPutBodyItem], Field(description="Example request body for updating a POA&M for a system (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1527,8 +1528,8 @@ class POAMApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param poam_ids: Example request body for updating a POA&M for a system (systemId) (required)
-        :type poam_ids: List[PoamIds]
+        :param poam_request_put_body_item: Example request body for updating a POA&M for a system (systemId) (required)
+        :type poam_request_put_body_item: List[PoamRequestPutBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1553,7 +1554,7 @@ class POAMApi:
 
         _param = self._update_poam_by_system_id_serialize(
             system_id=system_id,
-            poam_ids=poam_ids,
+            poam_request_put_body_item=poam_request_put_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1578,7 +1579,7 @@ class POAMApi:
     def _update_poam_by_system_id_serialize(
         self,
         system_id,
-        poam_ids,
+        poam_request_put_body_item,
         _request_auth,
         _content_type,
         _headers,
@@ -1588,12 +1589,12 @@ class POAMApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'PoamIds': '',
+            'PoamRequestPutBodyItem': '',
         }
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1607,12 +1608,12 @@ class POAMApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if poam_ids is not None:
-            _body_params = poam_ids
+        if poam_request_put_body_item is not None:
+            _body_params = poam_request_put_body_item
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1621,7 +1622,7 @@ class POAMApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1631,7 +1632,7 @@ class POAMApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

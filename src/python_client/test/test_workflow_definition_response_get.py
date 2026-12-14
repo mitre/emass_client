@@ -39,17 +39,17 @@ class TestWorkflowDefinitionResponseGet(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.workflow_definition___return_query_from_the_server_for_the_get_call.Workflow Definition - return query from the server for the GET call(
+                    emass_client.models.workflow_definition_return_query_from_the_server_for_the_get_call.WorkflowDefinitionReturnQueryFromTheServerForTheGETCall(
                         workflow_uid = '6f810301-5b3b-4f89-81e7-587fef9142a9', 
                         workflow = 'RMF Step 1: Security Category', 
                         version = '4', 
                         description = 'The workflow description', 
                         is_active = False, 
                         stages = [
-                            emass_client.models.workflow_definition_stage.Workflow Definition Stage(
+                            emass_client.models.workflow_definition_stage.WorkflowDefinitionStage(
                                 name = 'Not Started', 
                                 transitions = [
-                                    emass_client.models.workflow_definition_transition.Workflow Definition Transition(
+                                    emass_client.models.workflow_definition_transition.WorkflowDefinitionTransition(
                                         end_stage = 'Submit Categorization', 
                                         description = 'Initiate Workflow', 
                                         roles = [

@@ -38,7 +38,7 @@ class TestTest(unittest.TestCase):
             return Test(
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
-                data = emass_client.models.test_data.Test_data(
+                data = emass_client.models.test_data.TestData(
                     success = True, )
             )
         else:

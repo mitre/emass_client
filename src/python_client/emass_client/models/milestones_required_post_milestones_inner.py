@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class MilestonesRequiredPostMilestonesInner(BaseModel):
     """
     MilestonesRequiredPostMilestonesInner
     """ # noqa: E501
-    description: StrictStr = Field(description="[Required] Include milestone description.")
-    scheduled_completion_date: StrictInt = Field(description="[Required] Required for ongoing and completed POA&M items. Unix time format.", alias="scheduledCompletionDate")
+    description: StrictStr = Field(description="[Required] Include milestone description.", json_schema_extra={"examples": ["Description text"]})
+    scheduled_completion_date: StrictInt = Field(description="[Required] Required for ongoing and completed POA&M items. Unix time format.", alias="scheduledCompletionDate", json_schema_extra={"examples": [1599644800]})
     __properties: ClassVar[List[str]] = ["description", "scheduledCompletionDate"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class MilestonesRequiredPostMilestonesInner(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

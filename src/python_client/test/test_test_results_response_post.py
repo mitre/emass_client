@@ -39,7 +39,7 @@ class TestTestResultsResponsePost(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.test_results___return_query_from_the_server_for_the_post_call.Test Results - return query from the server for the POST call(
+                    emass_client.models.test_results_return_query_from_the_server_for_the_post_call.TestResultsReturnQueryFromTheServerForThePOSTCall(
                         cci = '000001,000002', 
                         success = True, 
                         system_id = 35, 

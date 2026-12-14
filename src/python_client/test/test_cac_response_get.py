@@ -39,7 +39,7 @@ class TestCacResponseGet(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.cac___return_query_from_the_server_for_the_get_call.CAC - return query from the server for the GET call(
+                    emass_client.models.cac_return_query_from_the_server_for_the_get_call.CACReturnQueryFromTheServerForTheGETCall(
                         system_id = 35, 
                         control_acronym = 'AC-3', 
                         compliance_status = 'Compliant', 

@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectivityCcsd(BaseModel):
     """
     ConnectivityCcsd
     """ # noqa: E501
-    ccsd_number: Optional[StrictStr] = Field(default=None, description="[Read-Only] Identifier for specific connections to the system.", alias="ccsdNumber")
-    connectivity: Optional[StrictStr] = Field(default=None, description="[Read-Only] Choose connection type for the system.")
+    ccsd_number: Optional[StrictStr] = Field(default=None, description="[Read-Only] Identifier for specific connections to the system.", alias="ccsdNumber", json_schema_extra={"examples": ["CCSD-579"]})
+    connectivity: Optional[StrictStr] = Field(default=None, description="[Read-Only] Choose connection type for the system.", json_schema_extra={"examples": ["Not Yet Authorized"]})
     __properties: ClassVar[List[str]] = ["ccsdNumber", "connectivity"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class ConnectivityCcsd(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

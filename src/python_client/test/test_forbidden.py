@@ -36,7 +36,7 @@ class TestForbidden(unittest.TestCase):
         model = Forbidden()
         if include_optional:
             return Forbidden(
-                meta = emass_client.models.forbidden_meta.Forbidden_meta(
+                meta = emass_client.models.forbidden_meta.ForbiddenMeta(
                     code = 403, 
                     error_message = 'Request was blocked by the application due to a lack of client permissions to the API or to a specific endpoint', )
             )

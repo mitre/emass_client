@@ -15,6 +15,7 @@ docs/ArtifactsIds.md
 docs/ArtifactsOptionalFields.md
 docs/ArtifactsReadOnlyFields.md
 docs/ArtifactsRequestDeleteBodyInner.md
+docs/ArtifactsRequestPutBodyItem.md
 docs/ArtifactsRequiredFields.md
 docs/ArtifactsResponseDel.md
 docs/ArtifactsResponseDelDataInner.md
@@ -51,6 +52,7 @@ docs/ControlsIds.md
 docs/ControlsOptionalFields.md
 docs/ControlsPut.md
 docs/ControlsReadOnlyFields.md
+docs/ControlsRequestPutBodyItem.md
 docs/ControlsRequiredFields.md
 docs/ControlsResponseGet.md
 docs/ControlsResponseGetDataInner.md
@@ -70,6 +72,8 @@ docs/HwBaselineIds.md
 docs/HwBaselineOptionalFields.md
 docs/HwBaselineReadOnlyFields.md
 docs/HwBaselineRequestDeleteBodyInner.md
+docs/HwBaselineRequestPostBodyItem.md
+docs/HwBaselineRequestPutBodyItem.md
 docs/HwBaselineRequiredFields.md
 docs/HwBaselineResponseDelete.md
 docs/HwBaselineResponseDeleteDataInner.md
@@ -113,6 +117,8 @@ docs/PoamOptionalFields.md
 docs/PoamPostPutDel.md
 docs/PoamReadOnlyFields.md
 docs/PoamRequestDeleteBodyInner.md
+docs/PoamRequestPostBodyItem.md
+docs/PoamRequestPutBodyItem.md
 docs/PoamRequiredFields.md
 docs/PoamResponseGetPoams.md
 docs/PoamResponseGetPoamsData.md
@@ -139,6 +145,8 @@ docs/SwBaselineIds.md
 docs/SwBaselineOptionalFields.md
 docs/SwBaselineReadOnlyFields.md
 docs/SwBaselineRequestDeleteBodyInner.md
+docs/SwBaselineRequestPostBodyItem.md
+docs/SwBaselineRequestPutBodyItem.md
 docs/SwBaselineRequiredFields.md
 docs/SwBaselineResponseDelete.md
 docs/SwBaselineResponseDeleteDataInner.md
@@ -254,6 +262,7 @@ lib/emass_client/api/workflow_definitions_api.rb
 lib/emass_client/api/workflow_instances_api.rb
 lib/emass_client/api_client.rb
 lib/emass_client/api_error.rb
+lib/emass_client/api_model_base.rb
 lib/emass_client/configuration.rb
 lib/emass_client/models/api_rule_failed.rb
 lib/emass_client/models/api_rule_failed_meta.rb
@@ -261,6 +270,7 @@ lib/emass_client/models/artifacts_ids.rb
 lib/emass_client/models/artifacts_optional_fields.rb
 lib/emass_client/models/artifacts_read_only_fields.rb
 lib/emass_client/models/artifacts_request_delete_body_inner.rb
+lib/emass_client/models/artifacts_request_put_body_item.rb
 lib/emass_client/models/artifacts_required_fields.rb
 lib/emass_client/models/artifacts_response_del.rb
 lib/emass_client/models/artifacts_response_del_data_inner.rb
@@ -290,6 +300,7 @@ lib/emass_client/models/controls_ids.rb
 lib/emass_client/models/controls_optional_fields.rb
 lib/emass_client/models/controls_put.rb
 lib/emass_client/models/controls_read_only_fields.rb
+lib/emass_client/models/controls_request_put_body_item.rb
 lib/emass_client/models/controls_required_fields.rb
 lib/emass_client/models/controls_response_get.rb
 lib/emass_client/models/controls_response_get_data_inner.rb
@@ -307,6 +318,8 @@ lib/emass_client/models/hw_baseline_ids.rb
 lib/emass_client/models/hw_baseline_optional_fields.rb
 lib/emass_client/models/hw_baseline_read_only_fields.rb
 lib/emass_client/models/hw_baseline_request_delete_body_inner.rb
+lib/emass_client/models/hw_baseline_request_post_body_item.rb
+lib/emass_client/models/hw_baseline_request_put_body_item.rb
 lib/emass_client/models/hw_baseline_required_fields.rb
 lib/emass_client/models/hw_baseline_response_delete.rb
 lib/emass_client/models/hw_baseline_response_delete_data_inner.rb
@@ -346,6 +359,8 @@ lib/emass_client/models/poam_optional_fields.rb
 lib/emass_client/models/poam_post_put_del.rb
 lib/emass_client/models/poam_read_only_fields.rb
 lib/emass_client/models/poam_request_delete_body_inner.rb
+lib/emass_client/models/poam_request_post_body_item.rb
+lib/emass_client/models/poam_request_put_body_item.rb
 lib/emass_client/models/poam_required_fields.rb
 lib/emass_client/models/poam_response_get_poams.rb
 lib/emass_client/models/poam_response_get_poams_data.rb
@@ -369,6 +384,8 @@ lib/emass_client/models/sw_baseline_ids.rb
 lib/emass_client/models/sw_baseline_optional_fields.rb
 lib/emass_client/models/sw_baseline_read_only_fields.rb
 lib/emass_client/models/sw_baseline_request_delete_body_inner.rb
+lib/emass_client/models/sw_baseline_request_post_body_item.rb
+lib/emass_client/models/sw_baseline_request_put_body_item.rb
 lib/emass_client/models/sw_baseline_required_fields.rb
 lib/emass_client/models/sw_baseline_response_delete.rb
 lib/emass_client/models/sw_baseline_response_delete_data_inner.rb
@@ -454,6 +471,7 @@ spec/models/artifacts_ids_spec.rb
 spec/models/artifacts_optional_fields_spec.rb
 spec/models/artifacts_read_only_fields_spec.rb
 spec/models/artifacts_request_delete_body_inner_spec.rb
+spec/models/artifacts_request_put_body_item_spec.rb
 spec/models/artifacts_required_fields_spec.rb
 spec/models/artifacts_response_del_data_inner_spec.rb
 spec/models/artifacts_response_del_spec.rb
@@ -483,6 +501,7 @@ spec/models/controls_ids_spec.rb
 spec/models/controls_optional_fields_spec.rb
 spec/models/controls_put_spec.rb
 spec/models/controls_read_only_fields_spec.rb
+spec/models/controls_request_put_body_item_spec.rb
 spec/models/controls_required_fields_spec.rb
 spec/models/controls_response_get_data_inner_spec.rb
 spec/models/controls_response_get_spec.rb
@@ -500,6 +519,8 @@ spec/models/hw_baseline_ids_spec.rb
 spec/models/hw_baseline_optional_fields_spec.rb
 spec/models/hw_baseline_read_only_fields_spec.rb
 spec/models/hw_baseline_request_delete_body_inner_spec.rb
+spec/models/hw_baseline_request_post_body_item_spec.rb
+spec/models/hw_baseline_request_put_body_item_spec.rb
 spec/models/hw_baseline_required_fields_spec.rb
 spec/models/hw_baseline_response_delete_data_inner_spec.rb
 spec/models/hw_baseline_response_delete_spec.rb
@@ -539,6 +560,8 @@ spec/models/poam_optional_fields_spec.rb
 spec/models/poam_post_put_del_spec.rb
 spec/models/poam_read_only_fields_spec.rb
 spec/models/poam_request_delete_body_inner_spec.rb
+spec/models/poam_request_post_body_item_spec.rb
+spec/models/poam_request_put_body_item_spec.rb
 spec/models/poam_required_fields_spec.rb
 spec/models/poam_response_get_poams_data_spec.rb
 spec/models/poam_response_get_poams_spec.rb
@@ -562,6 +585,8 @@ spec/models/sw_baseline_ids_spec.rb
 spec/models/sw_baseline_optional_fields_spec.rb
 spec/models/sw_baseline_read_only_fields_spec.rb
 spec/models/sw_baseline_request_delete_body_inner_spec.rb
+spec/models/sw_baseline_request_post_body_item_spec.rb
+spec/models/sw_baseline_request_put_body_item_spec.rb
 spec/models/sw_baseline_required_fields_spec.rb
 spec/models/sw_baseline_response_delete_data_inner_spec.rb
 spec/models/sw_baseline_response_delete_spec.rb

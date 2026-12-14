@@ -39,7 +39,7 @@ class TestPacResponseGet(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.pac___return_query_from_the_server_for_the_get_call.PAC - return query from the server for the GET call(
+                    emass_client.models.pac_return_query_from_the_server_for_the_get_call.PACReturnQueryFromTheServerForTheGETCall(
                         workflow = 'Assess and Authorize', 
                         name = 'Package name text', 
                         current_stage_name = 'SCA-R', 

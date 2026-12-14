@@ -39,7 +39,7 @@ class TestTestResultsResponseGet(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    emass_client.models.test_results___server_returned_data_from_the_get_call.Test Results - server returned data from the GET call(
+                    emass_client.models.test_results_server_returned_data_from_the_get_call.TestResultsServerReturnedDataFromTheGETCall(
                         system_id = 35, 
                         control = 'AC-3', 
                         cci = '000002', 

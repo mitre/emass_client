@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Enterprise Mission Assurance Support Service (eMASS)
 
@@ -11,6 +9,7 @@
 
     Do not edit the class manually.
 """  # noqa: E501
+
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -69,7 +68,7 @@ class DeviceScanResultsApi:
         :param scan_type: **Scan Type**: The file scan type to upload (required)
         :type scan_type: str
         :param filename: The file to upload. Can be a single file or a .zip file. (required)
-        :type filename: bytearray
+        :type filename: bytes
         :param is_baseline: **Is Baseline**: Indicates that the imported file represents a baseline scan that includes all findings and results. Importing as a baseline scan, which assumes a common set of scan policies are used when conducting a scan, will replace a device's findings for a specific Benchmark. Applicable to ASR/ARF scans only. 
         :type is_baseline: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -156,7 +155,7 @@ class DeviceScanResultsApi:
         :param scan_type: **Scan Type**: The file scan type to upload (required)
         :type scan_type: str
         :param filename: The file to upload. Can be a single file or a .zip file. (required)
-        :type filename: bytearray
+        :type filename: bytes
         :param is_baseline: **Is Baseline**: Indicates that the imported file represents a baseline scan that includes all findings and results. Importing as a baseline scan, which assumes a common set of scan policies are used when conducting a scan, will replace a device's findings for a specific Benchmark. Applicable to ASR/ARF scans only. 
         :type is_baseline: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -243,7 +242,7 @@ class DeviceScanResultsApi:
         :param scan_type: **Scan Type**: The file scan type to upload (required)
         :type scan_type: str
         :param filename: The file to upload. Can be a single file or a .zip file. (required)
-        :type filename: bytearray
+        :type filename: bytes
         :param is_baseline: **Is Baseline**: Indicates that the imported file represents a baseline scan that includes all findings and results. Importing as a baseline scan, which assumes a common set of scan policies are used when conducting a scan, will replace a device's findings for a specific Benchmark. Applicable to ASR/ARF scans only. 
         :type is_baseline: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -316,7 +315,7 @@ class DeviceScanResultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -343,7 +342,7 @@ class DeviceScanResultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -352,7 +351,7 @@ class DeviceScanResultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -362,7 +361,7 @@ class DeviceScanResultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

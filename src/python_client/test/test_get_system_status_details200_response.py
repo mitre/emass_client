@@ -39,7 +39,7 @@ class TestGetSystemStatusDetails200Response(unittest.TestCase):
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
                 data = [
-                    None
+                    { }
                     ],
                 pagination = emass_client.models.pagination.Pagination(
                     page_index = 1, 

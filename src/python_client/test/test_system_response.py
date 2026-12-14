@@ -38,7 +38,7 @@ class TestSystemResponse(unittest.TestCase):
             return SystemResponse(
                 meta = emass_client.models.ok.OK(
                     code = 200, ),
-                data = emass_client.models.systems___return_query_from_the_server_for_the_get_call.Systems - return query from the server for the GET call(
+                data = emass_client.models.systems_return_query_from_the_server_for_the_get_call.SystemsReturnQueryFromTheServerForTheGETCall(
                     registration_completion_date = 1638741770, 
                     system_life_cycle_acquisition_phase = 'Pre-Milestone A', 
                     special_type = 'Special Type 1', 
@@ -212,7 +212,7 @@ class TestSystemResponse(unittest.TestCase):
                     workstations = 10, 
                     servers = 5, 
                     connectivity_ccsd = [
-                        emass_client.models.system_ccsd_connectivity.System CCSD Connectivity(
+                        emass_client.models.system_ccsd_connectivity.SystemCCSDConnectivity(
                             ccsd_number = 'CCSD-579', 
                             connectivity = 'Not Yet Authorized', )
                         ], )

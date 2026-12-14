@@ -94,8 +94,8 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.DeviceScanResultsApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    scan_type = disaStigViewerCklCklb # str | **Scan Type**: The file scan type to upload (default to disaStigViewerCklCklb)
-    filename = None # bytearray | The file to upload. Can be a single file or a .zip file.
+    scan_type = 'disaStigViewerCklCklb' # str | **Scan Type**: The file scan type to upload (default to 'disaStigViewerCklCklb')
+    filename = None # bytes | The file to upload. Can be a single file or a .zip file.
     is_baseline = False # bool | **Is Baseline**: Indicates that the imported file represents a baseline scan that includes all findings and results. Importing as a baseline scan, which assumes a common set of scan policies are used when conducting a scan, will replace a device's findings for a specific Benchmark. Applicable to ASR/ARF scans only.  (optional) (default to False)
 
     try:
@@ -115,8 +115,8 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **scan_type** | **str**| **Scan Type**: The file scan type to upload | [default to disaStigViewerCklCklb]
- **filename** | **bytearray**| The file to upload. Can be a single file or a .zip file. | 
+ **scan_type** | **str**| **Scan Type**: The file scan type to upload | [default to &#39;disaStigViewerCklCklb&#39;]
+ **filename** | **bytes**| The file to upload. Can be a single file or a .zip file. | 
  **is_baseline** | **bool**| **Is Baseline**: Indicates that the imported file represents a baseline scan that includes all findings and results. Importing as a baseline scan, which assumes a common set of scan policies are used when conducting a scan, will replace a device&#39;s findings for a specific Benchmark. Applicable to ASR/ARF scans only.  | [optional] [default to False]
 
 ### Return type
