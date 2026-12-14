@@ -1,6 +1,6 @@
-## eMASS API @mitre/emass_client@3.22.0 Specification
+## eMASS API @mitre/emass_client@3.22.1 Specification
 
-The `@mitre/emass_client@3.22.0` is a TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios)
+The `@mitre/emass_client@3.22.1` is a TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios)
 to implement the [Enterprise Mission Assurance Support Service (eMASS)](https://disa.mil/~/media/Files/DISA/Fact-Sheets/eMASS.pdf)
 Representational State Transfer (REST) Application Programming Interface (API) specifications
 
@@ -39,7 +39,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @mitre/emass_client@3.22.0 --save
+npm install @mitre/emass_client@3.22.1 --save
 ```
 
 _unPublished (not recommended):_
@@ -52,7 +52,7 @@ npm install PATH_TO_GENERATED_PACKAGE --save
 Before accessing any of the endpoints provided by the @mitre/emass_client, we need to configure common axios settings.
 
 ### Axios Configuration
-All calls utilizing the @mitre/emass_client@3.22.0 need to initialize axios as follows:
+All calls utilizing the @mitre/emass_client@3.22.1 need to initialize axios as follows:
 
 ```typescript
 // Load the necessary modules
