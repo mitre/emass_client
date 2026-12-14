@@ -66,7 +66,12 @@ curl -X GET "http://localhost:4010/api/systems?policy=rmf" -H  "accept: applicat
 ## Building an eMASS Client SDK
 The API clients are generated utilizing the [OpenAPI Generator](https://github.com/OpenAPITools/openapi-generator) CLI.
 
-**Note:** Currently there are three (3) client SDKs (ruby, typscript-axios, and python) that are automatically generated utilizing GitHub action implemented within this repository. They are generated when a push to the main branch occurs and the API specification file has been modified.
+**Note:** Currently there are four (4) client SDKs (ruby, typscript-axios, python, and go) that are automatically generated utilizing GitHub action implemented within this repository. They are generated when a push to the main branch occurs and the API specification file has been modified.
+
+The Go client differs from the other three in two ways worth knowing:
+
+- **It is consumed directly from this repository, not from a package registry.** There is no publish workflow for it, because a Go release is a tag. Consumers import `github.com/mitre/emass_client/src/go_client/v3` and resolve a version from tags of the form `src/go_client/v3.22.0`.
+- **Its module path is set through `gitRepoId`, not a template.** The Go generator exposes no `moduleName` option; the module path written into `go.mod` is composed from `gitHost/gitUserId/gitRepoId`. Setting `gitRepoId` to `emass_client/src/go_client/v3` therefore produces the correct module path with no mustache override, which is why `src/openapi/templates/go/` contains only a config file. The `/v3` suffix is required by Go for any major version at or above 2, and it tracks the specification's major version as the other clients' package versions do.
 
 ### Generate an eMASS Client
 
@@ -141,6 +146,59 @@ Available options are:
     docker run -d -e GENERATOR_HOST=http://12.34.56.78 -p 80:8080 openapitools/openapi-generator-online
     ```
       (where 12.34.56.78 is your server IP address)
+
+To generate a client this way, run the following from the repository root, filling in the row for the language you want:
+
+```script
+docker run --rm -v "$PWD:/local" openapitools/openapi-generator-cli:v7.27.0 \
+  generate -i /local/docs/eMASSRestOpenApi.yaml \
+           -g <generator> \
+           -c /local/<config> \
+           -t /local/<templates> \
+           -o /local/<output>
+```
+
+| Language | `<generator>` | `<config>` | `<templates>` | `<output>` |
+|---|---|---|---|---|
+| Ruby | `ruby` | `src/openapi/templates/ruby/ruby-generator-config.json` | `src/openapi/templates/ruby` | `ruby-client` |
+| TypeScript | `typescript-axios` | `src/openapi/templates/typescript/typescript-generator-config.json` | `src/openapi/templates/typescript` | `typescript-axios-client` |
+| Python | `python` | `src/openapi/templates/python/python-generator-config.json` | `src/openapi/templates/python/mustache` | `python-client` |
+| Go | `go` | `src/openapi/templates/go/go-generator-config.json` | `src/openapi/templates/go` | `go-client` |
+
+Two things the table exists to prevent. The generator name is not always the directory name: TypeScript generates with `typescript-axios` but keeps its config and templates under `typescript`. And `-t` is never optional — leaving it out silently drops this repository's template overrides.
+
+Go has three, each carrying a comment at the top of the file stating what it changes and why:
+
+| Template | What it changes |
+|---|---|
+| `api.mustache` | An optional query parameter the caller did not set is not sent; a failed read of a file being uploaded is returned instead of discarded. |
+| `configuration.mustache` | The default HTTP client refuses a redirect to another host, rather than carrying `api-key` and `user-uid` there. |
+| `README.mustache` | One authorization example carrying both required headers, in place of the stock one-per-scheme examples; plus instance, client-certificate and behaviour notes. |
+
+An override is a maintenance commitment: when the pinned generator version moves, re-extract the stock template with `openapi-generator author template -g go` and reapply each change, then check the diff against stock is still only what the header describes.
+
+Go takes one extra argument, matching `generate-clients.yml`:
+
+```script
+           --global-property apiTests=false
+```
+
+Without it the generator writes 104 test stubs that only call `t.Skip`, and a `testify` dependency used by nothing else; with it the published module needs no dependencies at all.
+
+Then move the result into place as `generate-clients.yml` does, for example for Go:
+
+```script
+rm -R src/go_client && mv go-client src/go_client
+```
+
+For Go, finish as CI does — the generator emits unformatted code, and writes require blocks the client does not use:
+
+```script
+cd src/go_client && gofmt -w . && go mod tidy && go build ./... && go vet ./...
+cd ../../test/go_consumer && go test ./... -count=1
+```
+
+Pin the image tag so a local run is reproducible. `generate-clients.yml` pins the same tag on every generator step, so a client regenerated in CI matches one generated locally against that tag; if you change the tag here, change it there too.
 
 
 ---

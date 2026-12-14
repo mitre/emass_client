@@ -4166,6 +4166,7 @@ components:
       required: true
       schema:
         type: integer
+        format: int64
         x-faker: random.number
         example: 35
     poamId:
@@ -4175,6 +4176,7 @@ components:
       required: true
       schema:
         type: integer
+        format: int64
         x-faker: random.number
         example: 45
     milestoneId:
@@ -4184,6 +4186,7 @@ components:
       required: true
       schema:
         type: integer
+        format: int64
         x-faker: random.number
         example: 77
     workflowInstanceId:
@@ -4193,6 +4196,7 @@ components:
       required: true
       schema:
         type: integer
+        format: int64
         x-faker: random.number
         example: 123
     #--------------------------------------------------------------------------
@@ -4552,6 +4556,13 @@ components:
         user-uid:
           type: string
           example: MY.USERUUID.KEY
+    ControlsRequestPutBodyItem:
+      title: One item of ControlsRequestPutBody
+      allOf:
+        - $ref: '#/components/schemas/ControlsRequiredFields'
+        - $ref: '#/components/schemas/ControlsConditionalFields'   
+        - $ref: '#/components/schemas/ControlsOptionalFields'           
+        - $ref: '#/components/schemas/ControlsReadOnlyFields'
     ControlsRequestPutBody:
       title: Controls Query Body
       type: array
@@ -4563,11 +4574,7 @@ components:
         - implementationNarrative
       additionalProperties: false
       items:
-        allOf:
-          - $ref: '#/components/schemas/ControlsRequiredFields'
-          - $ref: '#/components/schemas/ControlsConditionalFields'   
-          - $ref: '#/components/schemas/ControlsOptionalFields'           
-          - $ref: '#/components/schemas/ControlsReadOnlyFields'
+        $ref: '#/components/schemas/ControlsRequestPutBodyItem'
     TestResultsRequestPostBody:
       title: Test Results Query Body
       type: array
@@ -4603,6 +4610,13 @@ components:
             description: '[Required] The Security Control Assessment Procedure being
               assessed.'
             example: AC-1.1
+    PoamRequestPostBodyItem:
+      title: One item of PoamRequestPostBody
+      allOf:
+        - $ref: '#/components/schemas/PoamRequiredFields'
+        - $ref: '#/components/schemas/PoamConditionalFields'
+        - $ref: '#/components/schemas/PoamOptionalFields'
+        - $ref: '#/components/schemas/MilestonesRequiredPost'
     PoamRequestPostBody:
       title: Example request body to add POA&M(s) to a system (systemId)
       type: array
@@ -4614,11 +4628,15 @@ components:
         - resources
       additionalProperties: false
       items:
-        allOf:
-          - $ref: '#/components/schemas/PoamRequiredFields'
-          - $ref: '#/components/schemas/PoamConditionalFields'
-          - $ref: '#/components/schemas/PoamOptionalFields'
-          - $ref: '#/components/schemas/MilestonesRequiredPost'
+        $ref: '#/components/schemas/PoamRequestPostBodyItem'
+    PoamRequestPutBodyItem:
+      title: One item of PoamRequestPutBody
+      allOf:
+        - $ref: '#/components/schemas/PoamIds'
+        - $ref: '#/components/schemas/PoamRequiredFields'
+        - $ref: '#/components/schemas/PoamConditionalFields'
+        - $ref: '#/components/schemas/PoamOptionalFields'
+        - $ref: '#/components/schemas/MilestonesRequiredPut'
     PoamRequestPutBody:
       title: Example request body to update POA&M(s) to a system (systemId)
       type: array
@@ -4632,12 +4650,7 @@ components:
         - resources
       additionalProperties: false
       items:
-        allOf:
-          - $ref: '#/components/schemas/PoamIds'
-          - $ref: '#/components/schemas/PoamRequiredFields'
-          - $ref: '#/components/schemas/PoamConditionalFields'
-          - $ref: '#/components/schemas/PoamOptionalFields'
-          - $ref: '#/components/schemas/MilestonesRequiredPut'
+        $ref: '#/components/schemas/PoamRequestPutBodyItem'
     MilestonesRequestPostBody:
       title: Milestones POST Query Body
       type: array
@@ -4682,6 +4695,11 @@ components:
             format: int64
             description: '[Required] Unix date format.'
             example: 1599644800 
+    ArtifactsRequestPutBodyItem:
+      title: One item of ArtifactsRequestPutBody
+      allOf:
+        - $ref: '#/components/schemas/ArtifactsRequiredFields'
+        - $ref: '#/components/schemas/ArtifactsOptionalFields'
     ArtifactsRequestPutBody:
       title: Artifacts PUT Query Body
       type: array
@@ -4692,9 +4710,7 @@ components:
         - category
       additionalProperties: false
       items:
-        allOf:
-          - $ref: '#/components/schemas/ArtifactsRequiredFields'
-          - $ref: '#/components/schemas/ArtifactsOptionalFields'
+        $ref: '#/components/schemas/ArtifactsRequestPutBodyItem'
     CacRequestPostBody:
       title: CAC POST Query Body
       type: array
@@ -4733,6 +4749,12 @@ components:
             type: string
             description: '[Required] Character Limit = 4,000.'
             example: Comments text.
+    HwBaselineRequestPostBodyItem:
+      title: One item of HwBaselineRequestPostBody
+      allOf:
+        - $ref: '#/components/schemas/HwBaselineRequiredFields'
+        - $ref: '#/components/schemas/HwBaselineConditionalFields'
+        - $ref: '#/components/schemas/HwBaselineOptionalFields'
     HwBaselineRequestPostBody:
       title: Example request body to add Hardware Baseline items for a system (systemId)
       type: array
@@ -4740,10 +4762,14 @@ components:
         - assetName
       additionalProperties: false
       items:
-        allOf:
-          - $ref: '#/components/schemas/HwBaselineRequiredFields'
-          - $ref: '#/components/schemas/HwBaselineConditionalFields'
-          - $ref: '#/components/schemas/HwBaselineOptionalFields'
+        $ref: '#/components/schemas/HwBaselineRequestPostBodyItem'
+    HwBaselineRequestPutBodyItem:
+      title: One item of HwBaselineRequestPutBody
+      allOf:
+        - $ref: '#/components/schemas/HwBaselineReadOnlyFields'
+        - $ref: '#/components/schemas/HwBaselineRequiredFields'
+        - $ref: '#/components/schemas/HwBaselineOptionalFields'
+        - $ref: '#/components/schemas/HwBaselineConditionalFields'
     HwBaselineRequestPutBody:
       title: Example request body for updating Hardware Baseline items for a system (systemId)
       type: array
@@ -4752,11 +4778,13 @@ components:
         - hardwareId
       additionalProperties: false
       items:
-        allOf:
-          - $ref: '#/components/schemas/HwBaselineReadOnlyFields'
-          - $ref: '#/components/schemas/HwBaselineRequiredFields'
-          - $ref: '#/components/schemas/HwBaselineOptionalFields'
-          - $ref: '#/components/schemas/HwBaselineConditionalFields'
+        $ref: '#/components/schemas/HwBaselineRequestPutBodyItem'
+    SwBaselineRequestPostBodyItem:
+      title: One item of SwBaselineRequestPostBody
+      allOf:
+        - $ref: '#/components/schemas/SwBaselineRequiredFields'
+        - $ref: '#/components/schemas/SwBaselineConditionalFields'
+        - $ref: '#/components/schemas/SwBaselineOptionalFields'
     SwBaselineRequestPostBody:
       title: Example request body to add Software Baseline items for a system (systemId)
       type: array
@@ -4766,10 +4794,14 @@ components:
         - version
       additionalProperties: false
       items:
-        allOf:
-          - $ref: '#/components/schemas/SwBaselineRequiredFields'
-          - $ref: '#/components/schemas/SwBaselineConditionalFields'
-          - $ref: '#/components/schemas/SwBaselineOptionalFields'
+        $ref: '#/components/schemas/SwBaselineRequestPostBodyItem'
+    SwBaselineRequestPutBodyItem:
+      title: One item of SwBaselineRequestPutBody
+      allOf:
+        - $ref: '#/components/schemas/SwBaselineReadOnlyFields'
+        - $ref: '#/components/schemas/SwBaselineRequiredFields'
+        - $ref: '#/components/schemas/SwBaselineConditionalFields'
+        - $ref: '#/components/schemas/SwBaselineOptionalFields'
     SwBaselineRequestPutBody:
       title: Example request body for updating Software Baseline items for a system (systemId)
       type: array
@@ -4780,11 +4812,7 @@ components:
         - version
       additionalProperties: false
       items:
-        allOf:
-          - $ref: '#/components/schemas/SwBaselineReadOnlyFields'
-          - $ref: '#/components/schemas/SwBaselineRequiredFields'
-          - $ref: '#/components/schemas/SwBaselineConditionalFields'
-          - $ref: '#/components/schemas/SwBaselineOptionalFields'
+        $ref: '#/components/schemas/SwBaselineRequestPutBodyItem'
     StaticCodeRequestPostBody:
       title: Static Code PUT Query Body
       type: object
@@ -5909,6 +5937,7 @@ components:
       properties:
         registrationCompletionDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] Date the system was registered into eMASS.'
           x-faker:
@@ -6146,6 +6175,7 @@ components:
           example: Not Yet Authorized
         authorizationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-only] Authorization Date of the system record.'
           x-faker:
@@ -6153,6 +6183,7 @@ components:
           example: 1638741660
         authorizationTerminationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-only] Authorization Termination Date of the system record.'
           x-faker:
@@ -6202,6 +6233,7 @@ components:
           example: Approved
         securityPlanApprovalDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-only] Approval date of the system''s RMF Security Plan.'
           x-faker:
@@ -6436,6 +6468,7 @@ components:
           example: true
         contingencyPlanTestDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-only] Date the system record''s Contingency Plan was tested.'
           x-faker:
@@ -6455,6 +6488,7 @@ components:
           example: true
         securityReviewCompletionDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] Date of the system''s latest security review or annual
             assessment.'
@@ -6463,6 +6497,7 @@ components:
           example: 1531958400
         nextSecurityReviewDueDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] Date when the system''s next security review or annual
             assessment is due by.'
@@ -6566,6 +6601,7 @@ components:
           example: Not Started
         privacyImpactAssessmentDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-only] Date in which the system''s PIA took place.'
           x-faker:
@@ -6791,6 +6827,7 @@ components:
           example: Test Other Service
         needDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] Indicates the date by which the System needs to be
             deployed to a production environment.'
@@ -6812,6 +6849,7 @@ components:
           example: false
         connectivityAuthorizationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The Connectivity Authorization Date.'
           x-faker:
@@ -6819,6 +6857,7 @@ components:
           example: 1638741660
         connectivityAuthorizationTerminationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The Connectivity Authorization Termination Date.'
           x-faker:
@@ -6872,6 +6911,7 @@ components:
           example: DADMS-1
         dadmsExpirationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] Date the system expires in DADMS. USMC only.'
           x-faker:
@@ -6929,6 +6969,7 @@ components:
           example: 2349
         cloudBrokerProvisionalAuthorizationAtd:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The provisional authorization termination date of the
             identified cloud broker. Navy only'
@@ -7090,6 +7131,7 @@ components:
           example: true
         privacyThresholdAnalysisDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] Date in which this sytem''s Privacy Threshold Analysis
             took place.'
@@ -7119,6 +7161,7 @@ components:
           example: true
         eAuthenticationRiskAssessmentDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] Date this system''s EAuthentication Risk Assessment
             took place.'
@@ -7209,6 +7252,7 @@ components:
           example: Acceptance status content
         useAuthorizationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The system''s Use Authorization Date.'
           x-faker:
@@ -7216,6 +7260,7 @@ components:
           example: 1715312304
         reciprocityAcceptanceDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The system''s Reciprocity Acceptance Date. Army IC
             only.'
@@ -7224,6 +7269,7 @@ components:
           example: 1715312304
         useAuthorizationTerminationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The system''s Use Authorization Termination Date.'
           x-faker:
@@ -7231,6 +7277,7 @@ components:
           example: 1715312304
         reciprocityAcceptanceTerminationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The system''s Reciprocity Acceptance Termination Date.
             Army IC only.'
@@ -7290,6 +7337,7 @@ components:
           example: Test Administration Justification
         atcIatcGrantedDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The date the Authority to Connect (ATC) or Interim Authority to Connect (IATC) was granted.'
           x-faker:
@@ -7297,6 +7345,7 @@ components:
           example: 1715312304
         atcIatcExpirationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The date the Authority to Connect (ATC) or Interim Authority to Connect (IATC) expires.'
           x-faker:
@@ -7310,6 +7359,7 @@ components:
           example: Test ATC/IATC Pending Items
         pendingItemsDueDate :
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The date the pending items are due.'
           x-faker:
@@ -7337,6 +7387,7 @@ components:
           example: Authorization
         useConnectAuthorizationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The Use/Connect Authorization Date. Navy only.'
           x-faker:
@@ -7344,6 +7395,7 @@ components:
           example: 1715312304
         useConnectAuthorizationTerminationDate:
           type: integer
+          format: int64
           nullable: true
           description: '[Read-Only] The Use/Connect Authorization Termination Date Navy only.'
           x-faker:
