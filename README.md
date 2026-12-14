@@ -88,9 +88,9 @@ The ``emass_client`` executable packages can be included in other projects, or u
 
 ## NOTICE
 
-©2026 The MITRE Corporation.
+© 2020-2025 The MITRE Corporation.
 
-Approved for Public Release; Distribution Unlimited. Case Number 26-0705.
+Approved for Public Release; Distribution Unlimited. Case Number 18-3678.
 
 ## NOTICE
 
