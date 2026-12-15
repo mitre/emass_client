@@ -3,6 +3,11 @@
 # Verify the Go versions if they have changed (go-version: ['1.23', 'stable'])
 # '1.23' is the floor the generated go.mod declares; 'stable' is current Go.
 #
+# Linux only: the client is pure portable Go, with no cgo, no build constraints
+# and no dependencies, so nothing it does can come out differently on another
+# platform. A macOS leg only competed for the account's macOS runner quota,
+# which is far smaller than the Linux one and shared across the organization.
+#
 # Actions are pinned to a full commit SHA rather than a tag, so a moved tag
 # cannot change what runs. The other workflows in this repository still use
 # tags; bringing them in line is a separate maintenance pass.
@@ -27,9 +32,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [ ubuntu-latest, macos-latest ]
         go-version: [ '1.23', 'stable' ]
-    runs-on: ${{ matrix.platform }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
@@ -43,7 +47,7 @@ jobs:
         with:
           go-version: ${{ matrix.go-version }}
           cache-dependency-path: src/go_client/go.sum
-      - name: Testing on ${{ matrix.platform }} for Go ${{ matrix.go-version }}
+      - name: Testing on Go ${{ matrix.go-version }}
         run: |
           cd src/go_client
           # The generation workflow formats the client before committing it, so
@@ -55,7 +59,7 @@ jobs:
       # The generated module has no tests of its own. These live outside it so a
       # regeneration cannot delete them, and they check what the client puts on
       # the wire, which build and vet cannot see.
-      - name: Consumer tests on ${{ matrix.platform }} for Go ${{ matrix.go-version }}
+      - name: Consumer tests on Go ${{ matrix.go-version }}
         run: |
           cd test/go_consumer
           go test ./... -count=1

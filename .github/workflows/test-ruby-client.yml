@@ -1,6 +1,11 @@
 # Run on each push to main and to any PR that is created from main
 #------------------------------------------------------------------------------
 # Verify the Ruby versions if they have changed (ruby-version: ['2.7', '3.4'])
+#
+# Linux only: the gem is pure Ruby (Gem::Platform::RUBY, no extensions), and the
+# macOS leg ran the same specs from the same sources, differing only in the path
+# they were given. It competed for the account's macOS runner quota, which is far
+# smaller than the Linux one and shared across the organization.
 name: Test Ruby Client 
 
 on:
@@ -17,10 +22,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-       platform: [ ubuntu-latest, macos-latest ]
-       # platform: [ ubuntu-latest, macos-latest, windows-latest ]
        ruby-version: ['3.4']
-    runs-on: ${{ matrix.platform }}
+    runs-on: ubuntu-latest
     steps:
       - name: Setup Ruby ${{ matrix.ruby-version }}
         uses: ruby/setup-ruby@v1
@@ -44,8 +47,7 @@ jobs:
       #     bundle install
       #     bundle info emass_client
       #     rspec -I "${{ env.CI_LIB_PATH }}" -I "${{ env.CI_SPEC_PATH }}" "${{ env.CI_SPEC_PATH }}" --format progress
-      - name: Testing on ${{ matrix.platform }} for Ruby ${{ matrix.ruby-version }}
-        if: matrix.platform == 'ubuntu-latest'
+      - name: Testing on Ruby ${{ matrix.ruby-version }}
         env: 
           CI_LIB_PATH: /home/runner/work/emass_client/emass_client/src/ruby_client/lib
           CI_SPEC_PATH: /home/runner/work/emass_client/emass_client/src/ruby_client/spec
@@ -53,15 +55,5 @@ jobs:
           cd src/ruby_client
           bundle install
           bundle info emass_client 
-          rspec -I "${{ env.CI_LIB_PATH }}" -I "${{ env.CI_SPEC_PATH }}" "${{ env.CI_SPEC_PATH }}" --format progress
-      - name: Testing on ${{ matrix.platform }} for Ruby ${{ matrix.ruby-version }}
-        if: matrix.platform == 'macos-latest'
-        env: 
-          CI_LIB_PATH: /Users/runner/work/emass_client/emass_client/src/ruby_client/lib
-          CI_SPEC_PATH: /Users/runner/work/emass_client/emass_client/src/ruby_client/spec
-        run: |
-          cd src/ruby_client
-          bundle install
-          bundle info emass_client
           rspec -I "${{ env.CI_LIB_PATH }}" -I "${{ env.CI_SPEC_PATH }}" "${{ env.CI_SPEC_PATH }}" --format progress
         
