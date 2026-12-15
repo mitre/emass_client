@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.22.0"
+__version__ = "3.22.1"
 
 # Define package exports
 __all__ = [
@@ -95,17 +95,24 @@ __all__ = [
     "BadRequest",
     "BadRequestMeta",
     "CacGet",
+    "CacRequestPostBodyItem",
     "CacResponseGet",
     "CacResponsePost",
     "CacResponsePostDataInner",
     "CloudResourcesDelete",
     "CloudResourcesDeleteBodyInner",
     "CloudResourcesPostDelete",
+    "CloudResourcesRequestPostBodyItem",
+    "CloudResourcesRequestPostBodyItemComplianceResultsInner",
+    "CloudResourcesRequestPostBodyItemTags",
     "CloudResourcesResponsePost",
     "CmmcGet",
     "CmmcResponseGet",
     "ConnectivityCcsd",
     "ContainerResourcesDeleteBodyInner",
+    "ContainerScanRequestPostBodyItem",
+    "ContainerScanRequestPostBodyItemBenchmarksInner",
+    "ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner",
     "ContainersResourcesPostDelete",
     "ContainersResponseDelete",
     "ContainersResponsePost",
@@ -157,6 +164,8 @@ __all__ = [
     "MilestonesGet",
     "MilestonesPutPostDelete",
     "MilestonesRequestDeleteBodyInner",
+    "MilestonesRequestPostBodyItem",
+    "MilestonesRequestPutBodyItem",
     "MilestonesRequiredPost",
     "MilestonesRequiredPostMilestonesInner",
     "MilestonesRequiredPut",
@@ -164,6 +173,7 @@ __all__ = [
     "NotFound",
     "PacGet",
     "PacPost",
+    "PacRequestPostBodyItem",
     "PacResponseGet",
     "PacResponsePost",
     "Pagination",
@@ -217,6 +227,7 @@ __all__ = [
     "TestData",
     "TestResultsGet",
     "TestResultsPost",
+    "TestResultsRequestPostBodyItem",
     "TestResultsResponseGet",
     "TestResultsResponsePost",
     "Unauthorized",
@@ -311,17 +322,24 @@ from emass_client.models.artifacts_response_put_post_data_inner import Artifacts
 from emass_client.models.bad_request import BadRequest as BadRequest
 from emass_client.models.bad_request_meta import BadRequestMeta as BadRequestMeta
 from emass_client.models.cac_get import CacGet as CacGet
+from emass_client.models.cac_request_post_body_item import CacRequestPostBodyItem as CacRequestPostBodyItem
 from emass_client.models.cac_response_get import CacResponseGet as CacResponseGet
 from emass_client.models.cac_response_post import CacResponsePost as CacResponsePost
 from emass_client.models.cac_response_post_data_inner import CacResponsePostDataInner as CacResponsePostDataInner
 from emass_client.models.cloud_resources_delete import CloudResourcesDelete as CloudResourcesDelete
 from emass_client.models.cloud_resources_delete_body_inner import CloudResourcesDeleteBodyInner as CloudResourcesDeleteBodyInner
 from emass_client.models.cloud_resources_post_delete import CloudResourcesPostDelete as CloudResourcesPostDelete
+from emass_client.models.cloud_resources_request_post_body_item import CloudResourcesRequestPostBodyItem as CloudResourcesRequestPostBodyItem
+from emass_client.models.cloud_resources_request_post_body_item_compliance_results_inner import CloudResourcesRequestPostBodyItemComplianceResultsInner as CloudResourcesRequestPostBodyItemComplianceResultsInner
+from emass_client.models.cloud_resources_request_post_body_item_tags import CloudResourcesRequestPostBodyItemTags as CloudResourcesRequestPostBodyItemTags
 from emass_client.models.cloud_resources_response_post import CloudResourcesResponsePost as CloudResourcesResponsePost
 from emass_client.models.cmmc_get import CmmcGet as CmmcGet
 from emass_client.models.cmmc_response_get import CmmcResponseGet as CmmcResponseGet
 from emass_client.models.connectivity_ccsd import ConnectivityCcsd as ConnectivityCcsd
 from emass_client.models.container_resources_delete_body_inner import ContainerResourcesDeleteBodyInner as ContainerResourcesDeleteBodyInner
+from emass_client.models.container_scan_request_post_body_item import ContainerScanRequestPostBodyItem as ContainerScanRequestPostBodyItem
+from emass_client.models.container_scan_request_post_body_item_benchmarks_inner import ContainerScanRequestPostBodyItemBenchmarksInner as ContainerScanRequestPostBodyItemBenchmarksInner
+from emass_client.models.container_scan_request_post_body_item_benchmarks_inner_results_inner import ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner as ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner
 from emass_client.models.containers_resources_post_delete import ContainersResourcesPostDelete as ContainersResourcesPostDelete
 from emass_client.models.containers_response_delete import ContainersResponseDelete as ContainersResponseDelete
 from emass_client.models.containers_response_post import ContainersResponsePost as ContainersResponsePost
@@ -373,6 +391,8 @@ from emass_client.models.milestones_fields import MilestonesFields as Milestones
 from emass_client.models.milestones_get import MilestonesGet as MilestonesGet
 from emass_client.models.milestones_put_post_delete import MilestonesPutPostDelete as MilestonesPutPostDelete
 from emass_client.models.milestones_request_delete_body_inner import MilestonesRequestDeleteBodyInner as MilestonesRequestDeleteBodyInner
+from emass_client.models.milestones_request_post_body_item import MilestonesRequestPostBodyItem as MilestonesRequestPostBodyItem
+from emass_client.models.milestones_request_put_body_item import MilestonesRequestPutBodyItem as MilestonesRequestPutBodyItem
 from emass_client.models.milestones_required_post import MilestonesRequiredPost as MilestonesRequiredPost
 from emass_client.models.milestones_required_post_milestones_inner import MilestonesRequiredPostMilestonesInner as MilestonesRequiredPostMilestonesInner
 from emass_client.models.milestones_required_put import MilestonesRequiredPut as MilestonesRequiredPut
@@ -380,6 +400,7 @@ from emass_client.models.milestones_required_put_milestones_inner import Milesto
 from emass_client.models.not_found import NotFound as NotFound
 from emass_client.models.pac_get import PacGet as PacGet
 from emass_client.models.pac_post import PacPost as PacPost
+from emass_client.models.pac_request_post_body_item import PacRequestPostBodyItem as PacRequestPostBodyItem
 from emass_client.models.pac_response_get import PacResponseGet as PacResponseGet
 from emass_client.models.pac_response_post import PacResponsePost as PacResponsePost
 from emass_client.models.pagination import Pagination as Pagination
@@ -433,6 +454,7 @@ from emass_client.models.test import Test as Test
 from emass_client.models.test_data import TestData as TestData
 from emass_client.models.test_results_get import TestResultsGet as TestResultsGet
 from emass_client.models.test_results_post import TestResultsPost as TestResultsPost
+from emass_client.models.test_results_request_post_body_item import TestResultsRequestPostBodyItem as TestResultsRequestPostBodyItem
 from emass_client.models.test_results_response_get import TestResultsResponseGet as TestResultsResponseGet
 from emass_client.models.test_results_response_post import TestResultsResponsePost as TestResultsResponsePost
 from emass_client.models.unauthorized import Unauthorized as Unauthorized

@@ -322,22 +322,32 @@ module EmassClient
 
       if attributes.key?(:'status')
         self.status = attributes[:'status']
+      else
+        self.status = nil
       end
 
       if attributes.key?(:'vulnerability_description')
         self.vulnerability_description = attributes[:'vulnerability_description']
+      else
+        self.vulnerability_description = nil
       end
 
       if attributes.key?(:'source_identifying_vulnerability')
         self.source_identifying_vulnerability = attributes[:'source_identifying_vulnerability']
+      else
+        self.source_identifying_vulnerability = nil
       end
 
       if attributes.key?(:'poc_organization')
         self.poc_organization = attributes[:'poc_organization']
+      else
+        self.poc_organization = nil
       end
 
       if attributes.key?(:'resources')
         self.resources = attributes[:'resources']
+      else
+        self.resources = nil
       end
 
       if attributes.key?(:'identified_in_cfo_audit_or_other_review')
@@ -492,6 +502,26 @@ module EmassClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @status.nil?
+        invalid_properties.push('invalid value for "status", status cannot be nil.')
+      end
+
+      if @vulnerability_description.nil?
+        invalid_properties.push('invalid value for "vulnerability_description", vulnerability_description cannot be nil.')
+      end
+
+      if @source_identifying_vulnerability.nil?
+        invalid_properties.push('invalid value for "source_identifying_vulnerability", source_identifying_vulnerability cannot be nil.')
+      end
+
+      if @poc_organization.nil?
+        invalid_properties.push('invalid value for "poc_organization", poc_organization cannot be nil.')
+      end
+
+      if @resources.nil?
+        invalid_properties.push('invalid value for "resources", resources cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -499,8 +529,13 @@ module EmassClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @status.nil?
       status_validator = EnumAttributeValidator.new('String', ["Ongoing", "Risk Accepted", "Completed", "Not Applicable", "Archived", "unknown_default_open_api"])
       return false unless status_validator.valid?(@status)
+      return false if @vulnerability_description.nil?
+      return false if @source_identifying_vulnerability.nil?
+      return false if @poc_organization.nil?
+      return false if @resources.nil?
       resulting_residual_risk_level_after_proposed_mitigations_validator = EnumAttributeValidator.new('String', ["Very Low", "Low", "Moderate", "High", "Very High", "unknown_default_open_api"])
       return false unless resulting_residual_risk_level_after_proposed_mitigations_validator.valid?(@resulting_residual_risk_level_after_proposed_mitigations)
       true
@@ -514,6 +549,46 @@ module EmassClient
         fail ArgumentError, "invalid value for \"status\", must be one of #{validator.allowable_values}."
       end
       @status = status
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] vulnerability_description Value to be assigned
+    def vulnerability_description=(vulnerability_description)
+      if vulnerability_description.nil?
+        fail ArgumentError, 'vulnerability_description cannot be nil'
+      end
+
+      @vulnerability_description = vulnerability_description
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] source_identifying_vulnerability Value to be assigned
+    def source_identifying_vulnerability=(source_identifying_vulnerability)
+      if source_identifying_vulnerability.nil?
+        fail ArgumentError, 'source_identifying_vulnerability cannot be nil'
+      end
+
+      @source_identifying_vulnerability = source_identifying_vulnerability
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] poc_organization Value to be assigned
+    def poc_organization=(poc_organization)
+      if poc_organization.nil?
+        fail ArgumentError, 'poc_organization cannot be nil'
+      end
+
+      @poc_organization = poc_organization
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] resources Value to be assigned
+    def resources=(resources)
+      if resources.nil?
+        fail ArgumentError, 'resources cannot be nil'
+      end
+
+      @resources = resources
     end
 
     # Custom attribute writer method checking allowed values (enum).

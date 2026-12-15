@@ -103,9 +103,11 @@ typings/
 # TernJS port file
 .tern-port
 
-# Beads / Dolt files (added by bd init)
-.dolt/
-*.db
-.beads-credential-key
-.beads/proxieddb/
-*.gate.lock*
+# Output of `npm run generate`; moved into src/ before committing
+/ruby-client/
+/typescript-axios-client/
+/python-client/
+/go-client/
+
+# ReDoc API reference: built by the docs workflow on each publish
+/docs/redoc/

@@ -28,10 +28,10 @@ class SwBaselineRequestPutBodyItem(BaseModel):
     """
     SwBaselineRequestPutBodyItem
     """ # noqa: E501
-    software_id: Optional[StrictStr] = Field(default=None, description="[Read-Only] GUID identifying the specific software asset.", alias="softwareId", json_schema_extra={"examples": ["171fc7d0-6957-4f54-bd51-3b7cbc6c39d5"]})
-    software_vendor: Optional[StrictStr] = Field(default=None, description="[Required] Vendor of the software asset.", alias="softwareVendor", json_schema_extra={"examples": ["Test Vendor"]})
-    software_name: Optional[StrictStr] = Field(default=None, description="[Required] Name of the software asset.", alias="softwareName", json_schema_extra={"examples": ["Test Software Name 11"]})
-    version: Optional[StrictStr] = Field(default=None, description="[Required] Version of the software asset.", json_schema_extra={"examples": ["1.0"]})
+    software_id: Optional[StrictStr] = Field(description="[Read-Only] GUID identifying the specific software asset.", alias="softwareId", json_schema_extra={"examples": ["171fc7d0-6957-4f54-bd51-3b7cbc6c39d5"]})
+    software_vendor: StrictStr = Field(description="[Required] Vendor of the software asset.", alias="softwareVendor", json_schema_extra={"examples": ["Test Vendor"]})
+    software_name: StrictStr = Field(description="[Required] Name of the software asset.", alias="softwareName", json_schema_extra={"examples": ["Test Software Name 11"]})
+    version: StrictStr = Field(description="[Required] Version of the software asset.", json_schema_extra={"examples": ["1.0"]})
     approval_date: Optional[StrictInt] = Field(default=None, description="[Conditional] Approval date of the software asset. If Approval Status is set to \"Unapproved\" or \"In Progress\", Approval Date will be set to null.", alias="approvalDate", json_schema_extra={"examples": [1715312304]})
     software_type: Optional[StrictStr] = Field(default=None, description="[Optional] Type of the software asset.", alias="softwareType", json_schema_extra={"examples": ["COTS Application"]})
     parent_system: Optional[StrictStr] = Field(default=None, description="[Optional] Parent system of the software asset.", alias="parentSystem", json_schema_extra={"examples": ["Test Parent System"]})

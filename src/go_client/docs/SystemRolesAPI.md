@@ -91,8 +91,8 @@ import (
 )
 
 func main() {
-	roleCategory := "roleCategory_example" // string | **Role Category**: The system role category been queried (default to "PAC")
-	role := "role_example" // string | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. (default to "IAO")
+	roleCategory := "PAC" // string | **Role Category**: The system role category been queried
+	role := "IAO" // string | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA.
 	policy := "policy_example" // string | **System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems. (optional) (default to "rmf")
 
 	configuration := openapiclient.NewConfiguration()
@@ -113,7 +113,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**roleCategory** | **string** | **Role Category**: The system role category been queried | [default to &quot;PAC&quot;]
+**roleCategory** | **string** | **Role Category**: The system role category been queried | 
 
 ### Other Parameters
 
@@ -123,7 +123,7 @@ Other parameters are passed through a pointer to a apiGetSystemRolesByCategoryId
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **role** | **string** | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. | [default to &quot;IAO&quot;]
+ **role** | **string** | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. | 
  **policy** | **string** | **System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems. | [default to &quot;rmf&quot;]
 
 ### Return type

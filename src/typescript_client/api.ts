@@ -98,19 +98,19 @@ export interface ArtifactsRequestPutBodyItem {
     /**
      * [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. 
      */
-    'filename'?: string;
+    'filename': string;
     /**
      * [Required] Indicates whether an artifact template.
      */
-    'isTemplate'?: boolean | null;
+    'isTemplate': boolean | null;
     /**
      * [Required] Artifact type options
      */
-    'type'?: string;
+    'type': string;
     /**
      * [Required] Artifact category options
      */
-    'category'?: string;
+    'category': string;
     /**
      * [Optional] Artifact name. Character Limit = 100.
      */
@@ -298,6 +298,16 @@ export interface CacGet {
      */
     'comments'?: string | null;
 }
+export interface CacRequestPostBodyItem {
+    /**
+     * [Required] System acronym name.
+     */
+    'controlAcronym': string;
+    /**
+     * [Conditional] Control Approval Chain comments - 2000 Characters.
+     */
+    'comments'?: string;
+}
 export interface CacResponseGet {
     'meta'?: Response200;
     'data'?: Array<CacGet>;
@@ -333,6 +343,101 @@ export interface CloudResourcesPostDelete {
     'success'?: boolean;
     'systemId'?: number;
     'errors'?: Array<any> | null;
+}
+export interface CloudResourcesRequestPostBodyItem {
+    /**
+     * [Required] Cloud service provider name
+     */
+    'provider': string;
+    /**
+     * [Required] Unique identifier/resource namespace for policy compliance result
+     */
+    'resourceId': string;
+    /**
+     * [Required] Friendly name of Cloud resource
+     */
+    'resourceName': string;
+    /**
+     * [Required] Type of Cloud resource
+     */
+    'resourceType': string;
+    /**
+     * [Optional] Email of POC
+     */
+    'initiatedBy'?: string;
+    /**
+     * [Optional] System/owner\'s CSP account ID/number
+     */
+    'cspAccountId'?: string;
+    /**
+     * [Optional] CSP region of system
+     */
+    'cspRegion'?: string;
+    /**
+     * [Optional] True/false flag for providing results as baseline. If true, all existing compliance results for the resourceId will be replaced by results in the current call
+     */
+    'isBaseline'?: boolean;
+    'tags'?: CloudResourcesRequestPostBodyItemTags;
+    'complianceResults'?: Array<CloudResourcesRequestPostBodyItemComplianceResultsInner>;
+}
+export interface CloudResourcesRequestPostBodyItemComplianceResultsInner {
+    /**
+     * [Required] Unique identifier/compliance namespace for CSP/Resource\'s policy definition/compliance check
+     */
+    'cspPolicyDefinitionId': string;
+    /**
+     * [Required] Friendly policy/compliance check title. Recommend short title
+     */
+    'policyDefinitionTitle': string;
+    /**
+     * [Required] Compliance status of the policy for the identified cloud resource
+     */
+    'isCompliant': boolean;
+    /**
+     * [Optional] Unix date format
+     */
+    'complianceCheckTimestamp'?: number;
+    /**
+     * [Optional] Comma separated correlation to Security Control (e.g. exact NIST Control acronym)
+     */
+    'control'?: string;
+    /**
+     * [Optional] Comma separated correlation to Assessment Procedure (i.e. CCI number for DoD Control Set)
+     */
+    'assessmentProcedure'?: string;
+    /**
+     * [Optional] Reason/comments for compliance result
+     */
+    'complianceReason'?: string;
+    /**
+     * [Optional] Name of policy deployment
+     */
+    'policyDeploymentName'?: string;
+    /**
+     * [Optional] Version of policy deployment
+     */
+    'policyDeploymentVersion'?: string;
+    /**
+     * [Optional] Severity value
+     */
+    'severity'?: CloudResourcesRequestPostBodyItemComplianceResultsInnerSeverityEnum;
+}
+
+export const CloudResourcesRequestPostBodyItemComplianceResultsInnerSeverityEnum = {
+    Low: 'Low',
+    Medium: 'Medium',
+    High: 'High',
+    Critical: 'Critical',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type CloudResourcesRequestPostBodyItemComplianceResultsInnerSeverityEnum = typeof CloudResourcesRequestPostBodyItemComplianceResultsInnerSeverityEnum[keyof typeof CloudResourcesRequestPostBodyItemComplianceResultsInnerSeverityEnum];
+
+/**
+ * [Optional] Informational tags associated to results for other metadata
+ */
+export interface CloudResourcesRequestPostBodyItemTags {
+    'test'?: string;
 }
 export interface CloudResourcesResponsePost {
     'meta'?: Response200;
@@ -434,6 +539,84 @@ export interface ContainerResourcesDeleteBodyInner {
      */
     'containerId'?: string;
 }
+export interface ContainerScanRequestPostBodyItem {
+    /**
+     * [Required] Unique identifier of the container
+     */
+    'containerId': string;
+    /**
+     * [Required] Friendly name of the container
+     */
+    'containerName': string;
+    /**
+     * [Required] Datetime of scan/result. Unix date format
+     */
+    'time': number;
+    /**
+     * [Optional] Name of pod (e.g. Kubernetes pod)
+     */
+    'podName'?: string;
+    /**
+     * [Optional] IP address of pod
+     */
+    'podIp'?: string;
+    /**
+     * [Optional] Namespace of container in container orchestration (e.g. Kubernetes namespace)
+     */
+    'namespace'?: string;
+    'tags'?: CloudResourcesRequestPostBodyItemTags;
+    'benchmarks'?: Array<ContainerScanRequestPostBodyItemBenchmarksInner>;
+}
+export interface ContainerScanRequestPostBodyItemBenchmarksInner {
+    /**
+     * [Required] Identifier of the benchmark/grouping of compliance results. (e.g. for STIG results, provide the benchmark id for the STIG technology)
+     */
+    'benchmark': string;
+    /**
+     * [Optional] True/false flag for providing results as baseline. If true, all existing compliance results for the provided benchmark within the container will be replaced by results in the current call
+     */
+    'isBaseline'?: boolean;
+    /**
+     * [Optional] The benchmark version.
+     */
+    'version'?: number | null;
+    /**
+     * [Optional] The benchmark release.
+     */
+    'release'?: number | null;
+    'results'?: Array<ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner>;
+}
+export interface ContainerScanRequestPostBodyItemBenchmarksInnerResultsInner {
+    /**
+     * [Required] Identifier for the compliance result, vulnerability, etc. the result is for
+     */
+    'ruleId': string;
+    /**
+     * [Required] Benchmark result status
+     */
+    'status': ContainerScanRequestPostBodyItemBenchmarksInnerResultsInnerStatusEnum;
+    /**
+     * Date last seen, Unix date format
+     */
+    'lastSeen': number;
+    /**
+     * [Optional] Comments for the result
+     */
+    'message'?: string;
+}
+
+export const ContainerScanRequestPostBodyItemBenchmarksInnerResultsInnerStatusEnum = {
+    Pass: 'Pass',
+    Fail: 'Fail',
+    Other: 'Other',
+    NotReviewed: 'Not Reviewed',
+    NotChecked: 'Not Checked',
+    NotApplicable: 'Not Applicable',
+    UnknownDefaultOpenApi: '11184809',
+} as const;
+
+export type ContainerScanRequestPostBodyItemBenchmarksInnerResultsInnerStatusEnum = typeof ContainerScanRequestPostBodyItemBenchmarksInnerResultsInnerStatusEnum[keyof typeof ContainerScanRequestPostBodyItemBenchmarksInnerResultsInnerStatusEnum];
+
 export interface ContainersResourcesPostDelete {
     /**
      * [Required] Unique identifier of the container
@@ -702,23 +885,23 @@ export interface ControlsRequestPutBodyItem {
     /**
      * [Required] Acronym of the system record.
      */
-    'acronym'?: string;
+    'acronym': string;
     /**
      * [Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000.
      */
-    'responsibleEntities'?: string;
+    'responsibleEntities': string;
     /**
      * [Required] Control designations
      */
-    'controlDesignation'?: ControlsRequestPutBodyItemControlDesignationEnum;
+    'controlDesignation': ControlsRequestPutBodyItemControlDesignationEnum;
     /**
      * [Required] Field is required for Implementation Plan. Unix time format.
      */
-    'estimatedCompletionDate'?: number;
+    'estimatedCompletionDate': number;
     /**
      * [Required] Includes security control comments. Character Limit 2,000.
      */
-    'implementationNarrative'?: string;
+    'implementationNarrative': string;
     /**
      * [Conditional] Indicate the type of Common Control Provider for an Inherited Security Control.
      */
@@ -1372,7 +1555,7 @@ export interface HwBaselineRequestPostBodyItem {
     /**
      * [Required] Name of the hardware asset.
      */
-    'assetName'?: string;
+    'assetName': string;
     /**
      * [Conditional] Public facing FQDN. Only applicable if Public Facing is set to true.
      */
@@ -1442,11 +1625,11 @@ export interface HwBaselineRequestPutBodyItem {
     /**
      * [Read-Only] GUID identifying the specific hardware asset. Required for a PUT call.
      */
-    'hardwareId'?: string | null;
+    'hardwareId': string | null;
     /**
      * [Required] Name of the hardware asset.
      */
-    'assetName'?: string;
+    'assetName': string;
     /**
      * [Optional] Type of the hardware asset.
      */
@@ -1764,6 +1947,30 @@ export interface MilestonesRequestDeleteBodyInner {
      */
     'milestoneId'?: number;
 }
+export interface MilestonesRequestPostBodyItem {
+    /**
+     * [Required] Provide a description of the milestone.
+     */
+    'description': string;
+    /**
+     * [Required] Unix date format.
+     */
+    'scheduledCompletionDate': number;
+}
+export interface MilestonesRequestPutBodyItem {
+    /**
+     * [Required] Unique milestone identifier.
+     */
+    'milestoneId': number;
+    /**
+     * [Required] Provide a description of the milestone.
+     */
+    'description': string;
+    /**
+     * [Required] Unix date format.
+     */
+    'scheduledCompletionDate': number;
+}
 export interface MilestonesRequiredPost {
     'milestones'?: Array<MilestonesRequiredPostMilestonesInner>;
 }
@@ -1857,6 +2064,20 @@ export const PacPostWorkflowEnum = {
 
 export type PacPostWorkflowEnum = typeof PacPostWorkflowEnum[keyof typeof PacPostWorkflowEnum];
 
+export interface PacRequestPostBodyItem {
+    /**
+     * [Required] The PAC workflow
+     */
+    'workflow': string;
+    /**
+     * [Required] Package name. 100 Characters.
+     */
+    'name': string;
+    /**
+     * [Required] Character Limit = 4,000.
+     */
+    'comments': string;
+}
 export interface PacResponseGet {
     'meta'?: Response200;
     'data'?: Array<PacGet> | null;
@@ -2112,23 +2333,23 @@ export interface PoamRequestPostBodyItem {
     /**
      * [Required] The POA&M status
      */
-    'status'?: PoamRequestPostBodyItemStatusEnum;
+    'status': PoamRequestPostBodyItemStatusEnum;
     /**
      * [Required] Provide a description of the POA&M Item. 2000 Characters.
      */
-    'vulnerabilityDescription'?: string;
+    'vulnerabilityDescription': string;
     /**
      * [Required] Include Source Identifying Vulnerability text. 2000 Characters.
      */
-    'sourceIdentifyingVulnerability'?: string;
+    'sourceIdentifyingVulnerability': string;
     /**
      * [Required] Organization/Office represented. 100 Characters.
      */
-    'pocOrganization'?: string;
+    'pocOrganization': string;
     /**
      * [Required] List of resources used. 250 Characters.
      */
-    'resources'?: string;
+    'resources': string;
     /**
      * [Required] If not specified, this field will be set to false because it does not accept a null value. VA only
      */
@@ -2301,31 +2522,31 @@ export interface PoamRequestPutBodyItem {
     /**
      * [Required] Unique item identifier
      */
-    'poamId'?: number;
+    'poamId': number;
     /**
      * [Required] Globally unique identifier for individual POA&M Items, seen on the front-end as ID.
      */
-    'displayPoamId'?: number;
+    'displayPoamId': number;
     /**
      * [Required] The POA&M status
      */
-    'status'?: PoamRequestPutBodyItemStatusEnum;
+    'status': PoamRequestPutBodyItemStatusEnum;
     /**
      * [Required] Provide a description of the POA&M Item. 2000 Characters.
      */
-    'vulnerabilityDescription'?: string;
+    'vulnerabilityDescription': string;
     /**
      * [Required] Include Source Identifying Vulnerability text. 2000 Characters.
      */
-    'sourceIdentifyingVulnerability'?: string;
+    'sourceIdentifyingVulnerability': string;
     /**
      * [Required] Organization/Office represented. 100 Characters.
      */
-    'pocOrganization'?: string;
+    'pocOrganization': string;
     /**
      * [Required] List of resources used. 250 Characters.
      */
-    'resources'?: string;
+    'resources': string;
     /**
      * [Required] If not specified, this field will be set to false because it does not accept a null value. VA only
      */
@@ -3284,15 +3505,15 @@ export interface SwBaselineRequestPostBodyItem {
     /**
      * [Required] Vendor of the software asset.
      */
-    'softwareVendor'?: string;
+    'softwareVendor': string;
     /**
      * [Required] Name of the software asset.
      */
-    'softwareName'?: string;
+    'softwareName': string;
     /**
      * [Required] Version of the software asset.
      */
-    'version'?: string;
+    'version': string;
     /**
      * [Conditional] Approval date of the software asset. If Approval Status is set to \"Unapproved\" or \"In Progress\", Approval Date will be set to null.
      */
@@ -3430,19 +3651,19 @@ export interface SwBaselineRequestPutBodyItem {
     /**
      * [Read-Only] GUID identifying the specific software asset.
      */
-    'softwareId'?: string | null;
+    'softwareId': string | null;
     /**
      * [Required] Vendor of the software asset.
      */
-    'softwareVendor'?: string;
+    'softwareVendor': string;
     /**
      * [Required] Name of the software asset.
      */
-    'softwareName'?: string;
+    'softwareName': string;
     /**
      * [Required] Version of the software asset.
      */
-    'version'?: string;
+    'version': string;
     /**
      * [Conditional] Approval date of the software asset. If Approval Status is set to \"Unapproved\" or \"In Progress\", Approval Date will be set to null.
      */
@@ -4693,6 +4914,28 @@ export interface TestResultsPost {
     'systemId'?: number;
     'errors'?: Array<any> | null;
 }
+export interface TestResultsRequestPostBodyItem {
+    /**
+     * [Required] Last Name, First Name. 100 Characters.
+     */
+    'testedBy': string;
+    /**
+     * [Required] Unix time format.
+     */
+    'testDate': number;
+    /**
+     * [Required] Include description of test result. 4000 Characters.
+     */
+    'description': string;
+    /**
+     * [Required] Test result compliance status
+     */
+    'complianceStatus': string;
+    /**
+     * [Required] The Security Control Assessment Procedure being assessed.
+     */
+    'assessmentProcedure': string;
+}
 export interface TestResultsResponseGet {
     'meta'?: Response200;
     'data'?: Array<TestResultsGet>;
@@ -5382,15 +5625,15 @@ export const CACApiAxiosParamCreator = function (configuration?: Configuration) 
          * **Request Body Required Fields** - `controlAcronym` - `comments`  **NOTES:** - Comments `comments` are not required at the first role of the CAC but are required at the second role of the CAC. Comments cannot exceed 10,000 characters. - POST requests will only yield successful results if the control is currently sitting at the first role of the CAC. If the control is not currently sitting at the first role, then an error will be returned.
          * @summary Submit control to second role of CAC
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding control(s) to second role of CAC
+         * @param {Array<CacRequestPostBodyItem>} cacRequestPostBodyItem Example request body for adding control(s) to second role of CAC
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addSystemCac: async (systemId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addSystemCac: async (systemId: number, cacRequestPostBodyItem: Array<CacRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addSystemCac', 'systemId', systemId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addSystemCac', 'requestBody', requestBody)
+            // verify required parameter 'cacRequestPostBodyItem' is not null or undefined
+            assertParamExists('addSystemCac', 'cacRequestPostBodyItem', cacRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/approval/cac`
                 .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -5419,7 +5662,7 @@ export const CACApiAxiosParamCreator = function (configuration?: Configuration) 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(cacRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -5487,12 +5730,12 @@ export const CACApiFp = function(configuration?: Configuration) {
          * **Request Body Required Fields** - `controlAcronym` - `comments`  **NOTES:** - Comments `comments` are not required at the first role of the CAC but are required at the second role of the CAC. Comments cannot exceed 10,000 characters. - POST requests will only yield successful results if the control is currently sitting at the first role of the CAC. If the control is not currently sitting at the first role, then an error will be returned.
          * @summary Submit control to second role of CAC
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding control(s) to second role of CAC
+         * @param {Array<CacRequestPostBodyItem>} cacRequestPostBodyItem Example request body for adding control(s) to second role of CAC
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addSystemCac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CacResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addSystemCac(systemId, requestBody, options);
+        async addSystemCac(systemId: number, cacRequestPostBodyItem: Array<CacRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CacResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addSystemCac(systemId, cacRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CACApi.addSystemCac']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -5524,12 +5767,12 @@ export const CACApiFactory = function (configuration?: Configuration, basePath?:
          * **Request Body Required Fields** - `controlAcronym` - `comments`  **NOTES:** - Comments `comments` are not required at the first role of the CAC but are required at the second role of the CAC. Comments cannot exceed 10,000 characters. - POST requests will only yield successful results if the control is currently sitting at the first role of the CAC. If the control is not currently sitting at the first role, then an error will be returned.
          * @summary Submit control to second role of CAC
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding control(s) to second role of CAC
+         * @param {Array<CacRequestPostBodyItem>} cacRequestPostBodyItem Example request body for adding control(s) to second role of CAC
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addSystemCac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<CacResponsePost> {
-            return localVarFp.addSystemCac(systemId, requestBody, options).then((request) => request(axios, basePath));
+        addSystemCac(systemId: number, cacRequestPostBodyItem: Array<CacRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<CacResponsePost> {
+            return localVarFp.addSystemCac(systemId, cacRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the location of a system\'s package in the Control Approval Chain (CAC) for matching `systemId` path parameter
@@ -5553,12 +5796,12 @@ export class CACApi extends BaseAPI {
      * **Request Body Required Fields** - `controlAcronym` - `comments`  **NOTES:** - Comments `comments` are not required at the first role of the CAC but are required at the second role of the CAC. Comments cannot exceed 10,000 characters. - POST requests will only yield successful results if the control is currently sitting at the first role of the CAC. If the control is not currently sitting at the first role, then an error will be returned.
      * @summary Submit control to second role of CAC
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<object>} requestBody Example request body for adding control(s) to second role of CAC
+     * @param {Array<CacRequestPostBodyItem>} cacRequestPostBodyItem Example request body for adding control(s) to second role of CAC
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public addSystemCac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return CACApiFp(this.configuration).addSystemCac(systemId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addSystemCac(systemId: number, cacRequestPostBodyItem: Array<CacRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return CACApiFp(this.configuration).addSystemCac(systemId, cacRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6147,15 +6390,15 @@ export const CloudResourceResultsApiAxiosParamCreator = function (configuration?
          * Add cloud resources and their scan results in the assets module for a system `systemId`  **Request Body Required Fields** - `provider` - `resourceId` - `resourceName` - `resourceType` - `complianceResults` (Object Array)   - `cspPolicyDefinitionId`   - `isCompliant`   - `policyDefinitionTitle`  **Example Request Body Required Fields** ``` [   {     \"provider\": \"provide name\",     \"resourceId\": \"resource identification\",     \"resourceName\": \"resource name\",     \"resourceType\": \"resource type\",     \"complianceResults\": [       {         \"cspPolicyDefinitionId\": \"CSP policy definition identification\",         \"policyDefinitionTitle\": \"policy definition title\",         \"isCompliant\": [true or false]       }     ]   } ] ```
          * @summary Add one or many cloud resources and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding cloud resources and their scan results
+         * @param {Array<CloudResourcesRequestPostBodyItem>} cloudResourcesRequestPostBodyItem Example request body for adding cloud resources and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addCloudResourcesBySystemId: async (systemId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addCloudResourcesBySystemId: async (systemId: number, cloudResourcesRequestPostBodyItem: Array<CloudResourcesRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addCloudResourcesBySystemId', 'systemId', systemId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addCloudResourcesBySystemId', 'requestBody', requestBody)
+            // verify required parameter 'cloudResourcesRequestPostBodyItem' is not null or undefined
+            assertParamExists('addCloudResourcesBySystemId', 'cloudResourcesRequestPostBodyItem', cloudResourcesRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/cloud-resource-results`
                 .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -6184,7 +6427,7 @@ export const CloudResourceResultsApiAxiosParamCreator = function (configuration?
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(cloudResourcesRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -6252,12 +6495,12 @@ export const CloudResourceResultsApiFp = function(configuration?: Configuration)
          * Add cloud resources and their scan results in the assets module for a system `systemId`  **Request Body Required Fields** - `provider` - `resourceId` - `resourceName` - `resourceType` - `complianceResults` (Object Array)   - `cspPolicyDefinitionId`   - `isCompliant`   - `policyDefinitionTitle`  **Example Request Body Required Fields** ``` [   {     \"provider\": \"provide name\",     \"resourceId\": \"resource identification\",     \"resourceName\": \"resource name\",     \"resourceType\": \"resource type\",     \"complianceResults\": [       {         \"cspPolicyDefinitionId\": \"CSP policy definition identification\",         \"policyDefinitionTitle\": \"policy definition title\",         \"isCompliant\": [true or false]       }     ]   } ] ```
          * @summary Add one or many cloud resources and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding cloud resources and their scan results
+         * @param {Array<CloudResourcesRequestPostBodyItem>} cloudResourcesRequestPostBodyItem Example request body for adding cloud resources and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addCloudResourcesBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CloudResourcesResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addCloudResourcesBySystemId(systemId, requestBody, options);
+        async addCloudResourcesBySystemId(systemId: number, cloudResourcesRequestPostBodyItem: Array<CloudResourcesRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CloudResourcesResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addCloudResourcesBySystemId(systemId, cloudResourcesRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CloudResourceResultsApi.addCloudResourcesBySystemId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -6289,12 +6532,12 @@ export const CloudResourceResultsApiFactory = function (configuration?: Configur
          * Add cloud resources and their scan results in the assets module for a system `systemId`  **Request Body Required Fields** - `provider` - `resourceId` - `resourceName` - `resourceType` - `complianceResults` (Object Array)   - `cspPolicyDefinitionId`   - `isCompliant`   - `policyDefinitionTitle`  **Example Request Body Required Fields** ``` [   {     \"provider\": \"provide name\",     \"resourceId\": \"resource identification\",     \"resourceName\": \"resource name\",     \"resourceType\": \"resource type\",     \"complianceResults\": [       {         \"cspPolicyDefinitionId\": \"CSP policy definition identification\",         \"policyDefinitionTitle\": \"policy definition title\",         \"isCompliant\": [true or false]       }     ]   } ] ```
          * @summary Add one or many cloud resources and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding cloud resources and their scan results
+         * @param {Array<CloudResourcesRequestPostBodyItem>} cloudResourcesRequestPostBodyItem Example request body for adding cloud resources and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addCloudResourcesBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<CloudResourcesResponsePost> {
-            return localVarFp.addCloudResourcesBySystemId(systemId, requestBody, options).then((request) => request(axios, basePath));
+        addCloudResourcesBySystemId(systemId: number, cloudResourcesRequestPostBodyItem: Array<CloudResourcesRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<CloudResourcesResponsePost> {
+            return localVarFp.addCloudResourcesBySystemId(systemId, cloudResourcesRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Removes cloud resources and their scan results in the assets module for a system `systemId`
@@ -6318,12 +6561,12 @@ export class CloudResourceResultsApi extends BaseAPI {
      * Add cloud resources and their scan results in the assets module for a system `systemId`  **Request Body Required Fields** - `provider` - `resourceId` - `resourceName` - `resourceType` - `complianceResults` (Object Array)   - `cspPolicyDefinitionId`   - `isCompliant`   - `policyDefinitionTitle`  **Example Request Body Required Fields** ``` [   {     \"provider\": \"provide name\",     \"resourceId\": \"resource identification\",     \"resourceName\": \"resource name\",     \"resourceType\": \"resource type\",     \"complianceResults\": [       {         \"cspPolicyDefinitionId\": \"CSP policy definition identification\",         \"policyDefinitionTitle\": \"policy definition title\",         \"isCompliant\": [true or false]       }     ]   } ] ```
      * @summary Add one or many cloud resources and their scan results
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<object>} requestBody Example request body for adding cloud resources and their scan results
+     * @param {Array<CloudResourcesRequestPostBodyItem>} cloudResourcesRequestPostBodyItem Example request body for adding cloud resources and their scan results
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public addCloudResourcesBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return CloudResourceResultsApiFp(this.configuration).addCloudResourcesBySystemId(systemId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addCloudResourcesBySystemId(systemId: number, cloudResourcesRequestPostBodyItem: Array<CloudResourcesRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return CloudResourceResultsApiFp(this.configuration).addCloudResourcesBySystemId(systemId, cloudResourcesRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6487,15 +6730,15 @@ export const ContainerScanResultsApiAxiosParamCreator = function (configuration?
          * Add containers and their scan results in the assets module for a system `systemId`.  **Request Body Required Fields** - `containerId` - `containerName` - `time` - `benchmarks` (Object Array)   - `benchmark`   - `results` (Object Array)     - `ruleId`     - `status`     - `lastSeen`  **Example Request Body Required Fields** ``` [   {     \"containerId\": \"container identification\",     \"containerName\": \"container name\",     \"time\": Datetime of scan/result (1648217219),     \"benchmarks\": [       {         \"benchmark\": \"RHEL_8_STIG\",         \"results\": [           {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }, {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }         ]       }     ]   } ] ````
          * @summary Add one or many containers and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding containers and their scan results
+         * @param {Array<ContainerScanRequestPostBodyItem>} containerScanRequestPostBodyItem Example request body for adding containers and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addContainerSansBySystemId: async (systemId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addContainerSansBySystemId: async (systemId: number, containerScanRequestPostBodyItem: Array<ContainerScanRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addContainerSansBySystemId', 'systemId', systemId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addContainerSansBySystemId', 'requestBody', requestBody)
+            // verify required parameter 'containerScanRequestPostBodyItem' is not null or undefined
+            assertParamExists('addContainerSansBySystemId', 'containerScanRequestPostBodyItem', containerScanRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/container-scan-results`
                 .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -6524,7 +6767,7 @@ export const ContainerScanResultsApiAxiosParamCreator = function (configuration?
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(containerScanRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -6592,12 +6835,12 @@ export const ContainerScanResultsApiFp = function(configuration?: Configuration)
          * Add containers and their scan results in the assets module for a system `systemId`.  **Request Body Required Fields** - `containerId` - `containerName` - `time` - `benchmarks` (Object Array)   - `benchmark`   - `results` (Object Array)     - `ruleId`     - `status`     - `lastSeen`  **Example Request Body Required Fields** ``` [   {     \"containerId\": \"container identification\",     \"containerName\": \"container name\",     \"time\": Datetime of scan/result (1648217219),     \"benchmarks\": [       {         \"benchmark\": \"RHEL_8_STIG\",         \"results\": [           {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }, {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }         ]       }     ]   } ] ````
          * @summary Add one or many containers and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding containers and their scan results
+         * @param {Array<ContainerScanRequestPostBodyItem>} containerScanRequestPostBodyItem Example request body for adding containers and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addContainerSansBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContainersResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addContainerSansBySystemId(systemId, requestBody, options);
+        async addContainerSansBySystemId(systemId: number, containerScanRequestPostBodyItem: Array<ContainerScanRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContainersResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addContainerSansBySystemId(systemId, containerScanRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ContainerScanResultsApi.addContainerSansBySystemId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -6629,12 +6872,12 @@ export const ContainerScanResultsApiFactory = function (configuration?: Configur
          * Add containers and their scan results in the assets module for a system `systemId`.  **Request Body Required Fields** - `containerId` - `containerName` - `time` - `benchmarks` (Object Array)   - `benchmark`   - `results` (Object Array)     - `ruleId`     - `status`     - `lastSeen`  **Example Request Body Required Fields** ``` [   {     \"containerId\": \"container identification\",     \"containerName\": \"container name\",     \"time\": Datetime of scan/result (1648217219),     \"benchmarks\": [       {         \"benchmark\": \"RHEL_8_STIG\",         \"results\": [           {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }, {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }         ]       }     ]   } ] ````
          * @summary Add one or many containers and their scan results
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding containers and their scan results
+         * @param {Array<ContainerScanRequestPostBodyItem>} containerScanRequestPostBodyItem Example request body for adding containers and their scan results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addContainerSansBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<ContainersResponsePost> {
-            return localVarFp.addContainerSansBySystemId(systemId, requestBody, options).then((request) => request(axios, basePath));
+        addContainerSansBySystemId(systemId: number, containerScanRequestPostBodyItem: Array<ContainerScanRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<ContainersResponsePost> {
+            return localVarFp.addContainerSansBySystemId(systemId, containerScanRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Removes container scan resources and their scan results in the assets module for a system `systemId`
@@ -6658,12 +6901,12 @@ export class ContainerScanResultsApi extends BaseAPI {
      * Add containers and their scan results in the assets module for a system `systemId`.  **Request Body Required Fields** - `containerId` - `containerName` - `time` - `benchmarks` (Object Array)   - `benchmark`   - `results` (Object Array)     - `ruleId`     - `status`     - `lastSeen`  **Example Request Body Required Fields** ``` [   {     \"containerId\": \"container identification\",     \"containerName\": \"container name\",     \"time\": Datetime of scan/result (1648217219),     \"benchmarks\": [       {         \"benchmark\": \"RHEL_8_STIG\",         \"results\": [           {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }, {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }         ]       }     ]   } ] ````
      * @summary Add one or many containers and their scan results
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<object>} requestBody Example request body for adding containers and their scan results
+     * @param {Array<ContainerScanRequestPostBodyItem>} containerScanRequestPostBodyItem Example request body for adding containers and their scan results
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public addContainerSansBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return ContainerScanResultsApiFp(this.configuration).addContainerSansBySystemId(systemId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addContainerSansBySystemId(systemId: number, containerScanRequestPostBodyItem: Array<ContainerScanRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return ContainerScanResultsApiFp(this.configuration).addContainerSansBySystemId(systemId, containerScanRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -7426,17 +7669,17 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
          * @summary Add milestones to one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPostBodyItem>} milestonesRequestPostBodyItem Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addMilestoneBySystemIdAndPoamId: async (systemId: number, poamId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addMilestoneBySystemIdAndPoamId: async (systemId: number, poamId: number, milestonesRequestPostBodyItem: Array<MilestonesRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addMilestoneBySystemIdAndPoamId', 'systemId', systemId)
             // verify required parameter 'poamId' is not null or undefined
             assertParamExists('addMilestoneBySystemIdAndPoamId', 'poamId', poamId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addMilestoneBySystemIdAndPoamId', 'requestBody', requestBody)
+            // verify required parameter 'milestonesRequestPostBodyItem' is not null or undefined
+            assertParamExists('addMilestoneBySystemIdAndPoamId', 'milestonesRequestPostBodyItem', milestonesRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/poams/{poamId}/milestones`
                 .replace('{systemId}', encodeURIComponent(String(systemId)))
                 .replace('{poamId}', encodeURIComponent(String(poamId)));
@@ -7466,7 +7709,7 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(milestonesRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -7638,17 +7881,17 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
          * @summary Update one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPutBodyItem>} milestonesRequestPutBodyItem Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateMilestoneBySystemIdAndPoamId: async (systemId: number, poamId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateMilestoneBySystemIdAndPoamId: async (systemId: number, poamId: number, milestonesRequestPutBodyItem: Array<MilestonesRequestPutBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('updateMilestoneBySystemIdAndPoamId', 'systemId', systemId)
             // verify required parameter 'poamId' is not null or undefined
             assertParamExists('updateMilestoneBySystemIdAndPoamId', 'poamId', poamId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('updateMilestoneBySystemIdAndPoamId', 'requestBody', requestBody)
+            // verify required parameter 'milestonesRequestPutBodyItem' is not null or undefined
+            assertParamExists('updateMilestoneBySystemIdAndPoamId', 'milestonesRequestPutBodyItem', milestonesRequestPutBodyItem)
             const localVarPath = `/api/systems/{systemId}/poams/{poamId}/milestones`
                 .replace('{systemId}', encodeURIComponent(String(systemId)))
                 .replace('{poamId}', encodeURIComponent(String(poamId)));
@@ -7678,7 +7921,7 @@ export const MilestonesApiAxiosParamCreator = function (configuration?: Configur
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(milestonesRequestPutBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -7699,12 +7942,12 @@ export const MilestonesApiFp = function(configuration?: Configuration) {
          * @summary Add milestones to one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPostBodyItem>} milestonesRequestPostBodyItem Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MilestoneResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options);
+        async addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPostBodyItem: Array<MilestonesRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MilestoneResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MilestonesApi.addMilestoneBySystemIdAndPoamId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -7760,12 +8003,12 @@ export const MilestonesApiFp = function(configuration?: Configuration) {
          * @summary Update one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPutBodyItem>} milestonesRequestPutBodyItem Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MilestoneResponsePut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options);
+        async updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPutBodyItem: Array<MilestonesRequestPutBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MilestoneResponsePut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPutBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MilestonesApi.updateMilestoneBySystemIdAndPoamId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -7784,12 +8027,12 @@ export const MilestonesApiFactory = function (configuration?: Configuration, bas
          * @summary Add milestones to one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPostBodyItem>} milestonesRequestPostBodyItem Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<MilestoneResponsePost> {
-            return localVarFp.addMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options).then((request) => request(axios, basePath));
+        addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPostBodyItem: Array<MilestonesRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<MilestoneResponsePost> {
+            return localVarFp.addMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Remove the POA&M matching `systemId` and `poamId` for path parameters and `milstoneId` provide in the Request Body  **NOTE**<br> To delete a milestone the record must be inactive by having the field isActive set to false (`isActive=false`).
@@ -7833,12 +8076,12 @@ export const MilestonesApiFactory = function (configuration?: Configuration, bas
          * @summary Update one or many POA&M items in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
          * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-         * @param {Array<object>} requestBody Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
+         * @param {Array<MilestonesRequestPutBodyItem>} milestonesRequestPutBodyItem Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<MilestoneResponsePut> {
-            return localVarFp.updateMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options).then((request) => request(axios, basePath));
+        updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPutBodyItem: Array<MilestonesRequestPutBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<MilestoneResponsePut> {
+            return localVarFp.updateMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPutBodyItem, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -7852,12 +8095,12 @@ export class MilestonesApi extends BaseAPI {
      * @summary Add milestones to one or many POA&M items in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
      * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-     * @param {Array<object>} requestBody Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
+     * @param {Array<MilestonesRequestPostBodyItem>} milestonesRequestPostBodyItem Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return MilestonesApiFp(this.configuration).addMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPostBodyItem: Array<MilestonesRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return MilestonesApiFp(this.configuration).addMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -7905,12 +8148,12 @@ export class MilestonesApi extends BaseAPI {
      * @summary Update one or many POA&M items in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
      * @param {number} poamId **POA&amp;M Id**: The unique POA&amp;M record identifier.
-     * @param {Array<object>} requestBody Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
+     * @param {Array<MilestonesRequestPutBodyItem>} milestonesRequestPutBodyItem Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return MilestonesApiFp(this.configuration).updateMilestoneBySystemIdAndPoamId(systemId, poamId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public updateMilestoneBySystemIdAndPoamId(systemId: number, poamId: number, milestonesRequestPutBodyItem: Array<MilestonesRequestPutBodyItem>, options?: RawAxiosRequestConfig) {
+        return MilestonesApiFp(this.configuration).updateMilestoneBySystemIdAndPoamId(systemId, poamId, milestonesRequestPutBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -8062,15 +8305,15 @@ export const PACApiAxiosParamCreator = function (configuration?: Configuration) 
          * Adds a Package Approval Chain (PAC) for given `systemId` path parameter  **Request Body Required Fields** - `workflow` - `name` - `comments`
          * @summary Initiate system workflow for review
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding system package to PAC for review
+         * @param {Array<PacRequestPostBodyItem>} pacRequestPostBodyItem Example request body for adding system package to PAC for review
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addSystemPac: async (systemId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addSystemPac: async (systemId: number, pacRequestPostBodyItem: Array<PacRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addSystemPac', 'systemId', systemId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addSystemPac', 'requestBody', requestBody)
+            // verify required parameter 'pacRequestPostBodyItem' is not null or undefined
+            assertParamExists('addSystemPac', 'pacRequestPostBodyItem', pacRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/approval/pac`
                 .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -8099,7 +8342,7 @@ export const PACApiAxiosParamCreator = function (configuration?: Configuration) 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(pacRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -8162,12 +8405,12 @@ export const PACApiFp = function(configuration?: Configuration) {
          * Adds a Package Approval Chain (PAC) for given `systemId` path parameter  **Request Body Required Fields** - `workflow` - `name` - `comments`
          * @summary Initiate system workflow for review
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding system package to PAC for review
+         * @param {Array<PacRequestPostBodyItem>} pacRequestPostBodyItem Example request body for adding system package to PAC for review
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addSystemPac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PacResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addSystemPac(systemId, requestBody, options);
+        async addSystemPac(systemId: number, pacRequestPostBodyItem: Array<PacRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PacResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addSystemPac(systemId, pacRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PACApi.addSystemPac']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8198,12 +8441,12 @@ export const PACApiFactory = function (configuration?: Configuration, basePath?:
          * Adds a Package Approval Chain (PAC) for given `systemId` path parameter  **Request Body Required Fields** - `workflow` - `name` - `comments`
          * @summary Initiate system workflow for review
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body for adding system package to PAC for review
+         * @param {Array<PacRequestPostBodyItem>} pacRequestPostBodyItem Example request body for adding system package to PAC for review
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addSystemPac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<PacResponsePost> {
-            return localVarFp.addSystemPac(systemId, requestBody, options).then((request) => request(axios, basePath));
+        addSystemPac(systemId: number, pacRequestPostBodyItem: Array<PacRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<PacResponsePost> {
+            return localVarFp.addSystemPac(systemId, pacRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the location of a system\'s package in the Package Approval Chain (PAC) for matching `systemId` path parameter  **NOTES:** - If the indicated system has any active workflows, the response will include information   such as the workflow type and the current stage of each workflow. - If there are no active workflows, then a null data member will be returned.
@@ -8226,12 +8469,12 @@ export class PACApi extends BaseAPI {
      * Adds a Package Approval Chain (PAC) for given `systemId` path parameter  **Request Body Required Fields** - `workflow` - `name` - `comments`
      * @summary Initiate system workflow for review
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<object>} requestBody Example request body for adding system package to PAC for review
+     * @param {Array<PacRequestPostBodyItem>} pacRequestPostBodyItem Example request body for adding system package to PAC for review
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public addSystemPac(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return PACApiFp(this.configuration).addSystemPac(systemId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addSystemPac(systemId: number, pacRequestPostBodyItem: Array<PacRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return PACApiFp(this.configuration).addSystemPac(systemId, pacRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14848,15 +15091,15 @@ export const TestResultsApiAxiosParamCreator = function (configuration?: Configu
          * Adds test results for given `systemId`  **Request Body Required Fields** - `testedBy` - `testDate` - `description` - `complianceStatus` - `assessmentProcedure`
          * @summary Add one or many test results in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body to add test results to a system (systemId)
+         * @param {Array<TestResultsRequestPostBodyItem>} testResultsRequestPostBodyItem Example request body to add test results to a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addTestResultsBySystemId: async (systemId: number, requestBody: Array<object>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addTestResultsBySystemId: async (systemId: number, testResultsRequestPostBodyItem: Array<TestResultsRequestPostBodyItem>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'systemId' is not null or undefined
             assertParamExists('addTestResultsBySystemId', 'systemId', systemId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('addTestResultsBySystemId', 'requestBody', requestBody)
+            // verify required parameter 'testResultsRequestPostBodyItem' is not null or undefined
+            assertParamExists('addTestResultsBySystemId', 'testResultsRequestPostBodyItem', testResultsRequestPostBodyItem)
             const localVarPath = `/api/systems/{systemId}/test-results`
                 .replace('{systemId}', encodeURIComponent(String(systemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -14885,7 +15128,7 @@ export const TestResultsApiAxiosParamCreator = function (configuration?: Configu
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(testResultsRequestPostBodyItem, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -14968,12 +15211,12 @@ export const TestResultsApiFp = function(configuration?: Configuration) {
          * Adds test results for given `systemId`  **Request Body Required Fields** - `testedBy` - `testDate` - `description` - `complianceStatus` - `assessmentProcedure`
          * @summary Add one or many test results in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body to add test results to a system (systemId)
+         * @param {Array<TestResultsRequestPostBodyItem>} testResultsRequestPostBodyItem Example request body to add test results to a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addTestResultsBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TestResultsResponsePost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addTestResultsBySystemId(systemId, requestBody, options);
+        async addTestResultsBySystemId(systemId: number, testResultsRequestPostBodyItem: Array<TestResultsRequestPostBodyItem>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TestResultsResponsePost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addTestResultsBySystemId(systemId, testResultsRequestPostBodyItem, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TestResultsApi.addTestResultsBySystemId']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -15008,12 +15251,12 @@ export const TestResultsApiFactory = function (configuration?: Configuration, ba
          * Adds test results for given `systemId`  **Request Body Required Fields** - `testedBy` - `testDate` - `description` - `complianceStatus` - `assessmentProcedure`
          * @summary Add one or many test results in a system
          * @param {number} systemId **System Id**: The unique system record identifier.
-         * @param {Array<object>} requestBody Example request body to add test results to a system (systemId)
+         * @param {Array<TestResultsRequestPostBodyItem>} testResultsRequestPostBodyItem Example request body to add test results to a system (systemId)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addTestResultsBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig): AxiosPromise<TestResultsResponsePost> {
-            return localVarFp.addTestResultsBySystemId(systemId, requestBody, options).then((request) => request(axios, basePath));
+        addTestResultsBySystemId(systemId: number, testResultsRequestPostBodyItem: Array<TestResultsRequestPostBodyItem>, options?: RawAxiosRequestConfig): AxiosPromise<TestResultsResponsePost> {
+            return localVarFp.addTestResultsBySystemId(systemId, testResultsRequestPostBodyItem, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns system test results information for matching parameters.<br>
@@ -15040,12 +15283,12 @@ export class TestResultsApi extends BaseAPI {
      * Adds test results for given `systemId`  **Request Body Required Fields** - `testedBy` - `testDate` - `description` - `complianceStatus` - `assessmentProcedure`
      * @summary Add one or many test results in a system
      * @param {number} systemId **System Id**: The unique system record identifier.
-     * @param {Array<object>} requestBody Example request body to add test results to a system (systemId)
+     * @param {Array<TestResultsRequestPostBodyItem>} testResultsRequestPostBodyItem Example request body to add test results to a system (systemId)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public addTestResultsBySystemId(systemId: number, requestBody: Array<object>, options?: RawAxiosRequestConfig) {
-        return TestResultsApiFp(this.configuration).addTestResultsBySystemId(systemId, requestBody, options).then((request) => request(this.axios, this.basePath));
+    public addTestResultsBySystemId(systemId: number, testResultsRequestPostBodyItem: Array<TestResultsRequestPostBodyItem>, options?: RawAxiosRequestConfig) {
+        return TestResultsApiFp(this.configuration).addTestResultsBySystemId(systemId, testResultsRequestPostBodyItem, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -1,0 +1,23 @@
+{
+  "name": "emass-client-tooling",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Development tooling for the eMASS client repository. Not published; the clients are published from src/.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "openapi-generator-cli generate",
+    "generate:ruby": "openapi-generator-cli generate --generator-key ruby",
+    "generate:typescript": "openapi-generator-cli generate --generator-key typescript",
+    "generate:python": "openapi-generator-cli generate --generator-key python",
+    "generate:go": "openapi-generator-cli generate --generator-key go",
+    "generator:version": "openapi-generator-cli version",
+    "diagrams": "node scripts/diagrams.mjs",
+    "diagrams:check": "node scripts/diagrams.mjs --check",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "devDependencies": {
+    "@openapitools/openapi-generator-cli": "2.44.0"
+  }
+}

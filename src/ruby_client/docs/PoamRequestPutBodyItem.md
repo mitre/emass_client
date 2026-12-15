@@ -5,13 +5,13 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | [Required] Unique eMASS system identifier. | [optional] |
-| **poam_id** | **Integer** | [Required] Unique item identifier | [optional] |
-| **display_poam_id** | **Integer** | [Required] Globally unique identifier for individual POA&amp;M Items, seen on the front-end as ID. | [optional] |
-| **status** | **String** | [Required] The POA&amp;M status | [optional] |
-| **vulnerability_description** | **String** | [Required] Provide a description of the POA&amp;M Item. 2000 Characters. | [optional] |
-| **source_identifying_vulnerability** | **String** | [Required] Include Source Identifying Vulnerability text. 2000 Characters. | [optional] |
-| **poc_organization** | **String** | [Required] Organization/Office represented. 100 Characters. | [optional] |
-| **resources** | **String** | [Required] List of resources used. 250 Characters. | [optional] |
+| **poam_id** | **Integer** | [Required] Unique item identifier |  |
+| **display_poam_id** | **Integer** | [Required] Globally unique identifier for individual POA&amp;M Items, seen on the front-end as ID. |  |
+| **status** | **String** | [Required] The POA&amp;M status |  |
+| **vulnerability_description** | **String** | [Required] Provide a description of the POA&amp;M Item. 2000 Characters. |  |
+| **source_identifying_vulnerability** | **String** | [Required] Include Source Identifying Vulnerability text. 2000 Characters. |  |
+| **poc_organization** | **String** | [Required] Organization/Office represented. 100 Characters. |  |
+| **resources** | **String** | [Required] List of resources used. 250 Characters. |  |
 | **identified_in_cfo_audit_or_other_review** | **Boolean** | [Required] If not specified, this field will be set to false because it does not accept a null value. VA only | [optional] |
 | **poc_first_name** | **String** | [Conditional] First name of POC. 100 Characters. | [optional] |
 | **poc_last_name** | **String** | [Conditional] Last name of POC. 100 Characters. | [optional] |

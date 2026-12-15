@@ -28,11 +28,11 @@ class ControlsRequestPutBodyItem(BaseModel):
     """
     ControlsRequestPutBodyItem
     """ # noqa: E501
-    acronym: Optional[StrictStr] = Field(default=None, description="[Required] Acronym of the system record.", json_schema_extra={"examples": ["AC-3"]})
-    responsible_entities: Optional[StrictStr] = Field(default=None, description="[Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000.", alias="responsibleEntities", json_schema_extra={"examples": ["Unknown"]})
-    control_designation: Optional[StrictStr] = Field(default=None, description="[Required] Control designations", alias="controlDesignation", json_schema_extra={"examples": ["Common"]})
-    estimated_completion_date: Optional[StrictInt] = Field(default=None, description="[Required] Field is required for Implementation Plan. Unix time format.", alias="estimatedCompletionDate", json_schema_extra={"examples": [1799644800]})
-    implementation_narrative: Optional[StrictStr] = Field(default=None, description="[Required] Includes security control comments. Character Limit 2,000.", alias="implementationNarrative", json_schema_extra={"examples": ["Test Imp. Narrative"]})
+    acronym: StrictStr = Field(description="[Required] Acronym of the system record.", json_schema_extra={"examples": ["AC-3"]})
+    responsible_entities: StrictStr = Field(description="[Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000.", alias="responsibleEntities", json_schema_extra={"examples": ["Unknown"]})
+    control_designation: StrictStr = Field(description="[Required] Control designations", alias="controlDesignation", json_schema_extra={"examples": ["Common"]})
+    estimated_completion_date: StrictInt = Field(description="[Required] Field is required for Implementation Plan. Unix time format.", alias="estimatedCompletionDate", json_schema_extra={"examples": [1799644800]})
+    implementation_narrative: StrictStr = Field(description="[Required] Includes security control comments. Character Limit 2,000.", alias="implementationNarrative", json_schema_extra={"examples": ["Test Imp. Narrative"]})
     common_control_provider: Optional[StrictStr] = Field(default=None, description="[Conditional] Indicate the type of Common Control Provider for an Inherited Security Control.", alias="commonControlProvider", json_schema_extra={"examples": ["DoD"]})
     na_justification: Optional[StrictStr] = Field(default=None, description="[Conditional] Provide justification for Security Controls deemed Not Applicable to the system.", alias="naJustification", json_schema_extra={"examples": ["System EOL within 120 days"]})
     slcm_criticality: Optional[StrictStr] = Field(default=None, description="[Conditional] Criticality of Security Control regarding SLCM. Character Limit = 2,000.", alias="slcmCriticality", json_schema_extra={"examples": ["Test Criticality"]})
@@ -66,9 +66,6 @@ class ControlsRequestPutBodyItem(BaseModel):
     @field_validator('control_designation')
     def control_designation_validate_enum(cls, value):
         """Validates the enum"""
-        if value is None:
-            return value
-
         if value not in set(['Common', 'System-Specific', 'Hybrid']):
             raise ValueError("must be one of enum values ('Common', 'System-Specific', 'Hybrid')")
         return value

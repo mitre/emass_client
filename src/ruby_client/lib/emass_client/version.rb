@@ -11,5 +11,5 @@ Generator version: 7.27.0
 =end
 
 module EmassClient
-  VERSION = '3.22.0'
+  VERSION = '3.22.1'
 end

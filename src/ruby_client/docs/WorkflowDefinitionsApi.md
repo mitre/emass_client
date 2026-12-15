@@ -75,8 +75,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **include_inactive** | **Boolean** | **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. | [optional][default to true] |
-| **registration_type** | **String** | **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  | [optional][default to &#39;regular&#39;] |
+| **include_inactive** | **Boolean** | **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. | [optional][default to false] |
+| **registration_type** | **String** | **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  | [optional] |
 
 ### Return type
 

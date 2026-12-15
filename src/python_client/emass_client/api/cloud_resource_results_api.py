@@ -17,12 +17,12 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictInt
-from typing import List, Optional
+from typing import List
 from typing_extensions import Annotated
 from emass_client.models.cloud_resources_delete import CloudResourcesDelete
 from emass_client.models.cloud_resources_delete_body_inner import CloudResourcesDeleteBodyInner
+from emass_client.models.cloud_resources_request_post_body_item import CloudResourcesRequestPostBodyItem
 from emass_client.models.cloud_resources_response_post import CloudResourcesResponsePost
-from emass_client.models.object import object
 
 from emass_client.api_client import ApiClient, RequestSerialized
 from emass_client.api_response import ApiResponse
@@ -46,7 +46,7 @@ class CloudResourceResultsApi:
     def add_cloud_resources_by_system_id(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for adding cloud resources and their scan results")],
+        cloud_resources_request_post_body_item: Annotated[List[CloudResourcesRequestPostBodyItem], Field(description="Example request body for adding cloud resources and their scan results")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -66,8 +66,8 @@ class CloudResourceResultsApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param request_body: Example request body for adding cloud resources and their scan results (required)
-        :type request_body: List[object]
+        :param cloud_resources_request_post_body_item: Example request body for adding cloud resources and their scan results (required)
+        :type cloud_resources_request_post_body_item: List[CloudResourcesRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -92,7 +92,7 @@ class CloudResourceResultsApi:
 
         _param = self._add_cloud_resources_by_system_id_serialize(
             system_id=system_id,
-            request_body=request_body,
+            cloud_resources_request_post_body_item=cloud_resources_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -125,7 +125,7 @@ class CloudResourceResultsApi:
     def add_cloud_resources_by_system_id_with_http_info(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for adding cloud resources and their scan results")],
+        cloud_resources_request_post_body_item: Annotated[List[CloudResourcesRequestPostBodyItem], Field(description="Example request body for adding cloud resources and their scan results")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -145,8 +145,8 @@ class CloudResourceResultsApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param request_body: Example request body for adding cloud resources and their scan results (required)
-        :type request_body: List[object]
+        :param cloud_resources_request_post_body_item: Example request body for adding cloud resources and their scan results (required)
+        :type cloud_resources_request_post_body_item: List[CloudResourcesRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -171,7 +171,7 @@ class CloudResourceResultsApi:
 
         _param = self._add_cloud_resources_by_system_id_serialize(
             system_id=system_id,
-            request_body=request_body,
+            cloud_resources_request_post_body_item=cloud_resources_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -204,7 +204,7 @@ class CloudResourceResultsApi:
     def add_cloud_resources_by_system_id_without_preload_content(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body for adding cloud resources and their scan results")],
+        cloud_resources_request_post_body_item: Annotated[List[CloudResourcesRequestPostBodyItem], Field(description="Example request body for adding cloud resources and their scan results")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -224,8 +224,8 @@ class CloudResourceResultsApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param request_body: Example request body for adding cloud resources and their scan results (required)
-        :type request_body: List[object]
+        :param cloud_resources_request_post_body_item: Example request body for adding cloud resources and their scan results (required)
+        :type cloud_resources_request_post_body_item: List[CloudResourcesRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -250,7 +250,7 @@ class CloudResourceResultsApi:
 
         _param = self._add_cloud_resources_by_system_id_serialize(
             system_id=system_id,
-            request_body=request_body,
+            cloud_resources_request_post_body_item=cloud_resources_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -278,7 +278,7 @@ class CloudResourceResultsApi:
     def _add_cloud_resources_by_system_id_serialize(
         self,
         system_id,
-        request_body,
+        cloud_resources_request_post_body_item,
         _request_auth,
         _content_type,
         _headers,
@@ -288,7 +288,7 @@ class CloudResourceResultsApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'request_body': '',
+            'CloudResourcesRequestPostBodyItem': '',
         }
 
         _path_params: Dict[str, str] = {}
@@ -307,8 +307,8 @@ class CloudResourceResultsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if request_body is not None:
-            _body_params = request_body
+        if cloud_resources_request_post_body_item is not None:
+            _body_params = cloud_resources_request_post_body_item
 
 
         # set the HTTP header `Accept`

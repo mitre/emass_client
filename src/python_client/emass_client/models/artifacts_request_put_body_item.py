@@ -28,10 +28,10 @@ class ArtifactsRequestPutBodyItem(BaseModel):
     """
     ArtifactsRequestPutBodyItem
     """ # noqa: E501
-    filename: Optional[StrictStr] = Field(default=None, description="[Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. ", json_schema_extra={"examples": ["AutorizationGuidance.pdf"]})
-    is_template: Optional[StrictBool] = Field(default=None, description="[Required] Indicates whether an artifact template.", alias="isTemplate", json_schema_extra={"examples": [False]})
-    type: Optional[StrictStr] = Field(default=None, description="[Required] Artifact type options", json_schema_extra={"examples": ["Policy"]})
-    category: Optional[StrictStr] = Field(default=None, description="[Required] Artifact category options", json_schema_extra={"examples": ["Change Request"]})
+    filename: StrictStr = Field(description="[Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact. ", json_schema_extra={"examples": ["AutorizationGuidance.pdf"]})
+    is_template: Optional[StrictBool] = Field(description="[Required] Indicates whether an artifact template.", alias="isTemplate", json_schema_extra={"examples": [False]})
+    type: StrictStr = Field(description="[Required] Artifact type options", json_schema_extra={"examples": ["Policy"]})
+    category: StrictStr = Field(description="[Required] Artifact category options", json_schema_extra={"examples": ["Change Request"]})
     name: Optional[StrictStr] = Field(default=None, description="[Optional] Artifact name. Character Limit = 100.", json_schema_extra={"examples": ["E-Authentication Assessment"]})
     description: Optional[StrictStr] = Field(default=None, description="[Optional] Artifact description. 10,000 Characters.", json_schema_extra={"examples": ["Artifact description text"]})
     reference_page_number: Optional[StrictStr] = Field(default=None, description="[Optional] Artifact reference page number. 50 Characters.", alias="referencePageNumber", json_schema_extra={"examples": ["Reference page number"]})

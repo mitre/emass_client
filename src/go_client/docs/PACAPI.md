@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## AddSystemPac
 
-> PacResponsePost AddSystemPac(ctx, systemId).RequestBody(requestBody).Execute()
+> PacResponsePost AddSystemPac(ctx, systemId).PacRequestPostBodyItem(pacRequestPostBodyItem).Execute()
 
 Initiate system workflow for review
 
@@ -31,11 +31,11 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	requestBody := []interface{}{interface{}(123)} // []interface{} | Example request body for adding system package to PAC for review
+	pacRequestPostBodyItem := []openapiclient.PacRequestPostBodyItem{*openapiclient.NewPacRequestPostBodyItem("Assess and Authorize", "Package name text", "Comments text.")} // []PacRequestPostBodyItem | Example request body for adding system package to PAC for review
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PACAPI.AddSystemPac(context.Background(), systemId).RequestBody(requestBody).Execute()
+	resp, r, err := apiClient.PACAPI.AddSystemPac(context.Background(), systemId).PacRequestPostBodyItem(pacRequestPostBodyItem).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PACAPI.AddSystemPac``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -61,7 +61,7 @@ Other parameters are passed through a pointer to a apiAddSystemPacRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **requestBody** | **[]interface{}** | Example request body for adding system package to PAC for review | 
+ **pacRequestPostBodyItem** | [**[]PacRequestPostBodyItem**](PacRequestPostBodyItem.md) | Example request body for adding system package to PAC for review | 
 
 ### Return type
 

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**assetName** | **string** | [Required] Name of the hardware asset. | [optional] [default to undefined]
+**assetName** | **string** | [Required] Name of the hardware asset. | [default to undefined]
 **publicFacingFqdn** | **string** | [Conditional] Public facing FQDN. Only applicable if Public Facing is set to true. | [optional] [default to undefined]
 **publicFacingIpAddress** | **string** | [Conditional] Public facing IP address. Only applicable if Public Facing is set to true. | [optional] [default to undefined]
 **publicFacingUrls** | **string** | [Conditional] Public facing URLs. Only applicable if Public Facing is set to true. | [optional] [default to undefined]

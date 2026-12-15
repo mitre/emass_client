@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**hardware_id** | **str** | [Read-Only] GUID identifying the specific hardware asset. Required for a PUT call. | [optional] 
-**asset_name** | **str** | [Required] Name of the hardware asset. | [optional] 
+**hardware_id** | **str** | [Read-Only] GUID identifying the specific hardware asset. Required for a PUT call. | 
+**asset_name** | **str** | [Required] Name of the hardware asset. | 
 **component_type** | **str** | [Optional] Type of the hardware asset. | [optional] 
 **nickname** | **str** | [Optional] Nickname of the hardware asset. | [optional] 
 **asset_ip_address** | **str** | [Optional] IP address of the hardware asset. | [optional] 

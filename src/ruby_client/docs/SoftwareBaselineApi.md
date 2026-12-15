@@ -43,7 +43,7 @@ end
 
 api_instance = EmassClient::SoftwareBaselineApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-sw_baseline_request_post_body_item = [EmassClient::SwBaselineRequestPostBodyItem.new] # Array<SwBaselineRequestPostBodyItem> | Example request body for adding software baseline assets to an existing System (systemId)
+sw_baseline_request_post_body_item = [EmassClient::SwBaselineRequestPostBodyItem.new({software_vendor: 'Test Vendor', software_name: 'Test Software Name 11', version: '1.0'})] # Array<SwBaselineRequestPostBodyItem> | Example request body for adding software baseline assets to an existing System (systemId)
 
 begin
   # Add one or many software assets in a system
@@ -296,7 +296,7 @@ end
 
 api_instance = EmassClient::SoftwareBaselineApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-sw_baseline_request_put_body_item = [EmassClient::SwBaselineRequestPutBodyItem.new] # Array<SwBaselineRequestPutBodyItem> | Example request body for updating software baseline assets to an existing System (systemId)
+sw_baseline_request_put_body_item = [EmassClient::SwBaselineRequestPutBodyItem.new({software_id: '171fc7d0-6957-4f54-bd51-3b7cbc6c39d5', software_vendor: 'Test Vendor', software_name: 'Test Software Name 11', version: '1.0'})] # Array<SwBaselineRequestPutBodyItem> | Example request body for updating software baseline assets to an existing System (systemId)
 
 begin
   # Update one or many software assets in a system

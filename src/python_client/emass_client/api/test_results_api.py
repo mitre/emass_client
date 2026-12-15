@@ -19,9 +19,9 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBool, StrictInt, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
+from emass_client.models.test_results_request_post_body_item import TestResultsRequestPostBodyItem
 from emass_client.models.test_results_response_get import TestResultsResponseGet
 from emass_client.models.test_results_response_post import TestResultsResponsePost
-from emass_client.models.object import object
 
 from emass_client.api_client import ApiClient, RequestSerialized
 from emass_client.api_response import ApiResponse
@@ -45,7 +45,7 @@ class TestResultsApi:
     def add_test_results_by_system_id(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body to add test results to a system (systemId)")],
+        test_results_request_post_body_item: Annotated[List[TestResultsRequestPostBodyItem], Field(description="Example request body to add test results to a system (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -65,8 +65,8 @@ class TestResultsApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param request_body: Example request body to add test results to a system (systemId) (required)
-        :type request_body: List[object]
+        :param test_results_request_post_body_item: Example request body to add test results to a system (systemId) (required)
+        :type test_results_request_post_body_item: List[TestResultsRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -91,7 +91,7 @@ class TestResultsApi:
 
         _param = self._add_test_results_by_system_id_serialize(
             system_id=system_id,
-            request_body=request_body,
+            test_results_request_post_body_item=test_results_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -124,7 +124,7 @@ class TestResultsApi:
     def add_test_results_by_system_id_with_http_info(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body to add test results to a system (systemId)")],
+        test_results_request_post_body_item: Annotated[List[TestResultsRequestPostBodyItem], Field(description="Example request body to add test results to a system (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -144,8 +144,8 @@ class TestResultsApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param request_body: Example request body to add test results to a system (systemId) (required)
-        :type request_body: List[object]
+        :param test_results_request_post_body_item: Example request body to add test results to a system (systemId) (required)
+        :type test_results_request_post_body_item: List[TestResultsRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -170,7 +170,7 @@ class TestResultsApi:
 
         _param = self._add_test_results_by_system_id_serialize(
             system_id=system_id,
-            request_body=request_body,
+            test_results_request_post_body_item=test_results_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -203,7 +203,7 @@ class TestResultsApi:
     def add_test_results_by_system_id_without_preload_content(
         self,
         system_id: Annotated[StrictInt, Field(description="**System Id**: The unique system record identifier.")],
-        request_body: Annotated[List[Optional[object]], Field(description="Example request body to add test results to a system (systemId)")],
+        test_results_request_post_body_item: Annotated[List[TestResultsRequestPostBodyItem], Field(description="Example request body to add test results to a system (systemId)")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -223,8 +223,8 @@ class TestResultsApi:
 
         :param system_id: **System Id**: The unique system record identifier. (required)
         :type system_id: int
-        :param request_body: Example request body to add test results to a system (systemId) (required)
-        :type request_body: List[object]
+        :param test_results_request_post_body_item: Example request body to add test results to a system (systemId) (required)
+        :type test_results_request_post_body_item: List[TestResultsRequestPostBodyItem]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -249,7 +249,7 @@ class TestResultsApi:
 
         _param = self._add_test_results_by_system_id_serialize(
             system_id=system_id,
-            request_body=request_body,
+            test_results_request_post_body_item=test_results_request_post_body_item,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -277,7 +277,7 @@ class TestResultsApi:
     def _add_test_results_by_system_id_serialize(
         self,
         system_id,
-        request_body,
+        test_results_request_post_body_item,
         _request_auth,
         _content_type,
         _headers,
@@ -287,7 +287,7 @@ class TestResultsApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'request_body': '',
+            'TestResultsRequestPostBodyItem': '',
         }
 
         _path_params: Dict[str, str] = {}
@@ -306,8 +306,8 @@ class TestResultsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if request_body is not None:
-            _body_params = request_body
+        if test_results_request_post_body_item is not None:
+            _body_params = test_results_request_post_body_item
 
 
         # set the HTTP header `Accept`

@@ -300,18 +300,26 @@ module EmassClient
 
       if attributes.key?(:'software_id')
         self.software_id = attributes[:'software_id']
+      else
+        self.software_id = nil
       end
 
       if attributes.key?(:'software_vendor')
         self.software_vendor = attributes[:'software_vendor']
+      else
+        self.software_vendor = nil
       end
 
       if attributes.key?(:'software_name')
         self.software_name = attributes[:'software_name']
+      else
+        self.software_name = nil
       end
 
       if attributes.key?(:'version')
         self.version = attributes[:'version']
+      else
+        self.version = nil
       end
 
       if attributes.key?(:'approval_date')
@@ -452,6 +460,18 @@ module EmassClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @software_vendor.nil?
+        invalid_properties.push('invalid value for "software_vendor", software_vendor cannot be nil.')
+      end
+
+      if @software_name.nil?
+        invalid_properties.push('invalid value for "software_name", software_name cannot be nil.')
+      end
+
+      if @version.nil?
+        invalid_properties.push('invalid value for "version", version cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -459,7 +479,40 @@ module EmassClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @software_vendor.nil?
+      return false if @software_name.nil?
+      return false if @version.nil?
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] software_vendor Value to be assigned
+    def software_vendor=(software_vendor)
+      if software_vendor.nil?
+        fail ArgumentError, 'software_vendor cannot be nil'
+      end
+
+      @software_vendor = software_vendor
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] software_name Value to be assigned
+    def software_name=(software_name)
+      if software_name.nil?
+        fail ArgumentError, 'software_name cannot be nil'
+      end
+
+      @software_name = software_name
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] version Value to be assigned
+    def version=(version)
+      if version.nil?
+        fail ArgumentError, 'version cannot be nil'
+      end
+
+      @version = version
     end
 
     # Checks equality by comparing each attribute.

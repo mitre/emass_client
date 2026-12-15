@@ -36,7 +36,7 @@ describe 'CloudResourceResultsApi' do
   # Add one or many cloud resources and their scan results
   # Add cloud resources and their scan results in the assets module for a system &#x60;systemId&#x60;  **Request Body Required Fields** - &#x60;provider&#x60; - &#x60;resourceId&#x60; - &#x60;resourceName&#x60; - &#x60;resourceType&#x60; - &#x60;complianceResults&#x60; (Object Array)   - &#x60;cspPolicyDefinitionId&#x60;   - &#x60;isCompliant&#x60;   - &#x60;policyDefinitionTitle&#x60;  **Example Request Body Required Fields** &#x60;&#x60;&#x60; [   {     \&quot;provider\&quot;: \&quot;provide name\&quot;,     \&quot;resourceId\&quot;: \&quot;resource identification\&quot;,     \&quot;resourceName\&quot;: \&quot;resource name\&quot;,     \&quot;resourceType\&quot;: \&quot;resource type\&quot;,     \&quot;complianceResults\&quot;: [       {         \&quot;cspPolicyDefinitionId\&quot;: \&quot;CSP policy definition identification\&quot;,         \&quot;policyDefinitionTitle\&quot;: \&quot;policy definition title\&quot;,         \&quot;isCompliant\&quot;: [true or false]       }     ]   } ] &#x60;&#x60;&#x60;
   # @param system_id **System Id**: The unique system record identifier.
-  # @param request_body Example request body for adding cloud resources and their scan results
+  # @param cloud_resources_request_post_body_item Example request body for adding cloud resources and their scan results
   # @param [Hash] opts the optional parameters
   # @return [CloudResourcesResponsePost]
   describe 'add_cloud_resources_by_system_id test' do

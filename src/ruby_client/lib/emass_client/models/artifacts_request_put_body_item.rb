@@ -147,18 +147,26 @@ module EmassClient
 
       if attributes.key?(:'filename')
         self.filename = attributes[:'filename']
+      else
+        self.filename = nil
       end
 
       if attributes.key?(:'is_template')
         self.is_template = attributes[:'is_template']
+      else
+        self.is_template = nil
       end
 
       if attributes.key?(:'type')
         self.type = attributes[:'type']
+      else
+        self.type = nil
       end
 
       if attributes.key?(:'category')
         self.category = attributes[:'category']
+      else
+        self.category = nil
       end
 
       if attributes.key?(:'name')
@@ -199,6 +207,18 @@ module EmassClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @filename.nil?
+        invalid_properties.push('invalid value for "filename", filename cannot be nil.')
+      end
+
+      if @type.nil?
+        invalid_properties.push('invalid value for "type", type cannot be nil.')
+      end
+
+      if @category.nil?
+        invalid_properties.push('invalid value for "category", category cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -206,7 +226,40 @@ module EmassClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @filename.nil?
+      return false if @type.nil?
+      return false if @category.nil?
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] filename Value to be assigned
+    def filename=(filename)
+      if filename.nil?
+        fail ArgumentError, 'filename cannot be nil'
+      end
+
+      @filename = filename
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] type Value to be assigned
+    def type=(type)
+      if type.nil?
+        fail ArgumentError, 'type cannot be nil'
+      end
+
+      @type = type
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] category Value to be assigned
+    def category=(category)
+      if category.nil?
+        fail ArgumentError, 'category cannot be nil'
+      end
+
+      @category = category
     end
 
     # Checks equality by comparing each attribute.

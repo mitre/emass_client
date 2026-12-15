@@ -22,8 +22,8 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WorkflowDefinitionsApi(configuration);
 
-let includeInactive: boolean; //**Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. (optional) (default to true)
-let registrationType: string; //**Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  (optional) (default to 'regular')
+let includeInactive: boolean; //**Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. (optional) (default to false)
+let registrationType: string; //**Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getWorkflowDefinitions(
     includeInactive,
@@ -35,8 +35,8 @@ const { status, data } = await apiInstance.getWorkflowDefinitions(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeInactive** | [**boolean**] | **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. | (optional) defaults to true|
-| **registrationType** | [**string**] | **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  | (optional) defaults to 'regular'|
+| **includeInactive** | [**boolean**] | **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. | (optional) defaults to false|
+| **registrationType** | [**string**] | **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  | (optional) defaults to undefined|
 
 
 ### Return type

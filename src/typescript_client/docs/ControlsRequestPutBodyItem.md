@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**acronym** | **string** | [Required] Acronym of the system record. | [optional] [default to undefined]
-**responsibleEntities** | **string** | [Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000. | [optional] [default to undefined]
-**controlDesignation** | **string** | [Required] Control designations | [optional] [default to undefined]
-**estimatedCompletionDate** | **number** | [Required] Field is required for Implementation Plan. Unix time format. | [optional] [default to undefined]
-**implementationNarrative** | **string** | [Required] Includes security control comments. Character Limit 2,000. | [optional] [default to undefined]
+**acronym** | **string** | [Required] Acronym of the system record. | [default to undefined]
+**responsibleEntities** | **string** | [Required] Include written description of Responsible Entities that are responsible for the Security Control. Character Limit 2,000. | [default to undefined]
+**controlDesignation** | **string** | [Required] Control designations | [default to undefined]
+**estimatedCompletionDate** | **number** | [Required] Field is required for Implementation Plan. Unix time format. | [default to undefined]
+**implementationNarrative** | **string** | [Required] Includes security control comments. Character Limit 2,000. | [default to undefined]
 **commonControlProvider** | **string** | [Conditional] Indicate the type of Common Control Provider for an Inherited Security Control. | [optional] [default to undefined]
 **naJustification** | **string** | [Conditional] Provide justification for Security Controls deemed Not Applicable to the system. | [optional] [default to undefined]
 **slcmCriticality** | **string** | [Conditional] Criticality of Security Control regarding SLCM. Character Limit &#x3D; 2,000. | [optional] [default to undefined]

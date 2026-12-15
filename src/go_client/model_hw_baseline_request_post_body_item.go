@@ -12,7 +12,9 @@ Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
 package emass_client
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the HwBaselineRequestPostBodyItem type satisfies the MappedNullable interface at compile time
@@ -21,7 +23,7 @@ var _ MappedNullable = &HwBaselineRequestPostBodyItem{}
 // HwBaselineRequestPostBodyItem struct for HwBaselineRequestPostBodyItem
 type HwBaselineRequestPostBodyItem struct {
 	// [Required] Name of the hardware asset.
-	AssetName *string `json:"assetName,omitempty"`
+	AssetName string `json:"assetName"`
 	// [Conditional] Public facing FQDN. Only applicable if Public Facing is set to true.
 	PublicFacingFqdn NullableString `json:"publicFacingFqdn,omitempty"`
 	// [Conditional] Public facing IP address. Only applicable if Public Facing is set to true.
@@ -56,12 +58,15 @@ type HwBaselineRequestPostBodyItem struct {
 	CriticalAsset NullableBool `json:"criticalAsset,omitempty"`
 }
 
+type _HwBaselineRequestPostBodyItem HwBaselineRequestPostBodyItem
+
 // NewHwBaselineRequestPostBodyItem instantiates a new HwBaselineRequestPostBodyItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHwBaselineRequestPostBodyItem() *HwBaselineRequestPostBodyItem {
+func NewHwBaselineRequestPostBodyItem(assetName string) *HwBaselineRequestPostBodyItem {
 	this := HwBaselineRequestPostBodyItem{}
+	this.AssetName = assetName
 	return &this
 }
 
@@ -73,36 +78,28 @@ func NewHwBaselineRequestPostBodyItemWithDefaults() *HwBaselineRequestPostBodyIt
 	return &this
 }
 
-// GetAssetName returns the AssetName field value if set, zero value otherwise.
+// GetAssetName returns the AssetName field value
 func (o *HwBaselineRequestPostBodyItem) GetAssetName() string {
-	if o == nil || IsNil(o.AssetName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.AssetName
+
+	return o.AssetName
 }
 
-// GetAssetNameOk returns a tuple with the AssetName field value if set, nil otherwise
+// GetAssetNameOk returns a tuple with the AssetName field value
 // and a boolean to check if the value has been set.
 func (o *HwBaselineRequestPostBodyItem) GetAssetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.AssetName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AssetName, true
+	return &o.AssetName, true
 }
 
-// HasAssetName returns a boolean if a field has been set.
-func (o *HwBaselineRequestPostBodyItem) HasAssetName() bool {
-	if o != nil && !IsNil(o.AssetName) {
-		return true
-	}
-
-	return false
-}
-
-// SetAssetName gets a reference to the given string and assigns it to the AssetName field.
+// SetAssetName sets field value
 func (o *HwBaselineRequestPostBodyItem) SetAssetName(v string) {
-	o.AssetName = &v
+	o.AssetName = v
 }
 
 // GetPublicFacingFqdn returns the PublicFacingFqdn field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -803,9 +800,7 @@ func (o HwBaselineRequestPostBodyItem) MarshalJSON() ([]byte, error) {
 
 func (o HwBaselineRequestPostBodyItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AssetName) {
-		toSerialize["assetName"] = o.AssetName
-	}
+	toSerialize["assetName"] = o.AssetName
 	if o.PublicFacingFqdn.IsSet() {
 		toSerialize["publicFacingFqdn"] = o.PublicFacingFqdn.Get()
 	}
@@ -855,6 +850,43 @@ func (o HwBaselineRequestPostBodyItem) ToMap() (map[string]interface{}, error) {
 		toSerialize["criticalAsset"] = o.CriticalAsset.Get()
 	}
 	return toSerialize, nil
+}
+
+func (o *HwBaselineRequestPostBodyItem) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"assetName",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varHwBaselineRequestPostBodyItem := _HwBaselineRequestPostBodyItem{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varHwBaselineRequestPostBodyItem)
+
+	if err != nil {
+		return err
+	}
+
+	*o = HwBaselineRequestPostBodyItem(varHwBaselineRequestPostBodyItem)
+
+	return err
 }
 
 type NullableHwBaselineRequestPostBodyItem struct {

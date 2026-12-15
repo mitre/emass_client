@@ -77,7 +77,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **acronyms** | **String** | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). | [optional][default to &#39;PM-6&#39;] |
+| **acronyms** | **String** | **Acronym**: The system acronym(s) being queried (single value or comma delimited values). | [optional] |
 
 ### Return type
 
@@ -126,7 +126,7 @@ end
 
 api_instance = EmassClient::ControlsApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-controls_request_put_body_item = [EmassClient::ControlsRequestPutBodyItem.new] # Array<ControlsRequestPutBodyItem> | Example request body for updating an existing control for a given system.
+controls_request_put_body_item = [EmassClient::ControlsRequestPutBodyItem.new({acronym: 'AC-3', responsible_entities: 'Unknown', control_designation: 'Common', estimated_completion_date: 1799644800, implementation_narrative: 'Test Imp. Narrative'})] # Array<ControlsRequestPutBodyItem> | Example request body for updating an existing control for a given system.
 
 begin
   # Update control information in a system for one or many controls

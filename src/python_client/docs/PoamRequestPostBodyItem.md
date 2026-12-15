@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **str** | [Required] The POA&amp;M status | [optional] 
-**vulnerability_description** | **str** | [Required] Provide a description of the POA&amp;M Item. 2000 Characters. | [optional] 
-**source_identifying_vulnerability** | **str** | [Required] Include Source Identifying Vulnerability text. 2000 Characters. | [optional] 
-**poc_organization** | **str** | [Required] Organization/Office represented. 100 Characters. | [optional] 
-**resources** | **str** | [Required] List of resources used. 250 Characters. | [optional] 
+**status** | **str** | [Required] The POA&amp;M status | 
+**vulnerability_description** | **str** | [Required] Provide a description of the POA&amp;M Item. 2000 Characters. | 
+**source_identifying_vulnerability** | **str** | [Required] Include Source Identifying Vulnerability text. 2000 Characters. | 
+**poc_organization** | **str** | [Required] Organization/Office represented. 100 Characters. | 
+**resources** | **str** | [Required] List of resources used. 250 Characters. | 
 **identified_in_cfo_audit_or_other_review** | **bool** | [Required] If not specified, this field will be set to false because it does not accept a null value. VA only | [optional] 
 **poc_first_name** | **str** | [Conditional] First name of POC. 100 Characters. | [optional] 
 **poc_last_name** | **str** | [Conditional] Last name of POC. 100 Characters. | [optional] 

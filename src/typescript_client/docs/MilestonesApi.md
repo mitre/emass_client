@@ -11,7 +11,7 @@ All URIs are relative to *http://localhost:4010*
 |[**updateMilestoneBySystemIdAndPoamId**](#updatemilestonebysystemidandpoamid) | **PUT** /api/systems/{systemId}/poams/{poamId}/milestones | Update one or many POA&amp;M items in a system|
 
 # **addMilestoneBySystemIdAndPoamId**
-> MilestoneResponsePost addMilestoneBySystemIdAndPoamId(requestBody)
+> MilestoneResponsePost addMilestoneBySystemIdAndPoamId(milestonesRequestPostBodyItem)
 
 Adds a milestone for given `systemId` and `poamId` path parameters  **Request Body Required Fields** - `description` - `scheduledCompletionDate`
 
@@ -28,12 +28,12 @@ const apiInstance = new MilestonesApi(configuration);
 
 let systemId: number; //**System Id**: The unique system record identifier. (default to undefined)
 let poamId: number; //**POA&M Id**: The unique POA&M record identifier. (default to undefined)
-let requestBody: Array<object>; //Example request body for adding milestones to an existing System (systemId) POA&M (poamId)
+let milestonesRequestPostBodyItem: Array<MilestonesRequestPostBodyItem>; //Example request body for adding milestones to an existing System (systemId) POA&M (poamId)
 
 const { status, data } = await apiInstance.addMilestoneBySystemIdAndPoamId(
     systemId,
     poamId,
-    requestBody
+    milestonesRequestPostBodyItem
 );
 ```
 
@@ -41,7 +41,7 @@ const { status, data } = await apiInstance.addMilestoneBySystemIdAndPoamId(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **requestBody** | **Array<object>**| Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId) | |
+| **milestonesRequestPostBodyItem** | **Array<MilestonesRequestPostBodyItem>**| Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId) | |
 | **systemId** | [**number**] | **System Id**: The unique system record identifier. | defaults to undefined|
 | **poamId** | [**number**] | **POA&amp;M Id**: The unique POA&amp;M record identifier. | defaults to undefined|
 
@@ -269,7 +269,7 @@ const { status, data } = await apiInstance.getSystemMilestonesByPoamIdAndMilesto
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateMilestoneBySystemIdAndPoamId**
-> MilestoneResponsePut updateMilestoneBySystemIdAndPoamId(requestBody)
+> MilestoneResponsePut updateMilestoneBySystemIdAndPoamId(milestonesRequestPutBodyItem)
 
 Updates a milestone for given `systemId` and `poamId` path parameters  **Request Body Required Fields** - `milestoneId` - `description` - `scheduledCompletionDate`
 
@@ -286,12 +286,12 @@ const apiInstance = new MilestonesApi(configuration);
 
 let systemId: number; //**System Id**: The unique system record identifier. (default to undefined)
 let poamId: number; //**POA&M Id**: The unique POA&M record identifier. (default to undefined)
-let requestBody: Array<object>; //Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)
+let milestonesRequestPutBodyItem: Array<MilestonesRequestPutBodyItem>; //Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)
 
 const { status, data } = await apiInstance.updateMilestoneBySystemIdAndPoamId(
     systemId,
     poamId,
-    requestBody
+    milestonesRequestPutBodyItem
 );
 ```
 
@@ -299,7 +299,7 @@ const { status, data } = await apiInstance.updateMilestoneBySystemIdAndPoamId(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **requestBody** | **Array<object>**| Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId) | |
+| **milestonesRequestPutBodyItem** | **Array<MilestonesRequestPutBodyItem>**| Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId) | |
 | **systemId** | [**number**] | **System Id**: The unique system record identifier. | defaults to undefined|
 | **poamId** | [**number**] | **POA&amp;M Id**: The unique POA&amp;M record identifier. | defaults to undefined|
 

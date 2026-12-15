@@ -36,7 +36,7 @@ describe 'TestResultsApi' do
   # Add one or many test results in a system
   # Adds test results for given &#x60;systemId&#x60;  **Request Body Required Fields** - &#x60;testedBy&#x60; - &#x60;testDate&#x60; - &#x60;description&#x60; - &#x60;complianceStatus&#x60; - &#x60;assessmentProcedure&#x60;
   # @param system_id **System Id**: The unique system record identifier.
-  # @param request_body Example request body to add test results to a system (systemId)
+  # @param test_results_request_post_body_item Example request body to add test results to a system (systemId)
   # @param [Hash] opts the optional parameters
   # @return [TestResultsResponsePost]
   describe 'add_test_results_by_system_id test' do

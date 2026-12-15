@@ -4,10 +4,10 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **software_id** | **String** | [Read-Only] GUID identifying the specific software asset. | [optional] |
-| **software_vendor** | **String** | [Required] Vendor of the software asset. | [optional] |
-| **software_name** | **String** | [Required] Name of the software asset. | [optional] |
-| **version** | **String** | [Required] Version of the software asset. | [optional] |
+| **software_id** | **String** | [Read-Only] GUID identifying the specific software asset. |  |
+| **software_vendor** | **String** | [Required] Vendor of the software asset. |  |
+| **software_name** | **String** | [Required] Name of the software asset. |  |
+| **version** | **String** | [Required] Version of the software asset. |  |
 | **approval_date** | **Integer** | [Conditional] Approval date of the software asset. If Approval Status is set to \&quot;Unapproved\&quot; or \&quot;In Progress\&quot;, Approval Date will be set to null. | [optional] |
 | **software_type** | **String** | [Optional] Type of the software asset. | [optional] |
 | **parent_system** | **String** | [Optional] Parent system of the software asset. | [optional] |

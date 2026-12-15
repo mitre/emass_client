@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **add_system_pac**
-> PacResponsePost add_system_pac(system_id, request_body)
+> PacResponsePost add_system_pac(system_id, pac_request_post_body_item)
 
 Initiate system workflow for review
 
@@ -28,8 +28,8 @@ Adds a Package Approval Chain (PAC) for given `systemId` path parameter
 
 ```python
 import emass_client
+from emass_client.models.pac_request_post_body_item import PacRequestPostBodyItem
 from emass_client.models.pac_response_post import PacResponsePost
-from emass_client.models.object import object
 from emass_client.rest import ApiException
 from pprint import pprint
 
@@ -67,11 +67,11 @@ with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.PACApi(api_client)
     system_id = 35 # int | **System Id**: The unique system record identifier.
-    request_body = None # List[object] | Example request body for adding system package to PAC for review
+    pac_request_post_body_item = [emass_client.PacRequestPostBodyItem()] # List[PacRequestPostBodyItem] | Example request body for adding system package to PAC for review
 
     try:
         # Initiate system workflow for review
-        api_response = api_instance.add_system_pac(system_id, request_body)
+        api_response = api_instance.add_system_pac(system_id, pac_request_post_body_item)
         print("The response of PACApi->add_system_pac:\n")
         pprint(api_response)
     except Exception as e:
@@ -86,7 +86,7 @@ with emass_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **system_id** | **int**| **System Id**: The unique system record identifier. | 
- **request_body** | [**List[object]**](object.md)| Example request body for adding system package to PAC for review | 
+ **pac_request_post_body_item** | [**List[PacRequestPostBodyItem]**](PacRequestPostBodyItem.md)| Example request body for adding system package to PAC for review | 
 
 ### Return type
 

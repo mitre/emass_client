@@ -28,7 +28,7 @@ class HwBaselineRequestPostBodyItem(BaseModel):
     """
     HwBaselineRequestPostBodyItem
     """ # noqa: E501
-    asset_name: Optional[StrictStr] = Field(default=None, description="[Required] Name of the hardware asset.", alias="assetName", json_schema_extra={"examples": ["Test Asset Name 11"]})
+    asset_name: StrictStr = Field(description="[Required] Name of the hardware asset.", alias="assetName", json_schema_extra={"examples": ["Test Asset Name 11"]})
     public_facing_fqdn: Optional[StrictStr] = Field(default=None, description="[Conditional] Public facing FQDN. Only applicable if Public Facing is set to true.", alias="publicFacingFqdn", json_schema_extra={"examples": ["test.com"]})
     public_facing_ip_address: Optional[StrictStr] = Field(default=None, description="[Conditional] Public facing IP address. Only applicable if Public Facing is set to true.", alias="publicFacingIpAddress", json_schema_extra={"examples": ["12.68.239.44"]})
     public_facing_urls: Optional[StrictStr] = Field(default=None, description="[Conditional] Public facing URLs. Only applicable if Public Facing is set to true.", alias="publicFacingUrls", json_schema_extra={"examples": ["test.com"]})

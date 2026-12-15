@@ -8,7 +8,7 @@ All URIs are relative to *http://localhost:4010*
 |[**getSystemTestResults**](#getsystemtestresults) | **GET** /api/systems/{systemId}/test-results | Get one or many test results in a system|
 
 # **addTestResultsBySystemId**
-> TestResultsResponsePost addTestResultsBySystemId(requestBody)
+> TestResultsResponsePost addTestResultsBySystemId(testResultsRequestPostBodyItem)
 
 Adds test results for given `systemId`  **Request Body Required Fields** - `testedBy` - `testDate` - `description` - `complianceStatus` - `assessmentProcedure`
 
@@ -24,11 +24,11 @@ const configuration = new Configuration();
 const apiInstance = new TestResultsApi(configuration);
 
 let systemId: number; //**System Id**: The unique system record identifier. (default to undefined)
-let requestBody: Array<object>; //Example request body to add test results to a system (systemId)
+let testResultsRequestPostBodyItem: Array<TestResultsRequestPostBodyItem>; //Example request body to add test results to a system (systemId)
 
 const { status, data } = await apiInstance.addTestResultsBySystemId(
     systemId,
-    requestBody
+    testResultsRequestPostBodyItem
 );
 ```
 
@@ -36,7 +36,7 @@ const { status, data } = await apiInstance.addTestResultsBySystemId(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **requestBody** | **Array<object>**| Example request body to add test results to a system (systemId) | |
+| **testResultsRequestPostBodyItem** | **Array<TestResultsRequestPostBodyItem>**| Example request body to add test results to a system (systemId) | |
 | **systemId** | [**number**] | **System Id**: The unique system record identifier. | defaults to undefined|
 
 
@@ -89,7 +89,7 @@ let systemId: number; //**System Id**: The unique system record identifier. (def
 let controlAcronyms: string; //**Control Acronym**: Filter query by given system acronym (single value or comma separated). (optional) (default to undefined)
 let assessmentProcedures: string; //**Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). (optional) (default to undefined)
 let ccis: string; //**CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). (optional) (default to undefined)
-let latestOnly: boolean; //**Latest Results Only**: Indicates that only the latest test resultes are retrieved. (optional) (default to true)
+let latestOnly: boolean; //**Latest Results Only**: Indicates that only the latest test resultes are retrieved. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getSystemTestResults(
     systemId,
@@ -108,7 +108,7 @@ const { status, data } = await apiInstance.getSystemTestResults(
 | **controlAcronyms** | [**string**] | **Control Acronym**: Filter query by given system acronym (single value or comma separated). | (optional) defaults to undefined|
 | **assessmentProcedures** | [**string**] | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | (optional) defaults to undefined|
 | **ccis** | [**string**] | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | (optional) defaults to undefined|
-| **latestOnly** | [**boolean**] | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. | (optional) defaults to true|
+| **latestOnly** | [**boolean**] | **Latest Results Only**: Indicates that only the latest test resultes are retrieved. | (optional) defaults to undefined|
 
 
 ### Return type

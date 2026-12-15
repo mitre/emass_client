@@ -181,6 +181,8 @@ module EmassClient
 
       if attributes.key?(:'asset_name')
         self.asset_name = attributes[:'asset_name']
+      else
+        self.asset_name = nil
       end
 
       if attributes.key?(:'public_facing_fqdn')
@@ -253,6 +255,10 @@ module EmassClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @asset_name.nil?
+        invalid_properties.push('invalid value for "asset_name", asset_name cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -260,7 +266,18 @@ module EmassClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @asset_name.nil?
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] asset_name Value to be assigned
+    def asset_name=(asset_name)
+      if asset_name.nil?
+        fail ArgumentError, 'asset_name cannot be nil'
+      end
+
+      @asset_name = asset_name
     end
 
     # Checks equality by comparing each attribute.

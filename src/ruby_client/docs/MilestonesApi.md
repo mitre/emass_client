@@ -13,7 +13,7 @@ All URIs are relative to *http://localhost:4010*
 
 ## add_milestone_by_system_id_and_poam_id
 
-> <MilestoneResponsePost> add_milestone_by_system_id_and_poam_id(system_id, poam_id, request_body)
+> <MilestoneResponsePost> add_milestone_by_system_id_and_poam_id(system_id, poam_id, milestones_request_post_body_item)
 
 Add milestones to one or many POA&M items in a system
 
@@ -45,11 +45,11 @@ end
 api_instance = EmassClient::MilestonesApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
 poam_id = 45 # Integer | **POA&M Id**: The unique POA&M record identifier.
-request_body = [3.56] # Array<Object> | Example request body for adding milestones to an existing System (systemId) POA&M (poamId)
+milestones_request_post_body_item = [EmassClient::MilestonesRequestPostBodyItem.new({description: 'Description text', scheduled_completion_date: 1599644800})] # Array<MilestonesRequestPostBodyItem> | Example request body for adding milestones to an existing System (systemId) POA&M (poamId)
 
 begin
   # Add milestones to one or many POA&M items in a system
-  result = api_instance.add_milestone_by_system_id_and_poam_id(system_id, poam_id, request_body)
+  result = api_instance.add_milestone_by_system_id_and_poam_id(system_id, poam_id, milestones_request_post_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling MilestonesApi->add_milestone_by_system_id_and_poam_id: #{e}"
@@ -60,12 +60,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<MilestoneResponsePost>, Integer, Hash)> add_milestone_by_system_id_and_poam_id_with_http_info(system_id, poam_id, request_body)
+> <Array(<MilestoneResponsePost>, Integer, Hash)> add_milestone_by_system_id_and_poam_id_with_http_info(system_id, poam_id, milestones_request_post_body_item)
 
 ```ruby
 begin
   # Add milestones to one or many POA&M items in a system
-  data, status_code, headers = api_instance.add_milestone_by_system_id_and_poam_id_with_http_info(system_id, poam_id, request_body)
+  data, status_code, headers = api_instance.add_milestone_by_system_id_and_poam_id_with_http_info(system_id, poam_id, milestones_request_post_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <MilestoneResponsePost>
@@ -80,7 +80,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
 | **poam_id** | **Integer** | **POA&amp;M Id**: The unique POA&amp;M record identifier. |  |
-| **request_body** | [**Array&lt;Object&gt;**](Object.md) | Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId) |  |
+| **milestones_request_post_body_item** | [**Array&lt;MilestonesRequestPostBodyItem&gt;**](MilestonesRequestPostBodyItem.md) | Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId) |  |
 
 ### Return type
 
@@ -357,7 +357,7 @@ end
 
 ## update_milestone_by_system_id_and_poam_id
 
-> <MilestoneResponsePut> update_milestone_by_system_id_and_poam_id(system_id, poam_id, request_body)
+> <MilestoneResponsePut> update_milestone_by_system_id_and_poam_id(system_id, poam_id, milestones_request_put_body_item)
 
 Update one or many POA&M items in a system
 
@@ -389,11 +389,11 @@ end
 api_instance = EmassClient::MilestonesApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
 poam_id = 45 # Integer | **POA&M Id**: The unique POA&M record identifier.
-request_body = [3.56] # Array<Object> | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)
+milestones_request_put_body_item = [EmassClient::MilestonesRequestPutBodyItem.new({milestone_id: 19, description: 'Description text', scheduled_completion_date: 1599644800})] # Array<MilestonesRequestPutBodyItem> | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&M (poamId)
 
 begin
   # Update one or many POA&M items in a system
-  result = api_instance.update_milestone_by_system_id_and_poam_id(system_id, poam_id, request_body)
+  result = api_instance.update_milestone_by_system_id_and_poam_id(system_id, poam_id, milestones_request_put_body_item)
   p result
 rescue EmassClient::ApiError => e
   puts "Error when calling MilestonesApi->update_milestone_by_system_id_and_poam_id: #{e}"
@@ -404,12 +404,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<MilestoneResponsePut>, Integer, Hash)> update_milestone_by_system_id_and_poam_id_with_http_info(system_id, poam_id, request_body)
+> <Array(<MilestoneResponsePut>, Integer, Hash)> update_milestone_by_system_id_and_poam_id_with_http_info(system_id, poam_id, milestones_request_put_body_item)
 
 ```ruby
 begin
   # Update one or many POA&M items in a system
-  data, status_code, headers = api_instance.update_milestone_by_system_id_and_poam_id_with_http_info(system_id, poam_id, request_body)
+  data, status_code, headers = api_instance.update_milestone_by_system_id_and_poam_id_with_http_info(system_id, poam_id, milestones_request_put_body_item)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <MilestoneResponsePut>
@@ -424,7 +424,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
 | **poam_id** | **Integer** | **POA&amp;M Id**: The unique POA&amp;M record identifier. |  |
-| **request_body** | [**Array&lt;Object&gt;**](Object.md) | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId) |  |
+| **milestones_request_put_body_item** | [**Array&lt;MilestonesRequestPutBodyItem&gt;**](MilestonesRequestPutBodyItem.md) | Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId) |  |
 
 ### Return type
 

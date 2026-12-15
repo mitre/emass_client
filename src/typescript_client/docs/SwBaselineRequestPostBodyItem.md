@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**softwareVendor** | **string** | [Required] Vendor of the software asset. | [optional] [default to undefined]
-**softwareName** | **string** | [Required] Name of the software asset. | [optional] [default to undefined]
-**version** | **string** | [Required] Version of the software asset. | [optional] [default to undefined]
+**softwareVendor** | **string** | [Required] Vendor of the software asset. | [default to undefined]
+**softwareName** | **string** | [Required] Name of the software asset. | [default to undefined]
+**version** | **string** | [Required] Version of the software asset. | [default to undefined]
 **approvalDate** | **number** | [Conditional] Approval date of the software asset. If Approval Status is set to \&quot;Unapproved\&quot; or \&quot;In Progress\&quot;, Approval Date will be set to null. | [optional] [default to undefined]
 **softwareType** | **string** | [Optional] Type of the software asset. | [optional] [default to undefined]
 **parentSystem** | **string** | [Optional] Parent system of the software asset. | [optional] [default to undefined]

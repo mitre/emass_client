@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**filename** | **string** | [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact.  | [optional] [default to undefined]
-**isTemplate** | **boolean** | [Required] Indicates whether an artifact template. | [optional] [default to undefined]
-**type** | **string** | [Required] Artifact type options | [optional] [default to undefined]
-**category** | **string** | [Required] Artifact category options | [optional] [default to undefined]
+**filename** | **string** | [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact.  | [default to undefined]
+**isTemplate** | **boolean** | [Required] Indicates whether an artifact template. | [default to undefined]
+**type** | **string** | [Required] Artifact type options | [default to undefined]
+**category** | **string** | [Required] Artifact category options | [default to undefined]
 **name** | **string** | [Optional] Artifact name. Character Limit &#x3D; 100. | [optional] [default to undefined]
 **description** | **string** | [Optional] Artifact description. 10,000 Characters. | [optional] [default to undefined]
 **referencePageNumber** | **string** | [Optional] Artifact reference page number. 50 Characters. | [optional] [default to undefined]

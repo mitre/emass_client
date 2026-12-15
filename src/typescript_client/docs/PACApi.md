@@ -8,7 +8,7 @@ All URIs are relative to *http://localhost:4010*
 |[**getSystemPac**](#getsystempac) | **GET** /api/systems/{systemId}/approval/pac | Get status of active workflows in a system|
 
 # **addSystemPac**
-> PacResponsePost addSystemPac(requestBody)
+> PacResponsePost addSystemPac(pacRequestPostBodyItem)
 
 Adds a Package Approval Chain (PAC) for given `systemId` path parameter  **Request Body Required Fields** - `workflow` - `name` - `comments`
 
@@ -24,11 +24,11 @@ const configuration = new Configuration();
 const apiInstance = new PACApi(configuration);
 
 let systemId: number; //**System Id**: The unique system record identifier. (default to undefined)
-let requestBody: Array<object>; //Example request body for adding system package to PAC for review
+let pacRequestPostBodyItem: Array<PacRequestPostBodyItem>; //Example request body for adding system package to PAC for review
 
 const { status, data } = await apiInstance.addSystemPac(
     systemId,
-    requestBody
+    pacRequestPostBodyItem
 );
 ```
 
@@ -36,7 +36,7 @@ const { status, data } = await apiInstance.addSystemPac(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **requestBody** | **Array<object>**| Example request body for adding system package to PAC for review | |
+| **pacRequestPostBodyItem** | **Array<PacRequestPostBodyItem>**| Example request body for adding system package to PAC for review | |
 | **systemId** | [**number**] | **System Id**: The unique system record identifier. | defaults to undefined|
 
 

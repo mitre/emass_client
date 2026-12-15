@@ -43,7 +43,7 @@ end
 
 api_instance = EmassClient::HardwareBaselineApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-hw_baseline_request_post_body_item = [EmassClient::HwBaselineRequestPostBodyItem.new] # Array<HwBaselineRequestPostBodyItem> | Example request body for adding hardware baseline assets to an existing System (systemId)
+hw_baseline_request_post_body_item = [EmassClient::HwBaselineRequestPostBodyItem.new({asset_name: 'Test Asset Name 11'})] # Array<HwBaselineRequestPostBodyItem> | Example request body for adding hardware baseline assets to an existing System (systemId)
 
 begin
   # Add one or many hardware assets in a system
@@ -296,7 +296,7 @@ end
 
 api_instance = EmassClient::HardwareBaselineApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-hw_baseline_request_put_body_item = [EmassClient::HwBaselineRequestPutBodyItem.new] # Array<HwBaselineRequestPutBodyItem> | Example request body for updating hardware baseline assets to an existing System (systemId)
+hw_baseline_request_put_body_item = [EmassClient::HwBaselineRequestPutBodyItem.new({hardware_id: '0bcaba59-a4f4-4918-a267-aedee3ea750d', asset_name: 'Test Asset Name 11'})] # Array<HwBaselineRequestPutBodyItem> | Example request body for updating hardware baseline assets to an existing System (systemId)
 
 begin
   # Update one or many hardware assets in a system

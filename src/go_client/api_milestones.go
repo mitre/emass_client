@@ -23,16 +23,16 @@ import (
 type MilestonesAPIService service
 
 type ApiAddMilestoneBySystemIdAndPoamIdRequest struct {
-	ctx         context.Context
-	ApiService  *MilestonesAPIService
-	systemId    int64
-	poamId      int64
-	requestBody *[]interface{}
+	ctx                           context.Context
+	ApiService                    *MilestonesAPIService
+	systemId                      int64
+	poamId                        int64
+	milestonesRequestPostBodyItem *[]MilestonesRequestPostBodyItem
 }
 
 // Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
-func (r ApiAddMilestoneBySystemIdAndPoamIdRequest) RequestBody(requestBody []interface{}) ApiAddMilestoneBySystemIdAndPoamIdRequest {
-	r.requestBody = &requestBody
+func (r ApiAddMilestoneBySystemIdAndPoamIdRequest) MilestonesRequestPostBodyItem(milestonesRequestPostBodyItem []MilestonesRequestPostBodyItem) ApiAddMilestoneBySystemIdAndPoamIdRequest {
+	r.milestonesRequestPostBodyItem = &milestonesRequestPostBodyItem
 	return r
 }
 
@@ -86,8 +86,8 @@ func (a *MilestonesAPIService) AddMilestoneBySystemIdAndPoamIdExecute(r ApiAddMi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.milestonesRequestPostBodyItem == nil {
+		return localVarReturnValue, nil, reportError("milestonesRequestPostBodyItem is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -108,7 +108,7 @@ func (a *MilestonesAPIService) AddMilestoneBySystemIdAndPoamIdExecute(r ApiAddMi
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.milestonesRequestPostBodyItem
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -960,16 +960,16 @@ func (a *MilestonesAPIService) GetSystemMilestonesByPoamIdAndMilestoneIdExecute(
 }
 
 type ApiUpdateMilestoneBySystemIdAndPoamIdRequest struct {
-	ctx         context.Context
-	ApiService  *MilestonesAPIService
-	systemId    int64
-	poamId      int64
-	requestBody *[]interface{}
+	ctx                          context.Context
+	ApiService                   *MilestonesAPIService
+	systemId                     int64
+	poamId                       int64
+	milestonesRequestPutBodyItem *[]MilestonesRequestPutBodyItem
 }
 
 // Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
-func (r ApiUpdateMilestoneBySystemIdAndPoamIdRequest) RequestBody(requestBody []interface{}) ApiUpdateMilestoneBySystemIdAndPoamIdRequest {
-	r.requestBody = &requestBody
+func (r ApiUpdateMilestoneBySystemIdAndPoamIdRequest) MilestonesRequestPutBodyItem(milestonesRequestPutBodyItem []MilestonesRequestPutBodyItem) ApiUpdateMilestoneBySystemIdAndPoamIdRequest {
+	r.milestonesRequestPutBodyItem = &milestonesRequestPutBodyItem
 	return r
 }
 
@@ -1024,8 +1024,8 @@ func (a *MilestonesAPIService) UpdateMilestoneBySystemIdAndPoamIdExecute(r ApiUp
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.milestonesRequestPutBodyItem == nil {
+		return localVarReturnValue, nil, reportError("milestonesRequestPutBodyItem is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1046,7 +1046,7 @@ func (a *MilestonesAPIService) UpdateMilestoneBySystemIdAndPoamIdExecute(r ApiUp
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.milestonesRequestPutBodyItem
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

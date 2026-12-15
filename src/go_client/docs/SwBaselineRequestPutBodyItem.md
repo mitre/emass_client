@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SoftwareId** | Pointer to **NullableString** | [Read-Only] GUID identifying the specific software asset. | [optional] 
-**SoftwareVendor** | Pointer to **string** | [Required] Vendor of the software asset. | [optional] 
-**SoftwareName** | Pointer to **string** | [Required] Name of the software asset. | [optional] 
-**Version** | Pointer to **string** | [Required] Version of the software asset. | [optional] 
+**SoftwareId** | **NullableString** | [Read-Only] GUID identifying the specific software asset. | 
+**SoftwareVendor** | **string** | [Required] Vendor of the software asset. | 
+**SoftwareName** | **string** | [Required] Name of the software asset. | 
+**Version** | **string** | [Required] Version of the software asset. | 
 **ApprovalDate** | Pointer to **NullableInt64** | [Conditional] Approval date of the software asset. If Approval Status is set to \&quot;Unapproved\&quot; or \&quot;In Progress\&quot;, Approval Date will be set to null. | [optional] 
 **SoftwareType** | Pointer to **NullableString** | [Optional] Type of the software asset. | [optional] 
 **ParentSystem** | Pointer to **NullableString** | [Optional] Parent system of the software asset. | [optional] 
@@ -46,7 +46,7 @@ Name | Type | Description | Notes
 
 ### NewSwBaselineRequestPutBodyItem
 
-`func NewSwBaselineRequestPutBodyItem() *SwBaselineRequestPutBodyItem`
+`func NewSwBaselineRequestPutBodyItem(softwareId NullableString, softwareVendor string, softwareName string, version string, ) *SwBaselineRequestPutBodyItem`
 
 NewSwBaselineRequestPutBodyItem instantiates a new SwBaselineRequestPutBodyItem object
 This constructor will assign default values to properties that have it defined,
@@ -80,11 +80,6 @@ and a boolean to check if the value has been set.
 
 SetSoftwareId sets SoftwareId field to given value.
 
-### HasSoftwareId
-
-`func (o *SwBaselineRequestPutBodyItem) HasSoftwareId() bool`
-
-HasSoftwareId returns a boolean if a field has been set.
 
 ### SetSoftwareIdNil
 
@@ -115,11 +110,6 @@ and a boolean to check if the value has been set.
 
 SetSoftwareVendor sets SoftwareVendor field to given value.
 
-### HasSoftwareVendor
-
-`func (o *SwBaselineRequestPutBodyItem) HasSoftwareVendor() bool`
-
-HasSoftwareVendor returns a boolean if a field has been set.
 
 ### GetSoftwareName
 
@@ -140,11 +130,6 @@ and a boolean to check if the value has been set.
 
 SetSoftwareName sets SoftwareName field to given value.
 
-### HasSoftwareName
-
-`func (o *SwBaselineRequestPutBodyItem) HasSoftwareName() bool`
-
-HasSoftwareName returns a boolean if a field has been set.
 
 ### GetVersion
 
@@ -165,11 +150,6 @@ and a boolean to check if the value has been set.
 
 SetVersion sets Version field to given value.
 
-### HasVersion
-
-`func (o *SwBaselineRequestPutBodyItem) HasVersion() bool`
-
-HasVersion returns a boolean if a field has been set.
 
 ### GetApprovalDate
 

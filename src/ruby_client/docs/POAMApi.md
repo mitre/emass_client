@@ -44,7 +44,7 @@ end
 
 api_instance = EmassClient::POAMApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-poam_request_post_body_item = [EmassClient::PoamRequestPostBodyItem.new] # Array<PoamRequestPostBodyItem> | Example request body to add POA&M(s) to a system (systemId)
+poam_request_post_body_item = [EmassClient::PoamRequestPostBodyItem.new({status: 'Ongoing', vulnerability_description: 'Description text', source_identifying_vulnerability: 'Source Indentifying Vulnerability text', poc_organization: 'Army', resources: 'Resource text'})] # Array<PoamRequestPostBodyItem> | Example request body to add POA&M(s) to a system (systemId)
 
 begin
   # Add one or many POA&M items in a system
@@ -256,7 +256,7 @@ end
 | **control_acronyms** | **String** | **Control Acronym**: Filter query by given system acronym (single value or comma separated). | [optional] |
 | **assessment_procedures** | **String** | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | [optional] |
 | **ccis** | **String** | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | [optional] |
-| **system_only** | **Boolean** | **Systems Only**: Indicates that only system(s) information is retrieved. | [optional][default to true] |
+| **system_only** | **Boolean** | **Systems Only**: Indicates that only system(s) information is retrieved. | [optional][default to false] |
 
 ### Return type
 
@@ -388,7 +388,7 @@ end
 
 api_instance = EmassClient::POAMApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-poam_request_put_body_item = [EmassClient::PoamRequestPutBodyItem.new] # Array<PoamRequestPutBodyItem> | Example request body for updating a POA&M for a system (systemId)
+poam_request_put_body_item = [EmassClient::PoamRequestPutBodyItem.new({poam_id: 45, display_poam_id: 100000010, status: 'Ongoing', vulnerability_description: 'Description text', source_identifying_vulnerability: 'Source Indentifying Vulnerability text', poc_organization: 'Army', resources: 'Resource text'})] # Array<PoamRequestPutBodyItem> | Example request body for updating a POA&M for a system (systemId)
 
 begin
   # Update one or many POA&M items in a system

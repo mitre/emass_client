@@ -78,7 +78,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
-| **scan_type** | **String** | **Scan Type**: The file scan type to upload | [default to &#39;disaStigViewerCklCklb&#39;] |
+| **scan_type** | **String** | **Scan Type**: The file scan type to upload |  |
 | **filename** | **File** | The file to upload. Can be a single file or a .zip file. |  |
 | **is_baseline** | **Boolean** | **Is Baseline**: Indicates that the imported file represents a baseline scan that includes all findings and results. Importing as a baseline scan, which assumes a common set of scan policies are used when conducting a scan, will replace a device&#39;s findings for a specific Benchmark. Applicable to ASR/ARF scans only.  | [optional][default to false] |
 

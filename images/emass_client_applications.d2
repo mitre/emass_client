@@ -1,0 +1,99 @@
+# Client applications diagram: tools built on the generated clients.
+#
+# This file is the source. Render it after any change, from the repository root:
+#
+#   npm run diagrams
+#
+# The README shows the rendered SVG; commit both files together.
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme: 0
+    pad: 24
+  }
+}
+
+direction: down
+
+classes: {
+  part: {
+    style: {
+      fill: "#FFFFFF"
+      stroke: "#1F2D3D"
+      border-radius: 8
+      font-size: 14
+    }
+  }
+  tool: {
+    style: {
+      fill: "#FFFFFF"
+      stroke: "#1F2D3D"
+      stroke-dash: 4
+      border-radius: 16
+      font-size: 18
+      bold: true
+    }
+  }
+  group: {
+    style: {
+      fill: "#F7F9FB"
+      stroke: "#8795A1"
+      border-radius: 8
+      font-size: 14
+    }
+  }
+}
+
+gem: "emass_client\nRuby gem on RubyGems" {
+  style: {
+    fill: "#FDECEC"
+    stroke: "#C53030"
+    border-radius: 8
+    font-size: 14
+  }
+}
+
+npm: "@mitre/emass_client\nnpm package" {
+  style: {
+    fill: "#EEF7EE"
+    stroke: "#2F855A"
+    border-radius: 8
+    font-size: 14
+  }
+}
+
+emasser: emasser (Ruby CLI) {
+  class: tool
+  grid-columns: 2
+  grid-gap: 16
+
+  cli: "Ruby command-line\ninterface" {class: part}
+  docs: "emasser CLI\ndocumentation" {class: part}
+  dist: Distributed as {
+    class: group
+    grid-columns: 2
+    grid-gap: 12
+    gem: RubyGem {class: part}
+    docker: Docker image {class: part}
+  }
+}
+
+saf: MITRE SAF CLI {
+  class: tool
+  grid-columns: 2
+  grid-gap: 16
+
+  cli: "TypeScript command-line\ninterface (emasser commands)" {class: part}
+  docs: "SAF CLI emasser\ndocumentation" {class: part}
+  dist: Distributed as {
+    class: group
+    grid-columns: 2
+    grid-gap: 12
+    npm: npm package {class: part}
+    docker: Docker image {class: part}
+  }
+}
+
+gem -> emasser
+npm -> saf

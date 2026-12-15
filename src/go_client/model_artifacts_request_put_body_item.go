@@ -12,7 +12,9 @@ Contact: disa.global.servicedesk.mbx.ma-ticket-request@mail.mil
 package emass_client
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the ArtifactsRequestPutBodyItem type satisfies the MappedNullable interface at compile time
@@ -21,13 +23,13 @@ var _ MappedNullable = &ArtifactsRequestPutBodyItem{}
 // ArtifactsRequestPutBodyItem struct for ArtifactsRequestPutBodyItem
 type ArtifactsRequestPutBodyItem struct {
 	// [Required] File name should match exactly one file within the provided zip file. 1000 Characters. or Application/zip file. Max 30MB per artifact.
-	Filename *string `json:"filename,omitempty"`
+	Filename string `json:"filename"`
 	// [Required] Indicates whether an artifact template.
-	IsTemplate NullableBool `json:"isTemplate,omitempty"`
+	IsTemplate NullableBool `json:"isTemplate"`
 	// [Required] Artifact type options
-	Type *string `json:"type,omitempty"`
+	Type string `json:"type"`
 	// [Required] Artifact category options
-	Category *string `json:"category,omitempty"`
+	Category string `json:"category"`
 	// [Optional] Artifact name. Character Limit = 100.
 	Name NullableString `json:"name,omitempty"`
 	// [Optional] Artifact description. 10,000 Characters.
@@ -46,12 +48,18 @@ type ArtifactsRequestPutBodyItem struct {
 	SignedDate NullableInt64 `json:"signedDate,omitempty"`
 }
 
+type _ArtifactsRequestPutBodyItem ArtifactsRequestPutBodyItem
+
 // NewArtifactsRequestPutBodyItem instantiates a new ArtifactsRequestPutBodyItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewArtifactsRequestPutBodyItem() *ArtifactsRequestPutBodyItem {
+func NewArtifactsRequestPutBodyItem(filename string, isTemplate NullableBool, type_ string, category string) *ArtifactsRequestPutBodyItem {
 	this := ArtifactsRequestPutBodyItem{}
+	this.Filename = filename
+	this.IsTemplate = isTemplate
+	this.Type = type_
+	this.Category = category
 	return &this
 }
 
@@ -63,48 +71,42 @@ func NewArtifactsRequestPutBodyItemWithDefaults() *ArtifactsRequestPutBodyItem {
 	return &this
 }
 
-// GetFilename returns the Filename field value if set, zero value otherwise.
+// GetFilename returns the Filename field value
 func (o *ArtifactsRequestPutBodyItem) GetFilename() string {
-	if o == nil || IsNil(o.Filename) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Filename
+
+	return o.Filename
 }
 
-// GetFilenameOk returns a tuple with the Filename field value if set, nil otherwise
+// GetFilenameOk returns a tuple with the Filename field value
 // and a boolean to check if the value has been set.
 func (o *ArtifactsRequestPutBodyItem) GetFilenameOk() (*string, bool) {
-	if o == nil || IsNil(o.Filename) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Filename, true
+	return &o.Filename, true
 }
 
-// HasFilename returns a boolean if a field has been set.
-func (o *ArtifactsRequestPutBodyItem) HasFilename() bool {
-	if o != nil && !IsNil(o.Filename) {
-		return true
-	}
-
-	return false
-}
-
-// SetFilename gets a reference to the given string and assigns it to the Filename field.
+// SetFilename sets field value
 func (o *ArtifactsRequestPutBodyItem) SetFilename(v string) {
-	o.Filename = &v
+	o.Filename = v
 }
 
-// GetIsTemplate returns the IsTemplate field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetIsTemplate returns the IsTemplate field value
+// If the value is explicit nil, the zero value for bool will be returned
 func (o *ArtifactsRequestPutBodyItem) GetIsTemplate() bool {
-	if o == nil || IsNil(o.IsTemplate.Get()) {
+	if o == nil || o.IsTemplate.Get() == nil {
 		var ret bool
 		return ret
 	}
+
 	return *o.IsTemplate.Get()
 }
 
-// GetIsTemplateOk returns a tuple with the IsTemplate field value if set, nil otherwise
+// GetIsTemplateOk returns a tuple with the IsTemplate field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ArtifactsRequestPutBodyItem) GetIsTemplateOk() (*bool, bool) {
@@ -114,92 +116,57 @@ func (o *ArtifactsRequestPutBodyItem) GetIsTemplateOk() (*bool, bool) {
 	return o.IsTemplate.Get(), o.IsTemplate.IsSet()
 }
 
-// HasIsTemplate returns a boolean if a field has been set.
-func (o *ArtifactsRequestPutBodyItem) HasIsTemplate() bool {
-	if o != nil && o.IsTemplate.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIsTemplate gets a reference to the given NullableBool and assigns it to the IsTemplate field.
+// SetIsTemplate sets field value
 func (o *ArtifactsRequestPutBodyItem) SetIsTemplate(v bool) {
 	o.IsTemplate.Set(&v)
 }
 
-// SetIsTemplateNil sets the value for IsTemplate to be an explicit nil
-func (o *ArtifactsRequestPutBodyItem) SetIsTemplateNil() {
-	o.IsTemplate.Set(nil)
-}
-
-// UnsetIsTemplate ensures that no value is present for IsTemplate, not even an explicit nil
-func (o *ArtifactsRequestPutBodyItem) UnsetIsTemplate() {
-	o.IsTemplate.Unset()
-}
-
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value
 func (o *ArtifactsRequestPutBodyItem) GetType() string {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Type
+
+	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
 func (o *ArtifactsRequestPutBodyItem) GetTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return &o.Type, true
 }
 
-// HasType returns a boolean if a field has been set.
-func (o *ArtifactsRequestPutBodyItem) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
-		return true
-	}
-
-	return false
-}
-
-// SetType gets a reference to the given string and assigns it to the Type field.
+// SetType sets field value
 func (o *ArtifactsRequestPutBodyItem) SetType(v string) {
-	o.Type = &v
+	o.Type = v
 }
 
-// GetCategory returns the Category field value if set, zero value otherwise.
+// GetCategory returns the Category field value
 func (o *ArtifactsRequestPutBodyItem) GetCategory() string {
-	if o == nil || IsNil(o.Category) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Category
+
+	return o.Category
 }
 
-// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
+// GetCategoryOk returns a tuple with the Category field value
 // and a boolean to check if the value has been set.
 func (o *ArtifactsRequestPutBodyItem) GetCategoryOk() (*string, bool) {
-	if o == nil || IsNil(o.Category) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Category, true
+	return &o.Category, true
 }
 
-// HasCategory returns a boolean if a field has been set.
-func (o *ArtifactsRequestPutBodyItem) HasCategory() bool {
-	if o != nil && !IsNil(o.Category) {
-		return true
-	}
-
-	return false
-}
-
-// SetCategory gets a reference to the given string and assigns it to the Category field.
+// SetCategory sets field value
 func (o *ArtifactsRequestPutBodyItem) SetCategory(v string) {
-	o.Category = &v
+	o.Category = v
 }
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -545,18 +512,10 @@ func (o ArtifactsRequestPutBodyItem) MarshalJSON() ([]byte, error) {
 
 func (o ArtifactsRequestPutBodyItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Filename) {
-		toSerialize["filename"] = o.Filename
-	}
-	if o.IsTemplate.IsSet() {
-		toSerialize["isTemplate"] = o.IsTemplate.Get()
-	}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
-	}
-	if !IsNil(o.Category) {
-		toSerialize["category"] = o.Category
-	}
+	toSerialize["filename"] = o.Filename
+	toSerialize["isTemplate"] = o.IsTemplate.Get()
+	toSerialize["type"] = o.Type
+	toSerialize["category"] = o.Category
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
 	}
@@ -582,6 +541,46 @@ func (o ArtifactsRequestPutBodyItem) ToMap() (map[string]interface{}, error) {
 		toSerialize["signedDate"] = o.SignedDate.Get()
 	}
 	return toSerialize, nil
+}
+
+func (o *ArtifactsRequestPutBodyItem) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"filename",
+		"isTemplate",
+		"type",
+		"category",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varArtifactsRequestPutBodyItem := _ArtifactsRequestPutBodyItem{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varArtifactsRequestPutBodyItem)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ArtifactsRequestPutBodyItem(varArtifactsRequestPutBodyItem)
+
+	return err
 }
 
 type NullableArtifactsRequestPutBodyItem struct {

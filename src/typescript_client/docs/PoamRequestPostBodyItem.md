@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **string** | [Required] The POA&amp;M status | [optional] [default to undefined]
-**vulnerabilityDescription** | **string** | [Required] Provide a description of the POA&amp;M Item. 2000 Characters. | [optional] [default to undefined]
-**sourceIdentifyingVulnerability** | **string** | [Required] Include Source Identifying Vulnerability text. 2000 Characters. | [optional] [default to undefined]
-**pocOrganization** | **string** | [Required] Organization/Office represented. 100 Characters. | [optional] [default to undefined]
-**resources** | **string** | [Required] List of resources used. 250 Characters. | [optional] [default to undefined]
+**status** | **string** | [Required] The POA&amp;M status | [default to undefined]
+**vulnerabilityDescription** | **string** | [Required] Provide a description of the POA&amp;M Item. 2000 Characters. | [default to undefined]
+**sourceIdentifyingVulnerability** | **string** | [Required] Include Source Identifying Vulnerability text. 2000 Characters. | [default to undefined]
+**pocOrganization** | **string** | [Required] Organization/Office represented. 100 Characters. | [default to undefined]
+**resources** | **string** | [Required] List of resources used. 250 Characters. | [default to undefined]
 **identifiedInCFOAuditOrOtherReview** | **boolean** | [Required] If not specified, this field will be set to false because it does not accept a null value. VA only | [optional] [default to undefined]
 **pocFirstName** | **string** | [Conditional] First name of POC. 100 Characters. | [optional] [default to undefined]
 **pocLastName** | **string** | [Conditional] Last name of POC. 100 Characters. | [optional] [default to undefined]

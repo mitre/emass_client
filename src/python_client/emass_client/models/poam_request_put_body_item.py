@@ -30,13 +30,13 @@ class PoamRequestPutBodyItem(BaseModel):
     PoamRequestPutBodyItem
     """ # noqa: E501
     system_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique eMASS system identifier.", alias="systemId", json_schema_extra={"examples": [830]})
-    poam_id: Optional[StrictInt] = Field(default=None, description="[Required] Unique item identifier", alias="poamId", json_schema_extra={"examples": [45]})
-    display_poam_id: Optional[StrictInt] = Field(default=None, description="[Required] Globally unique identifier for individual POA&M Items, seen on the front-end as ID.", alias="displayPoamId", json_schema_extra={"examples": [100000010]})
-    status: Optional[StrictStr] = Field(default=None, description="[Required] The POA&M status", json_schema_extra={"examples": ["Completed"]})
-    vulnerability_description: Optional[StrictStr] = Field(default=None, description="[Required] Provide a description of the POA&M Item. 2000 Characters.", alias="vulnerabilityDescription", json_schema_extra={"examples": ["Description text"]})
-    source_identifying_vulnerability: Optional[StrictStr] = Field(default=None, description="[Required] Include Source Identifying Vulnerability text. 2000 Characters.", alias="sourceIdentifyingVulnerability", json_schema_extra={"examples": ["Source Indentifying Vulnerability text"]})
-    poc_organization: Optional[StrictStr] = Field(default=None, description="[Required] Organization/Office represented. 100 Characters.", alias="pocOrganization", json_schema_extra={"examples": ["Army"]})
-    resources: Optional[StrictStr] = Field(default=None, description="[Required] List of resources used. 250 Characters.", json_schema_extra={"examples": ["Resource text"]})
+    poam_id: StrictInt = Field(description="[Required] Unique item identifier", alias="poamId", json_schema_extra={"examples": [45]})
+    display_poam_id: StrictInt = Field(description="[Required] Globally unique identifier for individual POA&M Items, seen on the front-end as ID.", alias="displayPoamId", json_schema_extra={"examples": [100000010]})
+    status: StrictStr = Field(description="[Required] The POA&M status", json_schema_extra={"examples": ["Completed"]})
+    vulnerability_description: StrictStr = Field(description="[Required] Provide a description of the POA&M Item. 2000 Characters.", alias="vulnerabilityDescription", json_schema_extra={"examples": ["Description text"]})
+    source_identifying_vulnerability: StrictStr = Field(description="[Required] Include Source Identifying Vulnerability text. 2000 Characters.", alias="sourceIdentifyingVulnerability", json_schema_extra={"examples": ["Source Indentifying Vulnerability text"]})
+    poc_organization: StrictStr = Field(description="[Required] Organization/Office represented. 100 Characters.", alias="pocOrganization", json_schema_extra={"examples": ["Army"]})
+    resources: StrictStr = Field(description="[Required] List of resources used. 250 Characters.", json_schema_extra={"examples": ["Resource text"]})
     identified_in_cfo_audit_or_other_review: Optional[StrictBool] = Field(default=None, description="[Required] If not specified, this field will be set to false because it does not accept a null value. VA only", alias="identifiedInCFOAuditOrOtherReview", json_schema_extra={"examples": [True]})
     poc_first_name: Optional[StrictStr] = Field(default=None, description="[Conditional] First name of POC. 100 Characters.", alias="pocFirstName", json_schema_extra={"examples": ["John"]})
     poc_last_name: Optional[StrictStr] = Field(default=None, description="[Conditional] Last name of POC. 100 Characters.", alias="pocLastName", json_schema_extra={"examples": ["Smith"]})
@@ -78,9 +78,6 @@ class PoamRequestPutBodyItem(BaseModel):
     @field_validator('status')
     def status_validate_enum(cls, value):
         """Validates the enum"""
-        if value is None:
-            return value
-
         if value not in set(['Ongoing', 'Risk Accepted', 'Completed', 'Not Applicable', 'Archived']):
             raise ValueError("must be one of enum values ('Ongoing', 'Risk Accepted', 'Completed', 'Not Applicable', 'Archived')")
         return value

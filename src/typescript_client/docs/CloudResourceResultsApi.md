@@ -8,7 +8,7 @@ All URIs are relative to *http://localhost:4010*
 |[**deleteCloudResources**](#deletecloudresources) | **DELETE** /api/systems/{systemId}/cloud-resource-results | Remove one or many cloud resources in a system|
 
 # **addCloudResourcesBySystemId**
-> CloudResourcesResponsePost addCloudResourcesBySystemId(requestBody)
+> CloudResourcesResponsePost addCloudResourcesBySystemId(cloudResourcesRequestPostBodyItem)
 
 Add cloud resources and their scan results in the assets module for a system `systemId`  **Request Body Required Fields** - `provider` - `resourceId` - `resourceName` - `resourceType` - `complianceResults` (Object Array)   - `cspPolicyDefinitionId`   - `isCompliant`   - `policyDefinitionTitle`  **Example Request Body Required Fields** ``` [   {     \"provider\": \"provide name\",     \"resourceId\": \"resource identification\",     \"resourceName\": \"resource name\",     \"resourceType\": \"resource type\",     \"complianceResults\": [       {         \"cspPolicyDefinitionId\": \"CSP policy definition identification\",         \"policyDefinitionTitle\": \"policy definition title\",         \"isCompliant\": [true or false]       }     ]   } ] ```
 
@@ -24,11 +24,11 @@ const configuration = new Configuration();
 const apiInstance = new CloudResourceResultsApi(configuration);
 
 let systemId: number; //**System Id**: The unique system record identifier. (default to undefined)
-let requestBody: Array<object>; //Example request body for adding cloud resources and their scan results
+let cloudResourcesRequestPostBodyItem: Array<CloudResourcesRequestPostBodyItem>; //Example request body for adding cloud resources and their scan results
 
 const { status, data } = await apiInstance.addCloudResourcesBySystemId(
     systemId,
-    requestBody
+    cloudResourcesRequestPostBodyItem
 );
 ```
 
@@ -36,7 +36,7 @@ const { status, data } = await apiInstance.addCloudResourcesBySystemId(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **requestBody** | **Array<object>**| Example request body for adding cloud resources and their scan results | |
+| **cloudResourcesRequestPostBodyItem** | **Array<CloudResourcesRequestPostBodyItem>**| Example request body for adding cloud resources and their scan results | |
 | **systemId** | [**number**] | **System Id**: The unique system record identifier. | defaults to undefined|
 
 

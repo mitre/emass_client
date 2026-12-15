@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**software_vendor** | **str** | [Required] Vendor of the software asset. | [optional] 
-**software_name** | **str** | [Required] Name of the software asset. | [optional] 
-**version** | **str** | [Required] Version of the software asset. | [optional] 
+**software_vendor** | **str** | [Required] Vendor of the software asset. | 
+**software_name** | **str** | [Required] Name of the software asset. | 
+**version** | **str** | [Required] Version of the software asset. | 
 **approval_date** | **int** | [Conditional] Approval date of the software asset. If Approval Status is set to \&quot;Unapproved\&quot; or \&quot;In Progress\&quot;, Approval Date will be set to null. | [optional] 
 **software_type** | **str** | [Optional] Type of the software asset. | [optional] 
 **parent_system** | **str** | [Optional] Parent system of the software asset. | [optional] 

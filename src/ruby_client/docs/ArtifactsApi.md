@@ -263,7 +263,7 @@ end
 | **control_acronyms** | **String** | **Control Acronym**: Filter query by given system acronym (single value or comma separated). | [optional] |
 | **assessment_procedures** | **String** | **Assessment Procedure**: Filter query by given Security Control Assessment Procedure (single value or comma separated). | [optional] |
 | **ccis** | **String** | **CCI System**: Filter query by Control Correlation Identifiers (CCIs) (single value or comma separated). | [optional] |
-| **system_only** | **Boolean** | **Systems Only**: Indicates that only system(s) information is retrieved. | [optional][default to true] |
+| **system_only** | **Boolean** | **Systems Only**: Indicates that only system(s) information is retrieved. | [optional][default to false] |
 
 ### Return type
 
@@ -312,7 +312,7 @@ end
 
 api_instance = EmassClient::ArtifactsApi.new
 system_id = 35 # Integer | **System Id**: The unique system record identifier.
-artifacts_request_put_body_item = [EmassClient::ArtifactsRequestPutBodyItem.new] # Array<ArtifactsRequestPutBodyItem> | See `information` above for additional instructions
+artifacts_request_put_body_item = [EmassClient::ArtifactsRequestPutBodyItem.new({filename: 'AutorizationGuidance.pdf', is_template: false, type: 'Policy', category: 'Change Request'})] # Array<ArtifactsRequestPutBodyItem> | See `information` above for additional instructions
 
 begin
   # Update one or many artifacts in a system

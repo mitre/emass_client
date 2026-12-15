@@ -57,6 +57,8 @@ class TestHwBaselineRequestPutBodyItem(unittest.TestCase):
             )
         else:
             return HwBaselineRequestPutBodyItem(
+                hardware_id = '0bcaba59-a4f4-4918-a267-aedee3ea750d',
+                asset_name = 'Test Asset Name 11',
         )
         """
 

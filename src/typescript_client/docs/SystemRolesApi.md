@@ -74,8 +74,8 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SystemRolesApi(configuration);
 
-let roleCategory: 'CAC' | 'PAC' | 'Other'; //**Role Category**: The system role category been queried (default to 'PAC')
-let role: string; //**Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. (default to 'IAO')
+let roleCategory: 'CAC' | 'PAC' | 'Other'; //**Role Category**: The system role category been queried (default to undefined)
+let role: string; //**Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. (default to undefined)
 let policy: 'diacap' | 'rmf' | 'reporting'; //**System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems. (optional) (default to 'rmf')
 
 const { status, data } = await apiInstance.getSystemRolesByCategoryId(
@@ -89,8 +89,8 @@ const { status, data } = await apiInstance.getSystemRolesByCategoryId(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **roleCategory** | [**&#39;CAC&#39; | &#39;PAC&#39; | &#39;Other&#39;**]**Array<&#39;CAC&#39; &#124; &#39;PAC&#39; &#124; &#39;Other&#39; &#124; &#39;11184809&#39;>** | **Role Category**: The system role category been queried | defaults to 'PAC'|
-| **role** | [**string**] | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. | defaults to 'IAO'|
+| **roleCategory** | [**&#39;CAC&#39; | &#39;PAC&#39; | &#39;Other&#39;**]**Array<&#39;CAC&#39; &#124; &#39;PAC&#39; &#124; &#39;Other&#39; &#124; &#39;11184809&#39;>** | **Role Category**: The system role category been queried | defaults to undefined|
+| **role** | [**string**] | **Role**: Accepts single value from options available at base system-roles endpoint e.g., SCA. | defaults to undefined|
 | **policy** | [**&#39;diacap&#39; | &#39;rmf&#39; | &#39;reporting&#39;**]**Array<&#39;diacap&#39; &#124; &#39;rmf&#39; &#124; &#39;reporting&#39; &#124; &#39;11184809&#39;>** | **System Policy**: Filter query by system policy. If no value is specified, the default returns RMF policy information for dual-policy systems. | (optional) defaults to 'rmf'|
 
 

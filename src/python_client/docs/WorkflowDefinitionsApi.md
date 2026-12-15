@@ -60,8 +60,8 @@ configuration.api_key['userId'] = os.environ["API_KEY"]
 with emass_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = emass_client.WorkflowDefinitionsApi(api_client)
-    include_inactive = True # bool | **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. (optional) (default to True)
-    registration_type = 'regular' # str | **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  (optional) (default to 'regular')
+    include_inactive = False # bool | **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. (optional) (default to False)
+    registration_type = 'registration_type_example' # str | **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  (optional)
 
     try:
         # Get workflow definitions in a site
@@ -79,8 +79,8 @@ with emass_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **include_inactive** | **bool**| **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. | [optional] [default to True]
- **registration_type** | **str**| **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  | [optional] [default to &#39;regular&#39;]
+ **include_inactive** | **bool**| **Include Inactive**: If no value is specified, the default returns false to not include outdated workflow definitions. | [optional] [default to False]
+ **registration_type** | **str**| **Registration Type**: Filter record by selected registration type (single value or comma delimited values).  **Valid Options Are:** assessAndAuthorize, assessOnly, guest, regular, functional, cloudServiceProvider, commonControlProvider, authorizationToUse, reciprocityAcceptanc  | [optional] 
 
 ### Return type
 

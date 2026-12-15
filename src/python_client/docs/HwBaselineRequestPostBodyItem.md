@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**asset_name** | **str** | [Required] Name of the hardware asset. | [optional] 
+**asset_name** | **str** | [Required] Name of the hardware asset. | 
 **public_facing_fqdn** | **str** | [Conditional] Public facing FQDN. Only applicable if Public Facing is set to true. | [optional] 
 **public_facing_ip_address** | **str** | [Conditional] Public facing IP address. Only applicable if Public Facing is set to true. | [optional] 
 **public_facing_urls** | **str** | [Conditional] Public facing URLs. Only applicable if Public Facing is set to true. | [optional] 

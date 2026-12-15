@@ -8,7 +8,7 @@ All URIs are relative to *http://localhost:4010*
 |[**deleteContainerSans**](#deletecontainersans) | **DELETE** /api/systems/{systemId}/container-scan-results | Remove one or many containers in a system|
 
 # **addContainerSansBySystemId**
-> ContainersResponsePost addContainerSansBySystemId(requestBody)
+> ContainersResponsePost addContainerSansBySystemId(containerScanRequestPostBodyItem)
 
 Add containers and their scan results in the assets module for a system `systemId`.  **Request Body Required Fields** - `containerId` - `containerName` - `time` - `benchmarks` (Object Array)   - `benchmark`   - `results` (Object Array)     - `ruleId`     - `status`     - `lastSeen`  **Example Request Body Required Fields** ``` [   {     \"containerId\": \"container identification\",     \"containerName\": \"container name\",     \"time\": Datetime of scan/result (1648217219),     \"benchmarks\": [       {         \"benchmark\": \"RHEL_8_STIG\",         \"results\": [           {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }, {             \"ruleId\": \"rule identification\",             \"status\": [Pass,Fail,Other,Not Reviewed,Not Checked,Not Applicable],             \"lastSeen\": Unix date format (1648217219)           }         ]       }     ]   } ] ````
 
@@ -24,11 +24,11 @@ const configuration = new Configuration();
 const apiInstance = new ContainerScanResultsApi(configuration);
 
 let systemId: number; //**System Id**: The unique system record identifier. (default to undefined)
-let requestBody: Array<object>; //Example request body for adding containers and their scan results
+let containerScanRequestPostBodyItem: Array<ContainerScanRequestPostBodyItem>; //Example request body for adding containers and their scan results
 
 const { status, data } = await apiInstance.addContainerSansBySystemId(
     systemId,
-    requestBody
+    containerScanRequestPostBodyItem
 );
 ```
 
@@ -36,7 +36,7 @@ const { status, data } = await apiInstance.addContainerSansBySystemId(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **requestBody** | **Array<object>**| Example request body for adding containers and their scan results | |
+| **containerScanRequestPostBodyItem** | **Array<ContainerScanRequestPostBodyItem>**| Example request body for adding containers and their scan results | |
 | **systemId** | [**number**] | **System Id**: The unique system record identifier. | defaults to undefined|
 
 

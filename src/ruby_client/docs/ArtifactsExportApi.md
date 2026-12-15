@@ -78,7 +78,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **system_id** | **Integer** | **System Id**: The unique system record identifier. |  |
 | **filename** | **String** | **File Name**: The file name (to include file-extension). |  |
-| **compress** | **Boolean** | **Compress File**: Determines if returned file is compressed. | [optional][default to true] |
+| **compress** | **Boolean** | **Compress File**: Determines if returned file is compressed. | [optional] |
 
 ### Return type
 

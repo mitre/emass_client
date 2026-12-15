@@ -33,7 +33,7 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	hwBaselineRequestPostBodyItem := []openapiclient.HwBaselineRequestPostBodyItem{*openapiclient.NewHwBaselineRequestPostBodyItem()} // []HwBaselineRequestPostBodyItem | Example request body for adding hardware baseline assets to an existing System (systemId)
+	hwBaselineRequestPostBodyItem := []openapiclient.HwBaselineRequestPostBodyItem{*openapiclient.NewHwBaselineRequestPostBodyItem("Test Asset Name 11")} // []HwBaselineRequestPostBodyItem | Example request body for adding hardware baseline assets to an existing System (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -251,7 +251,7 @@ import (
 
 func main() {
 	systemId := int64(35) // int64 | **System Id**: The unique system record identifier.
-	hwBaselineRequestPutBodyItem := []openapiclient.HwBaselineRequestPutBodyItem{*openapiclient.NewHwBaselineRequestPutBodyItem()} // []HwBaselineRequestPutBodyItem | Example request body for updating hardware baseline assets to an existing System (systemId)
+	hwBaselineRequestPutBodyItem := []openapiclient.HwBaselineRequestPutBodyItem{*openapiclient.NewHwBaselineRequestPutBodyItem("0bcaba59-a4f4-4918-a267-aedee3ea750d", "Test Asset Name 11")} // []HwBaselineRequestPutBodyItem | Example request body for updating hardware baseline assets to an existing System (systemId)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

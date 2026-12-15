@@ -296,22 +296,32 @@ module EmassClient
 
       if attributes.key?(:'acronym')
         self.acronym = attributes[:'acronym']
+      else
+        self.acronym = nil
       end
 
       if attributes.key?(:'responsible_entities')
         self.responsible_entities = attributes[:'responsible_entities']
+      else
+        self.responsible_entities = nil
       end
 
       if attributes.key?(:'control_designation')
         self.control_designation = attributes[:'control_designation']
+      else
+        self.control_designation = nil
       end
 
       if attributes.key?(:'estimated_completion_date')
         self.estimated_completion_date = attributes[:'estimated_completion_date']
+      else
+        self.estimated_completion_date = nil
       end
 
       if attributes.key?(:'implementation_narrative')
         self.implementation_narrative = attributes[:'implementation_narrative']
+      else
+        self.implementation_narrative = nil
       end
 
       if attributes.key?(:'common_control_provider')
@@ -432,6 +442,26 @@ module EmassClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @acronym.nil?
+        invalid_properties.push('invalid value for "acronym", acronym cannot be nil.')
+      end
+
+      if @responsible_entities.nil?
+        invalid_properties.push('invalid value for "responsible_entities", responsible_entities cannot be nil.')
+      end
+
+      if @control_designation.nil?
+        invalid_properties.push('invalid value for "control_designation", control_designation cannot be nil.')
+      end
+
+      if @estimated_completion_date.nil?
+        invalid_properties.push('invalid value for "estimated_completion_date", estimated_completion_date cannot be nil.')
+      end
+
+      if @implementation_narrative.nil?
+        invalid_properties.push('invalid value for "implementation_narrative", implementation_narrative cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -439,8 +469,13 @@ module EmassClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @acronym.nil?
+      return false if @responsible_entities.nil?
+      return false if @control_designation.nil?
       control_designation_validator = EnumAttributeValidator.new('String', ["Common", "System-Specific", "Hybrid", "unknown_default_open_api"])
       return false unless control_designation_validator.valid?(@control_designation)
+      return false if @estimated_completion_date.nil?
+      return false if @implementation_narrative.nil?
       common_control_provider_validator = EnumAttributeValidator.new('String', ["DoD", "Component", "Enclave", "unknown_default_open_api"])
       return false unless common_control_provider_validator.valid?(@common_control_provider)
       slcm_frequency_validator = EnumAttributeValidator.new('String', ["Constantly", "Daily", "Weekly", "Monthly", "Quarterly", "Semi-Annually", "Annually", "Every Two Years", "Every Three Years", "Undetermined", "unknown_default_open_api"])
@@ -464,6 +499,26 @@ module EmassClient
       true
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] acronym Value to be assigned
+    def acronym=(acronym)
+      if acronym.nil?
+        fail ArgumentError, 'acronym cannot be nil'
+      end
+
+      @acronym = acronym
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] responsible_entities Value to be assigned
+    def responsible_entities=(responsible_entities)
+      if responsible_entities.nil?
+        fail ArgumentError, 'responsible_entities cannot be nil'
+      end
+
+      @responsible_entities = responsible_entities
+    end
+
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] control_designation Object to be assigned
     def control_designation=(control_designation)
@@ -472,6 +527,26 @@ module EmassClient
         fail ArgumentError, "invalid value for \"control_designation\", must be one of #{validator.allowable_values}."
       end
       @control_designation = control_designation
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] estimated_completion_date Value to be assigned
+    def estimated_completion_date=(estimated_completion_date)
+      if estimated_completion_date.nil?
+        fail ArgumentError, 'estimated_completion_date cannot be nil'
+      end
+
+      @estimated_completion_date = estimated_completion_date
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] implementation_narrative Value to be assigned
+    def implementation_narrative=(implementation_narrative)
+      if implementation_narrative.nil?
+        fail ArgumentError, 'implementation_narrative cannot be nil'
+      end
+
+      @implementation_narrative = implementation_narrative
     end
 
     # Custom attribute writer method checking allowed values (enum).

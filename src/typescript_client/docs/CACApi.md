@@ -8,7 +8,7 @@ All URIs are relative to *http://localhost:4010*
 |[**getSystemCac**](#getsystemcac) | **GET** /api/systems/{systemId}/approval/cac | Get location of one or many controls in CAC|
 
 # **addSystemCac**
-> CacResponsePost addSystemCac(requestBody)
+> CacResponsePost addSystemCac(cacRequestPostBodyItem)
 
 **Request Body Required Fields** - `controlAcronym` - `comments`  **NOTES:** - Comments `comments` are not required at the first role of the CAC but are required at the second role of the CAC. Comments cannot exceed 10,000 characters. - POST requests will only yield successful results if the control is currently sitting at the first role of the CAC. If the control is not currently sitting at the first role, then an error will be returned.
 
@@ -24,11 +24,11 @@ const configuration = new Configuration();
 const apiInstance = new CACApi(configuration);
 
 let systemId: number; //**System Id**: The unique system record identifier. (default to undefined)
-let requestBody: Array<object>; //Example request body for adding control(s) to second role of CAC
+let cacRequestPostBodyItem: Array<CacRequestPostBodyItem>; //Example request body for adding control(s) to second role of CAC
 
 const { status, data } = await apiInstance.addSystemCac(
     systemId,
-    requestBody
+    cacRequestPostBodyItem
 );
 ```
 
@@ -36,7 +36,7 @@ const { status, data } = await apiInstance.addSystemCac(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **requestBody** | **Array<object>**| Example request body for adding control(s) to second role of CAC | |
+| **cacRequestPostBodyItem** | **Array<CacRequestPostBodyItem>**| Example request body for adding control(s) to second role of CAC | |
 | **systemId** | [**number**] | **System Id**: The unique system record identifier. | defaults to undefined|
 
 

@@ -37,7 +37,7 @@ describe 'MilestonesApi' do
   # Adds a milestone for given &#x60;systemId&#x60; and &#x60;poamId&#x60; path parameters  **Request Body Required Fields** - &#x60;description&#x60; - &#x60;scheduledCompletionDate&#x60;
   # @param system_id **System Id**: The unique system record identifier.
   # @param poam_id **POA&amp;M Id**: The unique POA&amp;M record identifier.
-  # @param request_body Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
+  # @param milestones_request_post_body_item Example request body for adding milestones to an existing System (systemId) POA&amp;M (poamId)
   # @param [Hash] opts the optional parameters
   # @return [MilestoneResponsePost]
   describe 'add_milestone_by_system_id_and_poam_id test' do
@@ -94,7 +94,7 @@ describe 'MilestonesApi' do
   # Updates a milestone for given &#x60;systemId&#x60; and &#x60;poamId&#x60; path parameters  **Request Body Required Fields** - &#x60;milestoneId&#x60; - &#x60;description&#x60; - &#x60;scheduledCompletionDate&#x60;
   # @param system_id **System Id**: The unique system record identifier.
   # @param poam_id **POA&amp;M Id**: The unique POA&amp;M record identifier.
-  # @param request_body Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
+  # @param milestones_request_put_body_item Example request body for updating milestones (milestoneId) of an existing System (systemId) POA&amp;M (poamId)
   # @param [Hash] opts the optional parameters
   # @return [MilestoneResponsePut]
   describe 'update_milestone_by_system_id_and_poam_id test' do

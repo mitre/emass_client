@@ -23,15 +23,15 @@ import (
 type TestResultsAPIService service
 
 type ApiAddTestResultsBySystemIdRequest struct {
-	ctx         context.Context
-	ApiService  *TestResultsAPIService
-	systemId    int64
-	requestBody *[]interface{}
+	ctx                            context.Context
+	ApiService                     *TestResultsAPIService
+	systemId                       int64
+	testResultsRequestPostBodyItem *[]TestResultsRequestPostBodyItem
 }
 
 // Example request body to add test results to a system (systemId)
-func (r ApiAddTestResultsBySystemIdRequest) RequestBody(requestBody []interface{}) ApiAddTestResultsBySystemIdRequest {
-	r.requestBody = &requestBody
+func (r ApiAddTestResultsBySystemIdRequest) TestResultsRequestPostBodyItem(testResultsRequestPostBodyItem []TestResultsRequestPostBodyItem) ApiAddTestResultsBySystemIdRequest {
+	r.testResultsRequestPostBodyItem = &testResultsRequestPostBodyItem
 	return r
 }
 
@@ -85,8 +85,8 @@ func (a *TestResultsAPIService) AddTestResultsBySystemIdExecute(r ApiAddTestResu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.testResultsRequestPostBodyItem == nil {
+		return localVarReturnValue, nil, reportError("testResultsRequestPostBodyItem is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -107,7 +107,7 @@ func (a *TestResultsAPIService) AddTestResultsBySystemIdExecute(r ApiAddTestResu
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.testResultsRequestPostBodyItem
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

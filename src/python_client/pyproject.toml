@@ -1,6 +1,6 @@
 [project]
 name = "emass_client"
-version = "3.22.0"
+version = "3.22.1"
 description = "Enterprise Mission Assurance Support Service (eMASS)"
 authors = [
   {name = "NISP eMASS Support",email = "disa.global.servicedesk.mbx.ma-ticket-request@mail.mil"},

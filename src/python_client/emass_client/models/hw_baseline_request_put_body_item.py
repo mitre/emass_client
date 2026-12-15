@@ -28,8 +28,8 @@ class HwBaselineRequestPutBodyItem(BaseModel):
     """
     HwBaselineRequestPutBodyItem
     """ # noqa: E501
-    hardware_id: Optional[StrictStr] = Field(default=None, description="[Read-Only] GUID identifying the specific hardware asset. Required for a PUT call.", alias="hardwareId", json_schema_extra={"examples": ["0bcaba59-a4f4-4918-a267-aedee3ea750d"]})
-    asset_name: Optional[StrictStr] = Field(default=None, description="[Required] Name of the hardware asset.", alias="assetName", json_schema_extra={"examples": ["Test Asset Name 11"]})
+    hardware_id: Optional[StrictStr] = Field(description="[Read-Only] GUID identifying the specific hardware asset. Required for a PUT call.", alias="hardwareId", json_schema_extra={"examples": ["0bcaba59-a4f4-4918-a267-aedee3ea750d"]})
+    asset_name: StrictStr = Field(description="[Required] Name of the hardware asset.", alias="assetName", json_schema_extra={"examples": ["Test Asset Name 11"]})
     component_type: Optional[StrictStr] = Field(default=None, description="[Optional] Type of the hardware asset.", alias="componentType", json_schema_extra={"examples": ["IDS/IPS"]})
     nickname: Optional[StrictStr] = Field(default=None, description="[Optional] Nickname of the hardware asset.", json_schema_extra={"examples": ["Hardware"]})
     asset_ip_address: Optional[StrictStr] = Field(default=None, description="[Optional] IP address of the hardware asset.", alias="assetIpAddress", json_schema_extra={"examples": ["79.102.116.145"]})
