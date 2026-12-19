@@ -88,6 +88,22 @@ The Go client differs from the other three in two ways worth knowing:
 - **It is consumed directly from this repository, not from a package registry.** There is no publish workflow for it, because a Go release is a tag. Consumers import `github.com/mitre/emass_client/src/go_client/v3` and resolve a version from tags of the form `src/go_client/v3.22.0`.
 - **Its module path is set through `gitRepoId`, not a template.** The Go generator exposes no `moduleName` option; the module path written into `go.mod` is composed from `gitHost/gitUserId/gitRepoId`. Setting `gitRepoId` to `emass_client/src/go_client/v3` therefore produces the correct module path with no mustache override, which is why `src/openapi/templates/go/` contains only a config file. The `/v3` suffix is required by Go for any major version at or above 2, and it tracks the specification's major version as the other clients' package versions do.
 
+The `src/go_client/` tag prefix follows from the first point: Go identifies a module in a subdirectory by prefixing its tags with the path to it.
+
+### Tagging a Go release
+
+Step 6 of the README's generation process says to tag the commit on `main` that holds the regenerated Go client. Which commit that is, and why it matters:
+
+- **Normally it is the merge commit.** The clients are regenerated and committed in the pull request, so merging brings them to `main` together with the specification change.
+- **Unless the generation workflow adds one.** That workflow still runs on `main` after the merge as a safeguard. If it produces a "CI Build Client Artifacts" commit, the clients committed in the pull request were stale, and that later commit is the one to tag. Wait for the workflow to finish before tagging.
+
+A mistake here is not cheaply undone. The [Go Modules Reference](https://go.dev/ref/mod#vcs-version) says a tag "should not be deleted or changed to a different revision", and the module proxy keeps serving whatever revision it saw first — so re-pointing a tag does not reach consumers who have already resolved it. The remedy for a bad version is a [`retract`](https://go.dev/ref/mod#go-mod-file-retract) directive in a later release, not a moved tag.
+
+Two consequences worth planning around:
+
+- **Spend a pre-release first when the client is unproven.** A tag such as `src/go_client/v3.22.0-beta.1`, as the [release workflow guide](https://go.dev/doc/modules/release-workflow#pre-release) recommends, lets a consumer try the client before the final version number is spent.
+- **`@latest` is not meaningful until a tag exists.** Until some `src/go_client/v3.*` tag is published, `go get <module>@latest` resolves to a pseudo-version of `main` rather than to any released version.
+
 ### Generate an eMASS Client
 
 #### Regenerating the clients in this repository

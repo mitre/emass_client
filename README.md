@@ -60,15 +60,7 @@ The process for making client code updates is as follows:
   Publish a GitHub release. That is what sends Ruby, TypeScript and Python to their registries: `publish-gem.yml`, `publish-npm-registry.yml`, `publish-npm-gpr.yml` and `publish-to-pypi.yml` all trigger on `release: published`, not on the generation workflow.
 
 - **Step 6**
-  For the Go module only, add a tag of the form `src/go_client/vX.Y.Z`, matching the version set in Step 2. Go has no registry, so the tag is the release.
-
-  **Tag the commit on `main` that holds the regenerated Go client.** Because Step 3 commits the regenerated clients in the pull request, that is normally the merge commit itself. The generation workflow still runs on `main` after the merge as a safeguard; if it adds a "CI Build Client Artifacts" commit, the clients in the pull request were stale, and that later commit is the one to tag. Wait for the workflow to finish before tagging.
-
-  Getting this wrong is not cheaply undone. The [Go Modules Reference](https://go.dev/ref/mod#vcs-version) says a tag "should not be deleted or changed to a different revision", and the module proxy keeps serving whatever it saw first; the remedy for a bad version is a [`retract`](https://go.dev/ref/mod#go-mod-file-retract) directive in a later release, not a moved tag. Consider publishing a pre-release such as `src/go_client/v3.22.0-beta.1` first, as the [release workflow guide](https://go.dev/doc/modules/release-workflow#pre-release) recommends: it lets a consumer try the client before the final version number is spent.
-
-  Until some `src/go_client/v3.*` tag exists, `go get <module>@latest` resolves to a pseudo-version of `main` rather than to any released version.
-
-  The `src/go_client/` prefix is required because the module lives in a subdirectory, and the `/v3` path suffix because Go requires one at major version 2 and above; both are explained in [**Developers Instructions**](docs/developers.md).
+  For the Go module only, add a tag of the form `src/go_client/vX.Y.Z`, matching the version set in Step 2, on the commit on `main` that holds the regenerated Go client. Go has no registry, so the tag is the release. A published Go tag cannot be moved afterwards, so see [**Developers Instructions**](docs/developers.md) for which commit to tag.
 
 
 ### Generate Clients for Other Programming Languages
